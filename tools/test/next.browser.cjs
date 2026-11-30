@@ -40,7 +40,7 @@ const fixtures = [{
   try {
     for (const viewport of [{width:1440,height:900},{width:390,height:844}]) {
       const mobile = viewport.width < 600;
-      const ctx = await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:mobile?'reduce':'no-preference'});
+      const ctx = await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?2:1,reducedMotion:mobile?'reduce':'no-preference'});
       const page = await ctx.newPage(), errors = [];
       page.on('pageerror',error=>errors.push(error.message));
       await page.addInitScript(()=>{
@@ -85,10 +85,27 @@ const fixtures = [{
       await deck.waitFor();
       assert.match(await deck.locator('[data-gacha-status]').textContent(),/1 из 77/);
       assert.equal(await deck.locator('.anext-gacha-credit').textContent(),'made in Exovance');
-      assert.equal(await deck.locator('.anext-gacha-back-made').textContent(),'made in Exovance');
+      assert.equal(await deck.locator('.anext-gacha-back-made').textContent(),'Made in Exovance');
+      assert.equal(await deck.locator('.anext-gacha-back-brand').textContent(),'ASTRAVA');
+      assert.equal(await deck.locator('[data-gacha-serial]').textContent(),'001 / 077');
+      assert.equal(await deck.locator('[data-gacha-pips]').textContent(),'✦✦✦✦✦✦✦✦');
+      assert.equal(await deck.locator('[data-gacha-footer-rarity]').textContent(),'АБСОЛЮТНАЯ');
+      const kanji=deck.locator('[data-gacha-kanji]');
+      assert.equal(await kanji.textContent(),'神話・極上');
+      assert.equal(await kanji.evaluate(async ink=>{
+        const fonts=await document.fonts.load('700 20px "Astrava Ink"',ink.textContent);
+        return fonts.some(font=>font.status==='loaded');
+      }),true);
       const motion=deck.locator('[data-gacha-motion]');
       const floating=deck.locator('.anext-gacha-motion');
-      const animation=()=>floating.evaluate(node=>getComputedStyle(node).animationName);
+      const tilt=()=>floating.evaluate(node=>getComputedStyle(node).transform);
+      const sparks=deck.locator('.anext-gacha-sparks');
+      const sparkPixels=()=>sparks.evaluate(canvas=>{
+        const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+        return pixels.some((value,i)=>i%4===3 && value>0);
+      });
+      const flame=deck.locator('.anext-gacha-front .anext-gacha-flame');
+      const flameAnimation=()=>flame.evaluate(node=>getComputedStyle(node).animationName);
       const headline=deck.locator('[data-gacha-title]');
       const leadLetter=headline.locator('.anext-char').first();
       const titleMotion=()=>leadLetter.evaluate(letter=>getComputedStyle(letter).animationName);
@@ -109,13 +126,38 @@ const fixtures = [{
       });
       assert.deepEqual(posterDetail,[700,990,'scale-down']);
       assert.equal(await motion.isDisabled(),mobile);
-      assert.equal(await animation(),mobile?'none':'exovance-float');
+      assert.equal((await tilt())==='none',mobile);
+      assert.equal(await flameAnimation(),mobile?'none':'anext-flame');
       if (!mobile) {
-        const before=await floating.evaluate(node=>getComputedStyle(node).transform);
+        const before=await tilt();
+        await page.waitForFunction(()=>{
+          const canvas=document.querySelector('.anext-gacha-sparks');
+          const size=canvas.getBoundingClientRect();
+          return canvas.width>size.width*.8 && canvas.height>size.height*.8;
+        });
+        assert.equal(await sparkPixels(),true);
+        const depth=await deck.evaluate(dialog=>{
+          const z=selector=>new DOMMatrix(getComputedStyle(dialog.querySelector(selector)).transform).m43;
+          return [
+            getComputedStyle(dialog.querySelector('.anext-gacha-front')).transformStyle,
+            z('.anext-gacha-window'),z('.anext-gacha-ink'),z('.anext-gacha-sparks'),
+            z('.anext-gacha-front .anext-gacha-bezel'),z('.anext-gacha-bottom')
+          ];
+        });
+        assert.deepEqual(depth,['preserve-3d',-20,6,9,13,28]);
+        assert.equal(await deck.locator('.anext-gacha-prism').evaluate(node=>getComputedStyle(node).mixBlendMode),'color-dodge');
+        const flameOffset=deck.locator('#anext-flame-filter feOffset');
+        const offset=await flameOffset.getAttribute('dy');
+        await page.waitForFunction(previous=>document.querySelector('#anext-flame-filter feOffset').getAttribute('dy')!==previous,offset);
         await page.waitForFunction(value=>getComputedStyle(document.querySelector('.anext-gacha-motion')).transform!==value,before);
         const cardBounds=await deck.locator('[data-gacha-card]').boundingBox();
         await page.mouse.move(cardBounds.x+cardBounds.width*.7,cardBounds.y+cardBounds.height*.3);
         await page.waitForFunction(()=>document.querySelector('[data-gacha-card]').classList.contains('is-rim-lit'));
+        await page.waitForFunction(()=>{
+          const style=document.querySelector('.anext-gacha-motion').style;
+          return parseFloat(style.getPropertyValue('--ry'))>2 && parseFloat(style.getPropertyValue('--rx'))>2;
+        });
+        await page.waitForFunction(()=>parseFloat(getComputedStyle(document.querySelector('.anext-gacha-ink')).opacity)>.7);
         const lit=await rims.first().evaluate(node=>{
           const light=getComputedStyle(node,'::after');
           return {opacity:light.opacity,background:light.backgroundImage};
@@ -131,13 +173,14 @@ const fixtures = [{
           shimmer.currentTime=0;
           const start={glow:getComputedStyle(letter).filter,tint:getComputedStyle(letter).backgroundPosition};
           wave.currentTime=1300;
-          shimmer.currentTime=2750;
+          shimmer.currentTime=5700;
           const end=getComputedStyle(letter);
           const peak={glow:end.filter,tint:end.backgroundPosition,transform:end.transform,colors:end.backgroundImage};
           wave.play();
           shimmer.play();
-          return {start,peak};
+          return {start,peak,duration:shimmer.effect.getTiming().duration};
         });
+        assert.equal(phases.duration,6250);
         assert.notEqual(phases.start.glow,phases.peak.glow,'archive lettering brightens at the crest of its wave');
         assert.notEqual(phases.start.tint,phases.peak.tint,'the spectrum moves through the glyphs');
         for(const color of ['255, 224, 140','155, 242, 255','255, 170, 235'])assert.ok(phases.peak.colors.includes(color));
@@ -146,20 +189,29 @@ const fixtures = [{
           await leadLetter.evaluate(letter=>getComputedStyle(letter).animationDelay));
         await page.mouse.move(cardBounds.x+cardBounds.width*.27,cardBounds.y+cardBounds.height*.7);
         await page.waitForFunction(previous=>getComputedStyle(document.querySelector('.anext-gacha-bezel'),'::after').backgroundImage!==previous,lit.background);
+        await page.waitForFunction(()=>{
+          const motion=document.querySelector('.anext-gacha-motion');
+          const art=new DOMMatrix(getComputedStyle(motion.querySelector('.anext-gacha-art')).transform);
+          const title=new DOMMatrix(getComputedStyle(motion.querySelector('.anext-gacha-bottom')).transform);
+          return parseFloat(motion.style.getPropertyValue('--ry')) < -2 && art.m41 > 2 && title.m41 < -1;
+        });
+        await page.waitForFunction(()=>!document.querySelector('[data-gacha-card]').classList.contains('is-rim-lit'));
         await page.mouse.move(2,2);
         await click(motion);
-        assert.equal(await animation(),'none');
+        assert.equal(await tilt(),'none');
         assert.equal(await titleMotion(),'none');
+        assert.equal(await sparkPixels(),false);
+        assert.equal(await flameAnimation(),'none');
         assert.equal(await leadLetter.evaluate(letter=>getComputedStyle(letter).backgroundImage),'none');
         assert.deepEqual(await rimAnimations(),rimStill);
         assert.equal(await deck.locator('.anext-gacha-front').evaluate(node=>getComputedStyle(node).transform),'none');
         await click(motion);
-        assert.equal(await animation(),'exovance-float');
+        assert.notEqual(await tilt(),'none');
         await page.locator('#qualityControls [data-quality="lite"]').evaluate(button=>button.click());
-        assert.equal(await animation(),'none');
+        assert.equal(await tilt(),'none');
         assert.match(await deck.locator('#nextCardMotionNote').textContent(),/Авто.*Детали/);
         await page.locator('#qualityControls [data-quality="auto"]').evaluate(button=>button.click());
-        assert.equal(await animation(),'exovance-float');
+        assert.notEqual(await tilt(),'none');
       } else {
         assert.match(await deck.locator('#nextCardMotionNote').textContent(),/системная настройка/);
         await page.emulateMedia({reducedMotion:'no-preference'});
@@ -200,8 +252,32 @@ const fixtures = [{
       assert.equal(await headline.textContent(),'Пять невест');
       assert.equal(await headline.locator('.anext-word').count(),2);
       assert.equal(await deck.locator('[data-gacha-art] img').evaluate(async image=>{await image.decode();return image.naturalWidth>100;}),true);
+      assert.equal(await deck.locator('[data-gacha-serial]').textContent(),'018 / 018');
+      if (mobile) {
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        await page.waitForFunction(()=>document.querySelector('.anext-gacha-dialog[open]').classList.contains('is-living'));
+      }
+      assert.equal(await flameAnimation(),'anext-flame');
+      assert.notEqual(await tilt(),'none');
+      await page.waitForFunction(()=>{
+        const canvas=document.querySelector('.anext-gacha-sparks');
+        const [width,height]=[canvas.width,canvas.height];
+        if (width!==Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2))) return false;
+        return canvas.getContext('2d').getImageData(0,0,width,height).data.some((v,i)=>i%4===3 && v>0);
+      });
+      const albumFits=await surface.evaluate(card=>{
+        const stage=card.closest('.anext-gacha-stage').getBoundingClientRect();
+        const rim=card.querySelector('.anext-gacha-front .anext-gacha-bezel').getBoundingClientRect();
+        return rim.left>=stage.left+4 && rim.right<=stage.right-4;
+      });
+      assert.equal(albumFits,true,'the wide card fits inside the stage while tilted');
       if (process.env.NEXT_SHOTS) await deck.screenshot({path:path.join(process.env.NEXT_SHOTS,'cards-'+viewport.width+'.png')});
       await click(deck.locator('[data-gacha-close]'));
+      await page.waitForFunction(()=>{
+        const closed=document.querySelector('.anext-gacha-dialog');
+        return !closed.open && !closed.querySelector('.anext-gacha-motion').style.getPropertyValue('--rx');
+      });
+      if (mobile) await page.emulateMedia({reducedMotion:'reduce'});
       await click(page.locator('#asOpen'));
       await click(page.locator('[data-anext-helix]'));
       const helix = page.locator('.anext-helix-dialog[open]');
@@ -215,6 +291,7 @@ const fixtures = [{
       await page.waitForFunction(()=>document.querySelector('#preview.show #previewTitle')?.textContent==='Баскетбол Куроко');
       await click(page.locator('#previewNextCard'));
       assert.match(await deck.locator('[data-gacha-status]').textContent(),/Баскетбол Куроко/);
+      assert.equal(await flameAnimation(),'none','the flame belongs to tier S');
       await click(deck.locator('[data-gacha-close]'));
 
       await click(page.locator('#asOpen'));
