@@ -92,9 +92,10 @@ const fixtures = [{
       const headline=deck.locator('[data-gacha-title]');
       const leadLetter=headline.locator('.anext-char').first();
       const titleMotion=()=>leadLetter.evaluate(letter=>getComputedStyle(letter).animationName);
+      const holographicLettering='holo-text-shimmer, exovance-letter-float';
       assert.equal(await headline.textContent(),'Violet Evergarden');
       assert.equal(await headline.getAttribute('aria-label'),'Violet Evergarden');
-      assert.equal(await titleMotion(),mobile?'none':'exovance-letter-float');
+      assert.equal(await titleMotion(),mobile?'none':holographicLettering);
       const rims=deck.locator('.anext-gacha-bezel');
       const rimAnimations=()=>rims.evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node,'::before').animationName));
       const rimSweep=['exovance-rim-sweep','exovance-rim-sweep'];
@@ -121,16 +122,25 @@ const fixtures = [{
         });
         assert.equal(lit.opacity,'0.84');
         const phases=await leadLetter.evaluate(letter=>{
-          const wave=letter.getAnimations().find(item=>item.animationName==='exovance-letter-float');
+          const animations=letter.getAnimations();
+          const wave=animations.find(item=>item.animationName==='exovance-letter-float');
+          const shimmer=animations.find(item=>item.animationName==='holo-text-shimmer');
           wave.pause();
+          shimmer.pause();
           wave.currentTime=0;
-          const start=getComputedStyle(letter).textShadow;
-          wave.currentTime=891;
-          const peak={glow:getComputedStyle(letter).textShadow,transform:getComputedStyle(letter).transform};
+          shimmer.currentTime=0;
+          const start={glow:getComputedStyle(letter).filter,tint:getComputedStyle(letter).backgroundPosition};
+          wave.currentTime=1300;
+          shimmer.currentTime=2750;
+          const end=getComputedStyle(letter);
+          const peak={glow:end.filter,tint:end.backgroundPosition,transform:end.transform,colors:end.backgroundImage};
           wave.play();
+          shimmer.play();
           return {start,peak};
         });
-        assert.notEqual(phases.start,phases.peak.glow,'archive lettering brightens at the crest of its wave');
+        assert.notEqual(phases.start.glow,phases.peak.glow,'archive lettering brightens at the crest of its wave');
+        assert.notEqual(phases.start.tint,phases.peak.tint,'the spectrum moves through the glyphs');
+        for(const color of ['255, 224, 140','155, 242, 255','255, 170, 235'])assert.ok(phases.peak.colors.includes(color));
         assert.notEqual(phases.peak.transform,'matrix(1, 0, 0, 1, 0, 0)');
         assert.notEqual(await headline.locator('.anext-char').nth(1).evaluate(letter=>getComputedStyle(letter).animationDelay),
           await leadLetter.evaluate(letter=>getComputedStyle(letter).animationDelay));
@@ -140,6 +150,7 @@ const fixtures = [{
         await click(motion);
         assert.equal(await animation(),'none');
         assert.equal(await titleMotion(),'none');
+        assert.equal(await leadLetter.evaluate(letter=>getComputedStyle(letter).backgroundImage),'none');
         assert.deepEqual(await rimAnimations(),rimStill);
         assert.equal(await deck.locator('.anext-gacha-front').evaluate(node=>getComputedStyle(node).transform),'none');
         await click(motion);
@@ -154,7 +165,7 @@ const fixtures = [{
         await page.emulateMedia({reducedMotion:'no-preference'});
         await page.waitForFunction(()=>document.querySelector('.anext-gacha-dialog[open]').classList.contains('is-living'));
         assert.deepEqual(await rimAnimations(),rimSweep);
-        assert.equal(await titleMotion(),'exovance-letter-float');
+        assert.equal(await titleMotion(),holographicLettering);
         await page.emulateMedia({reducedMotion:'reduce'});
         await page.waitForFunction(()=>!document.querySelector('.anext-gacha-dialog[open]').classList.contains('is-living'));
       }
@@ -171,7 +182,7 @@ const fixtures = [{
       assert.equal(await deck.locator('.anext-gacha-back').getAttribute('aria-hidden'),'false');
       assert.equal(await titleMotion(),'none');
       const wordmark=deck.locator('.anext-gacha-back-made strong .anext-char').first();
-      assert.equal(await wordmark.evaluate(letter=>getComputedStyle(letter).animationName),mobile?'none':'exovance-letter-float');
+      assert.equal(await wordmark.evaluate(letter=>getComputedStyle(letter).animationName),mobile?'none':holographicLettering);
       if (process.env.NEXT_SHOTS) {
         await deck.locator('[data-gacha-card]').evaluate(card=>Promise.all(card.getAnimations().map(animation=>animation.finished)));
         await deck.screenshot({path:path.join(process.env.NEXT_SHOTS,'back-'+viewport.width+'.png')});

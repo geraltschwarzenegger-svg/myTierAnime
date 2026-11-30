@@ -13365,15 +13365,36 @@ body:is(.as-lite,.performance-lite,.exporting) .anext-grain {display:none;}
   text-shadow:0 1px 2px #02040b,0 0 6px color-mix(in srgb,var(--foil-second) 38%,transparent);
 }
 .anext-gacha-dialog.is-living .anext-gacha-face[aria-hidden="false"] .anext-char {
-  animation:exovance-letter-float 3.3s ease-in-out infinite;
+  animation:exovance-letter-float 2.6s ease-in-out infinite;
   animation-delay:var(--letter-delay);
 }
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  .anext-gacha-dialog.is-living .anext-gacha-face[aria-hidden="false"] .anext-char {
+    background-image:repeating-linear-gradient(125deg,#ffffff 0%,#ffe08c 14%,#9bf2ff 28%,#ffaaeb 42%,#ffffff 56%);
+    background-size:240% 240%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    -webkit-text-stroke:.45px #ffffffa6;
+    text-shadow:none;
+    animation:holo-text-shimmer 5.5s linear infinite,exovance-letter-float 2.6s ease-in-out infinite;
+    animation-delay:0s,var(--letter-delay);
+  }
+}
+@keyframes holo-text-shimmer {
+  0%,100% {background-position:0% 0%;}
+  50% {background-position:100% 100%;}
+}
 @keyframes exovance-letter-float {
-  0%,75%,100% {transform:translateY(0);}
-  27% {
-    transform:translateY(-.11em);
-    color:#fffdf6;
-    text-shadow:0 1px 2px #02040b,0 0 6px var(--foil),0 0 14px var(--foil-second);
+  0%,100% {transform:translateY(0) scale(1);filter:brightness(1) drop-shadow(0 1px 2px #02040b);}
+  50% {
+    transform:translateY(-.14em) scale(1.04);
+    filter:brightness(1.28) drop-shadow(0 1px 2px #02040b) drop-shadow(0 0 8px #ffe696bf);
+  }
+}
+@media (forced-colors:active) {
+  .anext-gacha-dialog.is-living .anext-gacha-face[aria-hidden="false"] .anext-char {
+    animation:none;background:none;color:CanvasText;-webkit-text-stroke:0;text-shadow:none;
   }
 }
 .anext-gacha-motion-note {color:#c5cddd;text-align:center;font-size:11px;padding:0 12px 9px;}
@@ -14227,7 +14248,7 @@ function renderCollectorLettering(target, text) {
     for (const value of letters) {
       const letter = document.createElement('span');
       letter.className = 'anext-char';
-      letter.style.setProperty('--letter-delay', `${index++ % 32 * 70}ms`);
+      letter.style.setProperty('--letter-delay', `${index++ % 27 * 95}ms`);
       letter.textContent = value;
       group.append(letter);
     }
