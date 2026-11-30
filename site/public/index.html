@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rg9Cpapk0by9RnpgPOA+jHEr2gpvEOqTZqP6EkGUxgw=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-p7yof/27/+ml4RAqp59zIqxCE6sFbjD4mp5WWU7g6lg=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-uCXYQzwouI/GzZTdWW0CgN2WrMowzH137S9I05IA5zA=' 'sha256-fAtsSLS+IBqDCL6x54Ni4R71EOizXGo9JWFNyWDbgd0='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gyEt3qB+HznSwkYwryuCWzLCQQ/XHF4LRjULwQxT3sM=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-p7yof/27/+ml4RAqp59zIqxCE6sFbjD4mp5WWU7g6lg=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-uCXYQzwouI/GzZTdWW0CgN2WrMowzH137S9I05IA5zA=' 'sha256-xIr9//UXIEnRBgCH/jOzZ51+mDxnq6P1PiBrQBlag1o='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0c1422">
@@ -2116,7 +2116,11 @@
     .visit-controls label, .visit-status { text-align: left; }
   }
   /* One motion policy shared by CSS, canvas and interactions. */
-  body.motion-calm *, body.motion-calm *::before, body.motion-calm *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  body.motion-calm :not(:where(.anext-gacha-dialog.is-living *)),
+  body.motion-calm :not(:where(.anext-gacha-dialog.is-living *))::before,
+  body.motion-calm :not(:where(.anext-gacha-dialog.is-living *))::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+  }
   body.motion-calm .tier { opacity: 1 !important; transform: none !important; }
   body.motion-calm .hl { translate: none !important; }
   body.motion-calm .card:hover, body.motion-calm .chip:hover, body.motion-calm .btn:hover { transform: none !important; }
@@ -4138,6 +4142,7 @@ const motionMedia = matchMedia("(prefers-reduced-motion: reduce)");
 let motionChoice = "auto", reduceMotion = motionMedia.matches;
 try { motionChoice = JSON.parse(localStorage.getItem("anime-tierlist-fx") || "{}").motion || "auto"; } catch (e) {}
 function setMotionPreference(choice) {
+  const previousChoice = motionChoice;
   motionChoice = ["auto", "on", "off"].includes(choice) ? choice : "auto";
   const wasReduced = reduceMotion;
   reduceMotion = motionChoice === "off" || (motionChoice === "auto" && motionMedia.matches);
@@ -4149,7 +4154,7 @@ function setMotionPreference(choice) {
   }
   const note = document.getElementById("motionStatus");
   if (note) note.textContent = reduceMotion ? "Движение выключено" + (motionChoice === "auto" ? " настройкой устройства. Выбери «Анимации», чтобы включить." : ".") : "Движение включено: эмблемы, куб и фон.";
-  if (wasReduced !== reduceMotion) dispatchEvent(new Event("motion-change"));
+  if (wasReduced !== reduceMotion || previousChoice !== motionChoice) dispatchEvent(new Event("motion-change"));
 }
 setMotionPreference(motionChoice);
 motionMedia.addEventListener("change", () => setMotionPreference(motionChoice));
@@ -11020,7 +11025,7 @@ body:is(.as-lite,.performance-lite,.exporting) .anext-grain {display:none;}
 .anext-gacha-filters {position:absolute;pointer-events:none;}
 .anext-gacha-motion {
   --rx:0deg;--ry:0deg;--px:0;--py:0;--gx:50%;--gy:50%;
-  width:max-content;max-width:100%;transform-style:preserve-3d;
+  width:max-content;max-width:100%;transform-style:preserve-3d;transition-property:none;
 }
 .anext-gacha-dialog.is-living .anext-gacha-motion {
   transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
@@ -11037,7 +11042,7 @@ body:is(.as-lite,.performance-lite,.exporting) .anext-grain {display:none;}
 }
 .anext-gacha-card.is-album {width:min(530px,calc(100cqw - 12px),calc((100dvh - 248px) * 1.56));aspect-ratio:16/9;}
 .anext-gacha-card.is-dragging {cursor:grabbing;}
-.anext-gacha-card.is-flipping {transition:transform .68s cubic-bezier(.22,.72,.18,1);}
+.anext-gacha-dialog.is-living .anext-gacha-card.is-flipping {transition:transform .68s cubic-bezier(.22,.72,.18,1);}
 /* The five finishes from the Astral Next archive share the same beveled mask. */
 .anext-gacha-card[data-rarity="raden"] {
   --foil:#d6f7d8;--foil-second:#eb82ff;--foil-dark:#2f2844;
@@ -11299,7 +11304,6 @@ body:is(.as-lite,.performance-lite,.exporting) .anext-grain {display:none;}
   .anext-gacha-controls [data-gacha-flip] {grid-column:span 4;}
   .anext-gacha-controls :is([data-gacha-motion],[data-gacha-rand]) {grid-column:span 3;}
 }
-body:is(.as-still,.motion-calm,[data-quality="lite"]) .anext-gacha-card.is-flipping {transition:none;}
 </style>
 <script>
 (() => {
@@ -12264,6 +12268,7 @@ function renderCollectorLettering(target, text) {
 }
 
 const ULTRA_STORAGE_KEY = 'astrava.next.ultra.v1';
+const CARD_MOTION_STORAGE_KEY = 'astrava.next.card-motion';
 
 class AstravaUltraFX {
   enabled = false;
@@ -12278,11 +12283,15 @@ class AstravaUltraFX {
   #mode = 'collection';
   #angle = 0;
   #drag;
-  #cardMotion = true;
+  #cardMotion = 'auto';
   #cardScene;
 
   init() {
-    try { this.enabled = localStorage.getItem(ULTRA_STORAGE_KEY) === '1'; } catch {}
+    try {
+      this.enabled = localStorage.getItem(ULTRA_STORAGE_KEY) === '1';
+      const saved = localStorage.getItem(CARD_MOTION_STORAGE_KEY);
+      if (saved === 'on' || saved === 'off') this.#cardMotion = saved;
+    } catch {}
     this.#syncEffects();
     document.addEventListener('pointermove', event => {
       if (!this.#canPlay() || !finePointer.matches || event.pointerType === 'touch') return;
@@ -12422,7 +12431,9 @@ class AstravaUltraFX {
         this.#cardScene.releasePointer();
         this.#setAngle(this.#angle + 180, true);
       } else if (btn.hasAttribute('data-gacha-motion')) {
-        this.#cardMotion = !this.#cardMotion;
+        const enable = btn.getAttribute('aria-pressed') !== 'true';
+        this.#cardMotion = enable === !reduceMotion ? 'auto' : enable ? 'on' : 'off';
+        try { localStorage.setItem(CARD_MOTION_STORAGE_KEY, this.#cardMotion); } catch {}
         syncMotion();
       } else if (btn.hasAttribute('data-gacha-prev')) this.#move(this.#index - 1);
       else if (btn.hasAttribute('data-gacha-next')) this.#move(this.#index + 1);
@@ -12471,28 +12482,27 @@ class AstravaUltraFX {
     return dialog;
   }
 
-  #cardMotionAllowed() {
-    return !document.hidden && !motionPreference.matches && !reduceMotion &&
-      !document.body.matches('.exporting, [data-quality="lite"]');
-  }
-
   #syncCardMotion() {
     const dialog = this.#dialog;
-    const blocked = !this.#cardMotionAllowed();
-    const active = dialog.open && !blocked && this.#cardMotion && this.#cards.length > 0;
+    const lite = document.body.dataset.quality === 'lite';
+    const siteDisabled = motionChoice === 'off';
+    const requested = this.#cardMotion === 'auto' ? !reduceMotion : this.#cardMotion === 'on';
+    const available = this.#cards.length > 0 && !lite && !siteDisabled;
+    const active = dialog.open && available && requested && !document.hidden &&
+      !document.body.classList.contains('exporting');
     dialog.classList.toggle('is-living', active);
     this.#cardScene.setActive(active);
     const control = dialog.querySelector('[data-gacha-motion]');
-    control.disabled = blocked || !this.#cards.length;
+    control.disabled = !available;
     control.setAttribute('aria-pressed', String(active));
     const note = dialog.querySelector('#nextCardMotionNote');
     let reason = '';
-    if (motionPreference.matches) {
-      reason = 'Учтена системная настройка уменьшения движения.';
-    } else if (reduceMotion) {
+    if (siteDisabled) {
       reason = 'В панели «Эффекты» выбран режим «Без движения».';
-    } else if (document.body.dataset.quality === 'lite') {
+    } else if (lite) {
       reason = 'Для анимации выбери «Авто» или «Детали» в настройках качества.';
+    } else if (reduceMotion && !requested) {
+      reason = 'Учтена системная настройка уменьшения движения. Нажми «Движение», чтобы включить анимацию карты.';
     }
     note.textContent = reason;
     note.hidden = !reason;
