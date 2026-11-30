@@ -124,6 +124,7 @@ function renderCollectorLettering(target, text) {
 }
 
 const ULTRA_STORAGE_KEY = 'astrava.next.ultra.v1';
+const CARD_MOTION_STORAGE_KEY = 'astrava.next.card-motion';
 
 class AstravaUltraFX {
   enabled = false;
@@ -138,11 +139,15 @@ class AstravaUltraFX {
   #mode = 'collection';
   #angle = 0;
   #drag;
-  #cardMotion = true;
+  #cardMotion = 'auto';
   #cardScene;
 
   init() {
-    try { this.enabled = localStorage.getItem(ULTRA_STORAGE_KEY) === '1'; } catch {}
+    try {
+      this.enabled = localStorage.getItem(ULTRA_STORAGE_KEY) === '1';
+      const saved = localStorage.getItem(CARD_MOTION_STORAGE_KEY);
+      if (saved === 'on' || saved === 'off') this.#cardMotion = saved;
+    } catch {}
     this.#syncEffects();
     document.addEventListener('pointermove', event => {
       if (!this.#canPlay() || !finePointer.matches || event.pointerType === 'touch') return;
@@ -282,7 +287,9 @@ class AstravaUltraFX {
         this.#cardScene.releasePointer();
         this.#setAngle(this.#angle + 180, true);
       } else if (btn.hasAttribute('data-gacha-motion')) {
-        this.#cardMotion = !this.#cardMotion;
+        const enable = btn.getAttribute('aria-pressed') !== 'true';
+        this.#cardMotion = enable === !reduceMotion ? 'auto' : enable ? 'on' : 'off';
+        try { localStorage.setItem(CARD_MOTION_STORAGE_KEY, this.#cardMotion); } catch {}
         syncMotion();
       } else if (btn.hasAttribute('data-gacha-prev')) this.#move(this.#index - 1);
       else if (btn.hasAttribute('data-gacha-next')) this.#move(this.#index + 1);
@@ -331,28 +338,27 @@ class AstravaUltraFX {
     return dialog;
   }
 
-  #cardMotionAllowed() {
-    return !document.hidden && !motionPreference.matches && !reduceMotion &&
-      !document.body.matches('.exporting, [data-quality="lite"]');
-  }
-
   #syncCardMotion() {
     const dialog = this.#dialog;
-    const blocked = !this.#cardMotionAllowed();
-    const active = dialog.open && !blocked && this.#cardMotion && this.#cards.length > 0;
+    const lite = document.body.dataset.quality === 'lite';
+    const siteDisabled = motionChoice === 'off';
+    const requested = this.#cardMotion === 'auto' ? !reduceMotion : this.#cardMotion === 'on';
+    const available = this.#cards.length > 0 && !lite && !siteDisabled;
+    const active = dialog.open && available && requested && !document.hidden &&
+      !document.body.classList.contains('exporting');
     dialog.classList.toggle('is-living', active);
     this.#cardScene.setActive(active);
     const control = dialog.querySelector('[data-gacha-motion]');
-    control.disabled = blocked || !this.#cards.length;
+    control.disabled = !available;
     control.setAttribute('aria-pressed', String(active));
     const note = dialog.querySelector('#nextCardMotionNote');
     let reason = '';
-    if (motionPreference.matches) {
-      reason = 'Учтена системная настройка уменьшения движения.';
-    } else if (reduceMotion) {
+    if (siteDisabled) {
       reason = 'В панели «Эффекты» выбран режим «Без движения».';
-    } else if (document.body.dataset.quality === 'lite') {
+    } else if (lite) {
       reason = 'Для анимации выбери «Авто» или «Детали» в настройках качества.';
+    } else if (reduceMotion && !requested) {
+      reason = 'Учтена системная настройка уменьшения движения. Нажми «Движение», чтобы включить анимацию карты.';
     }
     note.textContent = reason;
     note.hidden = !reason;

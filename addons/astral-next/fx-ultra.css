@@ -57,7 +57,7 @@
 .anext-gacha-filters {position:absolute;pointer-events:none;}
 .anext-gacha-motion {
   --rx:0deg;--ry:0deg;--px:0;--py:0;--gx:50%;--gy:50%;
-  width:max-content;max-width:100%;transform-style:preserve-3d;
+  width:max-content;max-width:100%;transform-style:preserve-3d;transition-property:none;
 }
 .anext-gacha-dialog.is-living .anext-gacha-motion {
   transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
@@ -74,7 +74,7 @@
 }
 .anext-gacha-card.is-album {width:min(530px,calc(100cqw - 12px),calc((100dvh - 248px) * 1.56));aspect-ratio:16/9;}
 .anext-gacha-card.is-dragging {cursor:grabbing;}
-.anext-gacha-card.is-flipping {transition:transform .68s cubic-bezier(.22,.72,.18,1);}
+.anext-gacha-dialog.is-living .anext-gacha-card.is-flipping {transition:transform .68s cubic-bezier(.22,.72,.18,1);}
 /* The five finishes from the Astral Next archive share the same beveled mask. */
 .anext-gacha-card[data-rarity="raden"] {
   --foil:#d6f7d8;--foil-second:#eb82ff;--foil-dark:#2f2844;
@@ -336,4 +336,3 @@
   .anext-gacha-controls [data-gacha-flip] {grid-column:span 4;}
   .anext-gacha-controls :is([data-gacha-motion],[data-gacha-rand]) {grid-column:span 3;}
 }
-body:is(.as-still,.motion-calm,[data-quality="lite"]) .anext-gacha-card.is-flipping {transition:none;}

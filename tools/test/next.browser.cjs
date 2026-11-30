@@ -125,7 +125,7 @@ const fixtures = [{
         return [image.naturalWidth,image.naturalHeight,getComputedStyle(image).objectFit];
       });
       assert.deepEqual(posterDetail,[700,990,'scale-down']);
-      assert.equal(await motion.isDisabled(),mobile);
+      assert.equal(await motion.isDisabled(),false);
       assert.equal((await tilt())==='none',mobile);
       assert.equal(await flameAnimation(),mobile?'none':'anext-flame');
       if (!mobile) {
@@ -214,6 +214,38 @@ const fixtures = [{
         assert.notEqual(await tilt(),'none');
       } else {
         assert.match(await deck.locator('#nextCardMotionNote').textContent(),/системная настройка/);
+        await click(motion);
+        assert.equal(await motion.getAttribute('aria-pressed'),'true');
+        assert.equal(await page.evaluate(()=>document.body.classList.contains('motion-calm')),true);
+        assert.equal(await titleMotion(),holographicLettering);
+        const running=await leadLetter.evaluate(letter=>letter.getAnimations().map(animation=>({
+          duration:animation.effect.getTiming().duration,
+          iterations:animation.effect.getTiming().iterations
+        })));
+        assert.deepEqual(running.map(value=>value.duration),[6250,2600]);
+        assert.ok(running.every(value=>value.iterations===Infinity));
+        assert.deepEqual(await rimAnimations(),rimSweep);
+        assert.equal(await flameAnimation(),'anext-flame');
+        const before=await tilt();
+        await page.waitForFunction(old=>getComputedStyle(document.querySelector('.anext-gacha-motion')).transform!==old,before);
+        await click(deck.locator('[data-gacha-flip]'));
+        assert.equal(await deck.locator('[data-gacha-card]').evaluate(card=>getComputedStyle(card).transitionDuration),'0.68s');
+        await click(deck.locator('[data-mode="album"]'));
+        assert.equal(await motion.getAttribute('aria-pressed'),'true');
+        assert.equal(await titleMotion(),holographicLettering);
+        assert.equal(await page.evaluate(()=>localStorage.getItem('astrava.next.card-motion')),'on');
+        await page.locator('[data-seg="motion"] [data-v="off"]').evaluate(button=>button.click());
+        assert.equal(await motion.isDisabled(),true);
+        assert.equal(await titleMotion(),'none');
+        await page.locator('[data-seg="motion"] [data-v="auto"]').evaluate(button=>button.click());
+        assert.equal(await motion.isDisabled(),false);
+        assert.equal(await titleMotion(),holographicLettering);
+        await click(deck.locator('[data-mode="collection"]'));
+        await click(motion);
+        assert.equal(await motion.getAttribute('aria-pressed'),'false');
+        assert.equal(await tilt(),'none');
+        assert.equal(await titleMotion(),'none');
+        assert.equal(await page.evaluate(()=>localStorage.getItem('astrava.next.card-motion')),'auto');
         await page.emulateMedia({reducedMotion:'no-preference'});
         await page.waitForFunction(()=>document.querySelector('.anext-gacha-dialog[open]').classList.contains('is-living'));
         assert.deepEqual(await rimAnimations(),rimSweep);
