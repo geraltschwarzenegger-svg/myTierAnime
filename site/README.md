@@ -26,6 +26,7 @@ cookie больше не открывает аккаунт. Другие уст�
 
 ```bash
 python3 tools/sync-studio.py
+python3 tools/sync-next.py
 python3 tools/mksite.py src/app.html index.html
 python3 tools/mksite.py src/app.html site/public/index.html
 python3 tools/bundle.py pack 'NEWAnime tier list11-08-2026.html' src/app.html

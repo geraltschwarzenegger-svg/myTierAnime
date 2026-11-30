@@ -1,0 +1,177 @@
+/* Real browser checks for Astral Next with an isolated HTTP server and API fixtures. */
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const http = require('node:http');
+const path = require('node:path');
+const {chromium} = require('playwright');
+const root = path.resolve(__dirname,'../..');
+const prefix = '/myTierAnime/';
+const live = process.argv.includes('--live');
+const mime = {
+  '.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
+  '.json':'application/json','.webmanifest':'application/manifest+json',
+  '.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2'
+};
+
+async function serve(req,res) {
+  const url = new URL(req.url,'http://127.0.0.1');
+  if (!url.pathname.startsWith(prefix)) { res.writeHead(404).end(); return; }
+  const relative = decodeURIComponent(url.pathname.slice(prefix.length)) || 'index.html';
+  const file = path.resolve(root,relative);
+  if (!file.startsWith(root+path.sep)) { res.writeHead(404).end(); return; }
+  try {
+    const body = await fs.readFile(file);
+    res.writeHead(200,{'Content-Type':mime[path.extname(file)] || 'application/octet-stream'}).end(body);
+  } catch { res.writeHead(404).end(); }
+}
+
+const fixtures = [{
+  id:177, title:{english:'<img src=x onerror=alert(1)> Future Story'}, episodes:null, duration:null,
+  coverImage:{large:'javascript:alert(1)'}, format:'TV',
+},{
+  id:1462, title:{english:'Catalog Film'}, episodes:1, duration:95, format:'MOVIE',
+}];
+
+(async()=>{
+  const server = live ? null : http.createServer(serve);
+  if (server) await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const base = live ? 'https://geraltschwarzenegger-svg.github.io'+prefix : 'http://127.0.0.1:'+server.address().port+prefix;
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE || '/usr/bin/chromium',args:['--no-sandbox']});
+  try {
+    for (const viewport of [{width:1440,height:900},{width:390,height:844}]) {
+      const mobile = viewport.width < 600;
+      const ctx = await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:mobile?'reduce':'no-preference'});
+      const page = await ctx.newPage(), errors = [];
+      page.on('pageerror',error=>errors.push(error.message));
+      await page.addInitScript(()=>{
+        window.violations=[];
+        document.addEventListener('securitypolicyviolation',event=>window.violations.push(event.effectiveDirective));
+      });
+      await page.route('https://graphql.anilist.co/',async route=>{
+        const headers = {'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'content-type,accept'};
+        if (route.request().method() === 'OPTIONS') {
+          await route.fulfill({status:204,headers:{...headers,'Access-Control-Allow-Methods':'POST, OPTIONS'}});
+        } else if (route.request().postDataJSON().variables.search === 'fallback') {
+          await route.fulfill({status:503,headers});
+        } else await route.fulfill({json:{data:{Page:{media:fixtures}}},headers});
+      });
+      await page.route('https://shikimori.io/api/animes**',route=>{
+        const url = new URL(route.request().url());
+        const headers = {'Access-Control-Allow-Origin':'*'};
+        const anime = {id:52991,name:'Sousou no Frieren',russian:'Фрирен',kind:'tv',episodes:28,aired_on:'2023-09-29'};
+        return route.fulfill({headers,json:url.search ? [anime] : {...anime,duration:24}});
+      });
+      await page.goto(base+'?release=5.3.49',{waitUntil:'domcontentloaded'});
+      await page.waitForFunction(()=>window.AstravaNext && document.querySelectorAll('#board .card').length === 77);
+      assert.match(await page.locator('.release-version').textContent(),/V5\.3\.49/);
+      const click = locator => mobile ? locator.tap() : locator.click();
+      await click(page.locator('#asOpen'));
+      assert.equal(await page.locator('#asStudio .anext-bento-card').count(),6);
+      const fx = page.locator('[data-anext-ultra]');
+      await click(fx);
+      assert.equal(await fx.getAttribute('aria-pressed'),'true');
+      assert.equal(await page.locator('body').evaluate(node=>node.classList.contains('anext-ultra')),!mobile);
+      await click(page.locator('#asStudio [data-world="ember"]'));
+      assert.equal(await page.evaluate(()=>AstravaNext.audio.world),'ember');
+      if (!mobile) {
+        await click(page.locator('[data-anext-audio]'));
+        await page.waitForFunction(()=>AstravaNext.audio.enabled);
+        assert.match(await page.evaluate(()=>AstravaNext.audio.getWorldLabel()),/очаг/);
+        await click(page.locator('[data-anext-audio]'));
+        await page.waitForFunction(()=>!AstravaNext.audio.enabled && !AstravaNext.audio.noiseSource);
+      }
+      await click(page.locator('[data-anext-gacha]'));
+      const deck = page.locator('.anext-gacha-dialog[open]');
+      await deck.waitFor();
+      assert.match(await deck.locator('[data-gacha-status]').textContent(),/1 из 77/);
+      await click(deck.locator('[data-set-rarity="raden"]'));
+      assert.equal(await deck.locator('[data-gacha-card]').getAttribute('data-rarity'),'raden');
+      await click(deck.locator('[data-gacha-flip]'));
+      assert.equal(await deck.locator('[data-gacha-flip]').getAttribute('aria-pressed'),'true');
+      await click(deck.locator('[data-mode="album"]'));
+      assert.match(await deck.locator('[data-gacha-status]').textContent(),/1 из 18/);
+      await click(deck.locator('[data-gacha-prev]'));
+      assert.match(await deck.locator('[data-gacha-status]').textContent(),/18 из 18 · Пять невест/);
+      assert.equal(await deck.locator('[data-gacha-art] img').evaluate(async image=>{await image.decode();return image.naturalWidth>100;}),true);
+      if (process.env.NEXT_SHOTS) await deck.screenshot({path:path.join(process.env.NEXT_SHOTS,'cards-'+viewport.width+'.png')});
+      await click(deck.locator('[data-gacha-close]'));
+      await click(page.locator('#asOpen'));
+      await click(page.locator('[data-anext-helix]'));
+      const helix = page.locator('.anext-helix-dialog[open]');
+      assert.match(await helix.locator('[data-helix-caption]').textContent(),/из 77/);
+      await click(helix.locator('[data-filter="A"]'));
+      assert.match(await helix.locator('[data-helix-caption]').textContent(),/из 26/);
+      await helix.locator('input').fill('26');
+      assert.match(await helix.locator('[data-helix-caption]').textContent(),/Баскетбол Куроко/);
+      if (process.env.NEXT_SHOTS) await helix.screenshot({path:path.join(process.env.NEXT_SHOTS,'spiral-'+viewport.width+'.png')});
+      await click(helix.locator('[data-original]'));
+      await page.waitForFunction(()=>document.querySelector('#preview.show #previewTitle')?.textContent==='Баскетбол Куроко');
+      await click(page.locator('#previewNextCard'));
+      assert.match(await deck.locator('[data-gacha-status]').textContent(),/Баскетбол Куроко/);
+      await click(deck.locator('[data-gacha-close]'));
+
+      await click(page.locator('#asOpen'));
+      await click(page.locator('[data-anext-cmd]'));
+      const palette = page.locator('.anext-cmd-dialog[open]');
+      await palette.locator('[data-cmd-input]').fill('AniList');
+      await page.keyboard.press('Enter');
+      const catalog = page.locator('.anext-import-dialog[open]');
+      await catalog.locator('input[name=title]').fill('catalog film');
+      await click(catalog.getByRole('button',{name:'Найти',exact:true}));
+      await catalog.getByText('Catalog Film',{exact:true}).waitFor();
+      const first = catalog.locator('.anext-import-card').first();
+      assert.equal(await first.locator('h3').textContent(),fixtures[0].title.english);
+      assert.equal(await first.locator('img').count(),0);
+      await click(first.locator('button'));
+      await page.locator('#overlay.show #fName').waitFor();
+      assert.equal(await page.locator('#fName').inputValue(),fixtures[0].title.english);
+      assert.equal(await page.locator('#fWatchedList .wdate').inputValue(),'');
+      await click(page.locator('#mSave'));
+      await page.waitForFunction(()=>state.tiers.find(t=>t.id==='A').items.length===27);
+      assert.deepEqual(await page.evaluate(()=>state.tiers.find(t=>t.id==='A').items.at(-1).watched),[]);
+      await click(page.locator('#asOpen'));
+      await click(page.locator('[data-anext-import]'));
+      await catalog.locator('input[name=watchDate]').fill('2026-11-30');
+      await click(catalog.getByRole('button',{name:'Открыть черновик: Catalog Film',exact:true}));
+      await page.waitForFunction(()=>document.querySelector('#overlay.show #fName')?.value==='Catalog Film');
+      assert.equal(await page.locator('#fWatchedList .wdate').inputValue(),'30.11.2026');
+      await click(page.locator('#mSave'));
+      await page.waitForFunction(()=>state.tiers.find(t=>t.id==='A').items.length===28);
+      assert.equal(await page.evaluate(()=>state.tiers.find(t=>t.id==='A').items.at(-1).watched[0].duration.minutes),95);
+      await click(page.locator('#asOpen'));
+      await click(page.locator('[data-anext-import]'));
+      await catalog.locator('input[name=title]').fill('fallback');
+      await click(catalog.getByRole('button',{name:'Найти',exact:true}));
+      await catalog.getByText('Shikimori · результатов: 1',{exact:true}).waitFor();
+      await click(catalog.getByRole('button',{name:'Открыть черновик: Фрирен',exact:true}));
+      await page.waitForFunction(()=>document.querySelector('#overlay.show #fName')?.value==='Фрирен');
+      await click(page.locator('#mSave'));
+      await page.waitForFunction(()=>state.tiers.find(t=>t.id==='A').items.length===29);
+      assert.equal(await page.evaluate(()=>state.tiers.find(t=>t.id==='A').items.at(-1).watched[0].duration.episodes),28);
+      assert.equal(await page.evaluate(()=>state.tiers.find(t=>t.id==='A').items.at(-1).watched[0].duration.sourceTitle),'Shikimori');
+      assert.deepEqual(errors,[]);
+      assert.deepEqual(await page.evaluate(()=>violations),[]);
+      console.log(`PASS ${viewport.width}px · Studio, card and album, Canvas spiral, AniList draft, no browser errors`);
+      await ctx.close();
+    }
+    const ctx = await browser.newContext({reducedMotion:'reduce'}), page = await ctx.newPage();
+    await page.goto(base+'?pwa=online',{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(()=>navigator.serviceWorker.controller);
+    await page.waitForFunction(()=>document.querySelectorAll('#board .card').length===77);
+    await page.evaluate(()=>caches.open('unrelated-site-test'));
+    await ctx.setOffline(true);
+    await page.goto(base+'?pwa=offline',{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(()=>window.AstravaNext && document.querySelectorAll('#board .card').length===77);
+    const ok = await page.evaluate(async()=>{
+      const r = await fetch('data.json?t='+Date.now());
+      const cached = await r.json();
+      return (await caches.keys()).includes('unrelated-site-test') && cached.state.tiers.flatMap(t=>t.items).length===77;
+    });
+    assert.ok(ok,'Offline collection works with cache-busting query params');
+    console.log('PASS service worker · fresh query-string navigation and published collection offline');
+    await ctx.close();
+  } finally {
+    await browser.close();
+    server?.close();
+  }
+})().catch(error=>{console.error(error);process.exitCode=1;});

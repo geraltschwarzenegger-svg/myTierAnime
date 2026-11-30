@@ -1,0 +1,269 @@
+/* ASTRAVA Next · Modular Enhancement Layer */
+
+.anext-vol {
+  width: 62px;
+  accent-color: #e9c67d;
+  cursor: pointer;
+}
+
+.anext-dialog {
+  margin: auto;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  background: #0b1020;
+  color: #f6f4ff;
+  color-scheme: dark;
+  overscroll-behavior: contain;
+  padding: 0;
+  width: min(1080px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.anext-dialog button:focus-visible,
+.anext-dialog input:focus-visible,
+.anext-dialog select:focus-visible {
+  outline: 2px solid #e9c67d;
+  outline-offset: 2px;
+}
+
+.anext-dialog button,
+.anext-pill,
+.anext-close,
+.anext-btn-primary,
+.anext-btn-secondary {
+  touch-action: manipulation;
+}
+
+.anext-dialog::backdrop {
+  background: rgba(4, 7, 16, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.anext-helix-dialog {
+  height: min(760px, calc(100dvh - 24px));
+}
+
+.anext-helix-shell,
+.anext-import-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+}
+
+.anext-helix-head,
+.anext-import-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.anext-kicker {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e9c67d;
+  margin-bottom: 4px;
+}
+
+.anext-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.anext-title small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #9ba4c2;
+  margin-left: 8px;
+}
+
+.anext-helix-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.anext-pill,
+.anext-close,
+.anext-btn-primary,
+.anext-btn-secondary {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f6f4ff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.anext-pill.is-active,
+.anext-btn-primary {
+  background: #e9c67d;
+  color: #131c2e;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.anext-helix-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  background: radial-gradient(circle at 50% 45%, rgba(117, 214, 216, 0.09), transparent 65%);
+}
+
+.anext-helix-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.anext-helix-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(8, 12, 24, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  color: #d6dcf0;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.anext-import-shell {
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  max-height: calc(100dvh - 24px);
+}
+
+.anext-import-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 20px 8px;
+}
+
+.anext-input,
+.anext-select {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  color: #f6f4ff;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.anext-input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.anext-import-status {
+  padding: 4px 20px 10px;
+  font-size: 12px;
+  color: #9ba4c2;
+}
+
+.anext-import-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 8px 20px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.anext-import-card {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.anext-import-card img {
+  width: 56px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.anext-import-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.anext-import-meta h3 {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.anext-import-meta p {
+  margin: 4px 0;
+  font-size: 11px;
+  color: #9ba4c2;
+}
+
+::view-transition-old(root),::view-transition-new(root) {animation-duration:170ms;}
+.anext-dialog :is(button,input,select):focus-visible {outline:2px solid #e9c67d; outline-offset:2px;}
+.anext-dialog :is(button,input,select) {font-family:var(--sans,system-ui);}
+.anext-dialog button:not(:disabled):hover {border-color:#e5c6a2;}
+.anext-dialog :is(button,input,select) {min-height:40px;}
+.anext-dialog button:disabled {opacity:.48; cursor:default;}
+.anext-close {min-width:40px;}
+.anext-title {font:500 clamp(19px,4.5vw,28px)/1.2 var(--serif,Georgia,serif);text-wrap:balance;}
+.anext-helix-dialog[open] {display:grid; grid-template-rows:auto auto minmax(46px,1fr) auto; height:min(700px,calc(100dvh - 20px));}
+.anext-helix-dialog .anext-helix-filters {padding:8px 14px;}
+.anext-helix-stage {min-height:0;overflow:hidden;}
+.anext-helix-canvas {cursor:grab;}
+.anext-helix-canvas:active {cursor:grabbing;}
+.anext-helix-controls {padding:8px 14px 12px;display:grid;gap:6px;border-top:1px solid #ffffff1a;}
+.anext-helix-controls [role=status] {min-height:1.25em;text-align:center;overflow-wrap:anywhere;font-size:13px;}
+.anext-helix-controls input {width:100%;accent-color:#e9c67d;}
+.anext-helix-nav {display:flex;justify-content:center;gap:8px;}
+.anext-helix-filters .anext-pill[aria-pressed=true] {background:#e9c67d;color:#131c2e;}
+.anext-import-dialog {width:min(820px,calc(100vw - 20px));}
+.anext-import-form {display:grid;grid-template-columns:minmax(150px,1fr) auto auto auto;align-items:end;}
+.anext-import-form .anext-input {min-width:0;}
+.anext-import-date {font-size:11px;color:#c6d0e5;}
+.anext-import-date input {display:block;padding:6px 8px;color:inherit;background:#202a3c;border:1px solid #ffffff30;border-radius:8px;width:100%;}
+.anext-import-thumb {flex:0 0 56px;min-height:82px;border-radius:6px;background:#1c2840;}
+.anext-import-card {background:#162036;}
+.anext-import-status {min-height:2em;line-height:1.4;}
+.anext-import-grid {min-height:0;}
+.anext-import-meta p {color:#b8c4de;}
+.anext-import-meta h3 {overflow-wrap:anywhere;color:#f6f4ff;}
+@media(max-width:560px) {
+  .anext-import-form {grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding-inline:12px;}
+  .anext-import-form .anext-input {grid-column:1/-1;}
+  .anext-import-form button {min-width:0;}
+  .anext-import-grid {grid-template-columns:1fr;padding-inline:12px;}
+}
+@media(pointer:coarse) {
+  .anext-dialog button {min-height:44px;min-width:44px;}
+}

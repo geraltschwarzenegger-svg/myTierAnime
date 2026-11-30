@@ -32,8 +32,9 @@ def replacement():
 
 EXTRA_HEAD = """<meta name="theme-color" content="#0c1422">
 <meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ASTRAVA · The Astral Chapter · V5.1.12">
+<meta property="og:title" content="ASTRAVA · The Astral Chapter · V5.3.49">
 <meta property="og:description" content="Твоя вселенная аниме: тиры, календарь, спираль памяти и девять атмосфер.">
 <meta property="og:image" content="https://geraltschwarzenegger-svg.github.io/myTierAnime/docs/images/astrava-observatory-banner.webp">
 <link rel="preload" as="image" href="assets/art/astrava-celestial-terrace.webp" fetchpriority="high">
@@ -93,7 +94,8 @@ def build(app_path: str, out_path: str) -> None:
     policy = "; ".join([
         "default-src 'self'", "script-src 'self' " + ' '.join(hashes),
         "style-src 'self' 'unsafe-inline'", "img-src 'self' https: data: blob:",
-        "font-src 'self' data:", "connect-src 'self' https://api.github.com",
+        "font-src 'self' data:", "connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io",
+        "worker-src 'self'",
         "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-src 'self'"
     ])
     meta = '<meta http-equiv="Content-Security-Policy" content="' + policy + '">\n'
@@ -115,6 +117,9 @@ def build(app_path: str, out_path: str) -> None:
         if reactions.exists():
             shutil.copytree(reactions, target.parent / 'reactions', dirs_exist_ok=True)
         shutil.copy2(REPO / 'assets/astrava-mark.svg', target.parent / 'astrava-mark.svg')
+        shutil.copytree(REPO / 'assets/pwa', target.parent / 'pwa', dirs_exist_ok=True)
+        for asset in ('manifest.webmanifest', 'sw.js'):
+            shutil.copy2(REPO / asset, target.parent.parent / asset)
 
     open(out_path, "w", encoding="utf-8").write(out)
     before, after = len(src.encode()), len(out.encode())

@@ -13,7 +13,7 @@
 <ellipse cx="340" cy="600" rx="550" ry="220" fill="url(#haze)"/>
 <g fill="none" stroke="#d8c196" stroke-opacity=".45"><path d="M62 143V63H143M62 456V537H143"/><path d="M78 514Q119 483 179 497"/></g>
 <path d="m88 112 7-12 7 12-7 12Z" fill="#c9dbe0"/>
-<text x="119" y="119" fill="#bedbdc" font-family="sans-serif" font-size="15" letter-spacing="3.7">THE ASTRAL CHAPTER · V5.1.12</text>
+<text x="119" y="119" fill="#bedbdc" font-family="sans-serif" font-size="15" letter-spacing="3.7">THE ASTRAL CHAPTER · V5.3.49</text>
 <text x="77" y="264" fill="url(#title)" font-family="Georgia,serif" font-size="98" letter-spacing="1">ASTRAVA</text>
 <text x="83" y="323" fill="#e8e9ed" font-family="sans-serif" font-size="25">Твоя коллекция. Твои вселенные.</text>
 <path d="M83 363H405" stroke="#b3c8d4" stroke-opacity=".25"/>

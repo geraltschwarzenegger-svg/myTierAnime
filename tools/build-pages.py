@@ -11,7 +11,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parent.parent
 DEST = ROOT / '.pages-build'
 MARKER = '.astrava-pages-build'
-FILES = ('index.html', 'data.json', 'anime-tierlist-2026-10-11.json', 'SECURITY.md')
+FILES = ('index.html', 'data.json', 'anime-tierlist-2026-10-11.json', 'SECURITY.md', 'manifest.webmanifest', 'sw.js')
 DIRECTORIES = ('assets', 'docs/images', 'docs/architecture')
 
 
@@ -52,7 +52,7 @@ def build():
         ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     contents = [p for p in DEST.rglob('*') if p.is_file()]
     info = {
-        'app': 'ASTRAVA', 'version': '5.1.12', 'sourceCommit': commit,
+        'app': 'ASTRAVA', 'version': '5.3.49', 'sourceCommit': commit,
         'builtAt': datetime.now(timezone.utc).isoformat(),
         'files': len(contents), 'runtimeBytes': sum(p.stat().st_size for p in contents),
         'animeCount': sum(len(t['items']) for t in state['tiers']),
