@@ -5,6 +5,11 @@ const TIER_PALETTE = {
   C: { color: '#7ee6ab', glow: '#34b875', rarity: 'РЕДКАЯ · C', pips: '✦✦✦✧✧✧✧✧', kanji: '翠玉・記憶' }
 };
 
+const COLLECTOR_RIM = `
+  <div class="anext-gacha-bezel" aria-hidden="true"><span class="anext-gacha-wave"></span></div>
+  <div class="anext-gacha-gems" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+`;
+
 const COLLECTOR_TEMPLATE = `
         <div class="anext-helix-shell">
           <header class="anext-helix-head">
@@ -21,10 +26,8 @@ const COLLECTOR_TEMPLATE = `
             <div class="anext-gacha-motion">
               <div class="anext-gacha-card" data-gacha-card data-rarity="diamond">
               <div class="anext-gacha-face anext-gacha-front">
-                <div class="anext-gacha-wave"></div>
                 <div class="anext-gacha-art" data-gacha-art></div>
-                <div class="anext-gacha-holo"></div>
-                <div class="anext-gacha-bezel"></div>
+                ${COLLECTOR_RIM}
                 <div class="anext-gacha-frame">
                   <div class="anext-gacha-kanji" aria-hidden="true" data-gacha-kanji>神話・極上</div>
                   <div class="anext-gacha-top">
@@ -41,6 +44,7 @@ const COLLECTOR_TEMPLATE = `
                 </div>
               </div>
               <div class="anext-gacha-face anext-gacha-back">
+                ${COLLECTOR_RIM}
                 <span class="anext-gacha-edition" data-gacha-back-serial></span>
                 <div class="anext-gacha-back-inner">
                   <div class="anext-gacha-orbit" aria-hidden="true">
@@ -63,9 +67,9 @@ const COLLECTOR_TEMPLATE = `
           <div class="anext-gacha-controls">
             <button type="button" class="anext-pill" data-gacha-prev aria-label="Предыдущая карта">←</button>
             <button type="button" class="anext-pill" data-gacha-flip>↻ Перевернуть</button>
+            <button type="button" class="anext-pill" data-gacha-next aria-label="Следующая карта">→</button>
             <button type="button" class="anext-pill" data-gacha-motion aria-pressed="true">Движение</button>
             <button type="button" class="anext-pill is-active" data-gacha-rand>✦ Случайная</button>
-            <button type="button" class="anext-pill" data-gacha-next aria-label="Следующая карта">→</button>
           </div>
         </div>
       `;
@@ -219,6 +223,8 @@ class AstravaUltraFX {
       card.style.removeProperty('--tilt-x');
       card.style.removeProperty('--tilt-y');
       card.style.removeProperty('--foil-aim');
+      card.style.removeProperty('--foil-height');
+      card.classList.remove('is-rim-lit');
       card.style.removeProperty('--art-x');
       card.style.removeProperty('--art-y');
     };
@@ -241,9 +247,11 @@ class AstravaUltraFX {
         const y = Math.max(-1, Math.min(1, 2 * (pointer.clientY - rect.top) / rect.height - 1));
         card.style.setProperty('--tilt-x', (-y * 7).toFixed(2) + 'deg');
         card.style.setProperty('--tilt-y', (x * 9).toFixed(2) + 'deg');
-        card.style.setProperty('--foil-aim', (50 + x * 35).toFixed(1) + '%');
-        card.style.setProperty('--art-x', (x * 2).toFixed(1) + 'px');
-        card.style.setProperty('--art-y', (y * 2).toFixed(1) + 'px');
+        card.style.setProperty('--foil-aim', (50 + x * 49).toFixed(1) + '%');
+        card.style.setProperty('--foil-height', (50 + y * 49).toFixed(1) + '%');
+        card.classList.add('is-rim-lit');
+        card.style.setProperty('--art-x', (x * 1.25).toFixed(1) + 'px');
+        card.style.setProperty('--art-y', (y * 1.25).toFixed(1) + 'px');
       });
     }, {passive:true});
     card.addEventListener('pointerleave', resetTilt);
@@ -283,7 +291,7 @@ class AstravaUltraFX {
       if (drag?.id !== event.pointerId) return;
       const delta = event.clientX - drag.x;
       drag.moved ||= Math.abs(delta) > 6;
-      if (drag.moved && this.#cardMotionAllowed()) this.#setAngle(drag.start + delta * .8);
+      if (drag.moved && dialog.classList.contains('is-living')) this.#setAngle(drag.start + delta * .8);
     });
     const finishDrag = event => {
       const drag = this.#drag;
@@ -324,7 +332,7 @@ class AstravaUltraFX {
   #setAngle(angle, transition = false) {
     this.#angle = angle;
     const card = this.#dialog.querySelector('[data-gacha-card]');
-    card.classList.toggle('is-flipping', transition && this.#cardMotionAllowed());
+    card.classList.toggle('is-flipping', transition && this.#dialog.classList.contains('is-living'));
     card.style.setProperty('--gry', angle+'deg');
     if (transition) {
       const back = Math.abs(Math.round(angle / 180)) % 2 === 1;
@@ -343,10 +351,16 @@ class AstravaUltraFX {
     });
     const card = dialog.querySelector('[data-gacha-card]');
     card.dataset.rarity = rarity;
-    if (!animate || !this.#cardMotionAllowed()) return;
-    const wave = card.querySelector('.anext-gacha-wave');
+    if (!animate || !dialog.classList.contains('is-living')) return;
+    const side = card.querySelector('.anext-gacha-face[aria-hidden="false"]');
+    const wave = side?.querySelector('.anext-gacha-wave');
+    if (!wave) return;
     wave.getAnimations().forEach(effect => effect.cancel());
-    wave.animate([{transform:'translateY(110%)',opacity:.7},{transform:'translateY(-120%)',opacity:0}], {duration:560});
+    wave.animate([
+      {transform:'translateY(80%)',opacity:0},
+      {opacity:.95,offset:.4},
+      {transform:'translateY(-80%)',opacity:0},
+    ],{duration:680,easing:'cubic-bezier(.22,1,.36,1)'});
   }
 
   #selectMode(mode, start) {
@@ -401,6 +415,7 @@ class AstravaUltraFX {
       const image = new Image(200,300);
       image.alt = '';
       image.draggable = false;
+      image.decoding = 'async';
       image.src = item.src;
       image.addEventListener('error', () => image.remove(), {once:true});
       art.append(image);
