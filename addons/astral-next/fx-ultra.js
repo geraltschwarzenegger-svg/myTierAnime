@@ -8,10 +8,7 @@ const TIER_PALETTE = {
 const COLLECTOR_TEMPLATE = `
         <div class="anext-helix-shell">
           <header class="anext-helix-head">
-            <div>
-
-              <h2 class="anext-title" id="nextCardHeading">Коллекционная 3D-карта</h2>
-            </div>
+            <h2 class="anext-title" id="nextCardHeading">Коллекционная 3D-карта</h2>
             <button type="button" class="anext-close" data-gacha-close aria-label="Закрыть">✕</button>
           </header>
           <div class="anext-gacha-mode" data-gacha-mode>
@@ -21,53 +18,38 @@ const COLLECTOR_TEMPLATE = `
           <p class="anext-gacha-status" data-gacha-status role="status"></p>
           <div class="anext-gacha-stage">
             <div class="anext-gacha-floor"></div>
-            <div class="anext-gacha-card" data-gacha-card data-rarity="diamond">
-              <div class="anext-gacha-face">
+            <div class="anext-gacha-motion">
+              <div class="anext-gacha-card" data-gacha-card data-rarity="diamond">
+              <div class="anext-gacha-face anext-gacha-front">
                 <div class="anext-gacha-wave"></div>
                 <div class="anext-gacha-art" data-gacha-art></div>
                 <div class="anext-gacha-holo"></div>
                 <div class="anext-gacha-bezel"></div>
-                <div class="anext-gacha-gems">
-                  <span class="anext-gacha-gem tl"></span>
-                  <span class="anext-gacha-gem tr"></span>
-                  <span class="anext-gacha-gem bl"></span>
-                  <span class="anext-gacha-gem br"></span>
-                </div>
                 <div class="anext-gacha-frame">
                   <div class="anext-gacha-kanji" aria-hidden="true" data-gacha-kanji>神話・極上</div>
                   <div class="anext-gacha-top">
-                    <span class="anext-gacha-serial" data-gacha-serial><small>КОЛЛЕКЦИЯ · ASTRAVA</small></span>
+                    <span class="anext-gacha-serial" data-gacha-serial></span>
                     <span class="anext-gacha-rarity" data-gacha-rarity>АБСОЛЮТНАЯ · S</span>
                   </div>
                   <div class="anext-gacha-bottom">
                     <h3 class="anext-gacha-title" data-gacha-title>ASTRAVA</h3>
                     <div class="anext-gacha-footer">
-                      <span>ASTRAVA</span>
+                      <span class="anext-gacha-credit" translate="no">made in Exovance</span>
                       <span class="anext-gacha-pips" data-gacha-pips></span>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="anext-gacha-face anext-gacha-back">
+                <span class="anext-gacha-edition" data-gacha-back-serial></span>
                 <div class="anext-gacha-back-inner">
-                  <svg class="anext-gacha-back-emblem" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="anext-flame-grad" x1="25" y1="12" x2="95" y2="112" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#f7dc9c"/>
-                        <stop offset="48%" stop-color="#c39eff"/>
-                        <stop offset="100%" stop-color="#7c4dff"/>
-                      </linearGradient>
-                    </defs>
-                    <path d="M62 10C67 28 84 39 84 62c0 16-11 28-24 28s-24-12-24-28c0-10 4-19 10-26 1 8 5 13 11 13 6 0 10-6 10-14 0-8-2-16-5-25Z" fill="url(#anext-flame-grad)" stroke="#f5e6ff" stroke-opacity=".55" stroke-width="2"/>
-                    <path d="M60 44c6 7 10 13 10 21a10 10 0 1 1-20 0c0-6 3-11 6-15 1 4 3 6 5 6 3 0 4-3 4-7 0-2-.2-3.6-.5-5Z" fill="#17102c" fill-opacity=".75"/>
-                    <circle cx="60" cy="67" r="4" fill="#ffe7a8"/>
-                    <path d="M95 22l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5Z" fill="#f7dc9c"/>
-                    <path d="M24 32l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2Z" fill="#c39eff"/>
-                  </svg>
-                  <div class="anext-gacha-back-brand">ASTRAVA</div>
-                  <div class="anext-gacha-back-made">Коллекция</div>
-                  <div class="anext-gacha-back-tier" data-gacha-seal></div>
+                  <div class="anext-gacha-orbit" aria-hidden="true">
+                    <i></i><i></i><i></i><b></b>
+                  </div>
+                  <p class="anext-gacha-back-made" translate="no">made in <strong>Exovance</strong></p>
                 </div>
+                <span class="anext-gacha-back-tier" data-gacha-seal></span>
+              </div>
               </div>
             </div>
           </div>
@@ -81,6 +63,7 @@ const COLLECTOR_TEMPLATE = `
           <div class="anext-gacha-controls">
             <button type="button" class="anext-pill" data-gacha-prev aria-label="Предыдущая карта">←</button>
             <button type="button" class="anext-pill" data-gacha-flip>↻ Перевернуть</button>
+            <button type="button" class="anext-pill" data-gacha-motion aria-pressed="true">Движение</button>
             <button type="button" class="anext-pill is-active" data-gacha-rand>✦ Случайная</button>
             <button type="button" class="anext-pill" data-gacha-next aria-label="Следующая карта">→</button>
           </div>
@@ -102,6 +85,7 @@ class AstravaUltraFX {
   #mode = 'collection';
   #angle = 0;
   #drag;
+  #cardMotion = true;
 
   init() {
     try { this.enabled = localStorage.getItem(ULTRA_STORAGE_KEY) === '1'; } catch {}
@@ -227,14 +211,55 @@ class AstravaUltraFX {
     document.body.append(dialog);
     this.#dialog = dialog;
     const card = dialog.querySelector('[data-gacha-card]');
+    const stage = dialog.querySelector('.anext-gacha-stage');
+    let tiltFrame = 0, pointer;
+    const resetTilt = () => {
+      cancelAnimationFrame(tiltFrame);
+      tiltFrame = 0;
+      card.style.removeProperty('--tilt-x');
+      card.style.removeProperty('--tilt-y');
+      card.style.removeProperty('--foil-aim');
+      card.style.removeProperty('--art-x');
+      card.style.removeProperty('--art-y');
+    };
+    const syncMotion = () => {
+      this.#syncCardMotion();
+      if (!dialog.classList.contains('is-living')) resetTilt();
+    };
+    for (const event of ['motion-change', 'quality-change']) addEventListener(event, syncMotion);
+    document.addEventListener('visibilitychange', syncMotion);
+    motionPreference.addEventListener('change', syncMotion);
+    stage.addEventListener('pointermove', event => {
+      if (!finePointer.matches || event.pointerType === 'touch' || this.#drag ||
+          !dialog.classList.contains('is-living') || !card.matches(':hover')) return;
+      pointer = event;
+      if (tiltFrame) return;
+      tiltFrame = requestAnimationFrame(() => {
+        tiltFrame = 0;
+        const rect = card.getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, 2 * (pointer.clientX - rect.left) / rect.width - 1));
+        const y = Math.max(-1, Math.min(1, 2 * (pointer.clientY - rect.top) / rect.height - 1));
+        card.style.setProperty('--tilt-x', (-y * 7).toFixed(2) + 'deg');
+        card.style.setProperty('--tilt-y', (x * 9).toFixed(2) + 'deg');
+        card.style.setProperty('--foil-aim', (50 + x * 35).toFixed(1) + '%');
+        card.style.setProperty('--art-x', (x * 2).toFixed(1) + 'px');
+        card.style.setProperty('--art-y', (y * 2).toFixed(1) + 'px');
+      });
+    }, {passive:true});
+    card.addEventListener('pointerleave', resetTilt);
     dialog.addEventListener('click', event => {
       const btn = event.target.closest('button');
       if (!btn) return;
       if (btn.hasAttribute('data-gacha-close')) dialog.close();
       else if (btn.dataset.mode) this.#selectMode(btn.dataset.mode);
       else if (btn.dataset.setRarity) this.#setRarity(btn.dataset.setRarity);
-      else if (btn.hasAttribute('data-gacha-flip')) this.#setAngle(this.#angle + 180, true);
-      else if (btn.hasAttribute('data-gacha-prev')) this.#move(this.#index - 1);
+      else if (btn.hasAttribute('data-gacha-flip')) {
+        resetTilt();
+        this.#setAngle(this.#angle + 180, true);
+      } else if (btn.hasAttribute('data-gacha-motion')) {
+        this.#cardMotion = !this.#cardMotion;
+        syncMotion();
+      } else if (btn.hasAttribute('data-gacha-prev')) this.#move(this.#index - 1);
       else if (btn.hasAttribute('data-gacha-next')) this.#move(this.#index + 1);
       else if (btn.hasAttribute('data-gacha-rand') && this.#cards.length > 1) {
         this.#move(this.#index + 1 + Math.floor(Math.random() * (this.#cards.length - 1)));
@@ -248,29 +273,58 @@ class AstravaUltraFX {
     });
     card.addEventListener('pointerdown', event => {
       if (event.button !== 0 || this.#drag) return;
-      this.#drag = {id:event.pointerId, x:event.clientX, start:this.#angle};
+      this.#drag = {id:event.pointerId, x:event.clientX, start:this.#angle, moved:false};
+      card.classList.add('is-dragging');
+      resetTilt();
       card.setPointerCapture(event.pointerId);
     });
     card.addEventListener('pointermove', event => {
-      if (this.#drag?.id === event.pointerId && !reducedEffects()) {
-        this.#setAngle(this.#drag.start + (event.clientX-this.#drag.x) * .8);
-      }
+      const drag = this.#drag;
+      if (drag?.id !== event.pointerId) return;
+      const delta = event.clientX - drag.x;
+      drag.moved ||= Math.abs(delta) > 6;
+      if (drag.moved && this.#cardMotionAllowed()) this.#setAngle(drag.start + delta * .8);
     });
     const finishDrag = event => {
-      if (this.#drag?.id !== event.pointerId) return;
+      const drag = this.#drag;
+      if (drag?.id !== event.pointerId) return;
       this.#drag = null;
-      this.#setAngle(Math.round(this.#angle/180)*180, true);
+      card.classList.remove('is-dragging');
+      const angle = event.type !== 'pointerup' ? drag.start :
+        drag.moved ? Math.round(this.#angle / 180) * 180 : drag.start + 180;
+      this.#setAngle(angle, true);
     };
     for (const event of ['pointerup','pointercancel','lostpointercapture']) card.addEventListener(event, finishDrag);
-    dialog.addEventListener('close', () => { this.#drag = null; });
+    dialog.addEventListener('close', () => {
+      if (dialog.open) return;
+      this.#drag = null;
+      card.classList.remove('is-dragging');
+      resetTilt();
+      syncMotion();
+    });
     this.#setRarity('diamond', false);
     return dialog;
+  }
+
+  #cardMotionAllowed() {
+    return !document.hidden && !motionPreference.matches &&
+      !document.body.matches('.as-still, .motion-calm, .exporting, [data-quality="lite"]');
+  }
+
+  #syncCardMotion() {
+    const dialog = this.#dialog;
+    const blocked = !this.#cardMotionAllowed();
+    const active = dialog.open && !blocked && this.#cardMotion && this.#cards.length > 0;
+    dialog.classList.toggle('is-living', active);
+    const control = dialog.querySelector('[data-gacha-motion]');
+    control.disabled = blocked || !this.#cards.length;
+    control.setAttribute('aria-pressed', String(active));
   }
 
   #setAngle(angle, transition = false) {
     this.#angle = angle;
     const card = this.#dialog.querySelector('[data-gacha-card]');
-    card.classList.toggle('is-flipping', transition && !reducedEffects());
+    card.classList.toggle('is-flipping', transition && this.#cardMotionAllowed());
     card.style.setProperty('--gry', angle+'deg');
     if (transition) {
       const back = Math.abs(Math.round(angle / 180)) % 2 === 1;
@@ -289,7 +343,7 @@ class AstravaUltraFX {
     });
     const card = dialog.querySelector('[data-gacha-card]');
     card.dataset.rarity = rarity;
-    if (!animate || reducedEffects()) return;
+    if (!animate || !this.#cardMotionAllowed()) return;
     const wave = card.querySelector('.anext-gacha-wave');
     wave.getAnimations().forEach(effect => effect.cancel());
     wave.animate([{transform:'translateY(110%)',opacity:.7},{transform:'translateY(-120%)',opacity:0}], {duration:560});
@@ -325,6 +379,7 @@ class AstravaUltraFX {
     card.hidden = !item;
     dialog.querySelector('[data-gacha-flip]').disabled = !item;
     for (const key of ['prev','next','rand']) dialog.querySelector(`[data-gacha-${key}]`).disabled = count < 2;
+    this.#syncCardMotion();
     dialog.querySelector('[data-gacha-status]').textContent = item
       ? `${this.#index+1} из ${count} · ${item.title}`
       : 'Коллекция пуста. Добавь аниме или открой альбом.';
@@ -345,6 +400,7 @@ class AstravaUltraFX {
     } else if (item.src) {
       const image = new Image(200,300);
       image.alt = '';
+      image.draggable = false;
       image.src = item.src;
       image.addEventListener('error', () => image.remove(), {once:true});
       art.append(image);
@@ -352,11 +408,13 @@ class AstravaUltraFX {
     const label = theme?.rarity || ('Тир '+item.tierId);
     const title = dialog.querySelector('[data-gacha-title]');
     title.textContent = item.title;
-    if (dialog.open && !reducedEffects()) {
+    if (dialog.open && this.#cardMotionAllowed()) {
       title.getAnimations().forEach(animation => animation.cancel());
       title.animate([{transform:'translateY(5px)',opacity:.55},{transform:'translateY(0)',opacity:1}],{duration:280,easing:'ease-out'});
     }
-    dialog.querySelector('[data-gacha-serial]').textContent = `${String(this.#index+1).padStart(2,'0')} / ${count}`;
+    const serial = `${String(this.#index+1).padStart(2,'0')} / ${count}`;
+    dialog.querySelector('[data-gacha-serial]').textContent = serial;
+    dialog.querySelector('[data-gacha-back-serial]').textContent = serial;
     dialog.querySelector('[data-gacha-rarity]').textContent = label;
     dialog.querySelector('[data-gacha-kanji]').textContent = theme?.kanji || '';
     dialog.querySelector('[data-gacha-pips]').textContent = item.date || theme?.pips || '';
@@ -367,5 +425,6 @@ class AstravaUltraFX {
     const dialog = this.#ensureDialog();
     this.#selectMode(mode, uid);
     nextShowDialog(dialog, dialog.querySelector('[data-gacha-close]'));
+    this.#syncCardMotion();
   }
 }
