@@ -1,16 +1,16 @@
 {
-  "checkedAt": "2026-11-27",
+  "checkedAt": "2026-11-30",
   "items": [
     {
       "uid": 1,
       "name": "Violet Evergarden",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/37987/main-5b4bfb803a3d59b78689fbdd24d13f6a.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/37987/main-5b4bfb803a3d59b78689fbdd24d13f6a.webp",
-      "source": "Shikimori · выбранная владельцем обложка",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/37987/56162d8986e2eb203031bb25c821b5c7.jpeg",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/1-movie-37987.webp",
-      "width": 225,
-      "height": 318,
-      "bytes": 32634,
+      "width": 700,
+      "height": 990,
+      "bytes": 187842,
       "aliases": [
         "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx103047-odblDHHEdehK.jpg"
       ]
@@ -165,12 +165,12 @@
       "uid": 15,
       "name": "Аля кокетничает по-русски",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/59873/main-250a8f2d1f77b93a9ea61c41e6576832.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/59873/main-250a8f2d1f77b93a9ea61c41e6576832.webp",
-      "source": "previous verified download",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/59873/main_2x-1c4161704db92fac5837f80ba7b76d7f.webp",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/15.webp",
-      "width": 225,
-      "height": 318,
-      "bytes": 21678
+      "width": 450,
+      "height": 637,
+      "bytes": 45346
     },
     {
       "uid": 16,
@@ -209,12 +209,12 @@
       "uid": 19,
       "name": "Мастера на все руки выгнали из отряда героев",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/61128/main-f153df8f99d703baf376e57b2977b295.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/61128/main-f153df8f99d703baf376e57b2977b295.webp",
-      "source": "previous verified download",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/61128/9a34ab057b0a2f7c9aba73462f32f19b.jpeg",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/19.webp",
-      "width": 225,
-      "height": 320,
-      "bytes": 24440
+      "width": 700,
+      "height": 995,
+      "bytes": 220288
     },
     {
       "uid": 20,
@@ -231,12 +231,12 @@
       "uid": 21,
       "name": "Сто девушек, которые очень любят",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/62811/main-e8bb21c8eda03a5707c096d585705e81.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/62811/main-e8bb21c8eda03a5707c096d585705e81.webp",
-      "source": "previous verified download",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/62811/main_2x-9d2e45efe9be27d9a4313a762be880cf.webp",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/21.webp",
-      "width": 225,
-      "height": 318,
-      "bytes": 16758
+      "width": 450,
+      "height": 637,
+      "bytes": 34480
     },
     {
       "uid": 22,
@@ -297,12 +297,12 @@
       "uid": 27,
       "name": "Моя девушка не только милая",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/45613/main-a38d2f57f4d26377a48040fa9d76fddd.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/45613/main-a38d2f57f4d26377a48040fa9d76fddd.webp",
-      "source": "previous verified download",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/45613/0edecd8b2671a60b2cdeb43ca8e46f75.jpeg",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/27.webp",
-      "width": 225,
-      "height": 319,
-      "bytes": 18384
+      "width": 705,
+      "height": 1000,
+      "bytes": 134018
     },
     {
       "uid": 28,
@@ -517,12 +517,12 @@
       "uid": 47,
       "name": "Укрась прощальное утро цветами",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/35851/main-46066bcff95f1534d86955be1bc7f3b1.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/35851/main-46066bcff95f1534d86955be1bc7f3b1.webp",
-      "source": "previous verified download",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/35851/302e702b79717168ef4e927cc297690c.jpeg",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/47.webp",
-      "width": 225,
-      "height": 318,
-      "bytes": 13690
+      "width": 700,
+      "height": 990,
+      "bytes": 142122
     },
     {
       "uid": 48,
@@ -550,23 +550,23 @@
       "uid": 50,
       "name": "Иная",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/11111/main-d6067f1c25b6591949eb67bc70befa72.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/11111/main-d6067f1c25b6591949eb67bc70befa72.webp",
-      "source": "previous verified download",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/11111/99b5783a72fbe3ad87efade72026fa6c.jpeg",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/50.webp",
-      "width": 225,
-      "height": 321,
-      "bytes": 19880
+      "width": 695,
+      "height": 990,
+      "bytes": 193516
     },
     {
       "uid": 51,
       "name": "Механическая Мари",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/59484/main-28bea4bc98b74d010868fdd4cc8a8f98.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/59484/main-28bea4bc98b74d010868fdd4cc8a8f98.webp",
-      "source": "previous verified download",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/59484/508c9977dbe0afdce862f2fe467662aa.jpeg",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/51.webp",
-      "width": 225,
-      "height": 320,
-      "bytes": 24428
+      "width": 685,
+      "height": 975,
+      "bytes": 195158
     },
     {
       "uid": 52,
@@ -605,100 +605,100 @@
       "uid": 56,
       "name": "Тетрадь смерти",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/1535/main-6cf8bcadd153679da9c27e299be0a268.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/1535/main-6cf8bcadd153679da9c27e299be0a268.webp",
-      "source": "previous verified download",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/1535/a938fe8507a89332b35d71f6883b8e88.jpeg",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/56.webp",
-      "width": 225,
-      "height": 320,
-      "bytes": 17856
+      "width": 685,
+      "height": 975,
+      "bytes": 134584
     },
     {
       "uid": 57,
       "name": "Звездное дитя",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/60058/main-8a48184cdbf01cafdd7bf894d0d669b6.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/60058/main-8a48184cdbf01cafdd7bf894d0d669b6.webp",
-      "source": "previous verified download",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/60058/30ba171a4c19b8ff5066c3df63e0e31a.jpeg",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/57.webp",
-      "width": 225,
-      "height": 320,
-      "bytes": 22084
+      "width": 685,
+      "height": 975,
+      "bytes": 204472
     },
     {
       "uid": 58,
       "name": "Реинкарнация безработного: История о приключениях",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/59193/main-6c5e4c63e88610136f4a7ece98a8d7a1.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/59193/main-6c5e4c63e88610136f4a7ece98a8d7a1.webp",
-      "source": "previous verified download",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/59193/main_2x-ec06d844e485522a3f7243368b6d56bf.webp",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/58.webp",
-      "width": 225,
-      "height": 318,
-      "bytes": 20124
+      "width": 450,
+      "height": 635,
+      "bytes": 37042
     },
     {
       "uid": 59,
       "name": "Кланнад",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/2167/main-b81029ce72565cf9e8515ba78351e05a.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/2167/main-b81029ce72565cf9e8515ba78351e05a.webp",
-      "source": "previous verified download",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/2167/main_2x-9fe8d4f38ad57eb194a18c9d515eb1fa.webp",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/59.webp",
-      "width": 225,
-      "height": 321,
-      "bytes": 23028
+      "width": 450,
+      "height": 643,
+      "bytes": 56056
     },
     {
       "uid": 60,
       "name": "Хочу съесть твою поджелудочную железу",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/36098/main-0b9dc94816600f2ab3ae236c7d57699a.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/36098/main-0b9dc94816600f2ab3ae236c7d57699a.webp",
-      "source": "previous verified download",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/36098/73274688319ec0ab677c94f0887b1871.jpeg",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/60.webp",
-      "width": 225,
-      "height": 320,
-      "bytes": 23584
+      "width": 685,
+      "height": 975,
+      "bytes": 169368
     },
     {
       "uid": 61,
       "name": "Клинок, рассекающий демонов",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/62547/main-b9a7e6d8f508ecf4940fb62a29853466.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/62547/main-b9a7e6d8f508ecf4940fb62a29853466.webp",
-      "source": "previous verified download",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/62547/main_2x-936bcbaf70d9069446829f77c81866bf.webp",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/61.webp",
-      "width": 225,
-      "height": 318,
-      "bytes": 22990
+      "width": 450,
+      "height": 635,
+      "bytes": 49256
     },
     {
       "uid": 62,
       "name": "Токийский гуль",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/22319/main-ef32e609e445973258c2831d4c8e9967.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/22319/main-ef32e609e445973258c2831d4c8e9967.webp",
-      "source": "network",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/22319/aaafa174782625b56cabfec0067da13b.jpeg",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/62.webp",
-      "width": 225,
-      "height": 320,
-      "bytes": 21516
+      "width": 685,
+      "height": 975,
+      "bytes": 159852
     },
     {
       "uid": 64,
       "name": "Повелитель тайн",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/63632/main-f9a1b1fbb7e88c0ef854d865c65f8510.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/63632/main-f9a1b1fbb7e88c0ef854d865c65f8510.webp",
-      "source": "network",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/63632/main_2x-be68e95f252a2b3eccd0fb8613c0f924.webp",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/64.webp",
-      "width": 225,
-      "height": 315,
-      "bytes": 14082
+      "width": 450,
+      "height": 631,
+      "bytes": 29976
     },
     {
       "uid": 65,
       "name": "Золотая пора",
       "originalUrl": "https://shikimori.io/uploads/poster/animes/17895/main-7b33bb784137e7a9b74f95d662fab33c.webp",
-      "sourceUrl": "https://shikimori.io/uploads/poster/animes/17895/main-7b33bb784137e7a9b74f95d662fab33c.webp",
-      "source": "network",
+      "sourceUrl": "https://shikimori.io/uploads/poster/animes/17895/8ae4d5e0772f990388e705f6063bd4b4.jpeg",
+      "source": "Shikimori · та же обложка в повышенном разрешении",
       "file": "assets/covers/library/65.webp",
-      "width": 225,
-      "height": 327,
-      "bytes": 25260
+      "width": 675,
+      "height": 980,
+      "bytes": 212740
     },
     {
       "uid": 66,
@@ -726,12 +726,12 @@
       "uid": 68,
       "name": "Я влюбился в тебя, когда ты бежала в лунной ночи",
       "originalUrl": "https://geraltschwarzenegger-svg.github.io/myTierAnime/assets/covers/love-unseen-selected-cover.jpg",
-      "sourceUrl": "https://geraltschwarzenegger-svg.github.io/myTierAnime/assets/covers/love-unseen-selected-cover.jpg",
-      "source": "repository",
+      "sourceUrl": "https://geraltschwarzenegger-svg.github.io/myTierAnime/assets/covers/love-unseen-selected-cover-4k.jpg",
+      "source": "Локальный оригинал · версия 4K",
       "file": "assets/covers/library/68.webp",
-      "width": 333,
-      "height": 500,
-      "bytes": 38710
+      "width": 720,
+      "height": 1080,
+      "bytes": 193274
     },
     {
       "uid": 69,

@@ -89,6 +89,18 @@ const fixtures = [{
       const motion=deck.locator('[data-gacha-motion]');
       const floating=deck.locator('.anext-gacha-motion');
       const animation=()=>floating.evaluate(node=>getComputedStyle(node).animationName);
+      const rims=deck.locator('.anext-gacha-bezel');
+      const rimAnimations=()=>rims.evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node,'::before').animationName));
+      const rimSweep=['exovance-rim-sweep','exovance-rim-sweep'];
+      const rimStill=['none','none'];
+      assert.deepEqual(await rimAnimations(),mobile?rimStill:rimSweep);
+      assert.equal(await deck.locator('.anext-gacha-gems i').count(),8);
+      const poster=deck.locator('[data-gacha-art] img');
+      const posterDetail=await poster.evaluate(async image=>{
+        await image.decode();
+        return [image.naturalWidth,image.naturalHeight,getComputedStyle(image).objectFit];
+      });
+      assert.deepEqual(posterDetail,[700,990,'scale-down']);
       assert.equal(await motion.isDisabled(),mobile);
       assert.equal(await animation(),mobile?'none':'exovance-float');
       if (!mobile) {
@@ -96,10 +108,19 @@ const fixtures = [{
         await page.waitForFunction(value=>getComputedStyle(document.querySelector('.anext-gacha-motion')).transform!==value,before);
         const cardBounds=await deck.locator('[data-gacha-card]').boundingBox();
         await page.mouse.move(cardBounds.x+cardBounds.width*.7,cardBounds.y+cardBounds.height*.3);
-        await page.waitForFunction(()=>document.querySelector('[data-gacha-card]').style.getPropertyValue('--tilt-y')!=='');
+        await page.waitForFunction(()=>document.querySelector('[data-gacha-card]').classList.contains('is-rim-lit'));
+        const lit=await rims.first().evaluate(node=>{
+          const light=getComputedStyle(node,'::after');
+          return {opacity:light.opacity,background:light.backgroundImage};
+        });
+        assert.equal(lit.opacity,'0.84');
+        await page.mouse.move(cardBounds.x+cardBounds.width*.27,cardBounds.y+cardBounds.height*.7);
+        await page.waitForFunction(previous=>getComputedStyle(document.querySelector('.anext-gacha-bezel'),'::after').backgroundImage!==previous,lit.background);
         await page.mouse.move(2,2);
         await click(motion);
         assert.equal(await animation(),'none');
+        assert.deepEqual(await rimAnimations(),rimStill);
+        assert.equal(await deck.locator('.anext-gacha-front').evaluate(node=>getComputedStyle(node).transform),'none');
         await click(motion);
         assert.equal(await animation(),'exovance-float');
         await page.locator('#qualityControls [data-quality="lite"]').evaluate(button=>button.click());
@@ -109,12 +130,17 @@ const fixtures = [{
       } else {
         await page.emulateMedia({reducedMotion:'no-preference'});
         await page.waitForFunction(()=>document.querySelector('.anext-gacha-dialog[open]').classList.contains('is-living'));
+        assert.deepEqual(await rimAnimations(),rimSweep);
         await page.emulateMedia({reducedMotion:'reduce'});
         await page.waitForFunction(()=>!document.querySelector('.anext-gacha-dialog[open]').classList.contains('is-living'));
       }
       if (process.env.NEXT_SHOTS) await deck.screenshot({path:path.join(process.env.NEXT_SHOTS,'front-'+viewport.width+'.png')});
+      const finish=await rims.first().evaluate(node=>getComputedStyle(node).backgroundImage);
       await click(deck.locator('[data-set-rarity="raden"]'));
       assert.equal(await deck.locator('[data-gacha-card]').getAttribute('data-rarity'),'raden');
+      const raden=await rims.evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node).backgroundImage));
+      assert.notEqual(raden[0],finish);
+      assert.equal(raden[0],raden[1]);
       await click(deck.locator('[data-gacha-flip]'));
       assert.equal(await deck.locator('[data-gacha-flip]').getAttribute('aria-pressed'),'true');
       assert.equal(await deck.locator('.anext-gacha-front').getAttribute('aria-hidden'),'true');
