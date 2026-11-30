@@ -68,11 +68,39 @@ const COLLECTOR_TEMPLATE = `
             <button type="button" class="anext-pill" data-gacha-prev aria-label="Предыдущая карта">←</button>
             <button type="button" class="anext-pill" data-gacha-flip>↻ Перевернуть</button>
             <button type="button" class="anext-pill" data-gacha-next aria-label="Следующая карта">→</button>
-            <button type="button" class="anext-pill" data-gacha-motion aria-pressed="true">Движение</button>
+            <button type="button" class="anext-pill" data-gacha-motion aria-pressed="true" aria-describedby="nextCardMotionNote">Движение</button>
             <button type="button" class="anext-pill is-active" data-gacha-rand>✦ Случайная</button>
           </div>
+          <p id="nextCardMotionNote" class="anext-gacha-motion-note" hidden></p>
         </div>
       `;
+
+const collectorGraphemes = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter() : null;
+
+// The archive's staggered letters, with intact words and grapheme clusters.
+function renderCollectorLettering(target, text) {
+  const content = document.createDocumentFragment();
+  let index = 0;
+  for (const word of text.split(/(\s+)/u)) {
+    if (!word) continue;
+    if (/^\s+$/u.test(word)) {
+      content.append(word);
+      continue;
+    }
+    const group = document.createElement('span');
+    group.className = 'anext-word';
+    const letters = collectorGraphemes ? Array.from(collectorGraphemes.segment(word), part => part.segment) : Array.from(word);
+    for (const value of letters) {
+      const letter = document.createElement('span');
+      letter.className = 'anext-char';
+      letter.style.setProperty('--letter-delay', `${index++ % 32 * 70}ms`);
+      letter.textContent = value;
+      group.append(letter);
+    }
+    content.append(group);
+  }
+  target.replaceChildren(content);
+}
 
 const ULTRA_STORAGE_KEY = 'astrava.next.ultra.v1';
 
@@ -212,6 +240,8 @@ class AstravaUltraFX {
     dialog.setAttribute('aria-labelledby', 'nextCardHeading');
     dialog.setAttribute('data-html2canvas-ignore', '');
     dialog.innerHTML = COLLECTOR_TEMPLATE;
+    const brand = dialog.querySelector('.anext-gacha-back-made strong');
+    renderCollectorLettering(brand, brand.textContent);
     document.body.append(dialog);
     this.#dialog = dialog;
     const card = dialog.querySelector('[data-gacha-card]');
@@ -315,8 +345,8 @@ class AstravaUltraFX {
   }
 
   #cardMotionAllowed() {
-    return !document.hidden && !motionPreference.matches &&
-      !document.body.matches('.as-still, .motion-calm, .exporting, [data-quality="lite"]');
+    return !document.hidden && !reduceMotion &&
+      !document.body.matches('.exporting, [data-quality="lite"]');
   }
 
   #syncCardMotion() {
@@ -327,6 +357,17 @@ class AstravaUltraFX {
     const control = dialog.querySelector('[data-gacha-motion]');
     control.disabled = blocked || !this.#cards.length;
     control.setAttribute('aria-pressed', String(active));
+    const note = dialog.querySelector('#nextCardMotionNote');
+    let reason = '';
+    if (reduceMotion) {
+      reason = motionChoice === 'auto'
+        ? 'В режиме «Авто» учтена системная настройка уменьшения движения.'
+        : 'В панели «Эффекты» выбран режим «Без движения».';
+    } else if (document.body.dataset.quality === 'lite') {
+      reason = 'Для анимации выбери «Авто» или «Детали» в настройках качества.';
+    }
+    note.textContent = reason;
+    note.hidden = !reason;
   }
 
   #setAngle(angle, transition = false) {
@@ -422,11 +463,8 @@ class AstravaUltraFX {
     }
     const label = theme?.rarity || ('Тир '+item.tierId);
     const title = dialog.querySelector('[data-gacha-title]');
-    title.textContent = item.title;
-    if (dialog.open && this.#cardMotionAllowed()) {
-      title.getAnimations().forEach(animation => animation.cancel());
-      title.animate([{transform:'translateY(5px)',opacity:.55},{transform:'translateY(0)',opacity:1}],{duration:280,easing:'ease-out'});
-    }
+    title.setAttribute('aria-label', item.title);
+    renderCollectorLettering(title, item.title);
     const serial = `${String(this.#index+1).padStart(2,'0')} / ${count}`;
     dialog.querySelector('[data-gacha-serial]').textContent = serial;
     dialog.querySelector('[data-gacha-back-serial]').textContent = serial;

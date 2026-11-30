@@ -138,8 +138,28 @@
 .anext-gacha-kanji {position:absolute;left:8px;top:38%;writing-mode:vertical-rl;font:600 15px Georgia,serif;color:#f9f2e763;}
 .anext-gacha-title {
   color:#fff3df;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-wrap:balance;
-  font:600 clamp(15px,3.9vw,24px)/1.08 var(--serif,Georgia,serif);text-align:center;text-shadow:0 2px 7px #030613;margin:0 0 7px;
+  font:600 clamp(15px,3.9vw,25px)/1.16 var(--serif,Georgia,serif);text-align:center;
+  text-shadow:0 2px 6px #030613;margin:0 0 5px;padding:3px 0 1px;
 }
+.anext-word {display:inline-block;max-width:100%;}
+.anext-char {display:inline-block;}
+.anext-gacha-face[aria-hidden="false"] .anext-char {
+  color:color-mix(in srgb,var(--foil) 26%,#fff1db);
+  text-shadow:0 1px 2px #02040b,0 0 6px color-mix(in srgb,var(--foil-second) 38%,transparent);
+}
+.anext-gacha-dialog.is-living .anext-gacha-face[aria-hidden="false"] .anext-char {
+  animation:exovance-letter-float 3.3s ease-in-out infinite;
+  animation-delay:var(--letter-delay);
+}
+@keyframes exovance-letter-float {
+  0%,75%,100% {transform:translateY(0);}
+  27% {
+    transform:translateY(-.11em);
+    color:#fffdf6;
+    text-shadow:0 1px 2px #02040b,0 0 6px var(--foil),0 0 14px var(--foil-second);
+  }
+}
+.anext-gacha-motion-note {color:#c5cddd;text-align:center;font-size:11px;padding:0 12px 9px;}
 .anext-gacha-footer {border-top:1px solid #dbe6fc55;padding-top:5px;color:#e6c896;font-size:9px;}
 .anext-gacha-credit {color:#ecedf6;font-weight:700;letter-spacing:.035em;white-space:nowrap;}
 .anext-gacha-pips {font-variant-numeric:tabular-nums;}
@@ -206,10 +226,5 @@
   .anext-gacha-controls {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));}
   .anext-gacha-controls [data-gacha-flip] {grid-column:span 4;}
   .anext-gacha-controls :is([data-gacha-motion],[data-gacha-rand]) {grid-column:span 3;}
-}
-@media (prefers-reduced-motion:reduce) {
-  .anext-gacha-dialog .anext-gacha-card.is-flipping {transition:none;}
-  .anext-gacha-dialog.is-living :is(.anext-gacha-motion,.anext-gacha-orbit),
-  .anext-gacha-dialog.is-living .anext-gacha-bezel::before {animation:none;}
 }
 body:is(.as-still,.motion-calm,[data-quality="lite"]) .anext-gacha-card.is-flipping {transition:none;}
