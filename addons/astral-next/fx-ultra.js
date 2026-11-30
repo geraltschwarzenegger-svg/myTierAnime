@@ -93,7 +93,7 @@ function renderCollectorLettering(target, text) {
     for (const value of letters) {
       const letter = document.createElement('span');
       letter.className = 'anext-char';
-      letter.style.setProperty('--letter-delay', `${index++ % 32 * 70}ms`);
+      letter.style.setProperty('--letter-delay', `${index++ % 27 * 95}ms`);
       letter.textContent = value;
       group.append(letter);
     }
