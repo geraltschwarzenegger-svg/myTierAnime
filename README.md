@@ -1,14 +1,14 @@
 <div align="center">
 
-![ASTRAVA · The Astral Chapter — Девять героев на террасе ночной обсерватории](docs/images/astrava-observatory-banner.webp?release=5.1.12&titles=77)
+![ASTRAVA · The Astral Chapter — Девять героев на террасе ночной обсерватории](docs/images/astrava-observatory-banner.webp?release=5.3.49&titles=77)
 
 **Истории, достойные вечности.**
 
 Личный архив аниме, в котором у каждого мира есть своё место, цвет и настроение.
 
-[![Версия](https://img.shields.io/badge/релиз-V5.1.12-c9b3ee?style=flat-square&labelColor=142238)](#что-нового-на-сайте-changelog) [![Коллекция](https://img.shields.io/badge/аниме-77-a8ddd5?style=flat-square&labelColor=142238)](data.json) [![Стикеры](https://img.shields.io/badge/стикеры-199-e7bed2?style=flat-square&labelColor=142238)](#впечатления-в-персонажах) [![Рамки](https://img.shields.io/badge/рамки-50_+_8-e6cc9b?style=flat-square&labelColor=142238)](#рамки-и-собственный-стиль) [![Атмосферы](https://img.shields.io/badge/миры-9-9ccbb6?style=flat-square&labelColor=142238)](#девять-миров)
+[![Версия](https://img.shields.io/badge/релиз-V5.3.49-c9b3ee?style=flat-square&labelColor=142238)](#что-нового-на-сайте-changelog) [![Коллекция](https://img.shields.io/badge/аниме-77-a8ddd5?style=flat-square&labelColor=142238)](data.json) [![Стикеры](https://img.shields.io/badge/стикеры-199-e7bed2?style=flat-square&labelColor=142238)](#впечатления-в-персонажах) [![Рамки](https://img.shields.io/badge/рамки-50_+_8-e6cc9b?style=flat-square&labelColor=142238)](#рамки-и-собственный-стиль) [![Атмосферы](https://img.shields.io/badge/миры-9-9ccbb6?style=flat-square&labelColor=142238)](#девять-миров)
 
-[**Открыть ASTRAVA ↗**](https://geraltschwarzenegger-svg.github.io/myTierAnime/?overview=1&release=5.1.12) &nbsp; · &nbsp; [**Автономный HTML**](https://raw.githubusercontent.com/geraltschwarzenegger-svg/myTierAnime/main/NEWAnime%20tier%20list11-08-2026.html) &nbsp; · &nbsp; [**Резервный JSON**](anime-tierlist-2026-10-11.json)
+[**Открыть ASTRAVA ↗**](https://geraltschwarzenegger-svg.github.io/myTierAnime/?overview=1&release=5.3.49) &nbsp; · &nbsp; [**Автономный HTML**](https://raw.githubusercontent.com/geraltschwarzenegger-svg/myTierAnime/main/NEWAnime%20tier%20list11-08-2026.html) &nbsp; · &nbsp; [**Резервный JSON**](anime-tierlist-2026-10-11.json)
 
 [Коллекция](#коллекция) · [Студия](#студия-оформления) · [Спираль памяти](#спираль-памяти) · [Сохранения](#твоя-коллекция-и-сохранения) · [Обновления](#что-нового-на-сайте-changelog)
 
@@ -322,6 +322,21 @@
 
 ## Что нового на сайте (Changelog)
 
+### 30 ноября 2026 · V5.3.49
+
+<details open>
+<summary><b>Коллекционные карты, звук миров и офлайн-режим</b></summary>
+
+- **3D-карты** открываются из бокового меню, карточки тайтла и альбома S. Можно перевернуть карту, выбрать одну из пяти отделок, листать историю или открыть случайную карту.
+- **Спираль на Canvas** показывает всю коллекцию с фильтром по тиру. Работают перетаскивание, колесо, ползунок и кнопки. Из спирали можно перейти к обычной карточке.
+- **Звук миров** включается в Студии или из палитры команд. Громкость сохраняется в браузере, а звук следует за выбранной атмосферой.
+- **Ультра FX** добавляет блики, цветные ореолы тиров и искры. Динамические эффекты учитывают настройки движения и облегчённый режим.
+- **Поиск в AniList и Shikimori** открывает черновик в обычном редакторе. Дату можно оставить пустой. Хронометраж берётся из каталога, когда он там указан.
+- **Палитра команд** открывается из Студии или через `Alt+K`. `Alt+C` открывает 3D-карты, `Alt+H` — спираль, `Alt+I` — AniList.
+- **Приложение ASTRAVA** можно установить из поддерживаемого браузера. После первого онлайн-запуска без сети доступна опубликованная коллекция и уже загруженные постеры.
+
+</details>
+
 ### 27 ноября 2026 · V5.1.12
 
 «Баскетбол Куроко» в тире A. Первый сезон отмечен в календаре за 26 и 27 ноября. Карточка показывает накопленный прогресс, а время суммируется по сериям каждого дня. Для обложки выбран постер фильма «Последняя игра» (2017). [Даты и длительности](docs/watchtime-sources.md#a-79)
@@ -437,7 +452,7 @@
 
 **Каждая история — часть твоей вселенной.**
 
-ASTRAVA · The Astral Chapter · **V5.1.12**
+ASTRAVA · The Astral Chapter · **V5.3.49**
 
 </div>
 

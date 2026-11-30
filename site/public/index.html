@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rg9Cpapk0by9RnpgPOA+jHEr2gpvEOqTZqP6EkGUxgw=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-p7yof/27/+ml4RAqp59zIqxCE6sFbjD4mp5WWU7g6lg=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-Glbw+ZXoNCOhoYTpODWGplboglOqyuYDfIwpJrsTVYI='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rg9Cpapk0by9RnpgPOA+jHEr2gpvEOqTZqP6EkGUxgw=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-p7yof/27/+ml4RAqp59zIqxCE6sFbjD4mp5WWU7g6lg=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-uCXYQzwouI/GzZTdWW0CgN2WrMowzH137S9I05IA5zA=' 'sha256-GFbSjRZV+B7qKtseIiqM4NE2xFMX4FeRI255paEHZ2M='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0c1422">
 <meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ASTRAVA · The Astral Chapter · V5.1.12">
+<meta property="og:title" content="ASTRAVA · The Astral Chapter · V5.3.49">
 <meta property="og:description" content="Твоя вселенная аниме: тиры, календарь, спираль памяти и девять атмосфер.">
 <meta property="og:image" content="https://geraltschwarzenegger-svg.github.io/myTierAnime/docs/images/astrava-observatory-banner.webp">
 <link rel="preload" as="image" href="assets/art/astrava-celestial-terrace.webp" fetchpriority="high">
@@ -3454,7 +3455,7 @@ body.exporting #memoryHelixOpen,body.exporting #memoryHelix { display:none!impor
         <div class="hero-actions"><a class="hero-cta" href="#collection">Открыть коллекцию <span aria-hidden="true">→</span></a><button type="button" id="heroCalendar">Мой календарь <span aria-hidden="true">→</span></button></div>
         <div class="deck" id="deck"><span class="deck-line" id="deckLine"></span></div>
       </div>
-      <div class="hero-art"><span class="hero-edition">THE ASTRAL CHAPTER · V5.1.12</span><div class="hero-lumen" aria-hidden="true"><span></span><span></span></div>
+      <div class="hero-art"><span class="hero-edition">THE ASTRAL CHAPTER · V5.3.49</span><div class="hero-lumen" aria-hidden="true"><span></span><span></span></div>
         <div class="hero-art-photo"><img id="heroAlbumImage" alt="Девять героев на террасе ночной обсерватории: Вайолет, Зеро Ту, Лена, Шин и Марин за альбомом; Дэвид с Люси и Роман с Талией на переднем плане" width="1774" height="887" decoding="async" fetchpriority="high"></div>
         <div class="hero-art-label"><span>Истории соединяют миры</span><b>Под одним небом — любимые миры.</b></div>
         <button type="button" class="hero-scene-open" id="heroSceneOpen" aria-haspopup="dialog" aria-controls="heroSceneDialog"><span aria-hidden="true">⤢</span> Смотреть весь кадр</button>
@@ -3663,7 +3664,7 @@ body.exporting #memoryHelixOpen,body.exporting #memoryHelix { display:none!impor
         <span class="foot-dot d-s"></span><span class="foot-dot d-a"></span><span class="foot-dot d-b"></span><span class="foot-dot d-c"></span>
       </div>
       <div class="foot-meta"><span>персональный канон</span><span class="foot-sep">·</span><span id="stamp"></span></div>
-      <div class="release-version"><span>THE ASTRAL CHAPTER · 27.11.2026</span> <b>V5.1.12</b></div>
+      <div class="release-version"><span>THE ASTRAL CHAPTER · 30.11.2026</span> <b>V5.3.49</b></div>
     </footer>
   </main>
 </div>
@@ -10167,7 +10168,7 @@ SOFTWARE.
  body.classList.add('as-enabled');
  const heroTitle=document.getElementById('heroTitle');if(heroTitle)heroTitle.innerHTML='Истории,<br><em>достойные вечности.</em>';
  const heroEyebrow=document.querySelector('.masthead .jp');if(heroEyebrow)heroEyebrow.textContent='ЛИЧНЫЙ АРХИВ · ASTRAL STUDIO';
- const edition=document.querySelector('.hero-edition');if(edition)edition.textContent='THE ASTRAL CHAPTER · V5.1.12';
+ const edition=document.querySelector('.hero-edition');if(edition)edition.textContent='THE ASTRAL CHAPTER · V5.3.49';
  const signature=document.querySelector('.sig');if(signature)signature.textContent='Каждая история — часть твоей вселенной.';
  const logoMark=document.querySelector('.site-logo-mark');
  if(logoMark)logoMark.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M20 3 36 35l-12-7-4 5-4-5-12 7Z" fill="#213646"/><path d="m20 3 4 25 12 7Z" fill="#f9ead0"/><path d="m20 13 5 9-5 7-5-7Z" fill="#a5e5df"/></svg>';
@@ -10390,4 +10391,2539 @@ SOFTWARE.
 
 </script>
 <!-- ASTRAL STUDIO END -->
+<!-- ASTRAL NEXT BEGIN -->
+<style>
+/* ASTRAVA Next · Modular Enhancement Layer */
+
+.anext-vol {
+  width: 62px;
+  accent-color: #e9c67d;
+  cursor: pointer;
+}
+
+.anext-dialog {
+  margin: auto;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  background: #0b1020;
+  color: #f6f4ff;
+  color-scheme: dark;
+  overscroll-behavior: contain;
+  padding: 0;
+  width: min(1080px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.anext-dialog button:focus-visible,
+.anext-dialog input:focus-visible,
+.anext-dialog select:focus-visible {
+  outline: 2px solid #e9c67d;
+  outline-offset: 2px;
+}
+
+.anext-dialog button,
+.anext-pill,
+.anext-close,
+.anext-btn-primary,
+.anext-btn-secondary {
+  touch-action: manipulation;
+}
+
+.anext-dialog::backdrop {
+  background: rgba(4, 7, 16, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.anext-helix-dialog {
+  height: min(760px, calc(100dvh - 24px));
+}
+
+.anext-helix-shell,
+.anext-import-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+}
+
+.anext-helix-head,
+.anext-import-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.anext-kicker {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e9c67d;
+  margin-bottom: 4px;
+}
+
+.anext-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.anext-title small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #9ba4c2;
+  margin-left: 8px;
+}
+
+.anext-helix-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.anext-pill,
+.anext-close,
+.anext-btn-primary,
+.anext-btn-secondary {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f6f4ff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.anext-pill.is-active,
+.anext-btn-primary {
+  background: #e9c67d;
+  color: #131c2e;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.anext-helix-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  background: radial-gradient(circle at 50% 45%, rgba(117, 214, 216, 0.09), transparent 65%);
+}
+
+.anext-helix-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.anext-helix-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(8, 12, 24, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  color: #d6dcf0;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.anext-import-shell {
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  max-height: calc(100dvh - 24px);
+}
+
+.anext-import-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 20px 8px;
+}
+
+.anext-input,
+.anext-select {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  color: #f6f4ff;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.anext-input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.anext-import-status {
+  padding: 4px 20px 10px;
+  font-size: 12px;
+  color: #9ba4c2;
+}
+
+.anext-import-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 8px 20px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.anext-import-card {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.anext-import-card img {
+  width: 56px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.anext-import-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.anext-import-meta h3 {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.anext-import-meta p {
+  margin: 4px 0;
+  font-size: 11px;
+  color: #9ba4c2;
+}
+
+::view-transition-old(root),::view-transition-new(root) {animation-duration:170ms;}
+.anext-dialog :is(button,input,select):focus-visible {outline:2px solid #e9c67d; outline-offset:2px;}
+.anext-dialog :is(button,input,select) {font-family:var(--sans,system-ui);}
+.anext-dialog button:not(:disabled):hover {border-color:#e5c6a2;}
+.anext-dialog :is(button,input,select) {min-height:40px;}
+.anext-dialog button:disabled {opacity:.48; cursor:default;}
+.anext-close {min-width:40px;}
+.anext-title {font:500 clamp(19px,4.5vw,28px)/1.2 var(--serif,Georgia,serif);text-wrap:balance;}
+.anext-helix-dialog[open] {display:grid; grid-template-rows:auto auto minmax(46px,1fr) auto; height:min(700px,calc(100dvh - 20px));}
+.anext-helix-dialog .anext-helix-filters {padding:8px 14px;}
+.anext-helix-stage {min-height:0;overflow:hidden;}
+.anext-helix-canvas {cursor:grab;}
+.anext-helix-canvas:active {cursor:grabbing;}
+.anext-helix-controls {padding:8px 14px 12px;display:grid;gap:6px;border-top:1px solid #ffffff1a;}
+.anext-helix-controls [role=status] {min-height:1.25em;text-align:center;overflow-wrap:anywhere;font-size:13px;}
+.anext-helix-controls input {width:100%;accent-color:#e9c67d;}
+.anext-helix-nav {display:flex;justify-content:center;gap:8px;}
+.anext-helix-filters .anext-pill[aria-pressed=true] {background:#e9c67d;color:#131c2e;}
+.anext-import-dialog {width:min(820px,calc(100vw - 20px));}
+.anext-import-form {display:grid;grid-template-columns:minmax(150px,1fr) auto auto auto;align-items:end;}
+.anext-import-form .anext-input {min-width:0;}
+.anext-import-date {font-size:11px;color:#c6d0e5;}
+.anext-import-date input {display:block;padding:6px 8px;color:inherit;background:#202a3c;border:1px solid #ffffff30;border-radius:8px;width:100%;}
+.anext-import-thumb {flex:0 0 56px;min-height:82px;border-radius:6px;background:#1c2840;}
+.anext-import-card {background:#162036;}
+.anext-import-status {min-height:2em;line-height:1.4;}
+.anext-import-grid {min-height:0;}
+.anext-import-meta p {color:#b8c4de;}
+.anext-import-meta h3 {overflow-wrap:anywhere;color:#f6f4ff;}
+@media(max-width:560px) {
+  .anext-import-form {grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding-inline:12px;}
+  .anext-import-form .anext-input {grid-column:1/-1;}
+  .anext-import-form button {min-width:0;}
+  .anext-import-grid {grid-template-columns:1fr;padding-inline:12px;}
+}
+@media(pointer:coarse) {
+  .anext-dialog button {min-height:44px;min-width:44px;}
+}
+
+/* Astral Next: Studio tools, spotlight and command palette. */
+
+/* 1. Subtle Film Grain Overlay (eliminates dark gradient banding) */
+.anext-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.032;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 2. Tabular numerals & specular hairlines */
+.stat-val,
+.watchtime-total,
+.anext-gacha-serial,
+.anext-vol-readout,
+.tier-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. Studio Bento Grid (ASTRAVA Next inside #asStudio) */
+.anext-studio-bento {
+  margin-top: 12px;
+}
+
+.anext-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.anext-bento-card {
+  position: relative;
+  background: rgba(11, 14, 24, 0.94);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 112px;
+  transition: background 180ms ease;
+}
+
+.anext-bento-card:hover {
+  background: rgba(16, 21, 36, 0.98);
+}
+
+/* Cursor-Tracking Spotlight Border */
+.anext-spotlight {
+  position: relative;
+}
+
+.anext-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--mx, -999px) var(--my, -999px),
+    rgba(233, 198, 125, 0.55),
+    rgba(167, 121, 255, 0.25) 35%,
+    transparent 60%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.anext-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    340px circle at var(--mx, -999px) var(--my, -999px),
+    rgba(255, 255, 255, 0.045),
+    transparent 55%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.anext-bento-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.anext-bento-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f6f4ff;
+  letter-spacing: -0.01em;
+}
+
+.anext-bento-desc {
+  font-size: 11.5px;
+  line-height: 1.38;
+  color: #8f96b2;
+  margin: 0;
+}
+
+.anext-kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: #cfd6f0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.anext-bento-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.anext-bento-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f6f4ff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anext-bento-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(233, 198, 125, 0.6);
+}
+
+.anext-bento-btn[aria-pressed="true"] {
+  background: rgba(233, 198, 125, 0.22);
+  border-color: #e9c67d;
+  color: #ffe8ad;
+}
+
+.anext-vol-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.anext-vol-readout {
+  font-size: 11px;
+  color: #a8b0cc;
+  min-width: 30px;
+  text-align: right;
+}
+
+.anext-cmd-dialog {
+  margin: 12vh auto auto;
+  width: min(640px, calc(100vw - 24px));
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 14, 22, 0.92);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #f6f4ff;
+  color-scheme: dark;
+  overscroll-behavior: contain;
+  padding: 0;
+  overflow: hidden;
+}
+
+.anext-cmd-head:focus-within {
+  box-shadow: inset 0 -1px 0 #e9c67d;
+}
+
+.anext-cmd-item:focus-visible,
+.anext-bento-btn:focus-visible {
+  outline: 2px solid #e9c67d;
+  outline-offset: 2px;
+}
+
+.anext-cmd-list {
+  max-height: 360px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.anext-cmd-dialog::backdrop {
+  background: rgba(4, 6, 14, 0.62);
+  backdrop-filter: blur(4px);
+}
+
+.anext-cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.anext-cmd-input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #f7f8f8;
+  font-size: 14px;
+}
+
+.anext-cmd-input::placeholder {
+  color: #6b728c;
+}
+
+.anext-cmd-item {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #d8ddf2;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.anext-cmd-item:hover,
+.anext-cmd-item.is-selected {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.anext-cmd-item-sub {
+  font-size: 11px;
+  color: #7c84a0;
+  margin-left: 8px;
+}
+
+@media (max-width: 820px) {
+  .anext-bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anext-magnetic { transition: none; }
+}
+
+.anext-grain {position:absolute;z-index:0;height:100dvh;mix-blend-mode:normal;}
+body:is(.as-lite,.performance-lite,.exporting) .anext-grain {display:none;}
+.anext-bento-grid {background:var(--as-line,#ffffff16);border-color:var(--as-line,#ffffff16);gap:1px;}
+.anext-bento-card,.anext-bento-card:hover {background:var(--as-surface,#111b2e);}
+.anext-bento-title,.anext-bento-btn {color:var(--as-ink,#f1f4fa);}
+.anext-bento-desc,.anext-vol-readout {color:var(--as-muted,#adbbce);}
+.anext-bento-card .anext-kbd {color:var(--as-muted,#adbbce);border-color:var(--as-line,#ffffff22);}
+.anext-bento-btn[aria-pressed=true] {color:var(--as-ink,#f1f4fa);border-color:var(--as-brand,#e9c67d);}
+.anext-bento-actions {flex-wrap:wrap;}
+.anext-vol {display:block;flex:1;min-width:52px;}
+.anext-bento-btn,.anext-cmd-item {translate:var(--anext-magnet,0) 0;transition:translate .2s ease,border-color .16s ease,background .16s ease;}
+.anext-cmd-input {min-width:0;outline-offset:4px;}
+.anext-cmd-input:focus-visible {outline:1px solid #e9c67d;border-radius:3px;}
+.anext-cmd-item {min-height:42px;}
+.anext-cmd-empty {padding:12px;color:#b9c5df;}
+.anext-cmd-list {max-height:min(360px,65dvh);}
+@media(max-width:780px) {.anext-bento-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:430px) {.anext-bento-grid {grid-template-columns:minmax(0,1fr);}}
+@media(prefers-reduced-motion:reduce) {
+  .anext-grain {display:none;}
+  :is(.anext-bento-btn,.anext-cmd-item) {translate:none;transition:none;}
+}
+
+/* Optical effects use the existing card perspective and tier colors. */
+.anext-fx-canvas { position:fixed; inset:0; width:100%; height:100%; z-index:150; pointer-events:none; }
+.anext-ultra .tier[data-tier="S"] { --next-metal:#f3c36e; --next-halo:#f38b4b; }
+.anext-ultra .tier[data-tier="A"] { --next-metal:#88ede7; --next-halo:#49a5d9; }
+.anext-ultra .tier[data-tier="B"] { --next-metal:#d7b8ff; --next-halo:#9273e7; }
+.anext-ultra .tier[data-tier="C"] { --next-metal:#a8e4c5; --next-halo:#529792; }
+.anext-ultra .tier :is(.card.anext-lit,.card:focus-visible) {
+  box-shadow: 0 0 0 1px var(--next-metal,#e4d3bd), 0 0 22px color-mix(in srgb,var(--next-halo,#a090c6) 48%,transparent);
+}
+.anext-ultra .tier .card.anext-lit .poster-optics {
+  background: radial-gradient(ellipse at var(--next-x,50%) var(--next-y,50%),#ffffff67,transparent 64%),
+    linear-gradient(125deg,transparent 18%,color-mix(in srgb,var(--next-metal,#e4d3bd) 28%,transparent) 49%,transparent 66%);
+  opacity:.65; pointer-events:none;
+}
+.anext-ultra .tier-muses .cat-sticker.anext-lit { filter:drop-shadow(0 0 7px var(--next-metal,#e4d3bd)); scale:1.08; }
+@media(prefers-reduced-motion:no-preference) {
+  .anext-ultra:not(.as-still,.as-lite,.performance-lite,.motion-calm) .tier-muses .cat-sticker {transition:scale .18s ease;}
+}
+.anext-ultra .tier:is([data-tier="S"],[data-tier="A"]) .lstage.motion-visible::after {
+  content:""; position:absolute; inset:8% -6%; border:1px solid var(--next-metal);
+  border-radius:46% 54% 56% 44%; pointer-events:none; z-index:1;
+  box-shadow:0 0 13px color-mix(in srgb,var(--next-halo) 72%,transparent), inset 0 0 12px color-mix(in srgb,var(--next-metal) 46%,transparent);
+  opacity:.52;
+}
+.anext-ultra.fx-tier-motion:not(:has(dialog[open])) .tier:is([data-tier="S"],[data-tier="A"]) .lstage.motion-visible::after {
+  animation:anext-tier-ring 5s ease-in-out infinite;
+}
+@keyframes anext-tier-ring {
+  0%,100% {transform:rotate(-9deg) scale(.98);opacity:.45;}
+  50% {transform:rotate(11deg) scale(1.06);opacity:.82;}
+}
+
+/* Collectible card surfaces */
+.anext-gacha-dialog {
+  width: min(720px, calc(100vw - 24px));
+  background: radial-gradient(circle at 50% 35%, #161c33 0%, #070a15 100%);
+}
+
+.anext-gacha-stage {
+  display: grid;
+  place-items: center;
+  padding: 24px 20px 26px;
+  perspective: 1200px;
+  min-height: 500px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 45% at 50% 52%, rgba(167, 121, 255, 0.14), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 50% 92%, rgba(233, 198, 125, 0.16), transparent 70%);
+}
+
+.anext-gacha-floor {
+  position: absolute;
+  bottom: 22px;
+  width: 240px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 0%, transparent 72%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.anext-gacha-card {
+  --grx: 0deg;
+  --gry: 0deg;
+  width: min(300px, 78vw);
+  aspect-ratio: 2 / 3;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--grx)) rotateY(var(--gry));
+  border-radius: 18px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: none;
+}
+
+.anext-gacha-card.is-album {
+  width: min(470px, 86vw);
+  aspect-ratio: 16 / 10;
+}
+
+.anext-gacha-mode {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 16px 0;
+}
+
+/* 3D Extruded Edge Depth */
+.anext-gacha-card::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 16px;
+  transform: translateZ(-2px);
+  backface-visibility: hidden;
+  background: linear-gradient(135deg, #2a2240, #e9c67d 50%, #1c243b);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+.anext-gacha-card:active {
+  cursor: grabbing;
+}
+
+.anext-gacha-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  border: 3px solid var(--card-metal,#e9c67d);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.8),
+    0 0 42px rgba(255, 195, 85, 0.52),
+    inset 0 0 0 2px rgba(255, 246, 210, 0.65);
+  background: #0d1222;
+}
+
+/* Rarity Reveal Dissolve Wave */
+.anext-gacha-wave {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 240, 180, 0.85) 48%, rgba(160, 235, 255, 0.9) 52%, transparent 100%);
+  mix-blend-mode: screen;
+}
+
+/* Rarity Theme Variants on Card Front */
+.anext-gacha-card[data-rarity="raden"] .anext-gacha-face {
+  border-color: #2f2844;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 38px rgba(120, 235, 215, 0.45);
+}
+.anext-gacha-card[data-rarity="raden"] .anext-gacha-bezel {
+  background:
+    repeating-linear-gradient(115deg, #100d18 0 12px, rgba(110, 245, 210, 0.42) 12px 15px, rgba(235, 130, 255, 0.38) 15px 18px, #100d18 18px 32px),
+    linear-gradient(135deg, #1b1628, #e9c67d, #151120);
+}
+
+.anext-gacha-card[data-rarity="crystal"] .anext-gacha-face {
+  border-color: rgba(190, 245, 255, 0.85);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 42px rgba(125, 230, 255, 0.6);
+}
+.anext-gacha-card[data-rarity="crystal"] .anext-gacha-bezel {
+  background: linear-gradient(135deg, rgba(255,255,255,0.75), rgba(135,235,255,0.45), rgba(240,175,255,0.55), rgba(255,255,255,0.8));
+}
+
+.anext-gacha-card[data-rarity="mythic"] .anext-gacha-face {
+  border-color: #ffd778;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 46px rgba(255, 200, 70, 0.65);
+}
+
+.anext-gacha-card[data-rarity="epic"] .anext-gacha-face {
+  border-color: #69b0ff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(105, 176, 255, 0.58);
+}
+
+/* Diamond-encrusted outer bezel + animated holo shimmer */
+.anext-gacha-bezel {
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  padding: 9px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.38) 0 2px, rgba(165, 210, 255, 0.14) 2px 5px, rgba(255, 224, 150, 0.35) 5px 7px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.32) 0 2px, rgba(110, 130, 180, 0.25) 2px 5px),
+    linear-gradient(135deg, #f8e6b8 0%, #98a8c7 35%, #ffffff 52%, #b58d3d 75%, #f8e6b8 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.anext-gacha-gems {
+  position: absolute;
+  inset: 5px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.anext-gacha-gem {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #ffffff 0%, #bde8ff 35%, #5d7ea8 75%, #1d2942 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.75), inset 0 0 4px rgba(0, 0, 0, 0.5);
+}
+.anext-gacha-gem.tl { top: 0; left: 0; }
+.anext-gacha-gem.tr { top: 0; right: 0; }
+.anext-gacha-gem.bl { bottom: 0; left: 0; }
+.anext-gacha-gem.br { bottom: 0; right: 0; }
+
+/* Prismatic holo + floating diamond sparkles overlay */
+@keyframes anext-sparkle-drift {
+  0% { background-position: 0% 0%, 0% 0%, 50% 50%; }
+  50% { background-position: 100% 100%, -40% 60%, 65% 35%; }
+  100% { background-position: 0% 0%, 0% 0%, 50% 50%; }
+}
+
+.anext-gacha-holo {
+  position: absolute;
+  inset: 9px;
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 2;
+  background-image:
+    repeating-linear-gradient(125deg,
+      rgba(255, 215, 110, 0.22) 0%,
+      rgba(255, 115, 185, 0.24) 8%,
+      rgba(105, 235, 255, 0.24) 16%,
+      rgba(255, 215, 110, 0.22) 24%),
+    radial-gradient(2px 2px at 18% 22%, #fff 90%, transparent),
+    radial-gradient(2.5px 2.5px at 74% 31%, #ffe799 90%, transparent),
+    radial-gradient(2px 2px at 38% 68%, #bdf4ff 90%, transparent),
+    radial-gradient(2.5px 2.5px at 82% 76%, #fff 90%, transparent),
+    radial-gradient(1.8px 1.8px at 56% 18%, #ffd1f7 90%, transparent);
+  background-size: 240% 240%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  mix-blend-mode: color-dodge;
+  opacity: 0.72;
+  animation: anext-sparkle-drift 8s ease-in-out infinite;
+}
+
+.anext-gacha-face::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 20px;
+  border: 2.5px solid #ffba42;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.anext-gacha-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.anext-gacha-frame {
+  position: absolute;
+  inset: 9px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 240, 195, 0.72);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 13px 14px 12px;
+  background: linear-gradient(180deg, rgba(6, 9, 18, 0.62) 0%, transparent 25%, transparent 52%, rgba(6, 9, 18, 0.94) 100%);
+}
+
+.anext-gacha-kanji {
+  position: absolute;
+  left: 12px;
+  top: 52%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.26);
+  -webkit-text-stroke: 1px rgba(255, 225, 165, 0.45);
+  text-shadow: 0 0 18px rgba(255, 195, 120, 0.45);
+  pointer-events: none;
+  user-select: none;
+}
+
+.anext-gacha-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #f9ebc6;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+}
+
+.anext-gacha-serial {
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.15;
+}
+
+.anext-gacha-serial small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 240, 200, 0.78);
+  font-weight: 600;
+}
+
+.anext-gacha-rarity {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(233, 198, 125, 0.24);
+  border: 1px solid #f2d48f;
+  color: #fff2c6;
+  font-weight: 800;
+  font-size: 10px;
+}
+
+.anext-gacha-bottom {
+  text-align: center;
+}
+
+.anext-gacha-title {
+  margin: 0 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(16px, 4.2vw, 21px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.12;
+  text-transform: uppercase;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 6px;
+  row-gap: 2px;
+  transform: translateZ(26px);
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.96));
+}
+
+.anext-gacha-rarities {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 16px 10px;
+  flex-wrap: wrap;
+}
+
+.anext-gacha-sub {
+  font-size: 11px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: #e6ecf8;
+  margin-bottom: 8px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.anext-gacha-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(235, 240, 255, 0.85);
+}
+
+.anext-gacha-pips {
+  color: #ffd978;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+  text-shadow: 0 0 8px rgba(255, 200, 80, 0.8);
+}
+
+.anext-gacha-back {
+  transform: rotateY(180deg) translateZ(1px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background-color: #130e24;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(167, 121, 255, 0.34) 0%, rgba(233, 198, 125, 0.12) 38%, transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none'%3E%3Cpath d='M16 8c1.5 3.6 4.4 5.5 4.4 9a4.4 4.4 0 0 1-8.8 0c0-2.1 1-3.8 2.2-5.2.3 1.4 1.1 2.1 2 2.1 1 0 1.6-.9 1.6-2 0-1.4-.6-2.6-1.4-3.9Z' fill='%23a779ff' fill-opacity='.28'/%3E%3Cpath d='M48 40c1.5 3.6 4.4 5.5 4.4 9a4.4 4.4 0 0 1-8.8 0c0-2.1 1-3.8 2.2-5.2.3 1.4 1.1 2.1 2 2.1 1 0 1.6-.9 1.6-2 0-1.4-.6-2.6-1.4-3.9Z' fill='%23e9c67d' fill-opacity='.22'/%3E%3Cpath d='M48 11l1.8 4.2L54 17l-4.2 1.8L48 23l-1.8-4.2L42 17l4.2-1.8Z' fill='%237c5cff' fill-opacity='.34'/%3E%3Cpath d='M16 43l1.8 4.2L22 49l-4.2 1.8L16 55l-1.8-4.2L10 49l4.2-1.8Z' fill='%237c5cff' fill-opacity='.34'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 56px 56px;
+}
+
+.anext-gacha-back-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.anext-gacha-back-emblem {
+  width: 108px;
+  height: 108px;
+  filter: drop-shadow(0 0 22px rgba(176, 134, 255, 0.72)) drop-shadow(0 0 8px rgba(233, 198, 125, 0.45));
+}
+
+.anext-gacha-back-brand {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  background: linear-gradient(90deg, #ffffff 0%, #d4b8ff 55%, #f5d88e 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+}
+
+.anext-gacha-back-made {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 184, 255, 0.35);
+  background: rgba(167, 121, 255, 0.14);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e6dcff;
+}
+
+.anext-gacha-back-tier {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #e9c67d;
+  opacity: 0.9;
+}
+
+.anext-gacha-controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px 18px;
+  flex-wrap: wrap;
+}
+
+.anext-gacha-dialog {overflow:auto; overscroll-behavior:contain;}
+.anext-gacha-dialog .anext-helix-shell {display:flex; flex-direction:column; height:auto;}
+.anext-gacha-dialog .anext-helix-head {padding:12px 18px;}
+.anext-gacha-mode,.anext-gacha-rarities,.anext-gacha-controls {flex-wrap:wrap; padding-inline:8px;}
+.anext-gacha-status {text-align:center; color:#b9c5de; padding:8px 14px 0; font-size:12px; overflow-wrap:anywhere;}
+.anext-gacha-stage {min-height:0; padding:14px 10px 18px;}
+.anext-gacha-card {width:min(304px,72vw,calc((100dvh - 245px) * .64)); min-width:min(125px,68vw);}
+.anext-gacha-card.is-album {width:min(535px,86vw,calc((100dvh - 245px) * 1.6)); aspect-ratio:16/9;}
+.anext-gacha-card.is-flipping {transition:transform .52s cubic-bezier(.2,.72,.25,1);}
+.anext-gacha-art {position:absolute; inset:0; background:radial-gradient(ellipse at 50% 42%,#2d3354,#13182d);}
+.anext-gacha-art > img {object-fit:contain;}
+.anext-gacha-art .album-photo {height:100%; margin:0; aspect-ratio:auto;}
+.anext-gacha-art .album-photo:not(.album-photo-direct) img {height:var(--album-size,300%); object-fit:fill;}
+.anext-gacha-holo {opacity:.35; animation:none;}
+.anext-gacha-title {
+  color:#fff1d6; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+  overflow-wrap:anywhere; text-wrap:balance; text-shadow:0 1px 2px #0c111e,0 3px 8px #000;
+  text-transform:none; font-size:clamp(14px,3.5vw,23px);
+}
+.anext-gacha-bottom {min-width:0;}
+.anext-gacha-top {gap:4px;}
+.anext-gacha-rarity {font-size:clamp(7px,1.8vw,10px); text-align:right;}
+.anext-gacha-serial {font-variant-numeric:tabular-nums;}
+.anext-gacha-footer {gap:8px; font-size:8px;}
+.anext-gacha-back-emblem {width:clamp(44px,12vw,92px); height:auto;}
+@media(max-height:540px), (max-width:420px) {
+  .anext-gacha-mode {padding-top:6px;}
+  .anext-gacha-stage {padding-block:8px 12px;}
+  .anext-gacha-rarities,.anext-gacha-controls {gap:4px; padding-bottom:6px;}
+  .anext-gacha-frame {padding:6px;}
+  .anext-gacha-kanji {display:none;}
+  .anext-gacha-title {-webkit-line-clamp:2;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .anext-gacha-card.is-flipping {transition:none;}
+}
+body:is(.as-still,.as-lite,.motion-calm,.performance-lite) .anext-gacha-card.is-flipping {transition:none;}
+</style>
+<script>
+(() => {
+/**
+ * Procedural Web Audio API soundscape engine for ASTRAVA's 9 worlds.
+ * Zero external audio assets; synthesizes filtered noise, wind, rain,
+ * thunder rumbles, fire crackle, and soft pentatonic chimes on the fly.
+ */
+
+const AUDIO_STORAGE_KEY = 'astrava.next.audio.v1';
+
+const WORLD_PROFILES = {
+  midnight: { noiseType: 'pink', filterType: 'lowpass', freq: 340, q: 0.7, chimeInterval: 7200, scale: [261.63, 311.13, 392.0, 466.16, 523.25], label: 'Полночь · Звёздный бриз' },
+  ember:    { noiseType: 'brown', filterType: 'bandpass', freq: 520, q: 1.4, chimeInterval: 9000, scale: [220.0, 261.63, 329.63, 392.0], label: 'Жар · Тёплый очаг' },
+  abyss:    { noiseType: 'brown', filterType: 'lowpass', freq: 210, q: 2.2, chimeInterval: 8500, scale: [196.0, 233.08, 293.66, 349.23], label: 'Бездна · Глубокий эхолот' },
+  sakura:   { noiseType: 'pink', filterType: 'bandpass', freq: 680, q: 0.9, chimeInterval: 5400, scale: [293.66, 329.63, 392.0, 440.0, 587.33], label: 'Сакура · Вечерний сад' },
+  shibuya:  { noiseType: 'white', filterType: 'bandpass', freq: 1350, q: 0.6, chimeInterval: 10500, scale: [261.63, 293.66, 349.23, 440.0], label: 'Дождь · Стекло Сибуи' },
+  midori:   { noiseType: 'pink', filterType: 'bandpass', freq: 820, q: 1.2, chimeInterval: 6200, scale: [261.63, 329.63, 392.0, 523.25, 659.25], label: 'Мидори · Чайный сад' },
+  hinode:   { noiseType: 'pink', filterType: 'lowpass', freq: 480, q: 0.8, chimeInterval: 5800, scale: [329.63, 392.0, 493.88, 587.33, 659.25], label: 'Хинодэ · Утренний свет' },
+  storm:    { noiseType: 'brown', filterType: 'lowpass', freq: 920, q: 0.8, thunder: true, chimeInterval: 11000, scale: [220.0, 246.94, 293.66, 329.63], label: 'Гроза · Аметистовая ночь' },
+  snow:     { noiseType: 'pink', filterType: 'highpass', freq: 1800, q: 0.5, chimeInterval: 6800, scale: [523.25, 587.33, 659.25, 783.99, 1046.5], label: 'Снег · Полярная тишина' }
+};
+
+class AmbientAudioEngine {
+  constructor() {
+    this.ctx = null;
+    this.master = null;
+    this.noiseSource = null;
+    this.noiseBuffers = new Map();
+    this.lfo = null;
+    this.chimeTimer = 0;
+    this.thunderTimer = 0;
+    this.world = 'midnight';
+    this.enabled = false;
+    this.volume = 0.25;
+    this.#loadState();
+
+    document.addEventListener('visibilitychange', () => {
+      if (!this.ctx || !this.master) return;
+      if (document.hidden) this.#stopLayers();
+      else if (this.enabled) this.#startLayers();
+      const target = document.hidden || !this.enabled ? 0 : this.volume;
+      this.master.gain.setTargetAtTime(target, this.ctx.currentTime, 0.15);
+    });
+  }
+
+  #loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(AUDIO_STORAGE_KEY) || '{}');
+      if (typeof saved.volume === 'number') this.volume = Math.max(0, Math.min(1, saved.volume));
+    } catch { /* ignore */ }
+  }
+
+  #saveState() {
+    try {
+      localStorage.setItem(AUDIO_STORAGE_KEY, JSON.stringify({ volume: this.volume }));
+    } catch { /* ignore */ }
+  }
+
+  #ensureContext() {
+    if (this.ctx) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    this.ctx = new AudioCtx();
+    this.master = this.ctx.createGain();
+    this.master.gain.value = 0;
+    this.master.connect(this.ctx.destination);
+  }
+
+  #createNoiseBuffer(type) {
+    if (this.noiseBuffers.has(type)) return this.noiseBuffers.get(type);
+    const sampleRate = this.ctx.sampleRate;
+    const length = sampleRate * 4;
+    const buffer = this.ctx.createBuffer(1, length, sampleRate);
+    const data = buffer.getChannelData(0);
+
+    if (type === 'white') {
+      for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * 0.4;
+    } else if (type === 'pink') {
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < length; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + w * 0.0555179;
+        b1 = 0.99332 * b1 + w * 0.0750759;
+        b2 = 0.96900 * b2 + w * 0.1538520;
+        b3 = 0.86650 * b3 + w * 0.3104856;
+        b4 = 0.55000 * b4 + w * 0.5329522;
+        b5 = -0.7616 * b5 - w * 0.0168980;
+        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.08;
+        b6 = w * 0.115926;
+      }
+    } else {
+      let lastOut = 0;
+      for (let i = 0; i < length; i++) {
+        const w = Math.random() * 2 - 1;
+        lastOut = (lastOut + 0.02 * w) / 1.02;
+        data[i] = lastOut * 2.4;
+      }
+    }
+    this.noiseBuffers.set(type, buffer);
+    return buffer;
+  }
+
+  #stopLayers() {
+    clearInterval(this.chimeTimer);
+    clearInterval(this.thunderTimer);
+    this.chimeTimer = 0;
+    this.thunderTimer = 0;
+    this.noiseSource?.stop();
+    this.lfo?.stop();
+    this.layerGain?.disconnect();
+    this.layerGain = null;
+    this.noiseSource = null;
+    this.lfo = null;
+  }
+
+  #startLayers() {
+    if (!this.ctx || !this.enabled || document.hidden) return;
+    this.#stopLayers();
+    const profile = WORLD_PROFILES[this.world] || WORLD_PROFILES.midnight;
+
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.#createNoiseBuffer(profile.noiseType);
+    src.loop = true;
+
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = profile.filterType;
+    filter.frequency.value = profile.freq;
+    filter.Q.value = profile.q;
+
+    const lfo = this.ctx.createOscillator();
+    const lfoGain = this.ctx.createGain();
+    lfo.frequency.value = 0.09;
+    lfoGain.gain.value = profile.freq * 0.22;
+    lfo.connect(lfoGain);
+    lfoGain.connect(filter.frequency);
+
+    const bedGain = this.ctx.createGain();
+    bedGain.gain.value = 0.35;
+
+    src.connect(filter);
+    filter.connect(bedGain);
+    bedGain.connect(this.master);
+
+    src.start();
+    lfo.start();
+    this.noiseSource = src;
+    this.layerGain = bedGain;
+    this.lfo = lfo;
+
+    this.chimeTimer = setInterval(() => {
+      if (!this.enabled || document.hidden) return;
+      const note = profile.scale[Math.floor(Math.random() * profile.scale.length)];
+      this.playTone(note, 2.4, 0.08, (Math.random() - 0.5) * 0.6);
+    }, profile.chimeInterval);
+
+    if (profile.thunder) {
+      this.thunderTimer = setInterval(() => {
+        if (!this.enabled || document.hidden || Math.random() > 0.45) return;
+        this.playTone(58, 3.2, 0.14, (Math.random() - 0.5) * 0.4, 'triangle');
+      }, 9500);
+    }
+  }
+
+  playTone(freq = 523.25, duration = 0.6, gainLevel = 0.07, pan = 0, type = 'sine') {
+    if (!this.ctx || !this.master || this.ctx.state !== 'running') return;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(gainLevel, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    if (typeof this.ctx.createStereoPanner === 'function') {
+      const panner = this.ctx.createStereoPanner();
+      panner.pan.value = Math.max(-1, Math.min(1, pan));
+      osc.connect(gain);
+      gain.connect(panner);
+      panner.connect(this.master);
+    } else {
+      osc.connect(gain);
+      gain.connect(this.master);
+    }
+
+    osc.start(now);
+    osc.stop(now + duration + 0.05);
+  }
+
+  async toggle(forceState) {
+    const next = typeof forceState === 'boolean' ? forceState : !this.enabled;
+    if (this.pending) return this.enabled;
+    if (next) {
+      this.pending = true;
+      try {
+        this.#ensureContext();
+        if (!this.ctx) return false;
+        if (this.ctx.state !== 'running') await this.ctx.resume();
+        if (this.ctx.state !== 'running') return false;
+      } catch { return false; }
+      finally { this.pending = false; }
+    }
+    if (!this.ctx) return false;
+    this.enabled = next;
+    if (this.enabled) {
+      this.#startLayers();
+      this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.3);
+
+    } else {
+      this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.2);
+      setTimeout(() => { if (!this.enabled) this.#stopLayers(); }, 350);
+    }
+    dispatchEvent(new Event('astrava-next-audio'));
+    return this.enabled;
+  }
+
+  setVolume(val) {
+    this.volume = Math.max(0, Math.min(1, Number(val) || 0));
+    this.#saveState();
+    if (this.ctx && this.master && this.enabled && !document.hidden) {
+      this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.08);
+    }
+  }
+
+  setWorld(worldKey) {
+    const key = Object.hasOwn(WORLD_PROFILES, worldKey) ? worldKey : 'midnight';
+    if (this.world === key) return;
+    this.world = key;
+    if (this.enabled) this.#startLayers();
+  }
+
+  getWorldLabel() {
+    return WORLD_PROFILES[this.world].label;
+  }
+}
+
+const ANILIST_ENDPOINT = 'https://graphql.anilist.co';
+const ANILIST_QUERY = `query ($search: String!) {
+  Page(page: 1, perPage: 8) {
+    media(search: $search, type: ANIME, sort: POPULARITY_DESC) {
+      id title { romaji english native } episodes duration seasonYear format
+      coverImage { large } siteUrl
+    }
+  }
+}`;
+
+async function searchAniList(query, signal) {
+  const response = await fetch(ANILIST_ENDPOINT, {
+    method: 'POST', signal, credentials: 'omit',
+    headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+    body: JSON.stringify({query: ANILIST_QUERY, variables: {search: query}}),
+  });
+  if (!response.ok) throw new Error(String(response.status));
+  const payload = await response.json();
+  if (!Array.isArray(payload?.data?.Page?.media)) throw new Error('response');
+  return payload.data.Page.media.filter(media => Number.isSafeInteger(media?.id));
+}
+
+const SHIKIMORI_ENDPOINT = 'https://shikimori.io/api/animes';
+
+async function searchCatalog(query, signal) {
+  let aniListWorked = false;
+  try {
+    const results = await searchAniList(query, AbortSignal.any([signal, AbortSignal.timeout(4200)]));
+    if (results.length) return results;
+    aniListWorked = true;
+  } catch (error) {
+    if (signal.aborted) throw error;
+  }
+  try {
+    const url = new URL(SHIKIMORI_ENDPOINT);
+    url.search = new URLSearchParams({search:query,limit:'8'});
+    const response = await fetch(url,{signal,credentials:'omit'});
+    if (!response.ok) throw new Error(String(response.status));
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error('response');
+    return data.filter(anime=>Number.isSafeInteger(anime?.id)).map(anime=>({
+      id:anime.id, title:{english:anime.russian,romaji:anime.name}, episodes:anime.episodes,
+      duration:anime.duration, seasonYear:Number(String(anime.aired_on || '').slice(0,4)) || null,
+      coverImage:{large:typeof anime.image?.original === 'string' && anime.image.original.startsWith('/system/') ?
+        'https://shikimori.io'+anime.image.original : ''},
+      format:anime.kind === 'movie' ? 'MOVIE' : 'TV', provider:'Shikimori',
+    }));
+  } catch (error) {
+    if (aniListWorked && !signal.aborted) return [];
+    throw error;
+  }
+}
+
+async function enrichCatalogDraft(media,signal) {
+  if (media.provider !== 'Shikimori' || media.duration) return catalogDraft(media);
+  try {
+    const response = await fetch(`${SHIKIMORI_ENDPOINT}/${media.id}`,{
+      credentials:'omit',signal:AbortSignal.any([signal,AbortSignal.timeout(2800)]),
+    });
+    if (response.ok) {
+      const data = await response.json();
+      if (data?.id === media.id) return catalogDraft({...media,episodes:data.episodes,duration:data.duration});
+    }
+  } catch { /* Keep the remaining catalog metadata when the detail endpoint is unavailable. */ }
+  return catalogDraft(media);
+}
+
+function catalogDraft(media) {
+  const name = [media.title?.english, media.title?.romaji, media.title?.native].find(title =>
+    typeof title === 'string' && title.trim())?.trim().slice(0, 120) || 'Без названия';
+  const cover = typeof media.coverImage?.large === 'string' &&
+    /^https:\/\//i.test(media.coverImage.large) && safeImageUrl(media.coverImage.large) ? media.coverImage.large : '';
+  const film = media.format === 'MOVIE';
+  const label = film ? 'Фильм' : 'Сезон';
+  const sourceTitle = media.provider || 'AniList';
+  const sourceUrl = media.provider === 'Shikimori' ? `https://shikimori.io/animes/${media.id}` : `https://anilist.co/anime/${media.id}`;
+  const base = {basis:'catalog', sourceTitle, sourceUrl, scopeLabel:label};
+  const duration = film
+    ? normalizeWatchDuration({...base, mode: 'total', minutes: media.duration})
+    : normalizeWatchDuration({...base, mode: 'episodes', episodes: media.episodes, episodeMinutes: media.duration});
+  return {name, cover, label, duration};
+}
+
+class CatalogImporterUI {
+  #dialog;
+  #activeSearch;
+  #draftRequest;
+
+  #ensure() {
+    if (this.#dialog) return this.#dialog;
+    const dialog = document.createElement('dialog');
+    dialog.className = 'anext-dialog anext-import-dialog';
+    dialog.setAttribute('data-html2canvas-ignore','');
+    dialog.setAttribute('aria-labelledby', 'anextCatalogTitle');
+    dialog.innerHTML = `
+      <div class="anext-import-shell">
+        <header class="anext-import-head">
+          <h2 class="anext-title" id="anextCatalogTitle">Поиск по аниме-каталогам</h2>
+          <button type="button" class="anext-close" data-import-close aria-label="Закрыть каталог">×</button>
+        </header>
+        <form class="anext-import-form" role="search">
+          <input type="search" class="anext-input" name="title" aria-label="Название аниме" placeholder="Например, Frieren…" autocomplete="off" spellcheck="false" maxlength="120" required>
+          <label class="anext-import-date">Дата просмотра (по желанию)<input type="date" name="watchDate" min="1900-01-01" max="9999-12-31"></label>
+          <select class="anext-select" name="tier" aria-label="Тир"></select>
+          <button type="submit" class="anext-btn-primary">Найти</button>
+        </form>
+        <p class="anext-import-status" role="status">Найди аниме и открой черновик карточки.</p>
+        <div class="anext-import-grid"></div>
+      </div>`;
+    document.body.append(dialog);
+    dialog.querySelector('[data-import-close]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      if (dialog.open) return;
+      this.#activeSearch?.abort();
+      this.#draftRequest?.abort();
+    });
+    dialog.querySelector('form').addEventListener('submit', event => {
+      event.preventDefault();
+      const query = event.target.elements.title.value.trim();
+      if (query) this.#search(query);
+    });
+    this.#dialog = dialog;
+    return dialog;
+  }
+
+  async #search(query) {
+    this.#draftRequest?.abort();
+    this.#activeSearch?.abort();
+    const controller = new AbortController();
+    this.#activeSearch = controller;
+    const {signal} = controller;
+    const timeout = setTimeout(() => controller.abort('timeout'), 12000);
+    const dialog = this.#dialog;
+    const status = dialog.querySelector('[role="status"]');
+    const grid = dialog.querySelector('.anext-import-grid');
+    grid.replaceChildren();
+    status.textContent = 'Ищем в каталогах…';
+    try {
+      const results = await searchCatalog(query, signal);
+      if (signal.aborted || !dialog.open) return;
+      status.textContent = results.length ? `${results[0].provider || 'AniList'} · результатов: ${results.length}` : 'Ничего не найдено. Попробуй другое название.';
+      for (const media of results) grid.append(this.#card(media));
+    } catch (error) {
+      if (this.#activeSearch !== controller || !dialog.open || (signal.aborted && signal.reason !== 'timeout')) return;
+      status.textContent = error.message === '429'
+        ? 'Каталог ограничил число запросов. Попробуй через минуту.'
+        : 'Каталоги пока недоступны. Попробуй ещё раз или добавь аниме вручную.';
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  #card(media) {
+    const draft = catalogDraft(media);
+    const card = document.createElement('article');
+    card.className = 'anext-import-card';
+    card.innerHTML = `<div class="anext-import-thumb"></div><div class="anext-import-meta"><h3></h3><p></p>
+      <button type="button" class="anext-btn-secondary">Открыть черновик</button></div>`;
+    if (draft.cover) {
+      const image = new Image(56, 82);
+      image.alt = ''; image.loading = 'lazy'; image.decoding = 'async'; image.src = draft.cover;
+      image.addEventListener('error', () => image.remove(), {once: true});
+      card.querySelector('.anext-import-thumb').append(image);
+    }
+    card.querySelector('h3').textContent = draft.name;
+    card.querySelector('p').textContent = [Number.isSafeInteger(media.seasonYear) ? media.seasonYear : '',
+      draft.duration ? (media.format === 'MOVIE' ? `${media.duration} мин` : `${media.episodes} серий × ${media.duration} мин`) : Number.isSafeInteger(media.episodes) && media.episodes > 0 ? `${media.episodes} серий` : 'Хронометраж не указан',
+    ].filter(Boolean).join(' · ');
+    const button = card.querySelector('button');
+    button.setAttribute('aria-label', `Открыть черновик: ${draft.name}`);
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      const form = this.#dialog.querySelector('form');
+      if (!form.reportValidity()) { button.disabled = false; return; }
+      const tier = form.elements.tier.value;
+      const date = form.elements.watchDate.value.split('-').reverse().join('.');
+      this.#draftRequest?.abort();
+      const controller = new AbortController();
+      this.#draftRequest = controller;
+      try {
+        const draft = await enrichCatalogDraft(media,controller.signal);
+        if (controller.signal.aborted || !this.#dialog.open) return;
+        this.#dialog.close();
+        if (readOnly && !await openPersonalCollection()) return;
+        if (readOnly || locked) { toast('Сначала открой и разблокируй личную коллекцию'); return; }
+        openModal(null, tier);
+        fName.value = draft.name; fCover.value = draft.cover; coverCheck();
+        const row = watchRow(draft.label, date, date ? draft.duration : null);
+        fWatchedList.replaceChildren(row);
+        if (!date && draft.duration) {
+          const dateInput = row.querySelector('.wdate');
+          const useCatalogTime = () => {
+            const editor = row.querySelector('.wtime-editor');
+            if (!parseRuDate(dateInput.value) || readDurationEditor(editor).value) return;
+            setDurationEditor(editor, draft.duration);
+            refreshDurationEditor(editor);
+            dateInput.removeEventListener('change', useCatalogTime);
+          };
+          dateInput.addEventListener('change', useCatalogTime);
+        }
+        document.getElementById('mSub').textContent = 'Проверь данные перед сохранением. Дату просмотра можно оставить пустой.';
+      } finally { button.disabled = false; }
+    });
+    return card;
+  }
+
+  open() {
+    const dialog = this.#ensure();
+    const select = dialog.querySelector('select');
+    const chosen = select.value || 'A';
+    select.replaceChildren(...state.tiers.map(tier => new Option(`Тир ${tier.id}`, tier.id)));
+    if ([...select.options].some(option => option.value === chosen)) select.value = chosen;
+    nextShowDialog(dialog, finePointer.matches ? dialog.querySelector('input') : dialog.querySelector('[data-import-close]'));
+  }
+}
+
+/* Canvas 2D with perspective projection over the full saved collection. */
+class AstravaHelix3D {
+  #dialog;
+  #canvas;
+  #context;
+  #items = [];
+  #filter = 'all';
+  #images = new Map();
+  #projected = [];
+  #position = 0;
+  #target = 0;
+  #width = 0;
+  #height = 0;
+  #frame = 0;
+  #drag;
+
+  #ensure() {
+    if (this.#dialog) return;
+    const dialog = document.createElement('dialog');
+    dialog.className = 'anext-dialog anext-helix-dialog';
+    dialog.setAttribute('aria-labelledby','nextHelixTitle');
+    dialog.setAttribute('data-html2canvas-ignore','');
+    dialog.innerHTML = `
+      <header class="anext-helix-head"><h2 class="anext-title" id="nextHelixTitle">Спираль памяти на Canvas</h2>
+        <button type="button" class="anext-close" aria-label="Закрыть спираль">×</button></header>
+      <div class="anext-helix-filters" role="group" aria-label="Фильтр по тиру"></div>
+      <div class="anext-helix-stage"><canvas class="anext-helix-canvas" aria-hidden="true"></canvas></div>
+      <footer class="anext-helix-controls">
+        <p data-helix-caption role="status"></p>
+        <input type="range" min="1" step="1" aria-label="Позиция в спирали">
+        <div class="anext-helix-nav">
+          <button type="button" class="anext-pill" data-prev aria-label="Предыдущий постер">←</button>
+          <button type="button" class="anext-btn-primary" data-original>Открыть карточку</button>
+          <button type="button" class="anext-pill" data-next aria-label="Следующий постер">→</button>
+        </div>
+      </footer>`;
+    document.body.append(dialog);
+    this.#dialog = dialog;
+    this.#canvas = dialog.querySelector('canvas');
+    this.#context = this.#canvas.getContext('2d');
+    dialog.querySelector('.anext-close').onclick = () => dialog.close();
+    dialog.querySelector('[data-prev]').onclick = () => this.#select(this.#target-1);
+    dialog.querySelector('[data-next]').onclick = () => this.#select(this.#target+1);
+    dialog.querySelector('[data-original]').onclick = () => this.#openItem(this.#items[this.#target]);
+    dialog.querySelector('input').oninput = event => this.#select(Number(event.target.value)-1);
+    dialog.addEventListener('close', () => {
+      if (dialog.open) return;
+      cancelAnimationFrame(this.#frame);
+      this.#frame = 0;
+      this.#drag = null;
+      this.#images.clear();
+      this.#projected.length = 0;
+      this.#canvas.width = this.#canvas.height = 1;
+    });
+    dialog.addEventListener('keydown', event => {
+      if (event.target.matches('input, .anext-helix-filters button')) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        this.#select(this.#target + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+    const canvas = this.#canvas;
+    canvas.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || this.#drag) return;
+      this.#drag = {id:event.pointerId, x:event.clientX, start:this.#target, moved:false};
+      canvas.setPointerCapture(event.pointerId);
+    });
+    canvas.addEventListener('pointermove', event => {
+      const drag = this.#drag;
+      if (drag?.id !== event.pointerId) return;
+      const diff = drag.x-event.clientX;
+      drag.moved ||= Math.abs(diff) > 6;
+      if (drag.moved) this.#select(drag.start+Math.round(diff/30));
+    });
+    canvas.addEventListener('pointerup', event => {
+      const drag = this.#drag;
+      this.#drag = null;
+      if (drag?.id !== event.pointerId || drag.moved) return;
+      const {left,top} = canvas.getBoundingClientRect();
+      const x = event.clientX-left, y = event.clientY-top;
+      const found = this.#projected.findLast(p => Math.abs(p.x-x)<=p.w/2 && Math.abs(p.y-y)<=p.h/2);
+      if (found) this.#openItem(found.item);
+    });
+    for (const event of ['pointercancel','lostpointercapture']) canvas.addEventListener(event, () => {this.#drag=null;});
+    canvas.addEventListener('wheel', event => {
+      const delta = event.deltaY || event.deltaX;
+      if (!delta || event.ctrlKey) return;
+      event.preventDefault();
+      this.#select(this.#target+Math.sign(delta));
+    }, {passive:false});
+    const resize = new ResizeObserver(() => { if (dialog.open) this.#resize(); });
+    resize.observe(dialog.querySelector('.anext-helix-stage'));
+    for (const event of ['quality-change','motion-change']) addEventListener(event, () => {
+      if (dialog.open) this.#resize();
+    });
+    addEventListener('capture-start', () => { if (dialog.open) dialog.close(); });
+    addEventListener('collection-rendered', () => {
+      if (dialog.open) this.#applyFilter(this.#filter, this.#items[this.#target]?.uid);
+    });
+  }
+
+  #applyFilter(tier, selectedUid) {
+    const all = nextItems();
+    const filters = this.#dialog.querySelector('.anext-helix-filters');
+    const ids = [...new Set(all.map(item => item.tierId))];
+    const filter = ids.includes(tier) ? tier : 'all';
+    this.#filter = filter;
+    filters.replaceChildren(...['all',...ids].map(id => {
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'anext-pill'; button.dataset.filter = id;
+      button.textContent = id === 'all' ? 'Все' : id;
+      button.setAttribute('aria-pressed', String(id === filter));
+      button.onclick = () => {
+        this.#applyFilter(id);
+        [...filters.children].find(control => control.dataset.filter === id)?.focus();
+      };
+      return button;
+    }));
+    this.#items = filter === 'all' ? all : all.filter(item => item.tierId === filter);
+    this.#position = Math.max(0,this.#items.findIndex(item => item.uid === selectedUid));
+    this.#select(this.#position);
+  }
+
+  #select(position) {
+    const count = this.#items.length;
+    const index = Math.max(0,Math.min(count-1,position));
+    const item = this.#items[index];
+    this.#target = index;
+    const range = this.#dialog.querySelector('input');
+    range.value = range.max = String(Math.max(1,count));
+    range.value = String(index+1);
+    range.disabled = count<2;
+    const caption = item ? `${item.tierId} · ${item.title} · ${index+1} из ${count}` : 'В этом тире пока нет аниме';
+    range.setAttribute('aria-valuetext', caption);
+    this.#dialog.querySelector('[data-helix-caption]').textContent = caption;
+    this.#dialog.querySelector('[data-original]').disabled = !item;
+    this.#dialog.querySelector('[data-prev]').disabled = index<=0;
+    this.#dialog.querySelector('[data-next]').disabled = index>=count-1;
+    this.#schedule();
+  }
+
+  #openItem(item) {
+    if (!item) return;
+    this.#dialog.close();
+    nextOpenPreview(item.uid);
+  }
+
+  #resize() {
+    const stage = this.#canvas.parentElement;
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h || !this.#context) return;
+    const ratio = Math.min(devicePixelRatio || 1, reducedEffects() ? 1 : 1.5);
+    this.#width = w; this.#height = h;
+    this.#canvas.width = Math.round(w*ratio);
+    this.#canvas.height = Math.round(h*ratio);
+    this.#context.setTransform(ratio,0,0,ratio,0,0);
+    this.#schedule();
+  }
+
+  #image(url) {
+    if (!url) return null;
+    if (!this.#images.has(url)) {
+      if (this.#images.size >= 48) this.#images.delete(this.#images.keys().next().value);
+      const image = new Image();
+      image.decoding = 'async';
+      image.onload = () => this.#schedule();
+      image.src = url;
+      this.#images.set(url,image);
+    }
+    return this.#images.get(url);
+  }
+
+  #schedule() {
+    if (!this.#frame && this.#dialog.open && this.#context && !document.hidden) {
+      this.#frame = requestAnimationFrame(this.#draw);
+    }
+  }
+
+  #draw = () => {
+    this.#frame = 0;
+    if (!this.#dialog.open || document.hidden) return;
+    const remaining = this.#target - this.#position;
+    this.#position = reducedEffects() || Math.abs(remaining)<.02 ? this.#target : this.#position+remaining*.24;
+    const ctx = this.#context, w = this.#width, h = this.#height;
+    ctx.clearRect(0,0,w,h);
+    const windowSize = helixWindow(this.#items.length,this.#position,reducedEffects() || w<560);
+    const projected = [];
+    const width = Math.min(132,w*.26,h*.32);
+    for (let index=windowSize.start;index<windowSize.end;index++) {
+      const item = this.#items[index], pose = helixPose(index,this.#position,w,w<560);
+      const scale = 680/(680-pose.z);
+      projected.push({item,index,z:pose.z,x:w/2+pose.x*scale,y:h/2+pose.y*scale,
+        w:width*scale,h:width*1.47*scale,alpha:pose.opacity});
+    }
+    projected.sort((a,b) => a.z-b.z);
+    this.#projected = projected;
+    for (const p of projected) {
+      const x = p.x-p.w/2, y = p.y-p.h/2;
+      const image = this.#image(p.item.src);
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.beginPath();
+      ctx.roundRect(x,y,p.w,p.h,7);
+      ctx.fillStyle = '#15213a';
+      ctx.fill();
+      ctx.clip();
+      if (image?.complete && image.naturalWidth) {
+        const scale = Math.max(p.w/image.naturalWidth,p.h/image.naturalHeight);
+        const iw = image.naturalWidth*scale, ih = image.naturalHeight*scale;
+        ctx.drawImage(image,p.x-iw/2,p.y-ih/2,iw,ih);
+      } else {
+        ctx.fillStyle = '#f2e5ce';
+        ctx.textAlign = 'center';
+        ctx.font = '22px Georgia';
+        ctx.fillText(p.item.tierId,p.x,p.y+7);
+      }
+      ctx.strokeStyle = TIER_PALETTE[p.item.tierId]?.color || '#eed1a1';
+      ctx.lineWidth = p.index === this.#target ? 5 : 2;
+      ctx.stroke();
+      ctx.restore();
+    }
+    if (this.#position !== this.#target) this.#schedule();
+  };
+
+  open() {
+    this.#ensure();
+    if (!this.#context) { document.getElementById('memoryHelixOpen').click(); return; }
+    this.#applyFilter(this.#filter,this.#items[this.#target]?.uid);
+    nextShowDialog(this.#dialog,this.#dialog.querySelector('.anext-close'));
+    this.#resize();
+  }
+}
+
+const TIER_PALETTE = {
+  S: { color: '#ffbe4d', glow: '#ff6a2b', rarity: 'АБСОЛЮТНАЯ · S', pips: '✦✦✦✦✦✦✦✦', kanji: '神話・極上' },
+  A: { color: '#4ef2ea', glow: '#5e9bff', rarity: 'МИФИЧЕСКАЯ · A', pips: '✦✦✦✦✦✦✧✧', kanji: '伝説・蒼穹' },
+  B: { color: '#c49bff', glow: '#8e5bff', rarity: 'ЭПИЧЕСКАЯ · B', pips: '✦✦✦✦✧✧✧✧', kanji: '紫電・星屑' },
+  C: { color: '#7ee6ab', glow: '#34b875', rarity: 'РЕДКАЯ · C', pips: '✦✦✦✧✧✧✧✧', kanji: '翠玉・記憶' }
+};
+
+const COLLECTOR_TEMPLATE = `
+        <div class="anext-helix-shell">
+          <header class="anext-helix-head">
+            <div>
+
+              <h2 class="anext-title" id="nextCardHeading">Коллекционная 3D-карта</h2>
+            </div>
+            <button type="button" class="anext-close" data-gacha-close aria-label="Закрыть">✕</button>
+          </header>
+          <div class="anext-gacha-mode" data-gacha-mode>
+            <button type="button" class="anext-pill is-active" data-mode="collection">Коллекция</button>
+            <button type="button" class="anext-pill" data-mode="album">Альбом шедевров · S</button>
+          </div>
+          <p class="anext-gacha-status" data-gacha-status role="status"></p>
+          <div class="anext-gacha-stage">
+            <div class="anext-gacha-floor"></div>
+            <div class="anext-gacha-card" data-gacha-card data-rarity="diamond">
+              <div class="anext-gacha-face">
+                <div class="anext-gacha-wave"></div>
+                <div class="anext-gacha-art" data-gacha-art></div>
+                <div class="anext-gacha-holo"></div>
+                <div class="anext-gacha-bezel"></div>
+                <div class="anext-gacha-gems">
+                  <span class="anext-gacha-gem tl"></span>
+                  <span class="anext-gacha-gem tr"></span>
+                  <span class="anext-gacha-gem bl"></span>
+                  <span class="anext-gacha-gem br"></span>
+                </div>
+                <div class="anext-gacha-frame">
+                  <div class="anext-gacha-kanji" aria-hidden="true" data-gacha-kanji>神話・極上</div>
+                  <div class="anext-gacha-top">
+                    <span class="anext-gacha-serial" data-gacha-serial><small>КОЛЛЕКЦИЯ · ASTRAVA</small></span>
+                    <span class="anext-gacha-rarity" data-gacha-rarity>АБСОЛЮТНАЯ · S</span>
+                  </div>
+                  <div class="anext-gacha-bottom">
+                    <h3 class="anext-gacha-title" data-gacha-title>ASTRAVA</h3>
+                    <div class="anext-gacha-footer">
+                      <span>ASTRAVA</span>
+                      <span class="anext-gacha-pips" data-gacha-pips></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="anext-gacha-face anext-gacha-back">
+                <div class="anext-gacha-back-inner">
+                  <svg class="anext-gacha-back-emblem" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="anext-flame-grad" x1="25" y1="12" x2="95" y2="112" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#f7dc9c"/>
+                        <stop offset="48%" stop-color="#c39eff"/>
+                        <stop offset="100%" stop-color="#7c4dff"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M62 10C67 28 84 39 84 62c0 16-11 28-24 28s-24-12-24-28c0-10 4-19 10-26 1 8 5 13 11 13 6 0 10-6 10-14 0-8-2-16-5-25Z" fill="url(#anext-flame-grad)" stroke="#f5e6ff" stroke-opacity=".55" stroke-width="2"/>
+                    <path d="M60 44c6 7 10 13 10 21a10 10 0 1 1-20 0c0-6 3-11 6-15 1 4 3 6 5 6 3 0 4-3 4-7 0-2-.2-3.6-.5-5Z" fill="#17102c" fill-opacity=".75"/>
+                    <circle cx="60" cy="67" r="4" fill="#ffe7a8"/>
+                    <path d="M95 22l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5Z" fill="#f7dc9c"/>
+                    <path d="M24 32l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2Z" fill="#c39eff"/>
+                  </svg>
+                  <div class="anext-gacha-back-brand">ASTRAVA</div>
+                  <div class="anext-gacha-back-made">Коллекция</div>
+                  <div class="anext-gacha-back-tier" data-gacha-seal></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="anext-gacha-rarities" data-gacha-rarities>
+            <button type="button" class="anext-pill is-active" data-set-rarity="diamond">Алмаз</button>
+            <button type="button" class="anext-pill" data-set-rarity="raden">Радэн</button>
+            <button type="button" class="anext-pill" data-set-rarity="mythic">Мифик</button>
+            <button type="button" class="anext-pill" data-set-rarity="crystal">Хрусталь</button>
+            <button type="button" class="anext-pill" data-set-rarity="epic">Эпик</button>
+          </div>
+          <div class="anext-gacha-controls">
+            <button type="button" class="anext-pill" data-gacha-prev aria-label="Предыдущая карта">←</button>
+            <button type="button" class="anext-pill" data-gacha-flip>↻ Перевернуть</button>
+            <button type="button" class="anext-pill is-active" data-gacha-rand>✦ Случайная</button>
+            <button type="button" class="anext-pill" data-gacha-next aria-label="Следующая карта">→</button>
+          </div>
+        </div>
+      `;
+
+const ULTRA_STORAGE_KEY = 'astrava.next.ultra.v1';
+
+class AstravaUltraFX {
+  enabled = false;
+  #effectFrame = 0;
+  #pointerFrame = 0;
+  #particles = [];
+  #active;
+  #canvas;
+  #dialog;
+  #cards = [];
+  #index = 0;
+  #mode = 'collection';
+  #angle = 0;
+  #drag;
+
+  init() {
+    try { this.enabled = localStorage.getItem(ULTRA_STORAGE_KEY) === '1'; } catch {}
+    this.#syncEffects();
+    document.addEventListener('pointermove', event => {
+      if (!this.#canPlay() || !finePointer.matches || event.pointerType === 'touch') return;
+      const target = event.target.closest?.('#board .card, .tier-muses .cat-sticker');
+      if (this.#active !== target) this.#clearHover();
+      if (!target || this.#pointerFrame) return;
+      this.#active = target;
+      this.#pointerFrame = requestAnimationFrame(() => {
+        this.#pointerFrame = 0;
+        if (!target.isConnected || !this.#canPlay()) return this.#clearHover();
+        const rect = target.getBoundingClientRect();
+        const px = (event.clientX - rect.left) / rect.width;
+        const py = (event.clientY - rect.top) / rect.height;
+        target.style.setProperty('--next-x', px * 100 + '%');
+        target.style.setProperty('--next-y', py * 100 + '%');
+        target.classList.add('anext-lit');
+      });
+    }, {passive: true});
+    document.addEventListener('pointerout', event => {
+      if (!this.#active || (event.relatedTarget instanceof Node && this.#active.contains(event.relatedTarget))) return;
+      this.#clearHover();
+    }, {passive: true});
+    document.addEventListener('click', event => {
+      const target = event.target.closest?.('#board .card, .tier-muses .cat-sticker');
+      if (!target || !this.#canPlay() || !event.detail) return;
+      const palette = TIER_PALETTE[target.closest('.tier')?.dataset.tier] || TIER_PALETTE.S;
+      this.#burst(event.clientX, event.clientY, palette);
+    }, {passive: true});
+    for (const event of ['quality-change','motion-change','capture-start','collection-rendered']) {
+      addEventListener(event, () => this.#syncEffects());
+    }
+    document.addEventListener('visibilitychange', () => this.#syncEffects());
+    motionPreference.addEventListener('change', () => this.#syncEffects());
+    addEventListener('resize', () => this.#stopEffects(), {passive: true});
+    addEventListener('capture-start', () => { if (this.#dialog?.open) this.#dialog.close(); });
+  }
+
+  setEnabled(on) {
+    this.enabled = Boolean(on);
+    try { localStorage.setItem(ULTRA_STORAGE_KEY, this.enabled ? '1' : '0'); } catch {}
+    this.#syncEffects();
+    dispatchEvent(new Event('astrava-next-effects'));
+    return this.enabled;
+  }
+
+  #canPlay() {
+    return this.enabled && !reducedEffects() && !document.querySelector('dialog[open], .overlay.show');
+  }
+
+  #clearHover() {
+    this.#active?.classList.remove('anext-lit');
+    this.#active = null;
+    cancelAnimationFrame(this.#pointerFrame);
+    this.#pointerFrame = 0;
+  }
+
+  #syncEffects() {
+    document.body.classList.toggle('anext-ultra', this.enabled && !reducedEffects());
+    this.#stopEffects();
+  }
+
+  #stopEffects() {
+    this.#clearHover();
+    cancelAnimationFrame(this.#effectFrame);
+    this.#effectFrame = 0;
+    this.#particles.length = 0;
+    if (this.#canvas) this.#canvas.hidden = true;
+  }
+
+  #burst(x, y, palette) {
+    if (!this.#canvas) {
+      this.#canvas = document.createElement('canvas');
+      this.#canvas.className = 'anext-fx-canvas';
+      this.#canvas.setAttribute('aria-hidden', 'true');
+      this.#canvas.setAttribute('data-html2canvas-ignore', '');
+      document.body.append(this.#canvas);
+    }
+    const ctx = this.#canvas.getContext('2d');
+    if (!ctx) return;
+    if (this.#canvas.hidden || !this.#effectFrame) {
+      const ratio = Math.min(devicePixelRatio || 1, 1.5);
+      this.#canvas.width = Math.round(innerWidth * ratio);
+      this.#canvas.height = Math.round(innerHeight * ratio);
+      this.#canvas.hidden = false;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    const start = performance.now();
+    for (let i = 0; i < 18; i++) {
+      const angle = i * Math.PI / 9;
+      const speed = 34 + Math.random() * 45;
+      this.#particles.push({x, y, vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed,
+        color:i%3 ? palette.color : palette.glow, start});
+    }
+    this.#particles.splice(0, Math.max(0, this.#particles.length - 72));
+    if (this.#effectFrame) return;
+    const draw = now => {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      if (!this.#canPlay()) return this.#stopEffects();
+      this.#particles = this.#particles.filter(particle => now - particle.start < 550);
+      for (const p of this.#particles) {
+        const age = Math.max(0, now - p.start) / 550;
+        ctx.globalAlpha = (1-age)*.8;
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x+p.vx*age, p.y+p.vy*age-age*12, 2.8*(1-age), 0, Math.PI*2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (this.#particles.length) this.#effectFrame = requestAnimationFrame(draw);
+      else this.#stopEffects();
+    };
+    this.#effectFrame = requestAnimationFrame(draw);
+  }
+
+  #ensureDialog() {
+    if (this.#dialog) return this.#dialog;
+    const dialog = document.createElement('dialog');
+    dialog.className = 'anext-dialog anext-gacha-dialog';
+    dialog.setAttribute('aria-labelledby', 'nextCardHeading');
+    dialog.setAttribute('data-html2canvas-ignore', '');
+    dialog.innerHTML = COLLECTOR_TEMPLATE;
+    document.body.append(dialog);
+    this.#dialog = dialog;
+    const card = dialog.querySelector('[data-gacha-card]');
+    dialog.addEventListener('click', event => {
+      const btn = event.target.closest('button');
+      if (!btn) return;
+      if (btn.hasAttribute('data-gacha-close')) dialog.close();
+      else if (btn.dataset.mode) this.#selectMode(btn.dataset.mode);
+      else if (btn.dataset.setRarity) this.#setRarity(btn.dataset.setRarity);
+      else if (btn.hasAttribute('data-gacha-flip')) this.#setAngle(this.#angle + 180, true);
+      else if (btn.hasAttribute('data-gacha-prev')) this.#move(this.#index - 1);
+      else if (btn.hasAttribute('data-gacha-next')) this.#move(this.#index + 1);
+      else if (btn.hasAttribute('data-gacha-rand') && this.#cards.length > 1) {
+        this.#move(this.#index + 1 + Math.floor(Math.random() * (this.#cards.length - 1)));
+      }
+    });
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        this.#move(this.#index + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+    card.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || this.#drag) return;
+      this.#drag = {id:event.pointerId, x:event.clientX, start:this.#angle};
+      card.setPointerCapture(event.pointerId);
+    });
+    card.addEventListener('pointermove', event => {
+      if (this.#drag?.id === event.pointerId && !reducedEffects()) {
+        this.#setAngle(this.#drag.start + (event.clientX-this.#drag.x) * .8);
+      }
+    });
+    const finishDrag = event => {
+      if (this.#drag?.id !== event.pointerId) return;
+      this.#drag = null;
+      this.#setAngle(Math.round(this.#angle/180)*180, true);
+    };
+    for (const event of ['pointerup','pointercancel','lostpointercapture']) card.addEventListener(event, finishDrag);
+    dialog.addEventListener('close', () => { this.#drag = null; });
+    this.#setRarity('diamond', false);
+    return dialog;
+  }
+
+  #setAngle(angle, transition = false) {
+    this.#angle = angle;
+    const card = this.#dialog.querySelector('[data-gacha-card]');
+    card.classList.toggle('is-flipping', transition && !reducedEffects());
+    card.style.setProperty('--gry', angle+'deg');
+    if (transition) {
+      const back = Math.abs(Math.round(angle / 180)) % 2 === 1;
+      card.querySelector('.anext-gacha-face').setAttribute('aria-hidden', String(back));
+      card.querySelector('.anext-gacha-back').setAttribute('aria-hidden', String(!back));
+      this.#dialog.querySelector('[data-gacha-flip]').setAttribute('aria-pressed', String(back));
+    }
+  }
+
+  #setRarity(rarity, animate = true) {
+    const dialog = this.#dialog;
+    dialog.querySelectorAll('[data-set-rarity]').forEach(button => {
+      const selected = button.dataset.setRarity === rarity;
+      button.classList.toggle('is-active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+    const card = dialog.querySelector('[data-gacha-card]');
+    card.dataset.rarity = rarity;
+    if (!animate || reducedEffects()) return;
+    const wave = card.querySelector('.anext-gacha-wave');
+    wave.getAnimations().forEach(effect => effect.cancel());
+    wave.animate([{transform:'translateY(110%)',opacity:.7},{transform:'translateY(-120%)',opacity:0}], {duration:560});
+  }
+
+  #selectMode(mode, start) {
+    this.#mode = mode === 'album' ? 'album' : 'collection';
+    this.#cards = this.#mode === 'collection' ? nextItems() :
+      Array.from(document.querySelectorAll('.s-album-grid .album-frame'), frame => ({
+        title: frame.querySelector('.album-title').textContent, tierId:'S',
+        photo:frame.querySelector('.album-photo'),
+        cropTop:frame.style.getPropertyValue('--album-top'),
+        cropSize:frame.style.getPropertyValue('--album-size')
+      }));
+    this.#dialog.querySelectorAll('[data-mode]').forEach(button => {
+      const current = button.dataset.mode === this.#mode;
+      button.classList.toggle('is-active', current);
+      button.setAttribute('aria-pressed', String(current));
+    });
+    this.#move(Math.max(0,this.#cards.findIndex(item => item.uid === start && start != null)));
+  }
+
+  #move(index) {
+    const count = this.#cards.length;
+    this.#index = count ? (index % count + count) % count : 0;
+    this.#setAngle(0);
+    const dialog = this.#dialog;
+    const item = this.#cards[this.#index];
+    const card = dialog.querySelector('[data-gacha-card]');
+    card.querySelector('.anext-gacha-face').setAttribute('aria-hidden', 'false');
+    card.querySelector('.anext-gacha-back').setAttribute('aria-hidden', 'true');
+    dialog.querySelector('[data-gacha-flip]').setAttribute('aria-pressed', 'false');
+    card.hidden = !item;
+    dialog.querySelector('[data-gacha-flip]').disabled = !item;
+    for (const key of ['prev','next','rand']) dialog.querySelector(`[data-gacha-${key}]`).disabled = count < 2;
+    dialog.querySelector('[data-gacha-status]').textContent = item
+      ? `${this.#index+1} из ${count} · ${item.title}`
+      : 'Коллекция пуста. Добавь аниме или открой альбом.';
+    if (!item) return;
+    const theme = TIER_PALETTE[item.tierId];
+    card.style.setProperty('--card-metal', theme?.color || '#e1cba9');
+    card.classList.toggle('is-album', Boolean(item.photo));
+    const art = dialog.querySelector('[data-gacha-art]');
+    art.replaceChildren();
+    if (item.photo) {
+      const image = item.photo.cloneNode(true);
+      image.removeAttribute('role');
+      image.removeAttribute('aria-label');
+      image.style.setProperty('--album-top', item.cropTop);
+      image.style.setProperty('--album-size', item.cropSize);
+      image.querySelector('img').loading = 'eager';
+      art.append(image);
+    } else if (item.src) {
+      const image = new Image(200,300);
+      image.alt = '';
+      image.src = item.src;
+      image.addEventListener('error', () => image.remove(), {once:true});
+      art.append(image);
+    }
+    const label = theme?.rarity || ('Тир '+item.tierId);
+    const title = dialog.querySelector('[data-gacha-title]');
+    title.textContent = item.title;
+    if (dialog.open && !reducedEffects()) {
+      title.getAnimations().forEach(animation => animation.cancel());
+      title.animate([{transform:'translateY(5px)',opacity:.55},{transform:'translateY(0)',opacity:1}],{duration:280,easing:'ease-out'});
+    }
+    dialog.querySelector('[data-gacha-serial]').textContent = `${String(this.#index+1).padStart(2,'0')} / ${count}`;
+    dialog.querySelector('[data-gacha-rarity]').textContent = label;
+    dialog.querySelector('[data-gacha-kanji]').textContent = theme?.kanji || '';
+    dialog.querySelector('[data-gacha-pips]').textContent = item.date || theme?.pips || '';
+    dialog.querySelector('[data-gacha-seal]').textContent = label;
+  }
+
+  openGachaShowcase(mode = 'collection', uid) {
+    const dialog = this.#ensureDialog();
+    this.#selectMode(mode, uid);
+    nextShowDialog(dialog, dialog.querySelector('[data-gacha-close]'));
+  }
+}
+
+/**
+ * ASTRAVA · Luxury UI Layer:
+ * - Film grain overlay
+ * - Cursor-tracking Spotlight Borders on Bento cards & stat tiles
+ * - Magnetic button micro-interactions
+ * - Instantaneous Raycast-style Command Palette (Alt+K)
+ * - Studio Bento integration inside #asStudio
+ */
+
+function initLuxuryUI({ audio, helix, importer, ultra }) {
+  // 1. Film Grain Overlay
+  if (!document.querySelector('.anext-grain')) {
+    const grain = document.createElement('div');
+    grain.className = 'anext-grain';
+    grain.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(grain);
+  }
+
+  let highlighted, pointerFrame = 0, pointerEvent;
+  function clearSpotlight() {
+    highlighted?.style.removeProperty('--mx');
+    highlighted?.style.removeProperty('--my');
+    highlighted?.style.removeProperty('--anext-magnet');
+    highlighted = null;
+  }
+  document.addEventListener('pointermove', event => {
+    if (!finePointer.matches || reducedEffects() || event.pointerType === 'touch') return clearSpotlight();
+    const target = event.target.closest?.('.anext-bento-btn, .anext-cmd-item, .anext-spotlight, .stat-tile, .watchtime-summary, .recent-card');
+    if (!target) return clearSpotlight();
+    if (highlighted !== target) clearSpotlight();
+    highlighted = target;
+    pointerEvent = event;
+    if (pointerFrame) return;
+    pointerFrame = requestAnimationFrame(() => {
+      pointerFrame = 0;
+      if (!highlighted?.isConnected || reducedEffects()) return;
+      const rect = highlighted.getBoundingClientRect();
+      const x = pointerEvent.clientX - rect.left, y = pointerEvent.clientY - rect.top;
+      if (highlighted.matches('.anext-bento-btn, .anext-cmd-item')) {
+        const dx = Math.max(-4, Math.min(4,(x-rect.width/2)*.14));
+        highlighted.style.setProperty('--anext-magnet', dx+'px');
+      } else {
+        highlighted.classList.add('anext-spotlight');
+        highlighted.style.setProperty('--mx',x+'px');
+        highlighted.style.setProperty('--my',y+'px');
+      }
+    });
+  }, {passive:true});
+  document.addEventListener('pointerout', event => {
+    if (highlighted && !(event.relatedTarget instanceof Node && highlighted.contains(event.relatedTarget))) clearSpotlight();
+  }, {passive:true});
+  for (const event of ['motion-change','quality-change','capture-start']) addEventListener(event, clearSpotlight);
+
+  // 4. Raycast-style Instant Command Palette (Alt+K)
+  const palette = createCommandPalette({ audio, helix, importer, ultra });
+  document.addEventListener('keydown', (e) => {
+    if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat ||
+        e.target.matches?.('input, textarea, select, [contenteditable]') ||
+        document.querySelector('dialog[open], .overlay.show')) return;
+    if (e.code === 'KeyK') {
+      e.preventDefault();
+      palette.open();
+    } else if (e.altKey && e.code === 'KeyC') {
+      e.preventDefault();
+      ultra.openGachaShowcase();
+    } else if (e.altKey && e.code === 'KeyH') {
+      e.preventDefault();
+      helix.open();
+    } else if (e.altKey && e.code === 'KeyI') {
+      e.preventDefault();
+      importer.open();
+    }
+  });
+
+  // 5. Inject ASTRAVA Next Bento Section directly inside Студия (#asStudio)
+  injectIntoStudio({ audio, helix, importer, ultra, palette });
+
+  // 6. Add "3D-Карта" right below "Спираль памяти" in the left sidebar nav
+  injectSidebarCardNav(ultra);
+
+  // 7. Add "◈ Крутить в 3D" button in "Альбом шедевров · S" header
+  injectAlbum3DButton(ultra);
+  const view = document.createElement('button');
+  view.type = 'button';
+  view.id = 'previewNextCard';
+  view.textContent = 'Карта 3D';
+  view.setAttribute('aria-haspopup','dialog');
+  view.onclick = () => {
+    const active = document.querySelector('#board [aria-expanded="true"][data-uid]');
+    if (active) ultra.openGachaShowcase('collection', Number(active.dataset.uid));
+  };
+  document.querySelector('.preview-utilities').prepend(view);
+}
+
+function injectSidebarCardNav(ultra) {
+  const nav = document.querySelector('.site-nav nav');
+  if (!nav || nav.querySelector('#asCardNav')) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'asCardNav';
+  btn.className = 'as-rail-button';
+  btn.setAttribute('aria-haspopup','dialog');
+  btn.innerHTML = `<span class="as-nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 3m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M12 8l3 4l-3 4l-3 -4z"/></svg></span>3D-Карта`;
+  btn.addEventListener('click', () => ultra.openGachaShowcase('collection'));
+  const helixNav = nav.querySelector('#asHelixNav');
+  if (helixNav) helixNav.after(btn);
+  else nav.appendChild(btn);
+}
+
+function injectAlbum3DButton(ultra) {
+  const head = document.querySelector('.s-album-head');
+  if (!head || head.querySelector('[data-album-3d]')) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'anext-bento-btn';
+  btn.setAttribute('data-album-3d', '');
+  btn.textContent = '◈ Крутить альбом в 3D';
+  btn.addEventListener('click', () => ultra.openGachaShowcase('album'));
+  head.appendChild(btn);
+}
+
+function injectIntoStudio({ audio, helix, importer, ultra, palette }) {
+  const studioBody = document.querySelector('#asStudio .as-studio-body');
+  if (!studioBody || studioBody.querySelector('.anext-studio-bento')) return;
+
+  const section = document.createElement('section');
+  section.className = 'as-section wide anext-studio-bento';
+  section.innerHTML = `
+    <div class="as-section-head">
+      <h3>Эффекты и инструменты</h3>
+    </div>
+    <div class="anext-bento-grid">
+      <div class="anext-bento-card anext-spotlight">
+        <div class="anext-bento-top">
+          <span class="anext-bento-title">🔥 Ультра FX</span>
+          <span class="anext-kbd">FX</span>
+        </div>
+        <p class="anext-bento-desc">Золотые искры S, бирюзовая аура A и блики на карточках.</p>
+        <div class="anext-bento-actions">
+          <button type="button" class="anext-bento-btn" data-anext-ultra aria-pressed="${ultra.enabled}">${ultra.enabled ? 'Включено' : 'Выключено'}</button>
+        </div>
+      </div>
+
+      <div class="anext-bento-card anext-spotlight">
+        <div class="anext-bento-top">
+          <span class="anext-bento-title">♫ Звук миров</span>
+          <span class="anext-kbd">Web Audio</span>
+        </div>
+        <p class="anext-bento-desc">Процедурный эмбиент для 9 атмосфер без внешних файлов.</p>
+        <div class="anext-bento-actions">
+          <button type="button" class="anext-bento-btn" data-anext-audio aria-pressed="${audio.enabled}">${audio.enabled ? 'Играет' : 'Включить'}</button>
+          <div class="anext-vol-wrap">
+            <input type="range" class="anext-vol" data-anext-vol min="0" max="1" step="0.02" value="${audio.volume}" aria-label="Громкость эмбиента">
+            <span class="anext-vol-readout" data-anext-vol-txt>${Math.round(audio.volume * 100)}%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anext-bento-card anext-spotlight">
+        <div class="anext-bento-top">
+          <span class="anext-bento-title">◈ 3D-Карта</span>
+          <span class="anext-kbd">Alt+C</span>
+        </div>
+        <p class="anext-bento-desc">Две стороны карты и пять вариантов отделки.</p>
+        <div class="anext-bento-actions">
+          <button type="button" class="anext-bento-btn" data-anext-gacha>Открыть карту ↗</button>
+        </div>
+      </div>
+
+      <div class="anext-bento-card anext-spotlight">
+        <div class="anext-bento-top">
+          <span class="anext-bento-title">✦ Спираль 3D</span>
+          <span class="anext-kbd">Alt+H</span>
+        </div>
+        <p class="anext-bento-desc">Вся коллекция в перспективе с фильтром по тиру.</p>
+        <div class="anext-bento-actions">
+          <button type="button" class="anext-bento-btn" data-anext-helix>Запустить ↗</button>
+        </div>
+      </div>
+
+      <div class="anext-bento-card anext-spotlight">
+        <div class="anext-bento-top">
+          <span class="anext-bento-title">+ AniList Каталог</span>
+          <span class="anext-kbd">Alt+I</span>
+        </div>
+        <p class="anext-bento-desc">Поиск обложек и серий в AniList или Shikimori с открытием черновика.</p>
+        <div class="anext-bento-actions">
+          <button type="button" class="anext-bento-btn" data-anext-import>Поиск аниме ↗</button>
+        </div>
+      </div>
+
+      <div class="anext-bento-card anext-spotlight">
+        <div class="anext-bento-top">
+          <span class="anext-bento-title">⌘ Палитра команд</span>
+          <span class="anext-kbd">Alt+K</span>
+        </div>
+        <p class="anext-bento-desc">Быстрый доступ к Студии, каталогу и режимам просмотра.</p>
+        <div class="anext-bento-actions">
+          <button type="button" class="anext-bento-btn" data-anext-cmd>Открыть палитру</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  studioBody.prepend(section);
+  const install = document.createElement('button');
+  install.type = 'button';
+  install.className = 'anext-bento-btn';
+  install.textContent = 'Установить ASTRAVA';
+  install.hidden = true;
+  section.querySelector('.as-section-head').append(install);
+  let installPrompt;
+  addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    install.hidden = false;
+  });
+  install.addEventListener('click', async () => {
+    if (!installPrompt) return;
+    const prompt = installPrompt;
+    installPrompt = null;
+    install.hidden = true;
+    await prompt.prompt().catch(() => {});
+  });
+  addEventListener('appinstalled', () => { install.hidden = true; installPrompt = null; });
+
+
+  const closeStudio = () => document.getElementById('asStudio')?.close?.();
+
+  const ultraBtn = section.querySelector('[data-anext-ultra]');
+  const syncEffects = () => {
+    ultraBtn.setAttribute('aria-pressed', String(ultra.enabled));
+    ultraBtn.textContent = ultra.enabled ? 'Включено' : 'Выключено';
+  };
+  ultraBtn.onclick = () => ultra.setEnabled(!ultra.enabled);
+  addEventListener('astrava-next-effects', syncEffects);
+
+  const audioBtn = section.querySelector('[data-anext-audio]');
+  const volInput = section.querySelector('[data-anext-vol]');
+  const volTxt = section.querySelector('[data-anext-vol-txt]');
+  const syncAudio = () => {
+    audioBtn.setAttribute('aria-pressed', String(audio.enabled));
+    audioBtn.textContent = audio.enabled ? 'Выключить звук' : 'Включить звук';
+  };
+  audioBtn.onclick = async () => {
+    audioBtn.disabled = true;
+    try {
+      if (!await audio.toggle() && !audio.ctx) toast('Звук недоступен в этом браузере');
+    } finally { audioBtn.disabled = false; }
+  };
+  addEventListener('astrava-next-audio', syncAudio);
+  syncAudio();
+  volInput.addEventListener('input', () => {
+    audio.setVolume(volInput.value);
+    volTxt.textContent = `${Math.round(Number(volInput.value) * 100)}%`;
+  });
+
+  section.querySelector('[data-anext-gacha]').addEventListener('click', () => { closeStudio(); ultra.openGachaShowcase(); });
+  section.querySelector('[data-anext-helix]').addEventListener('click', () => { closeStudio(); helix.open(); });
+  section.querySelector('[data-anext-import]').addEventListener('click', () => { closeStudio(); importer.open(); });
+  section.querySelector('[data-anext-cmd]').addEventListener('click', () => { closeStudio(); palette.open(); });
+}
+
+function createCommandPalette({ audio, helix, importer, ultra }) {
+  let dlg = null;
+  let selectedIdx = 0;
+  let filtered = [];
+
+  const COMMANDS = [
+    { id: 'gacha', title: 'Открыть крутящуюся 3D-карту', sub: 'Коллекционная витрина', kbd: 'Alt+C', run: () => ultra.openGachaShowcase() },
+    { id: 'helix', title: 'Открыть Спираль памяти 3D', sub: 'Вся коллекция с фильтром по тиру', kbd: 'Alt+H', run: () => helix.open() },
+    { id: 'import', title: 'Поиск и импорт из AniList', sub: 'Обложки и серии', kbd: 'Alt+I', run: () => importer.open() },
+    { id: 'ultra', title: 'Переключить Ультра FX', sub: 'Пламя, аура и голография', kbd: 'FX', run: () => ultra.setEnabled(!ultra.enabled) },
+    { id: 'audio', title: 'Переключить звук миров', sub: 'Процедурный Web Audio', kbd: 'Audio', run: () => audio.toggle() },
+    { id: 'studio', title: 'Открыть Студию оформления', sub: '9 миров и 4 темы', kbd: 'Studio', run: () => document.getElementById('asOpen')?.click() }
+  ];
+
+  function ensure() {
+    if (dlg) return;
+    dlg = document.createElement('dialog');
+    dlg.className = 'anext-cmd-dialog';
+    dlg.setAttribute('data-html2canvas-ignore','');
+    dlg.setAttribute('aria-label', 'Палитра команд ASTRAVA');
+    dlg.innerHTML = `
+      <div class="anext-cmd-head">
+        <span class="anext-kbd">⌘</span>
+        <input type="search" name="cmd" autocomplete="off" spellcheck="false" class="anext-cmd-input" data-cmd-input aria-label="Поиск команды" placeholder="3D-карта, спираль, AniList…">
+        <button type="button" class="anext-close" aria-label="Закрыть палитру">×</button>
+      </div>
+      <div class="anext-cmd-list" data-cmd-list></div>
+    `;
+    document.body.appendChild(dlg);
+
+    const input = dlg.querySelector('[data-cmd-input]');
+    dlg.querySelector('.anext-close').onclick = () => dlg.close();
+    input.addEventListener('input', () => render(input.value));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedIdx = (selectedIdx + 1) % Math.max(1, filtered.length);
+        highlight();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedIdx = (selectedIdx - 1 + Math.max(1, filtered.length)) % Math.max(1, filtered.length);
+        highlight();
+      } else if (e.key === 'Enter' && filtered[selectedIdx]) {
+        e.preventDefault();
+        const cmd = filtered[selectedIdx];
+        dlg.close();
+        cmd.run();
+      }
+    });
+  }
+
+  function highlight() {
+    dlg.querySelectorAll('.anext-cmd-item').forEach((el, i) => {
+      el.classList.toggle('is-selected', i === selectedIdx);
+    });
+    dlg.querySelector('.is-selected')?.scrollIntoView({block:'nearest'});
+  }
+
+  function render(query = '') {
+    const q = query.trim().toLowerCase();
+    filtered = COMMANDS.filter((c) => !q || c.title.toLowerCase().includes(q) || c.sub.toLowerCase().includes(q));
+    selectedIdx = 0;
+    const list = dlg.querySelector('[data-cmd-list]');
+    list.replaceChildren();
+    for (const cmd of filtered) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'anext-cmd-item';
+      btn.innerHTML = `<span>${cmd.title}<span class="anext-cmd-item-sub">${cmd.sub}</span></span><span class="anext-kbd">${cmd.kbd}</span>`;
+      btn.addEventListener('click', () => { dlg.close(); cmd.run(); });
+      list.appendChild(btn);
+    }
+    if (!filtered.length) {
+      const empty = document.createElement('p'); empty.className = 'anext-cmd-empty';
+      empty.setAttribute('role','status'); empty.textContent = 'Команды не найдены';
+      list.append(empty);
+    }
+    highlight();
+  }
+
+  return {
+    open() {
+      ensure();
+      const input = dlg.querySelector('[data-cmd-input]');
+      input.value = '';
+      render('');
+      nextShowDialog(dlg, finePointer.matches ? input : dlg.querySelector('.anext-close'));
+    }
+  };
+}
+
+function initViewTransitions() {
+  const controls = document.getElementById('viewSeg');
+  if (typeof document.startViewTransition !== 'function') return;
+  let transition;
+  controls.addEventListener('click', event => {
+    const control = event.target.closest('[data-view]');
+    if (!control || control.dataset.view === view || reducedEffects() || !finePointer.matches) return;
+    event.stopImmediatePropagation();
+    transition?.skipTransition();
+    transition = document.startViewTransition(() => setView(control.dataset.view));
+    transition.finished.catch(() => {});
+  }, {capture: true});
+  for (const event of ['motion-change', 'quality-change', 'capture-start']) {
+    addEventListener(event, () => transition?.skipTransition());
+  }
+}
+
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const reducedEffects = () => document.hidden || motionPreference.matches ||
+  document.body.matches('.motion-calm, .as-still, .performance-lite, .as-lite, .exporting');
+
+function nextItems() {
+  return helixEntries(state).map(({uid, item, tier}) => ({
+    uid, title: item.name, tierId: tier.id, tierLabel: tier.label,
+    src: itemCover(item), date: watchedLatest(normWatched(item.watched))?.date || '',
+  }));
+}
+
+function nextOpenPreview(uid) {
+  const anchor = document.querySelector(`#board :is(.card,.chip)[data-uid="${uid}"]`);
+  if (!anchor) return;
+  if (anchor.classList.contains('dim') || !anchor.getClientRects().length) {
+    searchQ = ''; searchInput.value = ''; favOnly = false; reactionFilter = 'all'; collectionDay = '';
+    document.getElementById('favBtn').classList.remove('on');
+    renderImpressions(); applySearch();
+  }
+  anchor.scrollIntoView({block: 'center', behavior: 'instant'});
+  requestAnimationFrame(() => { if (anchor.isConnected) showPreview(anchor, uid); });
+}
+
+function registerPWA() {
+  if (!['geraltschwarzenegger-svg.github.io','localhost','127.0.0.1'].includes(location.hostname)) return;
+  const manifest = document.querySelector('link[rel="manifest"]');
+  if (!manifest || !isSecureContext || !('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register(new URL('sw.js', manifest.href)).catch(() => {});
+}
+
+function nextShowDialog(dialog, focus) {
+  if (dialog.open) return;
+  hidePreview(true);
+  focus?.setAttribute('autofocus','');
+  dialog.showModal();
+  focus?.removeAttribute('autofocus');
+}
+
+function bootNext() {
+  const audio = new AmbientAudioEngine();
+  const helix = new AstravaHelix3D();
+  const importer = new CatalogImporterUI();
+  const ultra = new AstravaUltraFX();
+  ultra.init();
+  initLuxuryUI({audio, helix, importer, ultra});
+  initViewTransitions();
+  registerPWA();
+
+  audio.setWorld(window.AstralStudio?.effective().atmosphere);
+  addEventListener('astral-atmosphere-change', event => audio.setWorld(event.detail.atmosphere));
+  window.AstravaNext = Object.freeze({audio, helix, importer, ultra});
+}
+bootNext();
+})();
+</script>
+<!-- ASTRAL NEXT END -->
 </body></html>
