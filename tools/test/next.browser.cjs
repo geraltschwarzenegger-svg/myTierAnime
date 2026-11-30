@@ -84,10 +84,51 @@ const fixtures = [{
       const deck = page.locator('.anext-gacha-dialog[open]');
       await deck.waitFor();
       assert.match(await deck.locator('[data-gacha-status]').textContent(),/1 из 77/);
+      assert.equal(await deck.locator('.anext-gacha-credit').textContent(),'made in Exovance');
+      assert.equal(await deck.locator('.anext-gacha-back-made').textContent(),'made in Exovance');
+      const motion=deck.locator('[data-gacha-motion]');
+      const floating=deck.locator('.anext-gacha-motion');
+      const animation=()=>floating.evaluate(node=>getComputedStyle(node).animationName);
+      assert.equal(await motion.isDisabled(),mobile);
+      assert.equal(await animation(),mobile?'none':'exovance-float');
+      if (!mobile) {
+        const before=await floating.evaluate(node=>getComputedStyle(node).transform);
+        await page.waitForFunction(value=>getComputedStyle(document.querySelector('.anext-gacha-motion')).transform!==value,before);
+        const cardBounds=await deck.locator('[data-gacha-card]').boundingBox();
+        await page.mouse.move(cardBounds.x+cardBounds.width*.7,cardBounds.y+cardBounds.height*.3);
+        await page.waitForFunction(()=>document.querySelector('[data-gacha-card]').style.getPropertyValue('--tilt-y')!=='');
+        await page.mouse.move(2,2);
+        await click(motion);
+        assert.equal(await animation(),'none');
+        await click(motion);
+        assert.equal(await animation(),'exovance-float');
+        await page.locator('#qualityControls [data-quality="lite"]').evaluate(button=>button.click());
+        assert.equal(await animation(),'none');
+        await page.locator('#qualityControls [data-quality="auto"]').evaluate(button=>button.click());
+        assert.equal(await animation(),'exovance-float');
+      } else {
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        await page.waitForFunction(()=>document.querySelector('.anext-gacha-dialog[open]').classList.contains('is-living'));
+        await page.emulateMedia({reducedMotion:'reduce'});
+        await page.waitForFunction(()=>!document.querySelector('.anext-gacha-dialog[open]').classList.contains('is-living'));
+      }
+      if (process.env.NEXT_SHOTS) await deck.screenshot({path:path.join(process.env.NEXT_SHOTS,'front-'+viewport.width+'.png')});
       await click(deck.locator('[data-set-rarity="raden"]'));
       assert.equal(await deck.locator('[data-gacha-card]').getAttribute('data-rarity'),'raden');
       await click(deck.locator('[data-gacha-flip]'));
       assert.equal(await deck.locator('[data-gacha-flip]').getAttribute('aria-pressed'),'true');
+      assert.equal(await deck.locator('.anext-gacha-front').getAttribute('aria-hidden'),'true');
+      assert.equal(await deck.locator('.anext-gacha-back').getAttribute('aria-hidden'),'false');
+      if (process.env.NEXT_SHOTS) {
+        await deck.locator('[data-gacha-card]').evaluate(card=>Promise.all(card.getAnimations().map(animation=>animation.finished)));
+        await deck.screenshot({path:path.join(process.env.NEXT_SHOTS,'back-'+viewport.width+'.png')});
+      }
+      const surface=deck.locator('[data-gacha-card]');
+      const bounds=await surface.boundingBox();
+      const x=bounds.x+bounds.width/2, y=bounds.y+bounds.height/2;
+      if (mobile) await page.touchscreen.tap(x,y);
+      else await page.mouse.click(x,y);
+      assert.equal(await deck.locator('[data-gacha-flip]').getAttribute('aria-pressed'),'false');
       await click(deck.locator('[data-mode="album"]'));
       assert.match(await deck.locator('[data-gacha-status]').textContent(),/1 из 18/);
       await click(deck.locator('[data-gacha-prev]'));
