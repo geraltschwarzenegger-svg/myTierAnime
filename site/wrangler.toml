@@ -2,6 +2,12 @@ name = "anime-tierlist"
 main = "src/index.js"
 compatibility_date = "2026-01-15"
 
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
 # Статика: сам тир-лист. Неизвестные пути отдают index.html, поэтому /geralt
 # открывается как обычная страница, а не как 404.
 [assets]
@@ -14,7 +20,7 @@ run_worker_first = true
 [[d1_databases]]
 binding = "DB"
 database_name = "anime-tierlist"
-database_id = "СЮДА_ID_ИЗ_КОМАНДЫ_d1_create"
+database_id = "522da967-7908-4498-9fd9-28750ca59c73"
 
 # Еженедельная сводка: понедельник, 9 утра UTC
 [triggers]
