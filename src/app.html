@@ -2714,7 +2714,7 @@
     transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .3s;
     will-change: transform;
   }
-  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; }
+  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: opacity .25s ease; }
   .card img.loaded { opacity: 1; }
   .card .ph {
     position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; text-align: center;
@@ -2762,7 +2762,7 @@
     background: linear-gradient(160deg, color-mix(in srgb, var(--t) 30%, #15101f), #100c1c);
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
   }
-  .chip-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s, transform .3s; }
+  .chip-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: opacity .25s, transform .3s; }
   .chip-thumb img.loaded { opacity: 1; }
   .chip:hover .chip-thumb img.loaded { transform: scale(1.08); }
   .chip .cnm { line-height: 1.18; }
@@ -8023,7 +8023,7 @@ function cardEl(item, idx, tierId) {
   el.setAttribute("aria-expanded", "false");
   const cover = itemCover(item);
   const artwork = `
-    ${cover ? `<img referrerpolicy="no-referrer" alt="" loading="lazy" decoding="async" width="200" height="300">` : ``}
+    ${cover ? `<img referrerpolicy="no-referrer" alt="" ${tierId === "S" || idx < 8 ? "" : 'loading="lazy" '}decoding="async" width="200" height="300">` : ``}
     <div class="scrim"></div><span class="poster-optics" aria-hidden="true"></span>
     ${buildRelicFrame(tierId, idx, item.uid, "card")}
     <span class="rank">${idx + 1}</span>
@@ -8033,7 +8033,13 @@ function cardEl(item, idx, tierId) {
     <div class="nm"><span class="card-name">${esc(item.name)}</span>${details}</div>
     <button type="button" class="item-del" title="Удалить" aria-label="Удалить ${esc(item.name)}">✕</button>`;
   const art = el.querySelector(".showcase-art") || el;
-  if (cover) { const img = art.querySelector("img"); img.onload = () => img.classList.add("loaded"); img.onerror = () => { img.remove(); art.prepend(posterFallback(tierId)); }; img.src = cover; }
+  if (cover) {
+    const img = art.querySelector("img");
+    img.onload = () => img.classList.add("loaded");
+    img.onerror = () => { img.remove(); art.prepend(posterFallback(tierId)); };
+    img.src = cover;
+    if (img.complete && img.naturalWidth > 0) img.classList.add("loaded");
+  }
   else art.prepend(posterFallback(tierId));
   return el;
 }
@@ -13932,9 +13938,10 @@ body:has(#preview.show) #fxGear {
 }
 #preview .preview-badges { top: 12px; left: 12px; right: 54px; }
 #preview .pv-rank {
- font: 700 12px/1 var(--serif); letter-spacing: .04em;
+ font: 700 12px/1 var(--serif); letter-spacing: .04em; color: #fff6e8;
+ text-shadow: 0 1px 4px rgba(0, 0, 0, .85);
  height: 26px; padding: 0 10px; border-radius: 999px;
- background: rgba(10, 13, 25, .78);
+ background: rgba(10, 13, 25, .82);
  border: 1px solid color-mix(in srgb, var(--t2) 55%, transparent);
  backdrop-filter: blur(10px);
 }
@@ -15924,8 +15931,16 @@ class CollectorArtGL {
       gl.bindTexture(gl.TEXTURE_2D, this.#texLenti);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, lenti);
 
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const rw = Math.round((this.#canvas.clientWidth || 320) * dpr);
+      const rh = Math.round((this.#canvas.clientHeight || 480) * dpr);
+      if (rw > 0 && rh > 0) {
+        this.#canvas.width = rw;
+        this.#canvas.height = rh;
+      }
       this.#ready = true;
       this.#syncVisibility();
+      this.render({ px: 0, py: 0, tiltY: 0, time: 0, audio: 0 });
     } catch {
       this.#ready = false;
       this.#syncVisibility();
