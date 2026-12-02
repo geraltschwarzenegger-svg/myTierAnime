@@ -1,6 +1,6 @@
 # ASTRAVA
 
-![ASTRAVA, The Astral Chapter. Ночная обсерватория и девять героев на террасе](docs/images/astrava-readme-cover.webp)
+![ASTRAVA, The Astral Chapter · V5.3.86.09. Ночная обсерватория и девять героев на террасе](docs/images/astrava-readme-cover.webp?v=5.3.86.09)
 
 **Личный архив аниме.** Расставляй истории по тирам, отмечай просмотренные серии и возвращайся к любимым кадрам в альбоме.
 
