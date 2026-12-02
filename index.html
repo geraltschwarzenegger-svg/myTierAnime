@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-A89nJOWFfQ9lfreb1Z2otFQs3af87p6R8TEc68yE9sI=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-p7yof/27/+ml4RAqp59zIqxCE6sFbjD4mp5WWU7g6lg=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-QNgFicY67ZilsCv5sjr8uAviYK/m4SA6W/WqB6iz9Og=' 'sha256-ttk4d91iGTaPHc0ax261obpEbABuqQppNpZT3aLW0+Q='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5mCsoomApQkGdwHfp5EWvTWcYdf8MvMAPIeFB6TNVyw=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-p7yof/27/+ml4RAqp59zIqxCE6sFbjD4mp5WWU7g6lg=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-QNgFicY67ZilsCv5sjr8uAviYK/m4SA6W/WqB6iz9Og=' 'sha256-ttk4d91iGTaPHc0ax261obpEbABuqQppNpZT3aLW0+Q='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0c1422">
@@ -6156,8 +6156,16 @@ async function openPersonalCollection() {
   try{localStorage.setItem(LS_PERSONAL,'1');}catch(e){toast('Браузер не разрешил сохранить режим личного списка');return;}
   if(local&&itemCount(local.state)){state=normalizeState(local.state);lastSavedAt=local.savedAt;}
   else {state=normalizeState(structuredClone(state));}
-  readOnly=false;syncServerUi();save();render();
-  toast(local&&itemCount(local.state)?'Открыт твой сохранённый список':'Редактируемая копия сохранена в этом браузере');
+  readOnly=false;
+  syncServerUi();
+  const updates = uneditedWatchUpdates();
+  if (updates.length) {
+    applyWatchUpdate(updates);
+  } else {
+    save();
+    render();
+    toast(local&&itemCount(local.state)?'Открыт твой сохранённый список':'Редактируемая копия сохранена в этом браузере');
+  }
   return true;
 }
 document.getElementById('watchTimeOwn').addEventListener('click',()=>{
@@ -6622,6 +6630,11 @@ function isUneditedWatchUpdateCopy() {
     if (dates) item.watched = item.watched.filter(record => !dates.includes(record.date));
   }
   return JSON.stringify(state) === JSON.stringify(before);
+}
+
+function uneditedWatchUpdates() {
+  const updates = pendingWatchUpdate();
+  return updates.length && isUneditedWatchUpdateCopy() ? updates : [];
 }
 
 function applyWatchUpdate(updates) {
@@ -8558,15 +8571,13 @@ render();
   if (!serverMode) {
     try {
       const pub = await fetchPublished();
+      if (pub) watchUpdate = loadWatchUpdate(pub);
       if (pub && !admin && !isFileUrl() && !staticPersonalMode()) {
         displayPublishedCollection(pub);
         return;
       }
-      if (pub) {
-        watchUpdate = loadWatchUpdate(pub);
-        // This release can be added to an author's edited list without replacing it.
-        if (!staticPersonalMode() && !(watchUpdate && admin && stored)) consider(pub, "сайта");
-      }
+      // This release can be added to an author's edited list without replacing it.
+      if (pub && !staticPersonalMode() && !(watchUpdate && admin && stored)) consider(pub, "сайта");
     } catch (e) {}
     /* Статический сайт: у гостя нет токена, а значит и права менять общий список.
        Раньше он видел все кнопки правки и мог нажать «Очистить» — страница у него
@@ -8593,8 +8604,8 @@ render();
     lastSavedAt = best.savedAt;
     state = normalizeState(best.state);
   }
-  const updates = pendingWatchUpdate();
-  if (updates.length && isUneditedWatchUpdateCopy()) {
+  const updates = uneditedWatchUpdates();
+  if (updates.length) {
     applyWatchUpdate(updates);
   } else if (best) {
     render();

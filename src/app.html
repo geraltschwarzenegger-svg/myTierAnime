@@ -8410,8 +8410,16 @@ async function openPersonalCollection() {
   try{localStorage.setItem(LS_PERSONAL,'1');}catch(e){toast('Браузер не разрешил сохранить режим личного списка');return;}
   if(local&&itemCount(local.state)){state=normalizeState(local.state);lastSavedAt=local.savedAt;}
   else {state=normalizeState(structuredClone(state));}
-  readOnly=false;syncServerUi();save();render();
-  toast(local&&itemCount(local.state)?'Открыт твой сохранённый список':'Редактируемая копия сохранена в этом браузере');
+  readOnly=false;
+  syncServerUi();
+  const updates = uneditedWatchUpdates();
+  if (updates.length) {
+    applyWatchUpdate(updates);
+  } else {
+    save();
+    render();
+    toast(local&&itemCount(local.state)?'Открыт твой сохранённый список':'Редактируемая копия сохранена в этом браузере');
+  }
   return true;
 }
 document.getElementById('watchTimeOwn').addEventListener('click',()=>{
@@ -8876,6 +8884,11 @@ function isUneditedWatchUpdateCopy() {
     if (dates) item.watched = item.watched.filter(record => !dates.includes(record.date));
   }
   return JSON.stringify(state) === JSON.stringify(before);
+}
+
+function uneditedWatchUpdates() {
+  const updates = pendingWatchUpdate();
+  return updates.length && isUneditedWatchUpdateCopy() ? updates : [];
 }
 
 function applyWatchUpdate(updates) {
@@ -10812,15 +10825,13 @@ render();
   if (!serverMode) {
     try {
       const pub = await fetchPublished();
+      if (pub) watchUpdate = loadWatchUpdate(pub);
       if (pub && !admin && !isFileUrl() && !staticPersonalMode()) {
         displayPublishedCollection(pub);
         return;
       }
-      if (pub) {
-        watchUpdate = loadWatchUpdate(pub);
-        // This release can be added to an author's edited list without replacing it.
-        if (!staticPersonalMode() && !(watchUpdate && admin && stored)) consider(pub, "сайта");
-      }
+      // This release can be added to an author's edited list without replacing it.
+      if (pub && !staticPersonalMode() && !(watchUpdate && admin && stored)) consider(pub, "сайта");
     } catch (e) {}
     /* Статический сайт: у гостя нет токена, а значит и права менять общий список.
        Раньше он видел все кнопки правки и мог нажать «Очистить» — страница у него
@@ -10847,8 +10858,8 @@ render();
     lastSavedAt = best.savedAt;
     state = normalizeState(best.state);
   }
-  const updates = pendingWatchUpdate();
-  if (updates.length && isUneditedWatchUpdateCopy()) {
+  const updates = uneditedWatchUpdates();
+  if (updates.length) {
     applyWatchUpdate(updates);
   } else if (best) {
     render();
