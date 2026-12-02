@@ -51,8 +51,9 @@ function initLuxuryUI({ audio, helix, importer, ultra }) {
   }, {passive:true});
   for (const event of ['motion-change','quality-change','capture-start']) addEventListener(event, clearSpotlight);
 
-  // 4. Raycast-style Instant Command Palette (Alt+K)
-  const palette = createCommandPalette({ audio, helix, importer, ultra });
+  // 4. Raycast-style Instant Command Palette (Alt+K) & Standalone Settings Hub (Alt+S)
+  const settingsHub = createSettingsHub({ audio, ultra });
+  const palette = createCommandPalette({ audio, helix, importer, ultra, settingsHub });
   document.addEventListener('keydown', (e) => {
     if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat ||
         e.target.matches?.('input, textarea, select, [contenteditable]') ||
@@ -60,6 +61,9 @@ function initLuxuryUI({ audio, helix, importer, ultra }) {
     if (e.code === 'KeyK') {
       e.preventDefault();
       palette.open();
+    } else if (e.code === 'KeyS') {
+      e.preventDefault();
+      settingsHub.open();
     } else if (e.altKey && e.code === 'KeyC') {
       e.preventDefault();
       ultra.openGachaShowcase();
@@ -73,17 +77,17 @@ function initLuxuryUI({ audio, helix, importer, ultra }) {
   });
 
   // 5. Inject ASTRAVA Next Bento Section directly inside Студия (#asStudio)
-  injectIntoStudio({ audio, helix, importer, ultra, palette });
+  injectIntoStudio({ audio, helix, importer, ultra, palette, settingsHub });
 
-  // 6. Add "3D-Карта" right below "Спираль памяти" in the left sidebar nav
-  injectSidebarCardNav(ultra);
+  // 6. Add "3D-Карта" & "Настройки" + Live Music Pill in the navigation bar
+  injectSidebarCardNav(ultra, settingsHub, audio);
 
   // 7. Add "◈ Крутить в 3D" button in "Альбом шедевров · S" header
   injectAlbum3DButton(ultra);
   const view = document.createElement('button');
   view.type = 'button';
   view.id = 'previewNextCard';
-  view.textContent = 'Карта 3D';
+  view.textContent = '◈ Карта 3D';
   view.setAttribute('aria-haspopup','dialog');
   view.onclick = () => {
     const active = document.querySelector('#board [aria-expanded="true"][data-uid]');
@@ -92,19 +96,454 @@ function initLuxuryUI({ audio, helix, importer, ultra }) {
   document.querySelector('.preview-utilities').prepend(view);
 }
 
-function injectSidebarCardNav(ultra) {
+function createSettingsHub({ audio, ultra }) {
+  let dlg = null;
+  let activeTab = 'music';
+  let vizFrame = 0;
+
+  const FX_SWITCHES = [
+    ['fx-memory', 'Послесвечение карточек', 'Мягкая аура у просмотренных тайтлов'],
+    ['fx-tier-motion', 'Живые буквы тиров', 'Анимация символов S / A / B / C'],
+    ['fx-relic', 'Рельефные рамки постеров', '3D-оправа и грани вокруг обложек'],
+    ['fx-tilt', 'Блик и наклон карточек', 'Параллакс постера за курсором'],
+    ['fx-neon', 'Живой неон по контурам', 'Свечение рамок при прокрутке'],
+    ['fx-cursor', 'Свечение у курсора', 'Мягкий свет в стиле Midnight'],
+    ['fx-particles', 'Частицы и искры', 'Атмосферный шлейф на фоне'],
+    ['fx-petals', 'Лепестки сакуры', 'Парящие лепестки в мире Сакура'],
+  ];
+  const CARD_3D_FLAGS = [
+    ['livingArt', '✦ Живой 2.5D параллакс-шейдер', 'Дыхание, глубина и объёмный свет поверх арта (вкл. по умолчанию)'],
+    ['lenticular', '◈ Лентикулярный перелив', 'Скрытый альтернативный слой при сильном наклоне карты'],
+    ['slab', '▣ Коллекционный кейс PSA Slab', 'Акриловый музейный корпус с грейдингом и печатью'],
+    ['kintsugi', '❖ Золотой разлом Kintsugi (K)', 'Светящиеся золотые швы и фактура лака поверх карты'],
+    ['uv', '◐ УФ-фонарик 365nm (U)', 'Режим ультрафиолетового проявления скрытых чернил'],
+  ];
+  const RARITIES = [
+    ['diamond', 'Алмаз'], ['raden', 'Радэн'], ['mythic', 'Мифик'],
+    ['crystal', 'Хрусталь'], ['epic', 'Эпик'], ['sunburst', 'Призма'], ['aurora', 'Сияние']
+  ];
+  const WORLDS = [
+    ['midnight', 'Полночь'], ['ember', 'Жар'], ['abyss', 'Бездна'],
+    ['sakura', 'Сакура'], ['shibuya', 'Дождь'], ['midori', 'Мидори'],
+    ['hinode', 'Хинодэ'], ['storm', 'Гроза'], ['snow', 'Снег']
+  ];
+
+  function ensure() {
+    if (dlg) return;
+    dlg = document.createElement('dialog');
+    dlg.id = 'astravaSettingsDialog';
+    dlg.className = 'anext-settings-dialog';
+    dlg.setAttribute('data-html2canvas-ignore', '');
+    dlg.setAttribute('aria-labelledby', 'anextSetTitle');
+
+    const tracksHtml = audio.getTracks().map(t => `
+      <button type="button" class="anext-track-card" data-set-track="${t.id}" aria-pressed="${audio.track === t.id}">
+        <b>♫ ${t.title}</b>
+        <span>${t.subtitle}</span>
+      </button>
+    `).join('');
+
+    const card3dHtml = CARD_3D_FLAGS.map(([key, title, desc]) => `
+      <div class="anext-set-card">
+        <div class="anext-set-row">
+          <div><strong>${title}</strong><small>${desc}</small></div>
+          <button type="button" role="switch" class="anext-toggle-pill" data-set-cardfx="${key}" aria-checked="false" aria-label="${title}"></button>
+        </div>
+      </div>
+    `).join('');
+
+    const fxHtml = FX_SWITCHES.map(([key, title, desc]) => `
+      <div class="anext-set-card">
+        <div class="anext-set-row">
+          <div><strong>${title}</strong><small>${desc}</small></div>
+          <button type="button" role="switch" class="anext-toggle-pill" data-set-fx="${key}" aria-checked="false" aria-label="${title}"></button>
+        </div>
+      </div>
+    `).join('');
+
+    dlg.innerHTML = `
+      <header class="anext-set-head">
+        <div>
+          <span class="anext-set-kicker">ASTRAVA · ЦЕНТР НАСТРОЕК</span>
+          <h2 id="anextSetTitle">Звук, 3D-карта и эффекты</h2>
+        </div>
+        <button type="button" class="anext-close" data-set-close aria-label="Закрыть настройки">×</button>
+      </header>
+      <div class="anext-set-tabs" role="tablist" aria-label="Разделы настроек">
+        <button type="button" role="tab" class="anext-set-tab" data-set-tab="music" aria-selected="true">♫ Музыка и звук</button>
+        <button type="button" role="tab" class="anext-set-tab" data-set-tab="card3d" aria-selected="false">✦ 3D-карта и FX</button>
+        <button type="button" role="tab" class="anext-set-tab" data-set-tab="look" aria-selected="false">🎨 Вид и сетка</button>
+      </div>
+      <div class="anext-set-body">
+        <section class="anext-set-panel" data-set-panel="music">
+          <div class="anext-set-grid">
+            <div class="anext-set-card wide">
+              <div class="anext-set-row">
+                <div>
+                  <strong>Фоновая музыка ASTRAVA</strong>
+                  <small>Включена по умолчанию и плавно запускается при первом клике на странице.</small>
+                </div>
+                <button type="button" role="switch" class="anext-toggle-pill" data-set-audio-toggle aria-checked="${audio.enabled}" aria-label="Фоновая музыка"></button>
+              </div>
+              <div class="anext-viz" data-set-viz aria-hidden="true">${'<i></i>'.repeat(16)}</div>
+              <div class="anext-range-row">
+                <label for="setVolRange">Громкость музыки</label>
+                <output data-set-vol-out>${Math.round(audio.volume * 100)}%</output>
+                <input id="setVolRange" type="range" min="0" max="1" step="0.02" value="${audio.volume}" data-set-vol style="grid-column:1/-1">
+              </div>
+              <div class="anext-range-row">
+                <label for="setAmbRange">Атмосфера мира (ветер, дождь, очаг)</label>
+                <output data-set-amb-out>${Math.round(audio.ambientLevel * 100)}%</output>
+                <input id="setAmbRange" type="range" min="0" max="1" step="0.02" value="${audio.ambientLevel}" data-set-amb style="grid-column:1/-1">
+              </div>
+            </div>
+            <div class="anext-set-card wide">
+              <div class="anext-set-row"><div><strong>Мелодия (5 процедурных композиций)</strong><small>Выбор трека сразу включает или переключает звучание.</small></div></div>
+              <div class="anext-tracks-grid">${tracksHtml}</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="anext-set-panel" data-set-panel="card3d" hidden>
+          <div class="anext-set-grid">
+            ${card3dHtml}
+            <div class="anext-set-card wide">
+              <div class="anext-set-row"><div><strong>Отделка канта и фольги 3D-карты</strong><small>Меняет блик, призмы и металлическую кромку.</small></div></div>
+              <div class="anext-chip-row">
+                ${RARITIES.map(([r, label]) => `<button type="button" class="anext-chip-btn" data-set-card-rarity="${r}" aria-pressed="false">${label}</button>`).join('')}
+              </div>
+            </div>
+            <div class="anext-set-card wide">
+              <div class="anext-set-row">
+                <div><strong>🔥 Ультра FX на доске</strong><small>Золотые искры S, бирюзовая аура A и вспышки кликов</small></div>
+                <button type="button" role="switch" class="anext-toggle-pill" data-set-ultra aria-checked="${ultra.enabled}" aria-label="Ультра FX"></button>
+              </div>
+            </div>
+            ${fxHtml}
+          </div>
+        </section>
+
+        <section class="anext-set-panel" data-set-panel="look" hidden>
+          <div class="anext-set-grid">
+            <div class="anext-set-card wide">
+              <div class="anext-set-row"><div><strong>Мир и атмосфера (9 сцен)</strong><small>Свет, палитра фона и звуковой ландшафт.</small></div></div>
+              <div class="anext-chip-row">
+                ${WORLDS.map(([w, label]) => `<button type="button" class="anext-chip-btn" data-set-world="${w}" aria-pressed="false">${label}</button>`).join('')}
+              </div>
+            </div>
+            <div class="anext-set-card">
+              <div class="anext-set-row"><div><strong>Размер постеров в сетке</strong></div></div>
+              <div class="anext-range-row">
+                <input type="range" min="94" max="190" step="2" value="128" data-set-cardsize aria-label="Размер постеров">
+                <output data-set-cardsize-out>128 px</output>
+              </div>
+              <div class="anext-chip-row">
+                <button type="button" class="anext-chip-btn" data-set-seg="rhythm:cozy">Компактно</button>
+                <button type="button" class="anext-chip-btn" data-set-seg="rhythm:standard">Баланс</button>
+                <button type="button" class="anext-chip-btn" data-set-seg="rhythm:grand">Крупно</button>
+              </div>
+            </div>
+            <div class="anext-set-card">
+              <div class="anext-set-row"><div><strong>Производительность и движение</strong></div></div>
+              <div class="anext-chip-row">
+                <button type="button" class="anext-chip-btn" data-set-quality="auto">Авто</button>
+                <button type="button" class="anext-chip-btn" data-set-quality="detail">Детали</button>
+                <button type="button" class="anext-chip-btn" data-set-quality="lite">Лёгкий</button>
+              </div>
+              <div class="anext-chip-row">
+                <button type="button" class="anext-chip-btn" data-set-seg="motion:auto">Авто-движение</button>
+                <button type="button" class="anext-chip-btn" data-set-seg="motion:on">Всегда</button>
+                <button type="button" class="anext-chip-btn" data-set-seg="motion:off">Статика</button>
+              </div>
+            </div>
+            <div class="anext-set-card">
+              <div class="anext-set-row"><div><strong>Стиль стекла и интенсивность свечения</strong></div></div>
+              <div class="anext-chip-row">
+                <button type="button" class="anext-chip-btn" data-set-seg="glass:frosted">Матовое</button>
+                <button type="button" class="anext-chip-btn" data-set-seg="glass:standard">Баланс</button>
+                <button type="button" class="anext-chip-btn" data-set-seg="glass:crystal">Кристалл</button>
+              </div>
+              <div class="anext-range-row">
+                <input type="range" min="0.3" max="1.6" step="0.05" value="1" data-set-glow aria-label="Свечение">
+                <output data-set-glow-out>100%</output>
+              </div>
+            </div>
+            <div class="anext-set-card">
+              <div class="anext-set-row"><div><strong>Эмблемы тиров и темы</strong><small>Полные темы и импорт находятся в Студии.</small></div></div>
+              <div class="anext-chip-row">
+                <button type="button" class="anext-chip-btn" data-set-seg="emblems:elements">Стихии</button>
+                <button type="button" class="anext-chip-btn" data-set-seg="emblems:orbits">Орбиты 3D</button>
+                <button type="button" class="anext-chip-btn" data-set-seg="emblems:classic">Классика</button>
+              </div>
+              <button type="button" class="anext-bento-btn" data-set-open-studio style="align-self:flex-start">Открыть Студию тем ◇</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    `;
+    document.body.appendChild(dlg);
+
+    dlg.querySelector('[data-set-close]').onclick = () => dlg.close();
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => { cancelAnimationFrame(vizFrame); vizFrame = 0; });
+
+    dlg.querySelectorAll('[data-set-tab]').forEach(tab => {
+      tab.addEventListener('click', () => setTab(tab.dataset.setTab));
+    });
+
+    dlg.querySelector('[data-set-audio-toggle]').addEventListener('click', async () => {
+      const enable = !audio.enabled;
+      const enabled = await audio.toggle(enable);
+      if (enable && !enabled) toast('Не удалось запустить звук. Попробуй нажать ещё раз.');
+      syncAll();
+    });
+    const volRange = dlg.querySelector('[data-set-vol]');
+    volRange.addEventListener('input', () => {
+      audio.setVolume(volRange.value);
+      dlg.querySelector('[data-set-vol-out]').textContent = `${Math.round(Number(volRange.value) * 100)}%`;
+      const studioVol = document.querySelector('[data-anext-vol]');
+      if (studioVol) {
+        studioVol.value = volRange.value;
+        const txt = document.querySelector('[data-anext-vol-txt]');
+        if (txt) txt.textContent = `${Math.round(Number(volRange.value) * 100)}%`;
+      }
+    });
+    const ambRange = dlg.querySelector('[data-set-amb]');
+    ambRange.addEventListener('input', () => {
+      audio.setAmbientLevel(ambRange.value);
+      dlg.querySelector('[data-set-amb-out]').textContent = `${Math.round(Number(ambRange.value) * 100)}%`;
+    });
+    dlg.querySelectorAll('[data-set-track]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        await audio.setTrack(btn.dataset.setTrack);
+        syncAll();
+      });
+    });
+
+    dlg.querySelectorAll('[data-set-cardfx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.setCardfx;
+        const next = !ultra.getFxFlags()[key];
+        ultra.setFxFlag(key, next);
+        syncAll();
+      });
+    });
+    dlg.querySelectorAll('[data-set-card-rarity]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ultra.setRarity(btn.dataset.setCardRarity);
+        syncAll();
+      });
+    });
+    dlg.querySelector('[data-set-ultra]').addEventListener('click', () => {
+      ultra.setEnabled(!ultra.enabled);
+      syncAll();
+    });
+
+    dlg.querySelectorAll('[data-set-fx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelector(`#fxPanel .fx-sw[data-fx="${btn.dataset.setFx}"]`)?.click();
+        syncAll();
+      });
+    });
+    dlg.querySelectorAll('[data-set-world]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const world = btn.dataset.setWorld;
+        const studioBtn = document.querySelector(`#asStudio [data-world="${world}"]`);
+        if (studioBtn) studioBtn.click();
+        else document.querySelector(`#fxPanel [data-seg="atm"] [data-v="${world}"]`)?.click();
+        syncAll();
+      });
+    });
+    dlg.querySelectorAll('[data-set-quality]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelector(`#qualityControls [data-quality="${btn.dataset.setQuality}"]`)?.click();
+        syncAll();
+      });
+    });
+    dlg.querySelectorAll('[data-set-seg]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [seg, val] = btn.dataset.setSeg.split(':');
+        document.querySelector(`#fxPanel .fx-seg[data-seg="${seg}"] [data-v="${val}"]`)?.click();
+        syncAll();
+      });
+    });
+
+    const sz = dlg.querySelector('[data-set-cardsize]');
+    sz.addEventListener('input', () => {
+      const legacy = document.getElementById('cardSize');
+      if (legacy) {
+        legacy.value = sz.value;
+        legacy.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      dlg.querySelector('[data-set-cardsize-out]').textContent = `${sz.value} px`;
+    });
+    sz.addEventListener('change', () => {
+      document.getElementById('cardSize')?.dispatchEvent(new Event('change', { bubbles: true }));
+      syncAll();
+    });
+
+    const gl = dlg.querySelector('[data-set-glow]');
+    gl.addEventListener('input', () => {
+      const legacy = document.getElementById('fxGlow');
+      if (legacy) {
+        legacy.value = gl.value;
+        legacy.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      dlg.querySelector('[data-set-glow-out]').textContent = `${Math.round(Number(gl.value) * 100)}%`;
+    });
+    gl.addEventListener('change', () => {
+      document.getElementById('fxGlow')?.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+
+    dlg.querySelector('[data-set-open-studio]').addEventListener('click', () => {
+      dlg.close();
+      document.getElementById('asOpen')?.click();
+    });
+
+    for (const ev of ['astrava-next-audio', 'astrava-next-effects', 'astrava-next-cardfx', 'fx-change', 'quality-change', 'motion-change', 'astral-atmosphere-change']) {
+      addEventListener(ev, () => { if (dlg.open) syncAll(); });
+    }
+  }
+
+  function setTab(tabName) {
+    activeTab = ['music', 'card3d', 'look'].includes(tabName) ? tabName : 'music';
+    if (!dlg) return;
+    dlg.querySelectorAll('[data-set-tab]').forEach(t => t.setAttribute('aria-selected', String(t.dataset.setTab === activeTab)));
+    dlg.querySelectorAll('[data-set-panel]').forEach(p => { p.hidden = p.dataset.setPanel !== activeTab; });
+  }
+
+  function animateViz() {
+    if (!dlg?.open) return;
+    const bars = dlg.querySelectorAll('[data-set-viz] i');
+    const bands = audio.getBands();
+    const t = performance.now() * 0.004;
+    bars.forEach((bar, i) => {
+      const energy = i < 5 ? bands.bass : i < 11 ? bands.mid : bands.high;
+      const h = audio.enabled ? Math.max(4, Math.min(26, 4 + energy * 48 + Math.sin(t + i * 0.7) * (energy > 0.01 ? 5 : 1))) : 4;
+      bar.style.height = `${h.toFixed(1)}px`;
+    });
+    vizFrame = requestAnimationFrame(animateViz);
+  }
+
+  function syncAll() {
+    if (!dlg) return;
+    const flags = ultra.getFxFlags();
+    const rarity = ultra.getRarity();
+
+    dlg.querySelector('[data-set-audio-toggle]').setAttribute('aria-checked', String(audio.enabled));
+    dlg.querySelectorAll('[data-set-track]').forEach(b => b.setAttribute('aria-pressed', String(audio.track === b.dataset.setTrack)));
+    const volRange = dlg.querySelector('[data-set-vol]');
+    if (volRange) {
+      volRange.value = String(audio.volume);
+      dlg.querySelector('[data-set-vol-out]').textContent = `${Math.round(audio.volume * 100)}%`;
+    }
+    const ambRange = dlg.querySelector('[data-set-amb]');
+    if (ambRange) {
+      ambRange.value = String(audio.ambientLevel);
+      dlg.querySelector('[data-set-amb-out]').textContent = `${Math.round(audio.ambientLevel * 100)}%`;
+    }
+
+    dlg.querySelectorAll('[data-set-cardfx]').forEach(b => b.setAttribute('aria-checked', String(Boolean(flags[b.dataset.setCardfx]))));
+    dlg.querySelectorAll('[data-set-card-rarity]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setCardRarity === rarity)));
+    dlg.querySelector('[data-set-ultra]').setAttribute('aria-checked', String(ultra.enabled));
+
+    dlg.querySelectorAll('[data-set-fx]').forEach(b => {
+      const on = document.body.classList.contains(b.dataset.setFx);
+      b.setAttribute('aria-checked', String(on));
+    });
+
+    const curWorld = window.AstralStudio?.effective?.().atmosphere || audio.world || 'midnight';
+    dlg.querySelectorAll('[data-set-world]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setWorld === curWorld)));
+
+    const curQuality = document.body.dataset.quality || 'auto';
+    dlg.querySelectorAll('[data-set-quality]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setQuality === curQuality)));
+
+    dlg.querySelectorAll('[data-set-seg]').forEach(b => {
+      const [seg, val] = b.dataset.setSeg.split(':');
+      const legacyBtn = document.querySelector(`#fxPanel .fx-seg[data-seg="${seg}"] [data-v="${val}"]`);
+      b.setAttribute('aria-pressed', String(Boolean(legacyBtn?.classList.contains('on'))));
+    });
+
+    const legacySize = document.getElementById('cardSize');
+    if (legacySize) {
+      dlg.querySelector('[data-set-cardsize]').value = legacySize.value;
+      dlg.querySelector('[data-set-cardsize-out]').textContent = `${legacySize.value} px`;
+    }
+    const legacyGlow = document.getElementById('fxGlow');
+    if (legacyGlow) {
+      dlg.querySelector('[data-set-glow]').value = legacyGlow.value;
+      dlg.querySelector('[data-set-glow-out]').textContent = `${Math.round(Number(legacyGlow.value) * 100)}%`;
+    }
+  }
+
+  function open(tab) {
+    ensure();
+    if (tab) setTab(tab);
+    syncAll();
+    if (!dlg.open) nextShowDialog(dlg, dlg.querySelector('[data-set-close]'));
+    cancelAnimationFrame(vizFrame);
+    vizFrame = requestAnimationFrame(animateViz);
+  }
+
+  // Upgrade #fxGear button to open the new standalone Settings Hub instead of cramped #fxPanel
+  const gear = document.getElementById('fxGear');
+  if (gear) {
+    gear.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      document.getElementById('fxPanel')?.classList.remove('show');
+      open();
+    }, { capture: true });
+  }
+  addEventListener('astrava-open-settings', (e) => open(e.detail?.tab));
+
+  return { open };
+}
+
+function injectSidebarCardNav(ultra, settingsHub, audio) {
   const nav = document.querySelector('.site-nav nav');
-  if (!nav || nav.querySelector('#asCardNav')) return;
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.id = 'asCardNav';
-  btn.className = 'as-rail-button';
-  btn.setAttribute('aria-haspopup','dialog');
-  btn.innerHTML = `<span class="as-nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 3m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M12 8l3 4l-3 4l-3 -4z"/></svg></span>3D-Карта`;
-  btn.addEventListener('click', () => ultra.openGachaShowcase('collection'));
-  const helixNav = nav.querySelector('#asHelixNav');
-  if (helixNav) helixNav.after(btn);
-  else nav.appendChild(btn);
+  if (nav && !nav.querySelector('#asCardNav')) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'asCardNav';
+    btn.className = 'as-rail-button';
+    btn.setAttribute('aria-haspopup','dialog');
+    btn.innerHTML = `<span class="as-nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 3m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M12 8l3 4l-3 4l-3 -4z"/></svg></span>3D-Карта`;
+    btn.addEventListener('click', () => ultra.openGachaShowcase('collection'));
+    const helixNav = nav.querySelector('#asHelixNav');
+    if (helixNav) helixNav.after(btn);
+    else nav.appendChild(btn);
+  }
+  if (nav && !nav.querySelector('#asSettingsNav')) {
+    const sBtn = document.createElement('button');
+    sBtn.type = 'button';
+    sBtn.id = 'asSettingsNav';
+    sBtn.className = 'as-rail-button';
+    sBtn.setAttribute('aria-haspopup','dialog');
+    sBtn.innerHTML = `<span class="as-nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path></svg></span>Настройки`;
+    sBtn.addEventListener('click', () => settingsHub.open());
+    nav.appendChild(sBtn);
+  }
+  const appbar = document.querySelector('.as-appbar');
+  if (appbar && !document.getElementById('navMusicPill')) {
+    const mp = document.createElement('button');
+    mp.type = 'button';
+    mp.id = 'navMusicPill';
+    mp.className = 'anext-music-pill';
+    mp.setAttribute('aria-pressed', String(audio.enabled));
+    mp.title = 'Нажми для музыки или открой Настройки -> Музыка';
+    mp.innerHTML = `<span class="anext-mp-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="anext-mp-label">♫ ${audio.getTrack().title}</span>`;
+    mp.addEventListener('click', () => audio.toggle());
+    const findBtn = appbar.querySelector('#asFind');
+    if (findBtn) appbar.insertBefore(mp, findBtn);
+    else appbar.appendChild(mp);
+    const syncPill = () => {
+      mp.setAttribute('aria-pressed', String(audio.enabled));
+      mp.querySelector('.anext-mp-label').textContent = `${audio.enabled ? '♫' : '♪'} ${audio.getTrack().title}`;
+    };
+    addEventListener('astrava-next-audio', syncPill);
+    syncPill();
+  }
 }
 
 function injectAlbum3DButton(ultra) {
@@ -119,15 +558,16 @@ function injectAlbum3DButton(ultra) {
   head.appendChild(btn);
 }
 
-function injectIntoStudio({ audio, helix, importer, ultra, palette }) {
+function injectIntoStudio({ audio, helix, importer, ultra, palette, settingsHub }) {
   const studioBody = document.querySelector('#asStudio .as-studio-body');
   if (!studioBody || studioBody.querySelector('.anext-studio-bento')) return;
 
   const section = document.createElement('section');
   section.className = 'as-section wide anext-studio-bento';
   section.innerHTML = `
-    <div class="as-section-head">
+    <div class="as-section-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
       <h3>Эффекты и инструменты</h3>
+      <button type="button" class="anext-bento-btn" data-anext-open-settings>⚙ Центр настроек и музыки ↗</button>
     </div>
     <div class="anext-bento-grid">
       <div class="anext-bento-card anext-spotlight">
@@ -255,23 +695,25 @@ function injectIntoStudio({ audio, helix, importer, ultra, palette }) {
     volTxt.textContent = `${Math.round(Number(volInput.value) * 100)}%`;
   });
 
+  section.querySelector('[data-anext-open-settings]')?.addEventListener('click', () => { closeStudio(); settingsHub.open(); });
   section.querySelector('[data-anext-gacha]').addEventListener('click', () => { closeStudio(); ultra.openGachaShowcase(); });
   section.querySelector('[data-anext-helix]').addEventListener('click', () => { closeStudio(); helix.open(); });
   section.querySelector('[data-anext-import]').addEventListener('click', () => { closeStudio(); importer.open(); });
   section.querySelector('[data-anext-cmd]').addEventListener('click', () => { closeStudio(); palette.open(); });
 }
 
-function createCommandPalette({ audio, helix, importer, ultra }) {
+function createCommandPalette({ audio, helix, importer, ultra, settingsHub }) {
   let dlg = null;
   let selectedIdx = 0;
   let filtered = [];
 
   const COMMANDS = [
+    { id: 'settings', title: 'Открыть Настройки и Музыку', sub: '3D-эффекты, 5 мелодий и внешний вид', kbd: 'Alt+S', run: () => settingsHub.open() },
     { id: 'gacha', title: 'Открыть крутящуюся 3D-карту', sub: 'Коллекционная витрина', kbd: 'Alt+C', run: () => ultra.openGachaShowcase() },
     { id: 'helix', title: 'Открыть Спираль памяти 3D', sub: 'Вся коллекция с фильтром по тиру', kbd: 'Alt+H', run: () => helix.open() },
     { id: 'import', title: 'Поиск и импорт из AniList', sub: 'Обложки и серии', kbd: 'Alt+I', run: () => importer.open() },
     { id: 'ultra', title: 'Переключить Ультра FX', sub: 'Пламя, аура и голография', kbd: 'FX', run: () => ultra.setEnabled(!ultra.enabled) },
-    { id: 'audio', title: 'Переключить звук миров', sub: 'Процедурный Web Audio', kbd: 'Audio', run: () => audio.toggle() },
+    { id: 'audio', title: 'Переключить музыку ASTRAVA', sub: '5 композиций и эмбиент миров', kbd: 'Audio', run: () => audio.toggle() },
     { id: 'studio', title: 'Открыть Студию оформления', sub: '9 миров и 4 темы', kbd: 'Studio', run: () => document.getElementById('asOpen')?.click() }
   ];
 
