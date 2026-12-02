@@ -161,6 +161,15 @@ const mime={'.html':'text/html; charset=utf-8','.json':'application/json','.js':
   assert.equal(await author.evaluate(()=>localStorage.getItem('anime-tierlist-v2')),personalBefore);
   assert.equal(await author.evaluate(()=>localStorage.getItem('anime-tierlist-v2:personal')),'1');
   await author.close();
+  const update=p.locator('#historyApplyWatchUpdate');
+  assert.match(await update.textContent(),/5/);
+  await update.click();
+  assert.equal(await update.isVisible(),false);
+  assert.match(await p.locator('#historySummary').textContent(),/Своя копия.*100/);
+  assert.equal(await p.evaluate(()=>findItem(44).item.watched.filter(w=>w.rewatch).length),4);
+  assert.equal(await p.evaluate(()=>findItem(79).item.watched.filter(w=>w.date==='29.11.2026').length),1);
+  assert.equal(await p.evaluate(()=>watchMinutes(findItem(69).item.watched[0])),263,'the update keeps unrelated edits');
+  await p.evaluate(()=>flushMirrors());
 
   assert.deepEqual(errors,[]);assert.deepEqual(await p.evaluate(()=>window.cspProblems),[]);
   console.log((live?'Published':'Local')+' watch time PASS: 77 titles, 789h08, sources, four sizes, editable copy, manual arithmetic, localStorage/IndexedDB, reload, export/import, explicit zero, validation, catalog reset, anime override, unchanged dates and CSP.');

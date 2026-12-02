@@ -6158,7 +6158,7 @@ body.exporting #memoryHelixOpen,body.exporting #memoryHelix { display:none!impor
   <div class="modal history-modal" role="dialog" aria-modal="true" aria-labelledby="historyTitle" tabindex="-1">
     <div class="modal-head"><h3 id="historyTitle">История просмотров</h3><p id="historySummary"></p></div>
     <div class="history-tools"><input id="historySearch" type="search" placeholder="Найти аниме или сезон…" aria-label="Поиск в истории"><select id="historyYear" aria-label="Год просмотра"><option value="">Все годы</option></select></div>
-    <div class="history-tabs"><button type="button" class="visit-btn on" id="historyCalendarTab" aria-pressed="true">Календарь</button><button type="button" class="visit-btn" id="historyDatedTab" aria-pressed="false">Список</button><button type="button" class="visit-btn" id="historyUndatedTab" aria-pressed="false"><span id="historyUndated">Без даты</span></button><a class="visit-btn" id="historyAuthor" href="https://geraltschwarzenegger-svg.github.io/myTierAnime/?history=author" target="_blank" rel="noopener" hidden>История автора ↗</a></div>
+    <div class="history-tabs"><button type="button" class="visit-btn on" id="historyCalendarTab" aria-pressed="true">Календарь</button><button type="button" class="visit-btn" id="historyDatedTab" aria-pressed="false">Список</button><button type="button" class="visit-btn" id="historyUndatedTab" aria-pressed="false"><span id="historyUndated">Без даты</span></button><a class="visit-btn" id="historyAuthor" href="https://geraltschwarzenegger-svg.github.io/myTierAnime/?history=author" target="_blank" rel="noopener" hidden>История автора ↗</a><button type="button" class="visit-btn" id="historyApplyWatchUpdate" hidden title="Добавить недостающие записи от 29 ноября до 2 декабря">Обновить просмотры</button></div>
     <div class="history-content">
       <section class="calendar-pane" id="historyCalendar" aria-label="Календарь просмотров">
         <div class="calendar-nav"><button type="button" id="calendarPrev" class="calendar-arrow" aria-label="Предыдущий месяц">‹</button><h4 id="calendarMonth" aria-live="polite"></h4><button type="button" id="calendarNext" class="calendar-arrow" aria-label="Следующий месяц">›</button></div>
@@ -7406,6 +7406,7 @@ function displayPublishedCollection(env) {
   lastSavedAt = env.savedAt;
   syncServerUi();
   render();
+  if (historyOverlay.classList.contains("show")) renderHistory();
   idleStatus();
   pubStatus("clean");
   renderIoRows();
@@ -8827,6 +8828,67 @@ favBtn.addEventListener("click", () => {
 })();
 
 /* ════════════════════ TASTE STATISTICS (bento) ════════════════════ */
+/* Viewing records added in the 2 December publication. */
+const WATCH_UPDATE_STAMP = "2026-12-02T11:01:43.906Z";
+const WATCH_UPDATE_KEY = LS_KEY + ":viewings-2026-12-02";
+const WATCH_UPDATE_DATES = new Map([
+  [44, ["30.11.2026", "01.12.2026", "02.12.2026"]],
+  [79, ["29.11.2026"]]
+]);
+let watchUpdate = null;
+
+function loadWatchUpdate(env) {
+  if (env.savedAt !== WATCH_UPDATE_STAMP) return null;
+  const snapshot = normalizeState(structuredClone(env.state));
+  const titles = snapshot.tiers.flatMap(tier => tier.items).filter(item => WATCH_UPDATE_DATES.has(item.uid));
+  return {
+    snapshot,
+    titles: titles.map(item => ({
+      uid: item.uid,
+      name: item.name,
+      records: item.watched.filter(record => WATCH_UPDATE_DATES.get(item.uid).includes(record.date))
+    }))
+  };
+}
+
+function watchUpdateRecordKey(record) {
+  return JSON.stringify([parseRuDate(record.date), nameKey(record.label), record.rewatch === true]);
+}
+
+function pendingWatchUpdate() {
+  if (!watchUpdate || readOnly || locked) return [];
+  return watchUpdate.titles.flatMap(({ uid, name, records }) => {
+    const item = findItem(uid)?.item;
+    if (!item || nameKey(item.name) !== nameKey(name)) return [];
+    const existing = new Set(item.watched.map(watchUpdateRecordKey));
+    const missing = records.filter(record => !existing.has(watchUpdateRecordKey(record)));
+    return missing.length && item.watched.length + missing.length <= 100 ? [{ item, missing }] : [];
+  });
+}
+
+function isUneditedWatchUpdateCopy() {
+  try {
+    if (localStorage.getItem(WATCH_UPDATE_KEY) === "1") return false;
+  } catch (e) { return false; }
+  const before = structuredClone(watchUpdate.snapshot);
+  for (const item of before.tiers.flatMap(tier => tier.items)) {
+    const dates = WATCH_UPDATE_DATES.get(item.uid);
+    if (dates) item.watched = item.watched.filter(record => !dates.includes(record.date));
+  }
+  return JSON.stringify(state) === JSON.stringify(before);
+}
+
+function applyWatchUpdate(updates) {
+  for (const { item, missing } of updates) item.watched.push(...structuredClone(missing));
+  const count = updates.reduce((sum, { missing }) => sum + missing.length, 0);
+  if (save()) {
+    try { localStorage.setItem(WATCH_UPDATE_KEY, "1"); } catch (e) {}
+  }
+  render();
+  if (historyOverlay.classList.contains("show")) renderHistory();
+  toast("Добавлено просмотров из публикации · " + count);
+}
+
 /* Chronological history supports multiple seasons, legacy dates and undated titles. */
 const historyOverlay = document.getElementById("historyOverlay");
 /* A month grid uses local calendar dates, never UTC day conversions. */
@@ -8913,6 +8975,11 @@ function renderHistory() {
     !serverMode && staticPersonalMode() ? "Своя копия · " : "";
   document.getElementById("historySummary").textContent = `${source}${new Set(dated.map(e=>e.item.uid)).size} тайтлов с датой · ${dated.length} записей просмотра`;
   document.getElementById("historyAuthor").hidden = readOnly && !serverMode;
+  const updates = pendingWatchUpdate();
+  const updateCount = updates.reduce((sum, { missing }) => sum + missing.length, 0);
+  const updateButton = document.getElementById("historyApplyWatchUpdate");
+  updateButton.hidden = !updateCount;
+  updateButton.textContent = "Обновить просмотры · " + updateCount;
   document.getElementById("historyUndated").textContent = `Без даты · ${undated.length}`;
   ["Calendar","Dated","Undated"].forEach(name=>{const active = historyTab===(name==="Dated"?"dated":name.toLowerCase());const btn=document.getElementById("history"+name+"Tab");btn.classList.toggle("on",active);btn.setAttribute("aria-pressed",String(active));});
   document.getElementById("historyHint").textContent = readOnly ? "Нажми на запись, чтобы найти аниме в коллекции." : "Нажми на запись, чтобы изменить дату и время. Общие итоги аниме не распределяются по датам.";
@@ -8931,6 +8998,10 @@ function openHistory() {
   document.getElementById("historySearch").focus();
 }
 document.getElementById("historyBtn").addEventListener("click",openHistory);
+document.getElementById("historyApplyWatchUpdate").addEventListener("click", () => {
+  const updates = pendingWatchUpdate();
+  if (updates.length) applyWatchUpdate(updates);
+});
 document.getElementById("calendarShowDay").addEventListener("click",()=>{
   reactionFilter="all";renderImpressions();collectionDay = calendarDay; searchQ = ""; searchInput.value = ""; favOnly = false; favBtn.classList.remove("on"); applySearch(); closeHistory();
   const card = document.querySelector("#board .day-mark"); if(card) card.scrollIntoView({behavior:reduceMotion?"instant":"smooth",block:"center"});
@@ -10745,7 +10816,11 @@ render();
         displayPublishedCollection(pub);
         return;
       }
-      if (pub && !staticPersonalMode()) consider(pub, "сайта");
+      if (pub) {
+        watchUpdate = loadWatchUpdate(pub);
+        // This release can be added to an author's edited list without replacing it.
+        if (!staticPersonalMode() && !(watchUpdate && admin && stored)) consider(pub, "сайта");
+      }
     } catch (e) {}
     /* Статический сайт: у гостя нет токена, а значит и права менять общий список.
        Раньше он видел все кнопки правки и мог нажать «Очистить» — страница у него
@@ -10771,6 +10846,11 @@ render();
   if (best) {
     lastSavedAt = best.savedAt;
     state = normalizeState(best.state);
+  }
+  const updates = pendingWatchUpdate();
+  if (updates.length && isUneditedWatchUpdateCopy()) {
+    applyWatchUpdate(updates);
+  } else if (best) {
     render();
     save(best.savedAt);          /* чужую метку сохраняем как есть */
     if (!fresh) toast("Подхватил свежую версию из " + from + " · " + itemCount(state) + " тайтлов");
@@ -10783,6 +10863,7 @@ render();
     await flushMirrors();
   }
   if (!serverMode && admin && !published) await loadPublishedViaApi();
+  if (historyOverlay.classList.contains("show")) renderHistory();
   idleStatus();
   pubStatus(hasUnpublished() ? "dirty" : "clean");
   syncServerUi();
