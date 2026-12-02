@@ -61,9 +61,9 @@ const fixtures = [{
         const anime = {id:52991,name:'Sousou no Frieren',russian:'Фрирен',kind:'tv',episodes:28,aired_on:'2023-09-29'};
         return route.fulfill({headers,json:url.search ? [anime] : {...anime,duration:24}});
       });
-      await page.goto(base+'?release=5.3.49',{waitUntil:'domcontentloaded'});
+      await page.goto(base+'?release=5.3.86.09',{waitUntil:'domcontentloaded'});
       await page.waitForFunction(()=>window.AstravaNext && document.querySelectorAll('#board .card').length === 77);
-      assert.match(await page.locator('.release-version').textContent(),/V5\.3\.49/);
+      assert.match(await page.locator('.release-version').textContent(),/V5\.3\.86\.09/);
       const click = locator => mobile ? locator.tap() : locator.click();
       await click(page.locator('#asOpen'));
       assert.equal(await page.locator('#asStudio .anext-bento-card').count(),6);

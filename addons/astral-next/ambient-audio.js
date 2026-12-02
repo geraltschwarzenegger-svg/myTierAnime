@@ -1,10 +1,95 @@
 /**
- * Procedural Web Audio API soundscape engine for ASTRAVA's 9 worlds.
- * Zero external audio assets; synthesizes filtered noise, wind, rain,
- * thunder rumbles, fire crackle, and soft pentatonic chimes on the fly.
+ * Procedural Web Audio API soundscape & music engine for ASTRAVA.
+ * Zero external audio files: synthesizes 5 curated anime-inspired compositions
+ * (piano nocturne, music box waltz, lofi keys, Kyoto koto, astral synth)
+ * layered softly with the world's atmospheric sound bed, auto-armed by default.
  */
 
-const AUDIO_STORAGE_KEY = 'astrava.next.audio.v1';
+const AUDIO_STORAGE_KEY = 'astrava.next.audio.v2';
+
+const MUSIC_TRACKS = {
+  nocturne: {
+    id: 'nocturne',
+    title: 'Ночной ноктюрн',
+    subtitle: 'По умолчанию · Фортепиано и тёплый пэд',
+    bpm: 72,
+    wave: 'triangle',
+    subWave: 'sine',
+    cutoff: 1450,
+    chords: [
+      [174.61, 220.0, 261.63, 329.63], // Fmaj7
+      [164.81, 196.0, 246.94, 293.66], // Em7
+      [146.83, 174.61, 220.0, 261.63], // Dm7
+      [130.81, 196.0, 246.94, 329.63], // Cmaj7
+    ],
+    melody: [523.25, 659.25, 587.33, 523.25, 440.0, 493.88, 523.25, 392.0, 440.0, 523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440.0],
+  },
+  violet: {
+    id: 'violet',
+    title: 'Шкатулка Вайолет',
+    subtitle: 'Хрустальная челеста и вальс струнных',
+    bpm: 84,
+    wave: 'sine',
+    subWave: 'triangle',
+    cutoff: 2400,
+    chords: [
+      [220.0, 261.63, 329.63, 392.0],  // Am7
+      [174.61, 220.0, 261.63, 349.23], // Fmaj
+      [130.81, 196.0, 261.63, 329.63], // Cmaj
+      [196.0, 246.94, 293.66, 392.0],  // Gmaj
+    ],
+    melody: [659.25, 783.99, 880.0, 659.25, 587.33, 523.25, 659.25, 523.25, 587.33, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 587.33],
+  },
+  lofi: {
+    id: 'lofi',
+    title: 'Сибуя Lo-Fi',
+    subtitle: 'Родес-клавиши и мягкий ночной грув',
+    bpm: 66,
+    wave: 'sine',
+    subWave: 'sine',
+    cutoff: 980,
+    chords: [
+      [155.56, 196.0, 233.08, 293.66], // Ebmaj7
+      [130.81, 155.56, 196.0, 233.08], // Cm7
+      [174.61, 207.65, 261.63, 311.13], // Fm7
+      [116.54, 174.61, 207.65, 261.63], // Bb9
+    ],
+    melody: [466.16, 587.33, 523.25, 466.16, 392.0, 466.16, 523.25, 349.23, 392.0, 466.16, 587.33, 622.25, 587.33, 466.16, 392.0, 349.23],
+  },
+  kyoto: {
+    id: 'kyoto',
+    title: 'Сад Киото',
+    subtitle: 'Японское кото (Хирадзёси) и флейта',
+    bpm: 78,
+    wave: 'sawtooth',
+    subWave: 'sine',
+    cutoff: 1700,
+    pluck: true,
+    chords: [
+      [146.83, 220.0, 233.08, 293.66], // Dm/Bb
+      [155.56, 233.08, 293.66, 349.23], // Eb/Bb
+      [196.0, 233.08, 293.66, 392.0],   // Gm
+      [146.83, 220.0, 293.66, 311.13], // D sus
+    ],
+    melody: [587.33, 622.25, 783.99, 880.0, 932.33, 880.0, 783.99, 622.25, 587.33, 466.16, 587.33, 783.99, 932.33, 880.0, 622.25, 587.33],
+  },
+  astral: {
+    id: 'astral',
+    title: 'Астральный дрим',
+    subtitle: 'Космический арпеджиатор и глубокий хор',
+    bpm: 88,
+    wave: 'triangle',
+    subWave: 'sawtooth',
+    cutoff: 1950,
+    chords: [
+      [146.83, 220.0, 277.18, 329.63], // Dmaj9
+      [185.0, 220.0, 277.18, 329.63],  // F#m7
+      [196.0, 246.94, 293.66, 369.99], // Gmaj7
+      [220.0, 277.18, 329.63, 440.0],  // Amaj
+    ],
+    melody: [587.33, 659.25, 739.99, 880.0, 739.99, 659.25, 587.33, 554.37, 659.25, 739.99, 880.0, 1174.66, 987.77, 880.0, 739.99, 659.25],
+  }
+};
 
 const WORLD_PROFILES = {
   midnight: { noiseType: 'pink', filterType: 'lowpass', freq: 340, q: 0.7, chimeInterval: 7200, scale: [261.63, 311.13, 392.0, 466.16, 523.25], label: 'Полночь · Звёздный бриз' },
@@ -19,17 +104,27 @@ const WORLD_PROFILES = {
 };
 
 class AmbientAudioEngine {
+  #requestId = 0;
+
   constructor() {
     this.ctx = null;
     this.master = null;
+    this.musicBus = null;
+    this.echoDelay = null;
     this.noiseSource = null;
     this.noiseBuffers = new Map();
     this.lfo = null;
     this.chimeTimer = 0;
     this.thunderTimer = 0;
+    this.seqTimer = 0;
+    this.stepIndex = 0;
+    this.chordIndex = 0;
     this.world = 'midnight';
+    this.track = 'nocturne';
     this.enabled = false;
-    this.volume = 0.25;
+    this.autoPlay = true;
+    this.volume = 0.34;
+    this.ambientLevel = 0.22;
     this.#loadState();
 
     document.addEventListener('visibilitychange', () => {
@@ -39,19 +134,44 @@ class AmbientAudioEngine {
       const target = document.hidden || !this.enabled ? 0 : this.volume;
       this.master.gain.setTargetAtTime(target, this.ctx.currentTime, 0.15);
     });
+
+    this.#armFirstGesture();
   }
 
   #loadState() {
     try {
       const saved = JSON.parse(localStorage.getItem(AUDIO_STORAGE_KEY) || '{}');
       if (typeof saved.volume === 'number') this.volume = Math.max(0, Math.min(1, saved.volume));
+      if (typeof saved.ambientLevel === 'number') this.ambientLevel = Math.max(0, Math.min(1, saved.ambientLevel));
+      if (typeof saved.track === 'string' && Object.hasOwn(MUSIC_TRACKS, saved.track)) this.track = saved.track;
+      if (typeof saved.autoPlay === 'boolean') this.autoPlay = saved.autoPlay;
     } catch { /* ignore */ }
   }
 
   #saveState() {
     try {
-      localStorage.setItem(AUDIO_STORAGE_KEY, JSON.stringify({ volume: this.volume }));
+      localStorage.setItem(AUDIO_STORAGE_KEY, JSON.stringify({
+        volume: this.volume,
+        ambientLevel: this.ambientLevel,
+        track: this.track,
+        autoPlay: this.autoPlay
+      }));
     } catch { /* ignore */ }
+  }
+
+  #armFirstGesture() {
+    if (!this.autoPlay) return;
+    const audioControls = '#astravaSettingsDialog, #asSettingsNav, #fxGear, #asOpen, #asStudio, #navMusicPill, .anext-cmd-dialog';
+    const wake = async (event) => {
+      if (!this.autoPlay || this.enabled) {
+        document.removeEventListener('click', wake, true);
+        return;
+      }
+      if (!event.isTrusted || this.pending || event.target?.closest?.(audioControls)) return;
+      if (navigator.userActivation?.isActive === false) return;
+      if (await this.toggle(true, false)) document.removeEventListener('click', wake, true);
+    };
+    document.addEventListener('click', wake, { capture: true, passive: true });
   }
 
   #ensureContext() {
@@ -61,7 +181,46 @@ class AmbientAudioEngine {
     this.ctx = new AudioCtx();
     this.master = this.ctx.createGain();
     this.master.gain.value = 0;
-    this.master.connect(this.ctx.destination);
+
+    this.analyser = this.ctx.createAnalyser();
+    this.analyser.fftSize = 128;
+    this.analyser.smoothingTimeConstant = 0.8;
+    this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
+
+    // Warm stereo ping-pong style echo bus for musical tails
+    this.musicBus = this.ctx.createGain();
+    this.musicBus.gain.value = 0.92;
+    this.echoDelay = this.ctx.createDelay(1.0);
+    this.echoDelay.delayTime.value = 0.38;
+    const feedback = this.ctx.createGain();
+    feedback.gain.value = 0.30;
+    const damp = this.ctx.createBiquadFilter();
+    damp.type = 'lowpass';
+    damp.frequency.value = 1650;
+    this.musicBus.connect(this.master);
+    this.musicBus.connect(this.echoDelay);
+    this.echoDelay.connect(damp);
+    damp.connect(feedback);
+    feedback.connect(this.echoDelay);
+    damp.connect(this.master);
+
+    this.master.connect(this.analyser);
+    this.analyser.connect(this.ctx.destination);
+  }
+
+  /** Returns normalized [0..1] energy bands when ambient audio is running. */
+  getBands() {
+    if (!this.enabled || !this.analyser || !this.freqData || this.ctx?.state !== 'running') {
+      return { bass: 0, mid: 0, high: 0 };
+    }
+    this.analyser.getByteFrequencyData(this.freqData);
+    const d = this.freqData;
+    const avg = (a, b) => {
+      let sum = 0;
+      for (let i = a; i < b; i++) sum += d[i] || 0;
+      return sum / (Math.max(1, b - a) * 255);
+    };
+    return { bass: avg(0, 5), mid: avg(5, 18), high: avg(18, 42) };
   }
 
   #createNoiseBuffer(type) {
@@ -72,7 +231,7 @@ class AmbientAudioEngine {
     const data = buffer.getChannelData(0);
 
     if (type === 'white') {
-      for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * 0.4;
+      for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * 0.35;
     } else if (type === 'pink') {
       let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
       for (let i = 0; i < length; i++) {
@@ -83,7 +242,7 @@ class AmbientAudioEngine {
         b3 = 0.86650 * b3 + w * 0.3104856;
         b4 = 0.55000 * b4 + w * 0.5329522;
         b5 = -0.7616 * b5 - w * 0.0168980;
-        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.08;
+        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.07;
         b6 = w * 0.115926;
       }
     } else {
@@ -91,7 +250,7 @@ class AmbientAudioEngine {
       for (let i = 0; i < length; i++) {
         const w = Math.random() * 2 - 1;
         lastOut = (lastOut + 0.02 * w) / 1.02;
-        data[i] = lastOut * 2.4;
+        data[i] = lastOut * 2.2;
       }
     }
     this.noiseBuffers.set(type, buffer);
@@ -101,8 +260,10 @@ class AmbientAudioEngine {
   #stopLayers() {
     clearInterval(this.chimeTimer);
     clearInterval(this.thunderTimer);
+    clearInterval(this.seqTimer);
     this.chimeTimer = 0;
     this.thunderTimer = 0;
+    this.seqTimer = 0;
     this.noiseSource?.stop();
     this.lfo?.stop();
     this.layerGain?.disconnect();
@@ -111,10 +272,79 @@ class AmbientAudioEngine {
     this.lfo = null;
   }
 
+  #playPadChord(notes, durationSec, track) {
+    if (!this.ctx || !this.musicBus || this.ctx.state !== 'running') return;
+    const now = this.ctx.currentTime;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(Math.min(1200, track.cutoff * 0.72), now);
+    const padGain = this.ctx.createGain();
+    padGain.gain.setValueAtTime(0.0001, now);
+    padGain.gain.linearRampToValueAtTime(0.075, now + Math.min(0.85, durationSec * 0.25));
+    padGain.gain.setTargetAtTime(0.0001, now + durationSec * 0.72, 0.38);
+    filter.connect(padGain);
+    padGain.connect(this.musicBus);
+
+    for (const freq of notes) {
+      const osc = this.ctx.createOscillator();
+      osc.type = track.subWave || 'sine';
+      osc.frequency.setValueAtTime(freq * 0.5, now);
+      osc.detune.value = (Math.random() - 0.5) * 9;
+      osc.connect(filter);
+      osc.start(now);
+      osc.stop(now + durationSec + 0.6);
+    }
+  }
+
+  #playVoiceNote(freq, durationSec, track, gainLevel = 0.095, pan = 0) {
+    if (!this.ctx || !this.musicBus || this.ctx.state !== 'running') return;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const harmonic = this.ctx.createOscillator();
+    const filter = this.ctx.createBiquadFilter();
+    const gain = this.ctx.createGain();
+
+    osc.type = track.wave || 'triangle';
+    osc.frequency.setValueAtTime(freq, now);
+    harmonic.type = 'sine';
+    harmonic.frequency.setValueAtTime(freq * 2, now);
+
+    const hGain = this.ctx.createGain();
+    hGain.gain.value = track.id === 'violet' ? 0.32 : track.pluck ? 0.24 : 0.14;
+
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(track.cutoff || 1500, now);
+    if (track.pluck) filter.frequency.exponentialRampToValueAtTime(420, now + Math.min(0.9, durationSec));
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(gainLevel, now + (track.pluck ? 0.012 : 0.035));
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+    osc.connect(filter);
+    harmonic.connect(hGain);
+    hGain.connect(filter);
+    filter.connect(gain);
+
+    if (typeof this.ctx.createStereoPanner === 'function') {
+      const panner = this.ctx.createStereoPanner();
+      panner.pan.value = Math.max(-0.8, Math.min(0.8, pan));
+      gain.connect(panner);
+      panner.connect(this.musicBus);
+    } else {
+      gain.connect(this.musicBus);
+    }
+
+    osc.start(now);
+    harmonic.start(now);
+    osc.stop(now + durationSec + 0.08);
+    harmonic.stop(now + durationSec + 0.08);
+  }
+
   #startLayers() {
     if (!this.ctx || !this.enabled || document.hidden) return;
     this.#stopLayers();
     const profile = WORLD_PROFILES[this.world] || WORLD_PROFILES.midnight;
+    const track = MUSIC_TRACKS[this.track] || MUSIC_TRACKS.nocturne;
 
     const src = this.ctx.createBufferSource();
     src.buffer = this.#createNoiseBuffer(profile.noiseType);
@@ -133,7 +363,7 @@ class AmbientAudioEngine {
     lfoGain.connect(filter.frequency);
 
     const bedGain = this.ctx.createGain();
-    bedGain.gain.value = 0.35;
+    bedGain.gain.value = 0.35 * this.ambientLevel;
 
     src.connect(filter);
     filter.connect(bedGain);
@@ -145,16 +375,38 @@ class AmbientAudioEngine {
     this.layerGain = bedGain;
     this.lfo = lfo;
 
+    // Musical step sequencer (plays warm chord pads + lyrical lead melody)
+    const stepMs = Math.round((60 / track.bpm) * 500); // eighth/quarter-feel groove
+    const triggerStep = () => {
+      if (!this.enabled || document.hidden || this.ctx?.state !== 'running') return;
+      const step = this.stepIndex++;
+      if (step % 4 === 0) {
+        const chord = track.chords[this.chordIndex % track.chords.length];
+        this.#playPadChord(chord, (stepMs * 4) / 1000, track);
+        // Gentle root bass note on downbeat
+        this.#playVoiceNote(chord[0] * 0.5, (stepMs * 2.2) / 1000, track, 0.065, -0.1);
+        this.chordIndex++;
+      }
+      // Subtle expressive rest probability so melody breathes organically
+      if (step % 4 === 0 || Math.random() > 0.22) {
+        const note = track.melody[step % track.melody.length];
+        const pan = Math.sin(step * 0.7) * 0.42;
+        this.#playVoiceNote(note, (stepMs * 2.4) / 1000, track, 0.092, pan);
+      }
+    };
+    triggerStep();
+    this.seqTimer = setInterval(triggerStep, stepMs);
+
     this.chimeTimer = setInterval(() => {
       if (!this.enabled || document.hidden) return;
       const note = profile.scale[Math.floor(Math.random() * profile.scale.length)];
-      this.playTone(note, 2.4, 0.08, (Math.random() - 0.5) * 0.6);
+      this.playTone(note, 2.2, 0.045, (Math.random() - 0.5) * 0.65);
     }, profile.chimeInterval);
 
     if (profile.thunder) {
       this.thunderTimer = setInterval(() => {
         if (!this.enabled || document.hidden || Math.random() > 0.45) return;
-        this.playTone(58, 3.2, 0.14, (Math.random() - 0.5) * 0.4, 'triangle');
+        this.playTone(58, 3.2, 0.11, (Math.random() - 0.5) * 0.4, 'triangle');
       }, 9500);
     }
   }
@@ -186,25 +438,46 @@ class AmbientAudioEngine {
     osc.stop(now + duration + 0.05);
   }
 
-  async toggle(forceState) {
-    const next = typeof forceState === 'boolean' ? forceState : !this.enabled;
-    if (this.pending) return this.enabled;
-    if (next) {
-      this.pending = true;
-      try {
-        this.#ensureContext();
-        if (!this.ctx) return false;
-        if (this.ctx.state !== 'running') await this.ctx.resume();
-        if (this.ctx.state !== 'running') return false;
-      } catch { return false; }
-      finally { this.pending = false; }
-    }
+  async #resumeContext() {
+    this.#ensureContext();
     if (!this.ctx) return false;
+    if (this.ctx.state === 'running') return true;
+    let timeout;
+    try {
+      // Autoplay restrictions can leave the browser's resume promise pending.
+      await Promise.race([
+        this.ctx.resume(),
+        new Promise(resolve => { timeout = setTimeout(resolve, 2000); })
+      ]);
+      return this.ctx.state === 'running';
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  async toggle(forceState, userInitiated = true) {
+    const next = typeof forceState === 'boolean' ? forceState : !this.enabled;
+    if (this.pending && !userInitiated) return this.enabled;
+    const requestId = ++this.#requestId;
+    this.pending = next;
+    if (next) {
+      try {
+        if (!await this.#resumeContext()) return this.enabled;
+      } catch {
+        return this.enabled;
+      } finally {
+        if (requestId === this.#requestId) this.pending = false;
+      }
+    }
+    if (requestId !== this.#requestId || !this.ctx) return this.enabled;
     this.enabled = next;
+    if (userInitiated) {
+      this.autoPlay = next;
+      this.#saveState();
+    }
     if (this.enabled) {
       this.#startLayers();
       this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.3);
-
     } else {
       this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.2);
       setTimeout(() => { if (!this.enabled) this.#stopLayers(); }, 350);
@@ -219,6 +492,33 @@ class AmbientAudioEngine {
     if (this.ctx && this.master && this.enabled && !document.hidden) {
       this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.08);
     }
+  }
+
+  setAmbientLevel(val) {
+    this.ambientLevel = Math.max(0, Math.min(1, Number(val) || 0));
+    this.#saveState();
+    if (this.ctx && this.layerGain && this.enabled && !document.hidden) {
+      this.layerGain.gain.setTargetAtTime(0.35 * this.ambientLevel, this.ctx.currentTime, 0.12);
+    }
+  }
+
+  async setTrack(trackId) {
+    const key = Object.hasOwn(MUSIC_TRACKS, trackId) ? trackId : 'nocturne';
+    this.track = key;
+    this.stepIndex = 0;
+    this.chordIndex = 0;
+    this.#saveState();
+    if (!this.enabled) await this.toggle(true, true);
+    else this.#startLayers();
+    dispatchEvent(new Event('astrava-next-audio'));
+  }
+
+  getTracks() {
+    return Object.values(MUSIC_TRACKS);
+  }
+
+  getTrack() {
+    return MUSIC_TRACKS[this.track] || MUSIC_TRACKS.nocturne;
   }
 
   setWorld(worldKey) {
