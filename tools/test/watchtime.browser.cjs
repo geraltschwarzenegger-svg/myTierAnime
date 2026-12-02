@@ -137,6 +137,31 @@ const mime={'.html':'text/html; charset=utf-8','.json':'application/json','.js':
   await p.locator('#watchTimeOpen').click();await p.locator('#watchTimeOwn').click();
   await p.waitForFunction(()=>!document.body.classList.contains('read-only'));
   assert.equal(await p.evaluate(()=>watchMinutes(findItem(69).item.watched[0])),263,'opening an existing personal list preserves its time');
+  await p.evaluate(async()=>{
+   const dressUp=findItem(44).item;
+   dressUp.watched=dressUp.watched.filter(record=>!record.rewatch);
+   const kuroko=findItem(79).item;
+   kuroko.watched=kuroko.watched.filter(record=>record.date!=='29.11.2026');
+   save();
+   await flushMirrors();
+  });
+  const personalBefore=await p.evaluate(()=>localStorage.getItem('anime-tierlist-v2'));
+  await p.locator('#historyBtn').click();
+  assert.match(await p.locator('#historySummary').textContent(),/Своя копия/);
+  const popup=p.waitForEvent('popup');
+  await p.locator('#historyAuthor').click();
+  const author=await popup;
+  author.on('pageerror',error=>errors.push(error.message));
+  await author.locator('#historyOverlay.show').waitFor();
+  assert.equal(await author.locator('#historyDatedTab').getAttribute('aria-pressed'),'true');
+  assert.match(await author.locator('#historySummary').textContent(),/Коллекция автора.*100/);
+  assert.equal(await author.locator('#historyList .history-entry.is-rewatch[data-uid="44"]').count(),4);
+  assert.equal(await author.locator('#historyList .history-entry[data-uid="44"] [datetime="2026-12-01"]').count(),2);
+  assert.equal(await author.locator('#historyList .history-entry[data-uid="79"] [datetime="2026-11-29"]').count(),1);
+  assert.equal(await author.evaluate(()=>localStorage.getItem('anime-tierlist-v2')),personalBefore);
+  assert.equal(await author.evaluate(()=>localStorage.getItem('anime-tierlist-v2:personal')),'1');
+  await author.close();
+
   assert.deepEqual(errors,[]);assert.deepEqual(await p.evaluate(()=>window.cspProblems),[]);
   console.log((live?'Published':'Local')+' watch time PASS: 77 titles, 789h08, sources, four sizes, editable copy, manual arithmetic, localStorage/IndexedDB, reload, export/import, explicit zero, validation, catalog reset, anime override, unchanged dates and CSP.');
  }finally{await browser.close();}

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dXNLduYvvN/UhzYTXDsYI2eZzUpKIHDTnOeq+VTXqtU=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-p7yof/27/+ml4RAqp59zIqxCE6sFbjD4mp5WWU7g6lg=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-QNgFicY67ZilsCv5sjr8uAviYK/m4SA6W/WqB6iz9Og=' 'sha256-ttk4d91iGTaPHc0ax261obpEbABuqQppNpZT3aLW0+Q='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-z/Mk0Ful0EHQvrSZspswoo2nH3xHx3bJjHp4dUJKo5U=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-p7yof/27/+ml4RAqp59zIqxCE6sFbjD4mp5WWU7g6lg=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-QNgFicY67ZilsCv5sjr8uAviYK/m4SA6W/WqB6iz9Og=' 'sha256-ttk4d91iGTaPHc0ax261obpEbABuqQppNpZT3aLW0+Q='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0c1422">
@@ -2167,6 +2167,7 @@
   .visit-journal:focus-within .visit-status { position: static; width: 100%; height: auto; clip-path: none; white-space: normal; margin: 0; font-size: 9px; }
   .history-modal { max-width: 720px; width: calc(100vw - 28px); }
   .history-modal .modal-head { padding-bottom: 15px; }
+  #historyAuthor { text-decoration: none; }
   .history-tools { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 28px 16px; }
   .history-tools input, .history-tools select { color-scheme: dark; min-width: 0; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); padding: 9px 11px; border-radius: 10px; color: var(--ink); font: 12px var(--sans); }
   .history-tools input { flex: 1; }
@@ -3903,7 +3904,7 @@ body.exporting #memoryHelixOpen,body.exporting #memoryHelix { display:none!impor
   <div class="modal history-modal" role="dialog" aria-modal="true" aria-labelledby="historyTitle" tabindex="-1">
     <div class="modal-head"><h3 id="historyTitle">История просмотров</h3><p id="historySummary"></p></div>
     <div class="history-tools"><input id="historySearch" type="search" placeholder="Найти аниме или сезон…" aria-label="Поиск в истории"><select id="historyYear" aria-label="Год просмотра"><option value="">Все годы</option></select></div>
-    <div class="history-tabs"><button type="button" class="visit-btn on" id="historyCalendarTab" aria-pressed="true">Календарь</button><button type="button" class="visit-btn" id="historyDatedTab" aria-pressed="false">Список</button><button type="button" class="visit-btn" id="historyUndatedTab" aria-pressed="false"><span id="historyUndated">Без даты</span></button></div>
+    <div class="history-tabs"><button type="button" class="visit-btn on" id="historyCalendarTab" aria-pressed="true">Календарь</button><button type="button" class="visit-btn" id="historyDatedTab" aria-pressed="false">Список</button><button type="button" class="visit-btn" id="historyUndatedTab" aria-pressed="false"><span id="historyUndated">Без даты</span></button><a class="visit-btn" id="historyAuthor" href="https://geraltschwarzenegger-svg.github.io/myTierAnime/?history=author" target="_blank" rel="noopener" hidden>История автора ↗</a></div>
     <div class="history-content">
       <section class="calendar-pane" id="historyCalendar" aria-label="Календарь просмотров">
         <div class="calendar-nav"><button type="button" id="calendarPrev" class="calendar-arrow" aria-label="Предыдущий месяц">‹</button><h4 id="calendarMonth" aria-live="polite"></h4><button type="button" id="calendarNext" class="calendar-arrow" aria-label="Следующий месяц">›</button></div>
@@ -4907,6 +4908,8 @@ function saveView() { try { localStorage.setItem(LS_VIEW, view); } catch (e) {} 
    Права токена узкие: один репозиторий, только содержимое.                  */
 
 const PUB_URL  = "data.json";
+const authorHistoryLink = location.protocol !== "file:" &&
+  new URLSearchParams(location.search).get("history") === "author";
 const ADMIN_KEY = LS_KEY + ":admin";
 let published = null;        /* { savedAt, count } — что сейчас лежит на сайте */
 let admin = null;            /* { token, owner, repo, branch, path } — режим GitHub Pages */
@@ -4922,7 +4925,7 @@ let serverMode = false;      /* отвечает ли /api/config */
 let me = null;               /* { slug, title, email, notify } или null */
 let ownerSlug = null;        /* чей список показывается на главной */
 let viewSlug = null;         /* чей список открыт сейчас */
-let readOnly = false;        /* чужой список: смотрим, но не трогаем */
+let readOnly = authorHistoryLink; /* чужой список: смотрим, но не трогаем */
 
 async function apiCall(method, path, body) {
   const r = await fetch("/api" + path, {
@@ -4972,7 +4975,7 @@ function saveAdmin(a) {
      Токен и есть признак владельца, поэтому снимаем метку сразу, а при
      «Забыть токен» возвращаем её обратно. */
   if (!serverMode) {
-    readOnly = !a && !!published && !isFileUrl() && !staticPersonalMode();
+    readOnly = authorHistoryLink || (!a && !!published && !isFileUrl() && !staticPersonalMode());
     syncServerUi();
     pubStatus(hasUnpublished() ? "dirty" : "clean");
   }
@@ -5143,6 +5146,17 @@ async function fetchPublished() {
   return env;
 }
 
+function displayPublishedCollection(env) {
+  readOnly = true;
+  state = normalizeState(env.state);
+  lastSavedAt = env.savedAt;
+  syncServerUi();
+  render();
+  idleStatus();
+  pubStatus("clean");
+  renderIoRows();
+}
+
 /* ── плашка статуса: текст оживает по буквам ── */
 function saveStatus(kind, text) {
   const pill = document.getElementById("saveState");
@@ -5174,7 +5188,7 @@ loadLockCfg();
 /* защита включена и в хранилище лежит шифротекст — до ввода пароля работаем
    с пустым состоянием, а поверх всего висит экран блокировки */
 const needUnlock = !!lockCfg && storageIsEncrypted();
-state = needUnlock ? defaultState() : load();
+state = (authorHistoryLink || needUnlock) ? defaultState() : load();
 loadView();
 
 /* ════════════════════ RENDER ════════════════════ */
@@ -6118,7 +6132,7 @@ function openWatchTimeDetails() {
   document.getElementById('watchTimeDetailsHint').textContent=readOnly?'Нажми на аниме, чтобы открыть карточку. Для своих изменений открой сохранённый список или сделай редактируемую копию в этом браузере.':'Нажми на аниме, чтобы изменить серии и время.';
   document.getElementById('watchTimeOwn').hidden=!readOnly;
   document.getElementById('watchTimePublished').hidden=readOnly||serverMode||!staticPersonalMode();
-  document.getElementById('watchTimeOwn').textContent=serverMode?'Открыть мой список':(storageIsEncrypted()||readLS())?'Открыть сохранённый список':'Сделать редактируемую копию';
+  document.getElementById('watchTimeOwn').textContent=authorHistoryLink?'На главную':serverMode?'Открыть мой список':(storageIsEncrypted()||readLS())?'Открыть сохранённый список':'Сделать редактируемую копию';
   dialog.showModal();
 }
 document.getElementById('watchTimeOpen').addEventListener('click',openWatchTimeDetails);
@@ -6146,6 +6160,12 @@ async function openPersonalCollection() {
   return true;
 }
 document.getElementById('watchTimeOwn').addEventListener('click',()=>{
+  if (authorHistoryLink) {
+    const url = new URL(location.href);
+    url.searchParams.delete('history');
+    location.assign(url);
+    return;
+  }
   document.getElementById('watchTimeDialog').close();
   openPersonalCollection();
 });
@@ -6635,7 +6655,10 @@ function renderHistory() {
   document.getElementById("calendarSelectionRow").hidden = !calendarOn;
   if (calendarOn) rows = paintCalendar(rows);
   else if (historyTab === "dated" && year.value) rows = rows.filter(e=>new Date(e.ms).getFullYear()===+year.value);
-  document.getElementById("historySummary").textContent = `${new Set(dated.map(e=>e.item.uid)).size} тайтлов с датой · ${dated.length} записей просмотра`;
+  const source = !serverMode && readOnly ? "Коллекция автора · " :
+    !serverMode && staticPersonalMode() ? "Своя копия · " : "";
+  document.getElementById("historySummary").textContent = `${source}${new Set(dated.map(e=>e.item.uid)).size} тайтлов с датой · ${dated.length} записей просмотра`;
+  document.getElementById("historyAuthor").hidden = readOnly && !serverMode;
   document.getElementById("historyUndated").textContent = `Без даты · ${undated.length}`;
   ["Calendar","Dated","Undated"].forEach(name=>{const active = historyTab===(name==="Dated"?"dated":name.toLowerCase());const btn=document.getElementById("history"+name+"Tab");btn.classList.toggle("on",active);btn.setAttribute("aria-pressed",String(active));});
   document.getElementById("historyHint").textContent = readOnly ? "Нажми на запись, чтобы найти аниме в коллекции." : "Нажми на запись, чтобы изменить дату и время. Общие итоги аниме не распределяются по датам.";
@@ -6648,7 +6671,12 @@ function renderHistory() {
   }).join("") || '<p class="history-empty">'+(calendarOn?(calendarDay?'В этот день пока нет записей просмотра.':'В этом месяце нет записей. Переключи месяц или нажми «Последний просмотр».'):q?'Записей по этому запросу нет.':historyTab==='dated'?'Добавь даты в редакторе аниме — здесь появится история.':'У всех тайтлов уже есть дата просмотра.')+'</p>';
 }
 function closeHistory() { historyOverlay.classList.remove("show");document.getElementById("historyBtn").focus({preventScroll:true}); }
-document.getElementById("historyBtn").addEventListener("click",()=>{renderHistory();historyOverlay.classList.add("show");document.getElementById("historySearch").focus();});
+function openHistory() {
+  renderHistory();
+  historyOverlay.classList.add("show");
+  document.getElementById("historySearch").focus();
+}
+document.getElementById("historyBtn").addEventListener("click",openHistory);
 document.getElementById("calendarShowDay").addEventListener("click",()=>{
   reactionFilter="all";renderImpressions();collectionDay = calendarDay; searchQ = ""; searchInput.value = ""; favOnly = false; favBtn.classList.remove("on"); applySearch(); closeHistory();
   const card = document.querySelector("#board .day-mark"); if(card) card.scrollIntoView({behavior:reduceMotion?"instant":"smooth",block:"center"});
@@ -6687,7 +6715,7 @@ document.getElementById("historyList").addEventListener("click",e=>{
 });
 historyOverlay.addEventListener('keydown',e=>{
   if(e.key!=='Tab')return;
-  const nodes=[...historyOverlay.querySelectorAll('button,input,select')].filter(el=>!el.disabled&&el.tabIndex>=0&&el.getClientRects().length);const first=nodes[0],last=nodes[nodes.length-1];
+  const nodes=[...historyOverlay.querySelectorAll('button,input,select,a[href]')].filter(el=>!el.disabled&&el.tabIndex>=0&&el.getClientRects().length);const first=nodes[0],last=nodes[nodes.length-1];
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
 });
 
@@ -8364,6 +8392,22 @@ render();
      по файлу, и обращение к ним до объявления — ошибка времени выполнения */
   loadBg();
   applyBg();
+
+  // A shareable author view must leave personal and encrypted snapshots alone.
+  if (authorHistoryLink) {
+    const pub = await fetchPublished();
+    if (!pub) {
+      syncServerUi();
+      idleStatus();
+      toast("История автора недоступна. Обнови страницу, чтобы повторить.");
+      return;
+    }
+    displayPublishedCollection(pub);
+    historyTab = "dated";
+    openHistory();
+    return;
+  }
+
   /* заперто: ничего не подтягиваем и ничего не перезаписываем, пока не введён
      пароль — иначе зашифрованное хранилище затрётся пустым списком */
   if (needUnlock) {
@@ -8444,8 +8488,8 @@ render();
     try {
       const pub = await fetchPublished();
       if (pub && !admin && !isFileUrl() && !staticPersonalMode()) {
-        readOnly=true;state=normalizeState(pub.state);lastSavedAt=pub.savedAt;
-        syncServerUi();render();idleStatus();pubStatus("clean");renderIoRows();return;
+        displayPublishedCollection(pub);
+        return;
       }
       if (pub && !staticPersonalMode()) consider(pub, "сайта");
     } catch (e) {}
