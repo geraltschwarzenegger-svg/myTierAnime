@@ -30,10 +30,10 @@ const mime={'.html':'text/html; charset=utf-8','.json':'application/json','.js':
   await p.addInitScript(()=>{window.cspProblems=[];document.addEventListener('securitypolicyviolation',e=>window.cspProblems.push(e.effectiveDirective));});
   await p.goto(base+'?v=5.3.49',{waitUntil:'domcontentloaded'});
   await p.waitForFunction(()=>document.querySelectorAll('.card').length===77);
-  assert.equal(await p.locator('#watchTimeTotal').textContent(),'≈ 769 часов 56 минут');
-  assert.equal(await p.evaluate(()=>collectionWatchTime(state).minutes),46196);
+  assert.equal(await p.locator('#watchTimeTotal').textContent(),'≈ 789 часов 8 минут');
+  assert.equal(await p.evaluate(()=>collectionWatchTime(state).minutes),47348);
   assert.equal(await p.evaluate(()=>WATCHTIME_CATALOG.length),77);
-  assert.deepEqual(await p.evaluate(()=>state.tiers.flatMap(t=>t.items).filter(i=>i.uid>=72).map(i=>[i.uid,i.watched.map(w=>w.date)])),[[72,['05.11.2026','06.11.2026']],[77,['12.11.2026','13.11.2026','17.11.2026']],[78,['23.11.2026','24.11.2026','25.11.2026']],[73,['07.11.2026','08.11.2026']],[76,['17.11.2026','19.11.2026']],[79,['26.11.2026','27.11.2026']],[74,['10.11.2026']],[75,['12.11.2026']]]);
+  assert.deepEqual(await p.evaluate(()=>state.tiers.flatMap(t=>t.items).filter(i=>i.uid>=72).map(i=>[i.uid,i.watched.map(w=>w.date)])),[[72,['05.11.2026','06.11.2026']],[77,['12.11.2026','13.11.2026','17.11.2026']],[78,['23.11.2026','24.11.2026','25.11.2026']],[73,['07.11.2026','08.11.2026']],[76,['17.11.2026','19.11.2026']],[79,['26.11.2026','27.11.2026','29.11.2026']],[74,['10.11.2026']],[75,['12.11.2026']]]);
   assert.equal(await p.evaluate(()=>state.nextUid),80);
   await p.locator('.watchtime-summary').scrollIntoViewIfNeeded();
   if(shots)await p.screenshot({path:path.join(root,'docs/images/watchtime-overview.png'),animations:'disabled'});
@@ -91,7 +91,7 @@ const mime={'.html':'text/html; charset=utf-8','.json':'application/json','.js':
   if(shots)await p.locator('#overlay .modal').screenshot({path:path.join(root,'docs/images/watchtime-editor.png'),animations:'disabled'});
   await p.locator('#mSave').click();await p.waitForFunction(()=>!document.getElementById('overlay').classList.contains('show'));
   assert.equal(await p.evaluate(()=>watchMinutes(findItem(69).item.watched[0])),263);
-  assert.equal(await p.evaluate(()=>collectionWatchTime(state).minutes),46159);
+  assert.equal(await p.evaluate(()=>collectionWatchTime(state).minutes),47311);
   await p.evaluate(()=>flushMirrors());
   const stored=await p.evaluate(()=>JSON.parse(localStorage.getItem('anime-tierlist-v2')));
   assert.equal(stored.state.tiers.flatMap(t=>t.items).find(i=>i.uid===69).watched[0].duration.minutes,263);
@@ -115,14 +115,14 @@ const mime={'.html':'text/html; charset=utf-8','.json':'application/json','.js':
   assert.ok(await p.locator('#overlay').evaluate(el=>el.classList.contains('show')));
   assert.equal(await p.evaluate(()=>watchMinutes(findItem(69).item.watched[0])),0,'invalid input never overwrites data');
   await editor.locator('.wtime-preset').selectOption('0');await p.locator('#mSave').click();
-  assert.equal(await p.evaluate(()=>collectionWatchTime(state).minutes),46196);
+  assert.equal(await p.evaluate(()=>collectionWatchTime(state).minutes),47348);
   await p.locator('#watchTimeOpen').click();await p.locator('[data-time-uid="69"]').click();
   const overall=p.locator('#fTotalTime .wtime-editor');
   await overall.locator('.wtime-mode').selectOption('total');await overall.locator('.wtime-hours').fill('4');await overall.locator('.wtime-minutes').fill('23');
-  await p.locator('#mSave').click();assert.equal(await p.evaluate(()=>collectionWatchTime(state).minutes),46159,'anime override does not add the season again');
+  await p.locator('#mSave').click();assert.equal(await p.evaluate(()=>collectionWatchTime(state).minutes),47311,'anime override does not add the season again');
   await p.locator('#watchTimeOpen').click();await p.locator('[data-time-uid="69"]').click();
   await overall.locator('.wtime-mode').selectOption('unknown');await p.locator('#mSave').click();
-  assert.equal(await p.evaluate(()=>collectionWatchTime(state).minutes),46196);
+  assert.equal(await p.evaluate(()=>collectionWatchTime(state).minutes),47348);
   await p.setViewportSize({width:390,height:844});await p.locator('#watchTimeOpen').click();await p.locator('[data-time-uid="69"]').click();
   assert.ok(await p.locator('#overlay .modal').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'editor has no mobile horizontal overflow');
   await p.locator('#mCancel').click();
@@ -138,6 +138,6 @@ const mime={'.html':'text/html; charset=utf-8','.json':'application/json','.js':
   await p.waitForFunction(()=>!document.body.classList.contains('read-only'));
   assert.equal(await p.evaluate(()=>watchMinutes(findItem(69).item.watched[0])),263,'opening an existing personal list preserves its time');
   assert.deepEqual(errors,[]);assert.deepEqual(await p.evaluate(()=>window.cspProblems),[]);
-  console.log((live?'Published':'Local')+' watch time PASS: 77 titles, 769h56, sources, four sizes, editable copy, manual arithmetic, localStorage/IndexedDB, reload, export/import, explicit zero, validation, catalog reset, anime override, unchanged dates and CSP.');
+  console.log((live?'Published':'Local')+' watch time PASS: 77 titles, 789h08, sources, four sizes, editable copy, manual arithmetic, localStorage/IndexedDB, reload, export/import, explicit zero, validation, catalog reset, anime override, unchanged dates and CSP.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

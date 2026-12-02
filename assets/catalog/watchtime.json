@@ -4292,6 +4292,19 @@
             "scopeLabel": "1 сезон",
             "note": "Каталожная длительность. Время с паузами и пропусками может отличаться."
           }
+        },
+        {
+          "label": "2 сезон · 25 серий × 24 мин",
+          "duration": {
+            "mode": "episodes",
+            "basis": "catalog",
+            "episodes": 25,
+            "episodeMinutes": 24,
+            "sourceUrl": "https://shikimori.io/animes/16894-kuroko-no-basket-2nd-season",
+            "sourceTitle": "Shikimori",
+            "scopeLabel": "2 сезон",
+            "note": "Каталожная длительность. Время с паузами и пропусками может отличаться."
+          }
         }
       ],
       "parts": [
@@ -4303,6 +4316,15 @@
           "episodeMinutes": 24,
           "totalMinutes": 600,
           "film": false
+        },
+        {
+          "label": "2 сезон",
+          "title": "2 сезон / 25 серий (2013)",
+          "url": "https://shikimori.io/animes/16894-kuroko-no-basket-2nd-season",
+          "episodes": 25,
+          "episodeMinutes": 24,
+          "totalMinutes": 600,
+          "film": false
         }
       ],
       "notes": [
@@ -4310,5 +4332,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-27"
+  "updatedAt": "2026-12-02"
 }

@@ -77,12 +77,12 @@ test('frontend and server share the same duration math; old dates and imported t
 test('both published JSON snapshots match, validate and sum once to the documented total',()=>{
  assert.equal(read('data.json'),read('anime-tierlist-2026-10-11.json'));
  const state=JSON.parse(read('data.json')).state;assert.equal(validateState(state),null);
- const total=collectionWatchTime(state);assert.equal(total.minutes,46196);assert.equal(total.completeItems,77);assert.equal(total.unknownItems,0);
+ const total=collectionWatchTime(state);assert.equal(total.minutes,47348);assert.equal(total.completeItems,77);assert.equal(total.unknownItems,0);
  const all=state.tiers.flatMap(t=>t.items);
  assert.deepEqual(Object.fromEntries(state.tiers.map(t=>[t.id,t.items.length])),{S:18,A:26,B:18,C:15});
- assert.equal(all.reduce((n,i)=>n+i.watched.length,0),95);
+ assert.equal(all.reduce((n,i)=>n+i.watched.length,0),100);
  assert.equal(state.nextUid,80);
- for(const [uid,tier,dates] of [[72,'S',['05.11.2026','06.11.2026']],[73,'A',['07.11.2026','08.11.2026']],[74,'B',['10.11.2026']],[75,'B',['12.11.2026']],[76,'A',['17.11.2026','19.11.2026']],[77,'S',['12.11.2026','13.11.2026','17.11.2026']],[78,'S',['23.11.2026','24.11.2026','25.11.2026']],[79,'A',['26.11.2026','27.11.2026']]]){
+ for(const [uid,tier,dates] of [[72,'S',['05.11.2026','06.11.2026']],[73,'A',['07.11.2026','08.11.2026']],[74,'B',['10.11.2026']],[75,'B',['12.11.2026']],[76,'A',['17.11.2026','19.11.2026']],[77,'S',['12.11.2026','13.11.2026','17.11.2026']],[78,'S',['23.11.2026','24.11.2026','25.11.2026']],[79,'A',['26.11.2026','27.11.2026','29.11.2026']]]){
   const item=all.find(i=>i.uid===uid);assert.ok(item,'new title '+uid);
   assert.ok(state.tiers.find(t=>t.id===tier).items.includes(item),'tier for '+uid);
   assert.deepEqual(item.watched.map(w=>w.date),dates,'dates for '+uid);
@@ -90,14 +90,25 @@ test('both published JSON snapshots match, validate and sum once to the document
  }
  assert.deepEqual(all.find(i=>i.uid===72).watched.map(w=>w.duration.episodes),[10,10]);
  assert.deepEqual(all.find(i=>i.uid===72).watched.map(w=>watchMinutes(w)),[250,280]);
- for(const [uid,minutes] of [[72,530],[73,529],[74,288],[75,1046],[76,552],[77,772],[78,712],[79,600]])assert.equal(itemWatchTime(all.find(i=>i.uid===uid)).minutes,minutes,'new title runtime '+uid);
+ for(const [uid,minutes] of [[72,530],[73,529],[74,288],[75,1046],[76,552],[77,772],[78,712],[79,1200]])assert.equal(itemWatchTime(all.find(i=>i.uid===uid)).minutes,minutes,'new title runtime '+uid);
  assert.deepEqual(all.find(i=>i.uid===77).watched.map(w=>watchMinutes(w)),[97,100,575]);
  assert.deepEqual(all.find(i=>i.uid===78).watched.map(w=>watchMinutes(w)),[288,288,136]);
  const kuroko=all.find(i=>i.uid===79);
  assert.deepEqual(kuroko.watched.map(w=>[w.label,w.duration.episodes,watchMinutes(w)]),[
   ['1 сезон · 13/25 серий',13,312],
   ['1 сезон · 25/25 серий',12,288],
+  ['2 сезон · 25/25 серий',25,600],
  ]);
+ const dressUp=all.find(i=>i.uid===44);
+ assert.equal(dressUp.watched[0].date,'29.04.2026');
+ assert.deepEqual(dressUp.watched.slice(1).map(w=>[w.date,w.label,w.duration.episodes,watchMinutes(w),w.rewatch]),[
+  ['30.11.2026','1 сезон · 7/12 серий',7,161,true],
+  ['01.12.2026','1 сезон · 12/12 серий',5,115,true],
+  ['01.12.2026','2 сезон · 3/12 серий',3,69,true],
+  ['02.12.2026','2 сезон · 12/12 серий',9,207,true],
+ ]);
+ assert.equal(itemWatchTime(dressUp).minutes,1104);
+ assert.equal(kuroko.watched.some(w=>w.rewatch),false);
  assert.deepEqual(all.find(i=>i.uid===73).watched.map(w=>w.duration.episodes),[12,11]);
  assert.equal(watchMinutes(all.find(i=>i.uid===69).watched[0]),300);
  assert.equal(all.find(i=>i.uid===58).watched[0].duration.episodes,76);
