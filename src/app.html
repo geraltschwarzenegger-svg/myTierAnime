@@ -8412,7 +8412,7 @@ async function openPersonalCollection() {
   else {state=normalizeState(structuredClone(state));}
   readOnly=false;
   syncServerUi();
-  const updates = uneditedWatchUpdates();
+  const updates = automaticWatchUpdates();
   if (updates.length) {
     applyWatchUpdate(updates);
   } else {
@@ -8847,48 +8847,58 @@ let watchUpdate = null;
 
 function loadWatchUpdate(env) {
   if (env.savedAt !== WATCH_UPDATE_STAMP) return null;
-  const snapshot = normalizeState(structuredClone(env.state));
-  const titles = snapshot.tiers.flatMap(tier => tier.items).filter(item => WATCH_UPDATE_DATES.has(item.uid));
-  return {
-    snapshot,
-    titles: titles.map(item => ({
+  const titles = env.state.tiers.flatMap(tier => tier.items).filter(item => WATCH_UPDATE_DATES.has(item.uid));
+  return titles.map(item => {
+    const dates = WATCH_UPDATE_DATES.get(item.uid);
+    const watched = normWatched(item.watched);
+    return {
       uid: item.uid,
       name: item.name,
-      records: item.watched.filter(record => WATCH_UPDATE_DATES.get(item.uid).includes(record.date))
-    }))
-  };
+      previous: watched.filter(record => !dates.includes(record.date)),
+      records: watched.filter(record => dates.includes(record.date))
+    };
+  });
 }
 
 function watchUpdateRecordKey(record) {
   return JSON.stringify([parseRuDate(record.date), nameKey(record.label), record.rewatch === true]);
 }
 
+function watchUpdateItem({uid, name}) {
+  const item = findItem(uid)?.item;
+  if (!item) return null;
+  const current = nameKey(item.name), original = nameKey(name);
+  return current === original || (uid === 44 && current === "эта " + original) ? item : null;
+}
+
 function pendingWatchUpdate() {
   if (!watchUpdate || readOnly || locked) return [];
-  return watchUpdate.titles.flatMap(({ uid, name, records }) => {
-    const item = findItem(uid)?.item;
-    if (!item || nameKey(item.name) !== nameKey(name)) return [];
+  return watchUpdate.flatMap(update => {
+    const item = watchUpdateItem(update);
+    if (!item) return [];
     const existing = new Set(item.watched.map(watchUpdateRecordKey));
-    const missing = records.filter(record => !existing.has(watchUpdateRecordKey(record)));
+    const missing = update.records.filter(record => !existing.has(watchUpdateRecordKey(record)));
     return missing.length && item.watched.length + missing.length <= 100 ? [{ item, missing }] : [];
   });
 }
 
-function isUneditedWatchUpdateCopy() {
+function isPreviousAuthorHistory() {
   try {
     if (localStorage.getItem(WATCH_UPDATE_KEY) === "1") return false;
   } catch (e) { return false; }
-  const before = structuredClone(watchUpdate.snapshot);
-  for (const item of before.tiers.flatMap(tier => tier.items)) {
-    const dates = WATCH_UPDATE_DATES.get(item.uid);
-    if (dates) item.watched = item.watched.filter(record => !dates.includes(record.date));
-  }
-  return JSON.stringify(state) === JSON.stringify(before);
+  // Recognize the earlier publication by the viewing records for these titles.
+  // Local reactions, covers, tiers and watch durations may differ.
+  return watchUpdate.length === WATCH_UPDATE_DATES.size && watchUpdate.every(update => {
+    const item = watchUpdateItem(update);
+    if (!item || !update.previous.length) return false;
+    const existing = new Set(item.watched.map(watchUpdateRecordKey));
+    return update.previous.every(record => existing.has(watchUpdateRecordKey(record)));
+  });
 }
 
-function uneditedWatchUpdates() {
+function automaticWatchUpdates() {
   const updates = pendingWatchUpdate();
-  return updates.length && isUneditedWatchUpdateCopy() ? updates : [];
+  return updates.length && isPreviousAuthorHistory() ? updates : [];
 }
 
 function applyWatchUpdate(updates) {
@@ -10858,7 +10868,7 @@ render();
     lastSavedAt = best.savedAt;
     state = normalizeState(best.state);
   }
-  const updates = uneditedWatchUpdates();
+  const updates = automaticWatchUpdates();
   if (updates.length) {
     applyWatchUpdate(updates);
   } else if (best) {

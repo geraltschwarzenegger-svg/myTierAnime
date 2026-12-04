@@ -4,9 +4,9 @@
 
 **Личный архив аниме.** Расставляй истории по тирам, отмечай просмотренные серии и возвращайся к любимым кадрам в альбоме.
 
-[**Открыть ASTRAVA ↗**](https://geraltschwarzenegger-svg.github.io/myTierAnime/?overview=1&release=5.3.86.09) · [Автономный HTML](https://raw.githubusercontent.com/geraltschwarzenegger-svg/myTierAnime/main/NEWAnime%20tier%20list11-08-2026.html) · [Снимок коллекции JSON](anime-tierlist-2026-10-11.json)
+[**Открыть ASTRAVA ↗**](https://geraltschwarzenegger-svg.github.io/myTierAnime/?overview=1&release=5.3.86.09&update=2026-12-04) · [Автономный HTML](https://raw.githubusercontent.com/geraltschwarzenegger-svg/myTierAnime/main/NEWAnime%20tier%20list11-08-2026.html) · [Снимок коллекции JSON](anime-tierlist-2026-10-11.json)
 
-[Что нового](#что-нового-в-v5349) · [3D-карты](#коллекционные-3d-карты) · [Студия](#студия-оформления) · [Просмотры](#коллекция-и-календарь) · [Сохранения](#своя-коллекция-и-офлайн) · [Исходники](#исходники-и-публикация)
+[Что нового](#что-нового-в-v538609) · [3D-карты](#коллекционные-3d-карты) · [Студия](#студия-оформления) · [Просмотры](#коллекция-и-календарь) · [История автора](https://geraltschwarzenegger-svg.github.io/myTierAnime/?history=author) · [Сохранения](#своя-коллекция-и-офлайн) · [Исходники](#исходники-и-публикация)
 
 | **Тайтлы** | **Отметки просмотра** | **Время по каталогу** | **Кадры альбома S** |
 |:---:|:---:|:---:|:---:|

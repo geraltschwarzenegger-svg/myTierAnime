@@ -161,10 +161,13 @@ const mime={'.html':'text/html; charset=utf-8','.json':'application/json','.js':
   assert.equal(await author.evaluate(()=>localStorage.getItem('anime-tierlist-v2')),personalBefore);
   assert.equal(await author.evaluate(()=>localStorage.getItem('anime-tierlist-v2:personal')),'1');
   await author.close();
-  const update=p.locator('#historyApplyWatchUpdate');
-  assert.match(await update.textContent(),/5/);
-  await update.click();
-  assert.equal(await update.isVisible(),false);
+
+  // An older laptop copy can have unrelated edits while both watch histories
+  // still match the earlier author publication.
+  await p.reload({waitUntil:'domcontentloaded'});
+  await p.waitForFunction(()=>window.AstravaNext&&findItem(44)?.item.watched.length===5&&findItem(79)?.item.watched.length===3);
+  await p.locator('#historyBtn').click();
+  assert.equal(await p.locator('#historyApplyWatchUpdate').isVisible(),false);
   assert.match(await p.locator('#historySummary').textContent(),/Своя копия.*100/);
   assert.equal(await p.evaluate(()=>findItem(44).item.watched.filter(w=>w.rewatch).length),4);
   assert.equal(await p.evaluate(()=>findItem(79).item.watched.filter(w=>w.date==='29.11.2026').length),1);
