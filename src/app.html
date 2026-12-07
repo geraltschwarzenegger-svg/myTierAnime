@@ -14319,6 +14319,839 @@ body:has(#preview.show) #fxGear {
   .anext-set-head,.anext-set-tabs,.anext-set-body {padding-inline:16px;}
   .anext-set-head h2 {font-size:22px;}
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ASTRAVA · ASTRAL LUXE 3D STAGE & EDITORIAL ARCHITECTURE
+   - Living WebGL2 2.5D Observatory Diorama Stage
+   - Grand Editorial Poster Scale, Ambient Color Bleed & Quick 3D Pill
+   - Asymmetric Magazine Bento S-Album
+   - Full-Stage 3D Card Showcase Theatre (Volumetric God-Ray, Wings, Reflection)
+   - Interactive 3D Foil Booster Pack Opening Ritual
+   - Scroll-Driven Reveal Choreography & 60/120Hz Bokeh Canvas
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Fix floating status pill overlap & refine global spatial tokens */
+body.as-enabled #saveState {
+  bottom: 16px;
+  z-index: 85;
+  pointer-events: none;
+  backdrop-filter: blur(14px);
+}
+body.as-enabled.read-only:has(#guestBar:not([hidden])) #saveState {
+  opacity: 0;
+  visibility: hidden;
+}
+/* Single clean film-grain layer instead of doubled grain overlays */
+body.as-enabled .grain {
+  display: none;
+}
+
+/* 60/120Hz Foreground Astral Bokeh & Starlight Layer */
+.anext-bokeh-canvas {
+  position: fixed;
+  inset: 0;
+  left: 214px;
+  width: calc(100% - 214px);
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.88;
+}
+@media (max-width: 1099px) {
+  .anext-bokeh-canvas {
+    left: 0;
+    width: 100%;
+  }
+}
+body:is(.as-lite, .performance-lite, .motion-calm, .as-still, .exporting) .anext-bokeh-canvas,
+body[data-as-skin="pearl"] .anext-bokeh-canvas {
+  display: none !important;
+}
+
+/* 2. Living 2.5D Observatory Diorama & Cinema Hero Polish */
+body.scene-layout-ready.as-enabled .masthead {
+  border-radius: 26px;
+  border: 1px solid color-mix(in srgb, var(--as-brand, #e9c67d) 28%, var(--as-line));
+  box-shadow:
+    0 34px 90px -28px rgba(2, 5, 16, 0.82),
+    0 0 70px -26px color-mix(in srgb, var(--as-world, #7c9ed0) 34%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+body.scene-layout-ready.as-enabled .hero-art-photo {
+  position: relative;
+  isolation: isolate;
+}
+.anext-observatory-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+.anext-observatory-gl.is-ready {
+  opacity: 1;
+}
+body:is(.as-lite, .performance-lite, .motion-calm, .as-still, .exporting) .anext-observatory-gl {
+  display: none !important;
+}
+/* Seamless atmospheric vignette blending Observatory terrace into hero copy */
+body.scene-layout-ready.as-enabled:not([data-as-skin="pearl"]) .hero-art-photo::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 24%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--as-page) 86%, transparent) 100%);
+}
+body.scene-layout-ready.as-enabled .hero-edition {
+  z-index: 3;
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(248, 226, 178, 0.34);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+body.scene-layout-ready.as-enabled .hero-copy {
+  background:
+    radial-gradient(ellipse 65% 120% at 15% 0%, color-mix(in srgb, var(--as-brand, #cfb6fc) 11%, transparent), transparent 65%),
+    linear-gradient(155deg, color-mix(in srgb, var(--as-surface) 96%, #1b2845), var(--as-page));
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+}
+body.scene-layout-ready.as-enabled .hero-cta {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 28px -8px rgba(233, 212, 173, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.24s ease;
+}
+body.scene-layout-ready.as-enabled .hero-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 16px 34px -8px rgba(233, 212, 173, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* 3. 3D Spatial Stat Tiles & Dashboard Bento Luxury */
+.as-enabled .as-overview-stats {
+  gap: 14px;
+}
+.as-enabled .as-overview-stats .stat {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 22px 22px 20px;
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(255, 255, 255, 0.055), transparent 58%),
+    color-mix(in srgb, var(--as-surface) 94%, transparent);
+  box-shadow: 0 16px 38px -22px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.as-enabled:not([data-as-skin="pearl"]) .as-overview-stats .stat:hover {
+  border-color: rgba(233, 198, 125, 0.42);
+  box-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.8), 0 0 32px -12px rgba(233, 198, 125, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.as-enabled .as-overview-stats .stat b {
+  font-size: clamp(30px, 2.8vw, 38px);
+  background: linear-gradient(135deg, var(--as-ink) 35%, color-mix(in srgb, var(--as-brand, #e9c67d) 65%, var(--as-ink)));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.as-enabled:not([data-as-skin="pearl"]) .as-overview-stats .stat b {
+  -webkit-text-fill-color: transparent;
+}
+
+/* 4. Grand Poster Scale, Ambient Color Bleed & Quick 3D Action Pill */
+@media (min-width: 1200px) {
+  .as-enabled .board .items.grid {
+    grid-template-columns: repeat(auto-fill, minmax(max(var(--card-min, 152px), 148px), 1fr));
+    gap: 16px;
+  }
+  body.as-enabled.rhythm-cozy .board .items.grid {
+    grid-template-columns: repeat(auto-fill, minmax(var(--card-min, 104px), 1fr));
+    gap: 11px;
+  }
+  body.as-enabled.rhythm-grand .board .items.grid {
+    grid-template-columns: repeat(auto-fill, minmax(max(var(--card-min, 184px), 178px), 1fr));
+    gap: 20px;
+  }
+}
+.as-enabled .card {
+  border-radius: 15px;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 12px 28px -14px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+/* Dynamic ambient poster color bleed underneath hovered card */
+.as-enabled:not(.as-lite, .performance-lite, .motion-calm, .as-still, .exporting) .card.is-spring-active {
+  z-index: 12;
+  transition: box-shadow 0.28s ease, border-color 0.28s ease !important;
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 24px 48px -14px rgba(0, 0, 0, 0.88),
+    0 10px 36px -6px rgba(var(--card-bleed-rgb, 233, 198, 125), 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+/* Iridescent diagonal glass sheen across poster on 3D tilt */
+.as-enabled:not(.as-lite, .performance-lite, .motion-calm, .as-still, .exporting) .card.is-spring-active .poster-optics {
+  display: block;
+  opacity: 0.78;
+  background:
+    radial-gradient(190px circle at var(--poster-x, 50%) var(--poster-y, 50%), rgba(255, 255, 255, 0.42), transparent 66%),
+    linear-gradient(122deg, transparent 20%, rgba(255, 235, 190, 0.18) 46%, rgba(160, 235, 255, 0.2) 54%, transparent 74%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Quick "◈ 3D" floating pill on card hover (clear of .rk, .fav-mark, and .neko-mark) */
+.anext-card-3d-quick {
+  position: absolute;
+  top: 6px;
+  left: 34px;
+  z-index: 9;
+  appearance: none;
+  border: 1px solid rgba(248, 226, 178, 0.55);
+  background: rgba(10, 14, 28, 0.84);
+  backdrop-filter: blur(10px);
+  color: #fff3d1;
+  border-radius: 999px;
+  padding: 3px 7px;
+  font: 700 9px/1.2 var(--sans, system-ui);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px) scale(0.92);
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+}
+.card:hover .anext-card-3d-quick {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+.anext-card-3d-quick:hover {
+  background: linear-gradient(135deg, rgba(233, 198, 125, 0.96), rgba(255, 226, 162, 0.96));
+  color: #141826;
+  border-color: #fff;
+}
+body:is(.editing, .exporting, .motion-calm, .as-still) .anext-card-3d-quick {
+  display: none !important;
+}
+@media (hover: none), (max-width: 640px) {
+  .anext-card-3d-quick {
+    display: none !important;
+  }
+}
+
+/* 5. Clean Luxury Toolbar Grouping (preserving every button ID & test hook) */
+.as-enabled .toolbar {
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--as-brand, #cfb6fc) 22%, var(--as-line));
+  box-shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+.anext-Booster-chip {
+  border-color: rgba(233, 198, 125, 0.48) !important;
+  background: linear-gradient(135deg, rgba(233, 198, 125, 0.18), rgba(167, 121, 255, 0.14)) !important;
+  color: #fff2ce !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 22px -10px rgba(233, 198, 125, 0.45);
+}
+.anext-Booster-chip:hover {
+  border-color: #ffd98e !important;
+  background: linear-gradient(135deg, rgba(233, 198, 125, 0.3), rgba(167, 121, 255, 0.24)) !important;
+  transform: translateY(-1px);
+}
+
+/* 6. Editorial Bento Masterpiece Album (.s-album) */
+.as-enabled .s-album {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  padding: clamp(20px, 3vw, 34px);
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(233, 198, 125, 0.08), transparent 70%),
+    var(--as-surface);
+  box-shadow: 0 30px 80px -34px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+@media (min-width: 1120px) {
+  .as-enabled .s-album-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  /* Curated panoramic flagship spreads in the 4-column Bento grid (total cells = 24 = 6 clean rows of 4!) */
+  .as-enabled .s-album-grid .album-frame:nth-child(1),
+  .as-enabled .s-album-grid .album-frame:nth-child(4),
+  .as-enabled .s-album-grid .album-frame:nth-child(10),
+  .as-enabled .s-album-grid .album-frame:nth-child(16),
+  .as-enabled .s-album-grid .album-frame:nth-child(17),
+  .as-enabled .s-album-grid .album-frame:nth-child(18) {
+    grid-column: span 2;
+  }
+}
+.as-enabled .s-album .album-frame {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  overflow: hidden;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.as-enabled:not([data-as-skin="pearl"]) .s-album .album-frame:hover {
+  border-color: rgba(233, 198, 125, 0.52);
+  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.85), 0 0 34px -10px rgba(233, 198, 125, 0.28);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .s-album .album-frame {
+    transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  body.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .s-album .album-open .album-photo img {
+    transition: scale 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  body.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .s-album .album-frame:hover {
+    transform: translateY(-4px);
+  }
+  body.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .s-album .album-frame:hover .album-open .album-photo img {
+    scale: 1.045;
+  }
+}
+
+/* 7. Grand 3D Card Showcase Theatre (Volumetric God-Ray, 3D Coverflow Wings, Mirror Reflection) */
+.anext-gacha-dialog {
+  width: min(980px, calc(100vw - 20px));
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse 68% 54% at 50% 36%, rgba(36, 48, 82, 0.58), transparent 72%),
+    linear-gradient(170deg, #0d1323 0%, #070a14 100%);
+  border: 1px solid rgba(238, 214, 168, 0.22);
+  box-shadow: 0 42px 130px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.anext-gacha-stage {
+  min-height: min(500px, calc(100dvh - 250px));
+  padding: 28px 22px 44px;
+  perspective: 1300px;
+}
+@media (min-width: 860px) {
+  .anext-gacha-card {
+    width: min(352px, 72vw, calc((100dvh - 280px) * 0.65));
+  }
+  .anext-gacha-card.is-album {
+    width: min(560px, calc(100cqw - 36px), calc((100dvh - 280px) * 1.56));
+  }
+  .anext-gacha-card.is-album.is-slab {
+    width: min(548px, calc(100cqw - 44px), calc((100dvh - 332px) * 1.54));
+  }
+}
+/* Volumetric Spotlight God-Ray Cone behind the 3D card */
+.anext-gacha-godray {
+  position: absolute;
+  top: -18%;
+  left: 50%;
+  width: min(560px, 92%);
+  height: 118%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  background:
+    conic-gradient(from 164deg at 50% 0%, transparent 0deg, color-mix(in srgb, var(--stage-accent, #ffbe4d) 20%, transparent) 14deg, rgba(255, 255, 255, 0.09) 16deg, color-mix(in srgb, var(--stage-accent, #ffbe4d) 18%, transparent) 18deg, transparent 32deg),
+    radial-gradient(ellipse 52% 46% at 50% 52%, color-mix(in srgb, var(--stage-accent, #ffbe4d) 18%, transparent), transparent 72%);
+  filter: blur(18px);
+  opacity: 0.88;
+  mix-blend-mode: screen;
+}
+.anext-gacha-dialog:not(.is-living) .anext-gacha-godray {
+  opacity: 0.35;
+}
+/* Glossy Obsidian Mirror Floor Reflection */
+.anext-gacha-reflection {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: min(310px, 56%);
+  height: 54px;
+  transform: translateX(calc(-50% + var(--px, 0) * -14px)) perspective(500px) rotateX(68deg) scaleY(-1);
+  background-position: center bottom;
+  background-size: cover;
+  border-radius: 18px;
+  filter: blur(11px) saturate(1.4) brightness(0.75);
+  opacity: 0.34;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 88%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 88%);
+}
+.anext-gacha-dialog:not(.is-living) .anext-gacha-reflection {
+  display: none;
+}
+
+/* 3D Coverflow Neighbor Wings on Desktop Showcase */
+.anext-gacha-wing {
+  position: absolute;
+  top: 50%;
+  width: min(195px, 22cqw);
+  aspect-ratio: 2 / 3;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0d1426 center / cover no-repeat;
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.78);
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.44;
+  filter: brightness(0.68) saturate(0.88);
+  z-index: 0;
+  transition: opacity 0.32s ease, filter 0.32s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+.anext-gacha-wing::after {
+  content: attr(data-wing-title);
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 22px 10px 9px;
+  background: linear-gradient(to top, rgba(6, 9, 20, 0.94), transparent);
+  color: #e8eefc;
+  font: 600 11px/1.25 var(--sans, system-ui);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.anext-gacha-wing.is-prev {
+  left: clamp(14px, 4cqw, 44px);
+  transform: translateY(-52%) perspective(900px) rotateY(34deg) scale(0.84);
+}
+.anext-gacha-wing.is-next {
+  right: clamp(14px, 4cqw, 44px);
+  transform: translateY(-52%) perspective(900px) rotateY(-34deg) scale(0.84);
+}
+.anext-gacha-wing:hover {
+  opacity: 0.82;
+  filter: brightness(0.95) saturate(1.08);
+  border-color: rgba(233, 198, 125, 0.65);
+}
+.anext-gacha-wing.is-prev:hover {
+  transform: translateY(-52%) perspective(900px) rotateY(25deg) scale(0.89);
+}
+.anext-gacha-wing.is-next:hover {
+  transform: translateY(-52%) perspective(900px) rotateY(-25deg) scale(0.89);
+}
+.anext-gacha-stage:has(.is-album) .anext-gacha-wing,
+.anext-gacha-wing[hidden] {
+  display: none !important;
+}
+@media (max-width: 859px) {
+  .anext-gacha-wing {
+    display: none !important;
+  }
+  .anext-gacha-stage {
+    min-height: 0;
+    padding: 20px 18px 26px;
+  }
+}
+
+/* 8. Interactive 3D Foil Booster Pack Opening Ritual (.anext-booster-dialog) */
+.anext-booster-dialog {
+  width: min(940px, calc(100vw - 20px));
+  min-height: min(650px, calc(100dvh - 24px));
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 42%, rgba(45, 58, 102, 0.52), transparent 70%),
+    linear-gradient(168deg, #0d1222 0%, #060811 100%);
+  border: 1px solid rgba(233, 198, 125, 0.28);
+  box-shadow: 0 44px 130px rgba(0, 0, 0, 0.94), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+.anext-booster-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: inherit;
+}
+.anext-booster-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 26px 18px;
+  perspective: 1200px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.anext-booster-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 45%, #fffef4 0%, var(--burst-color, #ffd76a) 28%, transparent 72%);
+  mix-blend-mode: screen;
+}
+.anext-booster-flash.is-firing {
+  animation: anextBoosterFlash 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes anextBoosterFlash {
+  0% { opacity: 0; transform: scale(0.45); }
+  18% { opacity: 0.96; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+
+/* 3D Sculpted Metallic Foil Booster Wrapper */
+.anext-pack-3d {
+  --prx: 0deg;
+  --pry: 0deg;
+  --pgx: 50%;
+  --pgy: 40%;
+  --tear: 0;
+  position: relative;
+  width: min(276px, 68vw);
+  aspect-ratio: 2 / 3.05;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--prx)) rotateY(var(--pry));
+  transition: opacity 0.4s ease, transform 0.12s ease-out;
+  user-select: none;
+  z-index: 4;
+}
+.anext-pack-3d.is-opened {
+  pointer-events: none;
+  animation: anextPackExit 0.68s 0.14s cubic-bezier(0.32, 0, 0.2, 1) forwards;
+}
+@keyframes anextPackExit {
+  to {
+    opacity: 0;
+    transform: translate3d(0, 110px, -140px) rotateX(28deg) scale(0.82);
+  }
+}
+.anext-pack-body {
+  position: absolute;
+  inset: 14% 0 0 0;
+  border-radius: 6px 6px 16px 16px;
+  background:
+    radial-gradient(210px circle at var(--pgx) var(--pgy), rgba(255, 255, 255, 0.45), rgba(255, 214, 130, 0.16) 38%, transparent 70%),
+    repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 7px),
+    linear-gradient(148deg, #1b2440 0%, #0e1529 38%, #2a1f3d 72%, #121a30 100%);
+  border: 1.5px solid rgba(245, 215, 152, 0.58);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.85),
+    0 0 42px rgba(233, 198, 125, 0.22),
+    inset 0 2px 6px rgba(255, 255, 255, 0.28),
+    inset 0 -14px 26px rgba(4, 6, 15, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 18px 20px;
+  overflow: hidden;
+}
+/* Bottom foil crimp */
+.anext-pack-body::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, rgba(255, 232, 178, 0.34) 0 3px, rgba(12, 16, 30, 0.65) 3px 6px);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+/* Holo prism sweep over foil wrapper */
+.anext-pack-holo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    125deg,
+    transparent 0%,
+    rgba(255, 125, 205, 0.24) 8%,
+    rgba(105, 238, 255, 0.26) 16%,
+    rgba(255, 224, 128, 0.26) 24%,
+    transparent 34%
+  );
+  background-size: 240% 240%;
+  background-position: var(--pgx) var(--pgy);
+  mix-blend-mode: color-dodge;
+  opacity: 0.62;
+}
+.anext-pack-crest {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid rgba(248, 222, 162, 0.65);
+  background: radial-gradient(circle, rgba(248, 222, 162, 0.22), rgba(14, 20, 38, 0.85) 70%);
+  box-shadow: 0 0 34px rgba(233, 198, 125, 0.34), inset 0 0 18px rgba(255, 255, 255, 0.18);
+  color: #ffe8b3;
+  font: 700 34px/1 var(--serif, Georgia, serif);
+  transform: translateZ(14px);
+}
+.anext-pack-brand {
+  text-align: center;
+  transform: translateZ(18px);
+}
+.anext-pack-brand span {
+  display: block;
+  font: 700 9px/1.3 var(--sans, system-ui);
+  letter-spacing: 0.24em;
+  color: #e9c67d;
+  text-transform: uppercase;
+}
+.anext-pack-brand strong {
+  display: block;
+  margin-top: 6px;
+  font: 600 22px/1.1 var(--serif, Georgia, serif);
+  letter-spacing: 0.08em;
+  color: #fff6e5;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+.anext-pack-sub {
+  font: 600 10px/1.4 var(--sans, system-ui);
+  letter-spacing: 0.12em;
+  color: #b9c7e6;
+  text-transform: uppercase;
+}
+
+/* Top tearable foil crown */
+.anext-pack-cap {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 15%;
+  border-radius: 14px 14px 3px 3px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 236, 190, 0.22) 0 3px, rgba(15, 20, 36, 0.5) 3px 6px),
+    linear-gradient(135deg, #d9b874, #7c8eb8 48%, #f7dfb0 85%);
+  border: 1.5px solid rgba(255, 236, 192, 0.72);
+  transform-origin: right top;
+  transform: translateZ(4px) rotateZ(calc(var(--tear, 0) * -8deg)) translateY(calc(var(--tear, 0) * -6px));
+  transition: transform 0.08s linear;
+}
+.anext-pack-3d.is-opened .anext-pack-cap {
+  transition: transform 0.55s cubic-bezier(0.18, 0.9, 0.3, 1), opacity 0.45s ease;
+  transform: translate3d(68px, -96px, 90px) rotateZ(-32deg) rotateX(45deg);
+  opacity: 0;
+}
+
+/* Interactive Drag-to-Rip Laser Seam */
+.anext-pack-seam {
+  position: absolute;
+  top: 11.5%;
+  left: -6%;
+  right: -6%;
+  height: 36px;
+  z-index: 8;
+  cursor: ew-resize;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+}
+.anext-pack-seam-line {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(90deg, rgba(255, 240, 198, 0.78) 0 6px, transparent 6px 11px);
+  box-shadow: 0 0 12px rgba(233, 198, 125, 0.55);
+  overflow: hidden;
+}
+.anext-pack-seam-plasma {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--tear, 0) * 100%);
+  background: linear-gradient(90deg, #5ef2e4, #ffe596, #fff);
+  box-shadow: 0 0 18px #ffe596, 0 0 32px #5ef2e4;
+}
+.anext-pack-seam-knob {
+  position: absolute;
+  left: calc(var(--tear, 0) * 92% + 4%);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffef6 20%, #f5cb72 72%, #b57e24 100%);
+  border: 1.5px solid #fff;
+  box-shadow: 0 0 18px rgba(255, 218, 120, 0.92);
+  display: grid;
+  place-items: center;
+  color: #1c1406;
+  font: 800 12px/1 var(--sans);
+  pointer-events: none;
+}
+
+/* 3-Card 3D Fan Reveal after Rip */
+.anext-booster-fan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 2.6vw, 26px);
+  flex-wrap: wrap;
+  z-index: 6;
+  width: 100%;
+  padding: 10px;
+}
+.anext-booster-fan[hidden] {
+  display: none !important;
+}
+.anext-pull-slot {
+  width: min(210px, 28vw);
+  min-width: 142px;
+  aspect-ratio: 2 / 3;
+  perspective: 1000px;
+  opacity: 0;
+  transform: translateY(48px) scale(0.78);
+  animation: anextPullDeal 0.62s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+  animation-delay: calc(var(--pull-i, 0) * 130ms + 120ms);
+}
+@keyframes anextPullDeal {
+  to {
+    opacity: 1;
+    transform: translateY(calc(var(--pull-arc, 0) * 1px)) rotateZ(calc(var(--pull-rot, 0) * 1deg)) scale(1);
+  }
+}
+.anext-pull-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.68s cubic-bezier(0.22, 0.78, 0.18, 1);
+  cursor: pointer;
+  border-radius: 15px;
+}
+.anext-pull-slot.is-revealed .anext-pull-inner {
+  transform: rotateY(180deg);
+}
+.anext-pull-face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  overflow: hidden;
+  border: 1.5px solid var(--pull-color, #e9c67d);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.8), 0 0 28px color-mix(in srgb, var(--pull-color, #e9c67d) 36%, transparent);
+}
+.anext-pull-back {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(233, 198, 125, 0.22), transparent 62%),
+    linear-gradient(145deg, #17223b, #0b1020 68%, #1e1936);
+}
+.anext-pull-back-seal {
+  text-align: center;
+  color: #ffe9b8;
+}
+.anext-pull-back-seal b {
+  display: block;
+  font: 700 28px/1 var(--serif, Georgia, serif);
+  margin-bottom: 6px;
+}
+.anext-pull-back-seal span {
+  font: 700 9px/1.3 var(--sans, system-ui);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c6d2ec;
+}
+.anext-pull-front {
+  transform: rotateY(180deg);
+  background: #0d1324;
+}
+.anext-pull-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.anext-pull-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(125deg, transparent 25%, rgba(255, 255, 255, 0.28) 48%, transparent 68%),
+    linear-gradient(to top, rgba(6, 9, 20, 0.94) 8%, rgba(6, 9, 20, 0.25) 44%, transparent 68%);
+  pointer-events: none;
+}
+.anext-pull-meta {
+  position: absolute;
+  inset: auto 10px 10px 10px;
+  z-index: 2;
+  text-align: left;
+}
+.anext-pull-tier {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 800 9px/1.3 var(--sans);
+  letter-spacing: 0.1em;
+  background: rgba(8, 12, 24, 0.84);
+  color: var(--pull-color, #ffe29a);
+  border: 1px solid var(--pull-color, #ffe29a);
+  margin-bottom: 4px;
+}
+.anext-pull-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font: 600 13px/1.2 var(--serif, Georgia, serif);
+  color: #fff6e6;
+  text-shadow: 0 2px 6px #000;
+}
+.anext-booster-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(8, 11, 22, 0.65);
+}
+.anext-booster-hint {
+  margin: 0;
+  font: 500 12.5px/1.4 var(--sans, system-ui);
+  color: #c4cfe8;
+}
+.anext-booster-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 9. Upgraded CSS Memory Helix & Canvas 3D Helix Galaxy Atmosphere */
+#memoryHelix .memory-viewport {
+  background:
+    radial-gradient(ellipse 68% 42% at 50% 52%, rgba(114, 152, 242, 0.14), transparent 70%),
+    radial-gradient(ellipse 52% 14% at 50% 82%, rgba(233, 198, 125, 0.14), transparent 72%);
+}
+.anext-helix-dialog {
+  background:
+    radial-gradient(ellipse 72% 58% at 50% 46%, rgba(34, 54, 98, 0.45), transparent 70%),
+    linear-gradient(175deg, #0b1122 0%, #050812 100%);
+  border: 1px solid rgba(233, 198, 125, 0.22);
+}
+
+/* 10. Scroll-Driven Reveal Choreography (Zero JS overhead, strictly motion-safe) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .s-album .album-frame {
+      animation: anextScrollReveal linear both !important;
+      animation-timeline: view() !important;
+      animation-range: entry 0% cover 20% !important;
+    }
+  }
+}
+@keyframes anextScrollReveal {
+  from {
+    opacity: 0.72;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Shared-Element Poster View Transition Polish */
+::view-transition-group(astrava-active-poster) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
 </style>
 <script>
 (() => {
@@ -14762,6 +15595,45 @@ class AmbientAudioEngine {
     osc.stop(now + duration + 0.05);
   }
 
+  /** Tactile collector Foley cues (plays only when user audio is active & running). */
+  playFoley(kind, intensity = 0.6) {
+    if (!this.enabled || document.hidden || !this.ctx || !this.master || this.ctx.state !== 'running') return;
+    const now = this.ctx.currentTime;
+    const lvl = Math.max(0.15, Math.min(1, Number(intensity) || 0.6));
+
+    if (kind === 'packTear') {
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.#createNoiseBuffer('white');
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(1600 + lvl * 2400, now);
+      bp.Q.value = 2.4;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.055, now + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(this.master);
+      src.start(now);
+      src.stop(now + 0.085);
+      this.playTone(520 + lvl * 640, 0.09, 0.032, (lvl - 0.5) * 0.6, 'triangle');
+    } else if (kind === 'packBurst') {
+      const notes = lvl >= 0.9 ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [440.0, 554.37, 659.25, 880.0];
+      notes.forEach((f, idx) => {
+        setTimeout(() => {
+          this.playTone(f, 0.75, 0.052, (idx - 2) * 0.22, 'triangle');
+        }, idx * 45);
+      });
+      if (lvl >= 0.9) this.playTone(110, 0.55, 0.08, 0, 'sine');
+    } else if (kind === 'cardFlip') {
+      this.playTone(lvl >= 0.9 ? 1046.5 : 783.99, 0.32, 0.045, 0.12, 'sine');
+      this.playTone(lvl >= 0.9 ? 1567.98 : 1174.66, 0.24, 0.025, -0.12, 'triangle');
+    } else if (kind === 'carouselTick') {
+      this.playTone(880, 0.045, 0.024, 0, 'sine');
+    }
+  }
+
   async #resumeContext() {
     this.#ensureContext();
     if (!this.ctx) return false;
@@ -15073,7 +15945,7 @@ class CatalogImporterUI {
   }
 }
 
-/* Canvas 2D with perspective projection over the full saved collection. */
+/* 3D Perspective Cylindrical Helix Galaxy with Mirror Floor Reflection & Inertial Physics */
 class AstravaHelix3D {
   #dialog;
   #canvas;
@@ -15084,19 +15956,29 @@ class AstravaHelix3D {
   #projected = [];
   #position = 0;
   #target = 0;
+  #velocity = 0;
   #width = 0;
   #height = 0;
   #frame = 0;
+  #lastTime = 0;
   #drag;
+  #hoverIdx = -1;
+  #pointer = { x: 0, y: 0 };
+  #stars = Array.from({ length: 68 }, (_, i) => ({
+    x: ((i * 73) % 100) / 100,
+    y: ((i * 41) % 100) / 100,
+    r: 0.6 + (i % 4) * 0.45,
+    p: i * 1.37
+  }));
 
   #ensure() {
     if (this.#dialog) return;
     const dialog = document.createElement('dialog');
     dialog.className = 'anext-dialog anext-helix-dialog';
-    dialog.setAttribute('aria-labelledby','nextHelixTitle');
-    dialog.setAttribute('data-html2canvas-ignore','');
+    dialog.setAttribute('aria-labelledby', 'nextHelixTitle');
+    dialog.setAttribute('data-html2canvas-ignore', '');
     dialog.innerHTML = `
-      <header class="anext-helix-head"><h2 class="anext-title" id="nextHelixTitle">Спираль памяти на Canvas</h2>
+      <header class="anext-helix-head"><h2 class="anext-title" id="nextHelixTitle">3D-Галактика памяти</h2>
         <button type="button" class="anext-close" aria-label="Закрыть спираль">×</button></header>
       <div class="anext-helix-filters" role="group" aria-label="Фильтр по тиру"></div>
       <div class="anext-helix-stage"><canvas class="anext-helix-canvas" aria-hidden="true"></canvas></div>
@@ -15114,15 +15996,21 @@ class AstravaHelix3D {
     this.#canvas = dialog.querySelector('canvas');
     this.#context = this.#canvas.getContext('2d');
     dialog.querySelector('.anext-close').onclick = () => dialog.close();
-    dialog.querySelector('[data-prev]').onclick = () => this.#select(this.#target-1);
-    dialog.querySelector('[data-next]').onclick = () => this.#select(this.#target+1);
+    dialog.querySelector('[data-prev]').onclick = () => this.#select(this.#target - 1);
+    dialog.querySelector('[data-next]').onclick = () => this.#select(this.#target + 1);
     dialog.querySelector('[data-original]').onclick = () => this.#openItem(this.#items[this.#target]);
-    dialog.querySelector('input').oninput = event => this.#select(Number(event.target.value)-1);
+    dialog.querySelector('input').oninput = event => {
+      this.#velocity = 0;
+      this.#select(Number(event.target.value) - 1);
+    };
     dialog.addEventListener('close', () => {
       if (dialog.open) return;
       cancelAnimationFrame(this.#frame);
       this.#frame = 0;
+      this.#lastTime = 0;
       this.#drag = null;
+      this.#velocity = 0;
+      this.#hoverIdx = -1;
       this.#images.clear();
       this.#projected.length = 0;
       this.#canvas.width = this.#canvas.height = 1;
@@ -15132,40 +16020,94 @@ class AstravaHelix3D {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         this.#select(this.#target + (event.key === 'ArrowRight' ? 1 : -1));
+      } else if (event.key === 'Enter' && this.#items[this.#target]) {
+        event.preventDefault();
+        this.#openItem(this.#items[this.#target]);
       }
     });
+
     const canvas = this.#canvas;
     canvas.addEventListener('pointerdown', event => {
       if (event.button !== 0 || this.#drag) return;
-      this.#drag = {id:event.pointerId, x:event.clientX, start:this.#target, moved:false};
+      this.#velocity = 0;
+      this.#drag = {
+        id: event.pointerId,
+        x: event.clientX,
+        lastX: event.clientX,
+        lastT: performance.now(),
+        vx: 0,
+        startPos: this.#position,
+        moved: false
+      };
       canvas.setPointerCapture(event.pointerId);
     });
     canvas.addEventListener('pointermove', event => {
+      const { left, top, width, height } = canvas.getBoundingClientRect();
+      const lx = event.clientX - left, ly = event.clientY - top;
+      if (width && height) {
+        this.#pointer.x = ((lx / width) - 0.5) * 2;
+        this.#pointer.y = ((ly / height) - 0.5) * 2;
+      }
       const drag = this.#drag;
-      if (drag?.id !== event.pointerId) return;
-      const diff = drag.x-event.clientX;
-      drag.moved ||= Math.abs(diff) > 6;
-      if (drag.moved) this.#select(drag.start+Math.round(diff/30));
+      if (drag?.id === event.pointerId) {
+        const diff = drag.x - event.clientX;
+        const now = performance.now();
+        const dt = Math.max(8, now - drag.lastT);
+        drag.vx = ((drag.lastX - event.clientX) / dt) * 16;
+        drag.lastX = event.clientX;
+        drag.lastT = now;
+        drag.moved ||= Math.abs(diff) > 6;
+        if (drag.moved) {
+          const nextPos = Math.max(0, Math.min(Math.max(0, this.#items.length - 1), drag.startPos + diff / 56));
+          this.#position = nextPos;
+          this.#select(Math.round(nextPos), false);
+          this.#schedule();
+        }
+        return;
+      }
+      if (event.pointerType !== 'touch') {
+        const hovered = this.#projected.findLast(p => Math.abs(p.x - lx) <= p.w / 2 && Math.abs(p.y - ly) <= p.h / 2);
+        const nextHover = hovered ? hovered.index : -1;
+        if (nextHover !== this.#hoverIdx) {
+          this.#hoverIdx = nextHover;
+          canvas.style.cursor = nextHover >= 0 ? 'pointer' : 'grab';
+          this.#schedule();
+        }
+      }
     });
     canvas.addEventListener('pointerup', event => {
       const drag = this.#drag;
       this.#drag = null;
-      if (drag?.id !== event.pointerId || drag.moved) return;
-      const {left,top} = canvas.getBoundingClientRect();
-      const x = event.clientX-left, y = event.clientY-top;
-      const found = this.#projected.findLast(p => Math.abs(p.x-x)<=p.w/2 && Math.abs(p.y-y)<=p.h/2);
-      if (found) this.#openItem(found.item);
+      if (drag?.id !== event.pointerId) return;
+      if (drag.moved) {
+        const momentum = Math.round(drag.vx * 0.22);
+        this.#select(Math.round(this.#position + momentum));
+        return;
+      }
+      const { left, top } = canvas.getBoundingClientRect();
+      const x = event.clientX - left, y = event.clientY - top;
+      const found = this.#projected.findLast(p => Math.abs(p.x - x) <= p.w / 2 && Math.abs(p.y - y) <= p.h / 2);
+      if (found) {
+        if (found.index === this.#target) this.#openItem(found.item);
+        else this.#select(found.index);
+      }
     });
-    for (const event of ['pointercancel','lostpointercapture']) canvas.addEventListener(event, () => {this.#drag=null;});
+    for (const event of ['pointercancel', 'lostpointercapture']) {
+      canvas.addEventListener(event, () => { this.#drag = null; });
+    }
+    canvas.addEventListener('pointerleave', () => {
+      if (this.#hoverIdx !== -1) { this.#hoverIdx = -1; this.#schedule(); }
+    });
     canvas.addEventListener('wheel', event => {
       const delta = event.deltaY || event.deltaX;
       if (!delta || event.ctrlKey) return;
       event.preventDefault();
-      this.#select(this.#target+Math.sign(delta));
-    }, {passive:false});
+      this.#select(this.#target + Math.sign(delta));
+    }, { passive: false });
+
     const resize = new ResizeObserver(() => { if (dialog.open) this.#resize(); });
     resize.observe(dialog.querySelector('.anext-helix-stage'));
-    for (const event of ['quality-change','motion-change']) addEventListener(event, () => {
+    for (const event of ['quality-change', 'motion-change']) addEventListener(event, () => {
       if (dialog.open) this.#resize();
     });
     addEventListener('capture-start', () => { if (dialog.open) dialog.close(); });
@@ -15180,7 +16122,7 @@ class AstravaHelix3D {
     const ids = [...new Set(all.map(item => item.tierId))];
     const filter = ids.includes(tier) ? tier : 'all';
     this.#filter = filter;
-    filters.replaceChildren(...['all',...ids].map(id => {
+    filters.replaceChildren(...['all', ...ids].map(id => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'anext-pill'; button.dataset.filter = id;
       button.textContent = id === 'all' ? 'Все' : id;
@@ -15192,25 +16134,27 @@ class AstravaHelix3D {
       return button;
     }));
     this.#items = filter === 'all' ? all : all.filter(item => item.tierId === filter);
-    this.#position = Math.max(0,this.#items.findIndex(item => item.uid === selectedUid));
+    this.#position = Math.max(0, this.#items.findIndex(item => item.uid === selectedUid));
     this.#select(this.#position);
   }
 
-  #select(position) {
+  #select(position, snapPosition = false) {
     const count = this.#items.length;
-    const index = Math.max(0,Math.min(count-1,position));
+    const index = Math.max(0, Math.min(count - 1, position));
     const item = this.#items[index];
+    if (index !== this.#target) window.AstravaNext?.audio?.playFoley?.('carouselTick', 0.35);
     this.#target = index;
+    if (snapPosition) this.#position = index;
     const range = this.#dialog.querySelector('input');
-    range.value = range.max = String(Math.max(1,count));
-    range.value = String(index+1);
-    range.disabled = count<2;
-    const caption = item ? `${item.tierId} · ${item.title} · ${index+1} из ${count}` : 'В этом тире пока нет аниме';
+    range.value = range.max = String(Math.max(1, count));
+    range.value = String(index + 1);
+    range.disabled = count < 2;
+    const caption = item ? `${item.tierId} · ${item.title} · ${index + 1} из ${count}` : 'В этом тире пока нет аниме';
     range.setAttribute('aria-valuetext', caption);
     this.#dialog.querySelector('[data-helix-caption]').textContent = caption;
     this.#dialog.querySelector('[data-original]').disabled = !item;
-    this.#dialog.querySelector('[data-prev]').disabled = index<=0;
-    this.#dialog.querySelector('[data-next]').disabled = index>=count-1;
+    this.#dialog.querySelector('[data-prev]').disabled = index <= 0;
+    this.#dialog.querySelector('[data-next]').disabled = index >= count - 1;
     this.#schedule();
   }
 
@@ -15224,23 +16168,23 @@ class AstravaHelix3D {
     const stage = this.#canvas.parentElement;
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h || !this.#context) return;
-    const ratio = Math.min(devicePixelRatio || 1, reducedEffects() ? 1 : 1.5);
+    const ratio = Math.min(devicePixelRatio || 1, reducedEffects() ? 1 : 1.75);
     this.#width = w; this.#height = h;
-    this.#canvas.width = Math.round(w*ratio);
-    this.#canvas.height = Math.round(h*ratio);
-    this.#context.setTransform(ratio,0,0,ratio,0,0);
+    this.#canvas.width = Math.round(w * ratio);
+    this.#canvas.height = Math.round(h * ratio);
+    this.#context.setTransform(ratio, 0, 0, ratio, 0, 0);
     this.#schedule();
   }
 
   #image(url) {
     if (!url) return null;
     if (!this.#images.has(url)) {
-      if (this.#images.size >= 48) this.#images.delete(this.#images.keys().next().value);
+      if (this.#images.size >= 56) this.#images.delete(this.#images.keys().next().value);
       const image = new Image();
       image.decoding = 'async';
       image.onload = () => this.#schedule();
       image.src = url;
-      this.#images.set(url,image);
+      this.#images.set(url, image);
     }
     return this.#images.get(url);
   }
@@ -15251,57 +16195,208 @@ class AstravaHelix3D {
     }
   }
 
-  #draw = () => {
-    this.#frame = 0;
-    if (!this.#dialog.open || document.hidden) return;
-    const remaining = this.#target - this.#position;
-    this.#position = reducedEffects() || Math.abs(remaining)<.02 ? this.#target : this.#position+remaining*.24;
-    const ctx = this.#context, w = this.#width, h = this.#height;
-    ctx.clearRect(0,0,w,h);
-    const windowSize = helixWindow(this.#items.length,this.#position,reducedEffects() || w<560);
-    const projected = [];
-    const width = Math.min(132,w*.26,h*.32);
-    for (let index=windowSize.start;index<windowSize.end;index++) {
-      const item = this.#items[index], pose = helixPose(index,this.#position,w,w<560);
-      const scale = 680/(680-pose.z);
-      projected.push({item,index,z:pose.z,x:w/2+pose.x*scale,y:h/2+pose.y*scale,
-        w:width*scale,h:width*1.47*scale,alpha:pose.opacity});
-    }
-    projected.sort((a,b) => a.z-b.z);
-    this.#projected = projected;
-    for (const p of projected) {
-      const x = p.x-p.w/2, y = p.y-p.h/2;
-      const image = this.#image(p.item.src);
-      ctx.save();
-      ctx.globalAlpha = p.alpha;
+  /** Draws an image with true 3D Y-axis perspective foreshortening using vertical slices. */
+  #draw3DCard(ctx, image, p, isSelected, isHovered, lite) {
+    const yaw = p.yaw || 0;
+    const cosY = Math.max(0.32, Math.cos(yaw));
+    const cardW = p.w * cosY;
+    const cardH = p.h * (isHovered && !lite ? 1.05 : 1);
+    const liftY = isHovered && !lite ? -7 : 0;
+    const cx = p.x, cy = p.y + liftY;
+    const x0 = cx - cardW / 2;
+    const pinch = Math.sin(yaw) * p.h * 0.14;
+    const accent = TIER_PALETTE[p.item.tierId]?.color || '#eed1a1';
+
+    ctx.save();
+    ctx.globalAlpha = p.alpha;
+
+    // Volumetric aura behind the center focused card
+    if (isSelected && !lite) {
+      const grad = ctx.createRadialGradient(cx, cy, cardW * 0.15, cx, cy, cardW * 1.15);
+      grad.addColorStop(0, accent + '55');
+      grad.addColorStop(1, 'transparent');
+      ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.roundRect(x,y,p.w,p.h,7);
+      ctx.arc(cx, cy, cardW * 1.15, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (image?.complete && image.naturalWidth && !lite && Math.abs(yaw) > 0.06) {
+      // Perspective-correct vertical strip projection (gives real 3D rotateY trapezoid look!)
+      const slices = 10;
+      const sw = image.naturalWidth, sh = image.naturalHeight;
+      const stripW = cardW / slices;
+      for (let s = 0; s < slices; s++) {
+        const u0 = s / slices, u1 = (s + 1) / slices;
+        const uMid = (u0 + u1) * 0.5 - 0.5;
+        const localH = cardH - uMid * 2 * pinch;
+        const sy = cy - localH / 2;
+        ctx.drawImage(
+          image,
+          u0 * sw, 0, (u1 - u0) * sw, sh,
+          x0 + s * stripW - 0.4, sy, stripW + 0.8, localH
+        );
+      }
+      // Subtle 3D lighting shade across angled face
+      const shade = Math.abs(Math.sin(yaw)) * 0.36;
+      if (shade > 0.02) {
+        ctx.fillStyle = `rgba(5, 9, 20, ${shade.toFixed(3)})`;
+        ctx.fillRect(x0, cy - cardH * 0.55, cardW, cardH * 1.1);
+      }
+    } else {
+      ctx.beginPath();
+      ctx.roundRect(x0, cy - cardH / 2, cardW, cardH, 8);
       ctx.fillStyle = '#15213a';
       ctx.fill();
+      ctx.save();
       ctx.clip();
       if (image?.complete && image.naturalWidth) {
-        const scale = Math.max(p.w/image.naturalWidth,p.h/image.naturalHeight);
-        const iw = image.naturalWidth*scale, ih = image.naturalHeight*scale;
-        ctx.drawImage(image,p.x-iw/2,p.y-ih/2,iw,ih);
+        const scale = Math.max(cardW / image.naturalWidth, cardH / image.naturalHeight);
+        const iw = image.naturalWidth * scale, ih = image.naturalHeight * scale;
+        ctx.drawImage(image, cx - iw / 2, cy - ih / 2, iw, ih);
       } else {
         ctx.fillStyle = '#f2e5ce';
         ctx.textAlign = 'center';
-        ctx.font = '22px Georgia';
-        ctx.fillText(p.item.tierId,p.x,p.y+7);
+        ctx.font = '600 22px Georgia';
+        ctx.fillText(p.item.tierId, cx, cy + 7);
       }
-      ctx.strokeStyle = TIER_PALETTE[p.item.tierId]?.color || '#eed1a1';
-      ctx.lineWidth = p.index === this.#target ? 5 : 2;
-      ctx.stroke();
       ctx.restore();
     }
-    if (this.#position !== this.#target) this.#schedule();
+
+    // Perspective trapezoid metallic rim
+    ctx.beginPath();
+    const hLeft = cardH + pinch, hRight = cardH - pinch;
+    ctx.moveTo(x0, cy - hLeft / 2);
+    ctx.lineTo(x0 + cardW, cy - hRight / 2);
+    ctx.lineTo(x0 + cardW, cy + hRight / 2);
+    ctx.lineTo(x0, cy + hLeft / 2);
+    ctx.closePath();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = isSelected ? 3.5 : isHovered ? 2.2 : 1.25;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  #draw = (now = performance.now()) => {
+    this.#frame = 0;
+    if (!this.#dialog.open || document.hidden) return;
+    const lite = reducedEffects();
+    const dt = this.#lastTime ? Math.min(0.05, (now - this.#lastTime) * 0.001) : 0.016;
+    this.#lastTime = now;
+
+    if (!this.#drag) {
+      if (lite) {
+        this.#position = this.#target;
+        this.#velocity = 0;
+      } else {
+        const stiffness = 145, damping = 18;
+        const force = (this.#target - this.#position) * stiffness - this.#velocity * damping;
+        this.#velocity += force * dt;
+        this.#position += this.#velocity * dt;
+        if (Math.abs(this.#target - this.#position) < 0.004 && Math.abs(this.#velocity) < 0.01) {
+          this.#position = this.#target;
+          this.#velocity = 0;
+        }
+      }
+    }
+
+    const ctx = this.#context, w = this.#width, h = this.#height;
+    ctx.clearRect(0, 0, w, h);
+
+    // 1. Deep Starfield & Orbital Ring Floor
+    if (!lite) {
+      const tSec = now * 0.001;
+      for (const s of this.#stars) {
+        const sx = ((s.x * w - this.#position * 14) % w + w) % w;
+        const sy = s.y * h * 0.82;
+        const alpha = 0.16 + 0.35 * (0.5 + 0.5 * Math.sin(tSec * 1.8 + s.p));
+        ctx.fillStyle = `rgba(218, 232, 255, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Subtle glowing orbital floor ellipse
+      ctx.save();
+      const floorY = h * 0.80;
+      const ringGrad = ctx.createRadialGradient(w / 2, floorY, 10, w / 2, floorY, w * 0.42);
+      const centerTier = this.#items[Math.round(this.#position)]?.tierId || 'S';
+      const ringCol = TIER_PALETTE[centerTier]?.color || '#e9c67d';
+      ringGrad.addColorStop(0, ringCol + '24');
+      ringGrad.addColorStop(0.7, 'rgba(65, 95, 165, 0.08)');
+      ringGrad.addColorStop(1, 'transparent');
+      ctx.fillStyle = ringGrad;
+      ctx.beginPath();
+      ctx.ellipse(w / 2, floorY, w * 0.42, Math.max(18, h * 0.08), 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    const windowSize = helixWindow(this.#items.length, this.#position, lite || w < 560);
+    const projected = [];
+    const baseWidth = Math.min(148, w * 0.27, h * 0.35);
+    const camShiftX = lite ? 0 : this.#pointer.x * -14;
+    const camShiftY = lite ? 0 : this.#pointer.y * -8;
+
+    for (let index = windowSize.start; index < windowSize.end; index++) {
+      const item = this.#items[index];
+      const pose = helixPose(index, this.#position, w, w < 560);
+      const scale = 680 / (680 - pose.z);
+      const offset = index - this.#position;
+      const yaw = Math.max(-0.88, Math.min(0.88, offset * 0.24));
+      projected.push({
+        item,
+        index,
+        z: pose.z,
+        yaw,
+        x: w / 2 + (pose.x + camShiftX) * scale,
+        y: h * 0.46 + (pose.y + camShiftY) * scale,
+        w: baseWidth * scale,
+        h: baseWidth * 1.47 * scale,
+        alpha: pose.opacity
+      });
+    }
+    projected.sort((a, b) => a.z - b.z);
+    this.#projected = projected;
+
+    // 2. Glossy Mirror Floor Reflections for front-arc posters
+    if (!lite) {
+      const floorLine = h * 0.77;
+      for (const p of projected) {
+        if (p.z < -40) continue;
+        const img = this.#image(p.item.src);
+        if (!img?.complete || !img.naturalWidth) continue;
+        const cosY = Math.max(0.35, Math.cos(p.yaw));
+        const rw = p.w * cosY * 0.94;
+        const rh = p.h * 0.36;
+        const ry = Math.max(floorLine, p.y + p.h * 0.52 + 6);
+        ctx.save();
+        ctx.globalAlpha = p.alpha * 0.18;
+        ctx.translate(p.x, ry + rh);
+        ctx.scale(1, -1);
+        ctx.drawImage(img, 0, img.naturalHeight * 0.6, img.naturalWidth, img.naturalHeight * 0.4, -rw / 2, 0, rw, rh);
+        ctx.restore();
+      }
+    }
+
+    // 3. Main 3D Perspective Posters
+    for (const p of projected) {
+      const image = this.#image(p.item.src);
+      this.#draw3DCard(ctx, image, p, p.index === this.#target, p.index === this.#hoverIdx, lite);
+    }
+
+    if (this.#drag || Math.abs(this.#target - this.#position) > 0.002 || Math.abs(this.#velocity) > 0.005) {
+      this.#schedule();
+    }
   };
 
   open() {
     this.#ensure();
     if (!this.#context) { document.getElementById('memoryHelixOpen').click(); return; }
-    this.#applyFilter(this.#filter,this.#items[this.#target]?.uid);
-    nextShowDialog(this.#dialog,this.#dialog.querySelector('.anext-close'));
+    this.#velocity = 0;
+    this.#lastTime = 0;
+    this.#applyFilter(this.#filter, this.#items[this.#target]?.uid);
+    nextShowDialog(this.#dialog, this.#dialog.querySelector('.anext-close'));
     this.#resize();
   }
 }
@@ -15550,6 +16645,7 @@ const COLLECTOR_TEMPLATE = `
           <div class="anext-gacha-mode" data-gacha-mode>
             <button type="button" class="anext-pill is-active" data-mode="collection">Коллекция</button>
             <button type="button" class="anext-pill" data-mode="album">Альбом шедевров · S</button>
+            <button type="button" class="anext-pill anext-Booster-chip" data-gacha-booster>✦ 3D-Бустер</button>
             <button type="button" class="anext-pill anext-gacha-settings-pill" data-gacha-settings>⚙ Настройки</button>
           </div>
           <p class="anext-gacha-status" data-gacha-status role="status"></p>
@@ -15561,6 +16657,10 @@ const COLLECTOR_TEMPLATE = `
             </filter>
           </svg>
           <div class="anext-gacha-stage">
+            <div class="anext-gacha-godray" aria-hidden="true"></div>
+            <button type="button" class="anext-gacha-wing is-prev" data-wing-prev aria-label="Предыдущая карта" hidden></button>
+            <button type="button" class="anext-gacha-wing is-next" data-wing-next aria-label="Следующая карта" hidden></button>
+            <div class="anext-gacha-reflection" data-gacha-reflection aria-hidden="true"></div>
             <div class="anext-gacha-floor"></div>
             <div class="anext-gacha-motion">
               <div class="anext-gacha-card" data-gacha-card data-rarity="diamond">
@@ -15722,6 +16822,18 @@ function buildPosterFeatureMap(img) {
   const out = ctx.createImageData(w, h);
   const o = out.data;
 
+  // Estimate border background chroma so foreground subject separates cleanly without lens bulge
+  let bgR = 0, bgG = 0, bgB = 0, bgN = 0;
+  for (let x = 0; x < w; x += 2) {
+    for (const y of [2, 10, h - 4]) {
+      const bi = (y * w + x) * 4;
+      bgR += d[bi]; bgG += d[bi + 1]; bgB += d[bi + 2]; bgN++;
+    }
+  }
+  bgR /= Math.max(1, bgN) * 255;
+  bgG /= Math.max(1, bgN) * 255;
+  bgB /= Math.max(1, bgN) * 255;
+
   for (let y = 0; y < h; y++) {
     const ny = y / h;
     for (let x = 0; x < w; x++) {
@@ -15729,17 +16841,19 @@ function buildPosterFeatureMap(img) {
       const i = (y * w + x) * 4;
       const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
       const luma = 0.299 * r + 0.587 * g + 0.114 * b;
-      const cx = (nx - 0.5) * 1.9, cy = (ny - 0.44) * 1.45;
+      const cx = (nx - 0.5) * 1.72, cy = (ny - 0.46) * 1.36;
       const centerWeight = Math.max(0, 1 - (cx * cx + cy * cy));
       const ir = (y * w + Math.min(w - 1, x + 1)) * 4;
       const id = (Math.min(h - 1, y + 1) * w + x) * 4;
-      const edge = Math.min(1, (Math.abs(d[i] - d[ir]) + Math.abs(d[i] - d[id])) / 110);
+      const edge = Math.min(1, (Math.abs(d[i] - d[ir]) + Math.abs(d[i] - d[id])) / 95);
+      const fgDiff = Math.min(1, Math.hypot(r - bgR, g - bgG, b - bgB) * 1.65);
 
-      const depth = Math.min(1, centerWeight * 0.72 + (1 - luma) * 0.12 + edge * 0.22);
-      const windZone = Math.min(1, (1 - Math.abs(nx - 0.5) * 0.4) * (1 - ny * 0.65));
-      const wind = Math.min(1, windZone * (0.35 + edge * 0.9) * centerWeight * 1.6);
-      const isSkinOrFace = (r > b + 0.06 && luma > 0.48 && ny > 0.16 && ny < 0.62 && Math.abs(nx - 0.5) < 0.28) ? 1 : 0;
-      const holoAllow = Math.max(0.15, 1.0 - isSkinOrFace * 0.78 - Math.max(0, luma - 0.78) * 1.2);
+      const subject = Math.min(1, centerWeight * (0.48 + fgDiff * 0.52) + edge * 0.26);
+      const depth = Math.min(1, subject * 0.84 + (1 - ny) * 0.08 + (1 - luma) * 0.08);
+      const windZone = Math.min(1, (1 - Math.abs(nx - 0.5) * 0.4) * (1 - ny * 0.62));
+      const wind = Math.min(1, windZone * (0.32 + edge * 0.95) * centerWeight * 1.6);
+      const isSkinOrFace = (r > b + 0.06 && luma > 0.48 && ny > 0.14 && ny < 0.62 && Math.abs(nx - 0.5) < 0.30) ? 1 : 0;
+      const holoAllow = Math.max(0.14, 1.0 - isSkinOrFace * 0.80 - Math.max(0, luma - 0.80) * 1.2);
 
       o[i] = Math.round(depth * 255);
       o[i + 1] = Math.round(wind * 255);
@@ -16338,6 +17452,10 @@ class AstravaUltraFX {
       const btn = event.target.closest('button');
       if (!btn) return;
       if (btn.hasAttribute('data-gacha-close')) dialog.close();
+      else if (btn.hasAttribute('data-gacha-booster')) {
+        dialog.close();
+        dispatchEvent(new CustomEvent('astrava-open-booster'));
+      }
       else if (btn.hasAttribute('data-gacha-settings')) {
         dispatchEvent(new CustomEvent('astrava-open-settings', { detail: { tab: 'card3d', returnTo: dialog } }));
       }
@@ -16347,17 +17465,32 @@ class AstravaUltraFX {
       else if (btn.hasAttribute('data-gacha-flip')) {
         this.#cardScene.releasePointer();
         this.#setAngle(this.#angle + 180, true);
+        window.AstravaNext?.audio?.playFoley?.('cardFlip', 0.7);
       } else if (btn.hasAttribute('data-gacha-motion')) {
         const enable = btn.getAttribute('aria-pressed') !== 'true';
         this.#cardMotion = enable === !reduceMotion ? 'auto' : enable ? 'on' : 'off';
         try { localStorage.setItem(CARD_MOTION_STORAGE_KEY, this.#cardMotion); } catch {}
         syncMotion();
-      } else if (btn.hasAttribute('data-gacha-prev')) this.#move(this.#index - 1);
-      else if (btn.hasAttribute('data-gacha-next')) this.#move(this.#index + 1);
+      } else if (btn.hasAttribute('data-gacha-prev') || btn.hasAttribute('data-wing-prev')) {
+        this.#move(this.#index - 1);
+      }
+      else if (btn.hasAttribute('data-gacha-next') || btn.hasAttribute('data-wing-next')) {
+        this.#move(this.#index + 1);
+      }
       else if (btn.hasAttribute('data-gacha-rand') && this.#cards.length > 1) {
         this.#move(this.#index + 1 + Math.floor(Math.random() * (this.#cards.length - 1)));
       }
     });
+    let lastWheel = 0;
+    dialog.querySelector('.anext-gacha-stage').addEventListener('wheel', event => {
+      const delta = event.deltaY || event.deltaX;
+      if (!delta || event.ctrlKey || this.#cards.length < 2) return;
+      const now = performance.now();
+      if (now - lastWheel < 220) return;
+      lastWheel = now;
+      event.preventDefault();
+      this.#move(this.#index + Math.sign(delta));
+    }, { passive: false });
     dialog.addEventListener('keydown', event => {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
@@ -16576,13 +17709,34 @@ class AstravaUltraFX {
       : 'Коллекция пуста. Добавь аниме или открой альбом.';
     if (!item) return;
     const theme = TIER_PALETTE[item.tierId];
-    card.style.setProperty('--card-metal', theme?.color || '#e1cba9');
+    const accentColor = theme?.color || '#e1cba9';
+    card.style.setProperty('--card-metal', accentColor);
+    dialog.style.setProperty('--stage-accent', accentColor);
     card.dataset.tier = item.tierId;
     card.classList.toggle('is-album', Boolean(item.photo));
     const art = dialog.querySelector('[data-gacha-art]');
     const backdrop = dialog.querySelector('[data-gacha-backdrop]');
+    const reflection = dialog.querySelector('[data-gacha-reflection]');
+    const wingPrev = dialog.querySelector('[data-wing-prev]');
+    const wingNext = dialog.querySelector('[data-wing-next]');
     art.replaceChildren();
     if (backdrop) backdrop.style.backgroundImage = 'none';
+    if (reflection) reflection.style.backgroundImage = 'none';
+    if (wingPrev && wingNext) {
+      if (count >= 3 && !item.photo) {
+        const prevItem = this.#cards[(this.#index - 1 + count) % count];
+        const nextItem = this.#cards[(this.#index + 1) % count];
+        wingPrev.hidden = false;
+        wingNext.hidden = false;
+        wingPrev.style.backgroundImage = prevItem?.src ? `url("${prevItem.src}")` : 'none';
+        wingNext.style.backgroundImage = nextItem?.src ? `url("${nextItem.src}")` : 'none';
+        wingPrev.setAttribute('data-wing-title', prevItem?.title || '');
+        wingNext.setAttribute('data-wing-title', nextItem?.title || '');
+      } else {
+        wingPrev.hidden = true;
+        wingNext.hidden = true;
+      }
+    }
 
     const glCanvas = document.createElement('canvas');
     glCanvas.className = 'anext-gacha-gl';
@@ -16603,6 +17757,7 @@ class AstravaUltraFX {
       const albumImgSrc = image.querySelector('img')?.currentSrc || image.querySelector('img')?.src;
       const isDirect = image.classList.contains('album-photo-direct');
       if (albumImgSrc && backdrop && isDirect) backdrop.style.backgroundImage = `url("${albumImgSrc}")`;
+      if (albumImgSrc && reflection && isDirect) reflection.style.backgroundImage = `url("${albumImgSrc}")`;
       if (albumImgSrc) this.#artGL.loadFromImage({ src: albumImgSrc, direct: isDirect, cropTop: item.cropTop, cropSize: item.cropSize }, item.title);
     } else if (item.src) {
       const image = new Image(200,300);
@@ -16613,6 +17768,7 @@ class AstravaUltraFX {
       image.addEventListener('error', () => image.remove(), {once:true});
       art.append(image, glCanvas);
       if (backdrop) backdrop.style.backgroundImage = `url("${item.src}")`;
+      if (reflection) reflection.style.backgroundImage = `url("${item.src}")`;
       this.#artGL.loadFromImage(item.src, item.title);
     }
     const label = theme?.rarity || ('Тир '+item.tierId);
@@ -16649,6 +17805,1137 @@ class AstravaUltraFX {
 }
 
 /**
+ * ASTRAVA · Living WebGL2 2.5D Observatory Diorama
+ * Renders multi-plane depth parallax, volumetric lunar/dome god-rays,
+ * breathing lantern bloom, twinkling starlight & shooting comets over #heroAlbumImage.
+ * Zero external assets; respects prefers-reduced-motion, lite mode & visibility.
+ */
+class ObservatoryDiorama3D {
+  #img;
+  #host;
+  #canvas;
+  #gl;
+  #program;
+  #vao;
+  #texColor;
+  #texMask;
+  #loc = {};
+  #ready = false;
+  #visible = false;
+  #frame = 0;
+  #startTime = 0;
+  #target = { x: 0, y: 0 };
+  #current = { x: 0, y: 0 };
+  #observer;
+
+  init() {
+    this.#img = document.getElementById('heroAlbumImage');
+    this.#host = this.#img?.closest('.hero-art-photo');
+    if (!this.#img || !this.#host) return;
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'anext-observatory-gl';
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.setAttribute('data-html2canvas-ignore', '');
+    this.#host.appendChild(canvas);
+    this.#canvas = canvas;
+
+    try {
+      const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'default' });
+      if (!gl) return;
+      this.#gl = gl;
+      if (!this.#compile()) return;
+    } catch {
+      return;
+    }
+
+    const load = () => {
+      if (this.#img.complete && this.#img.naturalWidth > 64) this.#uploadTextures();
+    };
+    this.#img.addEventListener('load', load);
+    load();
+
+    const hero = document.querySelector('.masthead') || this.#host;
+    hero.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch' || reducedEffects()) return;
+      const r = this.#host.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      this.#target.x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      this.#target.y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => {
+      this.#target.x = 0;
+      this.#target.y = 0;
+    }, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      this.#observer = new IntersectionObserver(entries => {
+        this.#visible = Boolean(entries[0]?.isIntersecting);
+        this.#sync();
+      }, { threshold: 0.05 });
+      this.#observer.observe(this.#host);
+    } else {
+      this.#visible = true;
+    }
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => this.#resize()).observe(this.#host);
+    }
+    addEventListener('resize', () => this.#resize(), { passive: true });
+    document.addEventListener('visibilitychange', () => this.#sync());
+    motionPreference.addEventListener('change', () => this.#sync());
+    for (const ev of ['motion-change', 'quality-change', 'capture-start', 'astral-atmosphere-change']) {
+      addEventListener(ev, () => this.#sync());
+    }
+    const dialogObserver = new MutationObserver(() => this.#sync());
+    dialogObserver.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-quality'] });
+  }
+
+  #compile() {
+    const gl = this.#gl;
+    const vs = `#version 300 es
+      layout(location=0) in vec2 aPos;
+      layout(location=1) in vec2 aUv;
+      out vec2 vUv;
+      void main() {
+        vUv = aUv;
+        gl_Position = vec4(aPos, 0.0, 1.0);
+      }`;
+    const fs = `#version 300 es
+      precision highp float;
+      uniform sampler2D uColor;
+      uniform sampler2D uMask;
+      uniform vec2 uMouse;
+      uniform float uTime;
+      uniform float uAudio;
+      uniform vec3 uWorldTint;
+      in vec2 vUv;
+      out vec4 fragColor;
+
+      float hash21(vec2 p) {
+        p = fract(p * vec2(234.34, 435.345));
+        p += dot(p, p + 34.23);
+        return fract(p.x * p.y);
+      }
+
+      void main() {
+        float edge = min(min(vUv.x, 1.0 - vUv.x), min(vUv.y, 1.0 - vUv.y));
+        float safe = smoothstep(0.0, 0.035, edge);
+        // Slight overscan (1.028) so 2.5D parallax never exposes clamped edges
+        vec2 baseUv = (vUv - 0.5) / 1.028 + 0.5;
+        vec3 mask = texture(uMask, baseUv).rgb;
+        float depth = mask.r;
+        float lantern = mask.g;
+        float sky = mask.b;
+
+        // Subtle organic camera drift + heavy luxury mouse inertia
+        vec2 drift = vec2(sin(uTime * 0.42) * 0.16, cos(uTime * 0.31) * 0.12);
+        vec2 cam = (uMouse + drift) * safe;
+        vec2 parallax = cam * vec2(0.014, 0.009);
+
+        // 6-step parallax occlusion refinement separating foreground cast from sky
+        vec2 p = baseUv;
+        for (int i = 0; i < 6; i++) {
+          float d = texture(uMask, clamp(p, 0.002, 0.998)).r;
+          p = mix(p, baseUv - parallax * (d - 0.38), 0.52);
+        }
+        p = clamp(p, 0.002, 0.998);
+
+        vec3 col = texture(uColor, p).rgb;
+        vec3 mSample = texture(uMask, p).rgb;
+        lantern = mSample.g;
+        sky = mSample.b;
+
+        // 1. Twinkling celestial starlight in the night sky quadrant
+        if (sky > 0.08) {
+          vec2 starGrid = floor(p * vec2(260.0, 130.0));
+          float rnd = hash21(starGrid);
+          if (rnd > 0.992) {
+            vec2 cellUv = fract(p * vec2(260.0, 130.0)) - 0.5;
+            float dStar = length(cellUv);
+            float twinkle = 0.45 + 0.55 * sin(uTime * (2.2 + rnd * 4.0) + rnd * 40.0);
+            float starGlow = smoothstep(0.32, 0.02, dStar) * twinkle * sky;
+            col += vec3(0.92, 0.96, 1.0) * starGlow * 0.65;
+          }
+        }
+
+        // 2. Graceful shooting comet across the upper-left sky every ~6.5s
+        float cycle = mod(uTime * 0.155, 1.0);
+        if (cycle < 0.24 && sky > 0.05) {
+          float prog = cycle / 0.24;
+          vec2 head = vec2(0.08 + prog * 0.28, 0.10 + prog * 0.22);
+          vec2 dir = normalize(vec2(0.28, 0.22));
+          vec2 rel = p - head;
+          float along = dot(rel, -dir);
+          float perp = length(rel + dir * along);
+          float tail = smoothstep(0.11, 0.0, along) * step(0.0, along) * smoothstep(0.0045, 0.0, perp);
+          float fade = sin(prog * 3.14159);
+          col += vec3(0.95, 0.97, 1.0) * tail * fade * sky * 1.15;
+        }
+
+        // 3. Volumetric Lunar & Observatory Dome God-Rays
+        vec2 moonPos = vec2(0.125 - cam.x * 0.004, 0.18 - cam.y * 0.003);
+        vec2 toMoon = p - moonPos;
+        float moonDist = length(toMoon * vec2(1.6, 1.0));
+        float rayAngle = atan(toMoon.y, toMoon.x);
+        float shafts = 0.5 + 0.5 * sin(rayAngle * 7.0 + uTime * 0.25) * cos(rayAngle * 11.0 - uTime * 0.18);
+        float lunarRay = exp(-moonDist * 3.1) * (0.55 + 0.45 * shafts) * (0.35 + 0.65 * sky);
+        col += mix(vec3(0.72, 0.84, 1.0), uWorldTint, 0.35) * lunarRay * 0.14;
+
+        // 4. Warm Breathing Lantern & Golden Dome Illumination
+        float pulse = 0.78 + 0.22 * sin(uTime * 2.1 + p.x * 8.0) + uAudio * 0.35;
+        col += vec3(1.0, 0.82, 0.48) * lantern * pulse * 0.19;
+
+        fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+      }`;
+
+    const mk = (type, src) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+    };
+    const v = mk(gl.VERTEX_SHADER, vs), f = mk(gl.FRAGMENT_SHADER, fs);
+    if (!v || !f) return false;
+    const prog = gl.createProgram();
+    gl.attachShader(prog, v);
+    gl.attachShader(prog, f);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    this.#program = prog;
+
+    for (const name of ['uColor', 'uMask', 'uMouse', 'uTime', 'uAudio', 'uWorldTint']) {
+      this.#loc[name] = gl.getUniformLocation(prog, name);
+    }
+
+    const quad = new Float32Array([-1, -1, 0, 1, 1, -1, 1, 1, -1, 1, 0, 0, 1, 1, 1, 0]);
+    this.#vao = gl.createVertexArray();
+    gl.bindVertexArray(this.#vao);
+    const vbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    gl.bufferData(gl.ARRAY_BUFFER, quad, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 16, 0);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 16, 8);
+
+    const makeTex = () => {
+      const t = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      return t;
+    };
+    this.#texColor = makeTex();
+    this.#texMask = makeTex();
+    return true;
+  }
+
+  #buildObservatoryMask(img) {
+    const w = 256, h = 128;
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, w, h);
+    const data = ctx.getImageData(0, 0, w, h);
+    const d = data.data;
+    const out = ctx.createImageData(w, h);
+    const o = out.data;
+
+    for (let y = 0; y < h; y++) {
+      const ny = y / h;
+      for (let x = 0; x < w; x++) {
+        const nx = x / w;
+        const i = (y * w + x) * 4;
+        const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
+        const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+
+        // Foreground cast sits on the sofa & terrace table (right-center & lower foreground)
+        const sofaZone = Math.max(0, 1 - Math.hypot((nx - 0.62) * 1.45, (ny - 0.72) * 1.85));
+        const tableCast = Math.max(0, 1 - Math.hypot((nx - 0.74) * 1.8, (ny - 0.36) * 2.1));
+        const depth = Math.min(1, 0.12 + ny * 0.42 + sofaZone * 0.46 + tableCast * 0.28);
+
+        // Warm golden lanterns, chandelier dome & teacup highlights
+        const warm = Math.max(0, (r - b * 0.85)) * smoothstepJS(0.56, 0.92, luma);
+        const lantern = Math.min(1, warm * 1.65);
+
+        // Deep celestial night sky (upper-left quadrant behind balcony)
+        const skyRegion = (1 - smoothstepJS(0.36, 0.54, nx)) * (1 - smoothstepJS(0.42, 0.68, ny));
+        const isBlueDark = b > r * 1.08 && luma < 0.52 ? 1 : 0.25;
+        const sky = Math.min(1, skyRegion * isBlueDark);
+
+        o[i] = Math.round(depth * 255);
+        o[i + 1] = Math.round(lantern * 255);
+        o[i + 2] = Math.round(sky * 255);
+        o[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(out, 0, 0);
+    return c;
+  }
+
+  #uploadTextures() {
+    const gl = this.#gl;
+    if (!gl || !this.#program) return;
+    try {
+      const mask = this.#buildObservatoryMask(this.#img);
+      gl.bindTexture(gl.TEXTURE_2D, this.#texColor);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.#img);
+      gl.bindTexture(gl.TEXTURE_2D, this.#texMask);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mask);
+      this.#ready = true;
+      this.#resize();
+      this.#canvas.classList.add('is-ready');
+      this.#sync();
+    } catch {
+      this.#ready = false;
+    }
+  }
+
+  #resize() {
+    if (!this.#canvas || !this.#host) return;
+    const w = this.#host.clientWidth, h = this.#host.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(devicePixelRatio || 1, 1.75);
+    const rw = Math.round(w * dpr), rh = Math.round(h * dpr);
+    if (this.#canvas.width !== rw || this.#canvas.height !== rh) {
+      this.#canvas.width = rw;
+      this.#canvas.height = rh;
+    }
+  }
+
+  #worldRgb() {
+    const world = window.AstralStudio?.effective?.().atmosphere || 'midnight';
+    const map = {
+      midnight: [0.55, 0.68, 1.0],
+      ember: [1.0, 0.62, 0.36],
+      abyss: [0.32, 0.78, 0.98],
+      sakura: [1.0, 0.68, 0.86],
+      shibuya: [0.58, 0.78, 0.96],
+      midori: [0.56, 0.92, 0.68],
+      hinode: [1.0, 0.78, 0.46],
+      storm: [0.76, 0.62, 1.0],
+      snow: [0.82, 0.94, 1.0]
+    };
+    return map[world] || map.midnight;
+  }
+
+  #canAnimate() {
+    return this.#ready && this.#visible && !reducedEffects() &&
+      !document.querySelector('dialog[open], .overlay.show');
+  }
+
+  #sync() {
+    if (this.#canAnimate()) {
+      if (!this.#startTime) this.#startTime = performance.now();
+      if (!this.#frame) this.#frame = requestAnimationFrame(this.#tick);
+    } else if (this.#frame) {
+      cancelAnimationFrame(this.#frame);
+      this.#frame = 0;
+    }
+  }
+
+  #tick = now => {
+    this.#frame = 0;
+    if (!this.#canAnimate()) return;
+    const gl = this.#gl;
+    if (!this.#canvas.width || !this.#canvas.height) this.#resize();
+    if (!this.#canvas.width || !this.#canvas.height) return;
+
+    this.#current.x += (this.#target.x - this.#current.x) * 0.045;
+    this.#current.y += (this.#target.y - this.#current.y) * 0.045;
+
+    const t = (now - this.#startTime) * 0.001;
+    const bands = window.AstravaNext?.audio?.getBands?.() || { bass: 0, mid: 0 };
+    const audio = bands.bass * 0.5 + bands.mid * 0.5;
+    const [wr, wg, wb] = this.#worldRgb();
+
+    gl.viewport(0, 0, this.#canvas.width, this.#canvas.height);
+    gl.useProgram(this.#program);
+    gl.bindVertexArray(this.#vao);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, this.#texColor);
+    gl.uniform1i(this.#loc.uColor, 0);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, this.#texMask);
+    gl.uniform1i(this.#loc.uMask, 1);
+
+    gl.uniform2f(this.#loc.uMouse, this.#current.x, this.#current.y);
+    gl.uniform1f(this.#loc.uTime, t);
+    gl.uniform1f(this.#loc.uAudio, audio);
+    gl.uniform3f(this.#loc.uWorldTint, wr, wg, wb);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+    this.#frame = requestAnimationFrame(this.#tick);
+  };
+}
+
+function smoothstepJS(edge0, edge1, x) {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
+/**
+ * ASTRAVA · Interactive 3D Foil Booster Pack Opening ("Вскрытие 3D-бустера")
+ * Inspired by tactile TCG foil unboxings:
+ * - Sculpted 3D metallic wrapper reacting to cursor & gyroscope
+ * - Interactive drag-to-tear glowing plasma seam with procedural Web Audio crinkle & riser
+ * - Rarity supernova burst + 3-card 3D curved fan deal + individual 3D card flip
+ * - Syncs unlocked cards directly with keepsake collection storage
+ */
+class AstravaBooster3D {
+  #dialog;
+  #pack;
+  #seam;
+  #fan;
+  #flash;
+  #hint;
+  #ripBtn;
+  #flipAllBtn;
+  #againBtn;
+  #pulls = [];
+  #opened = false;
+  #tear = 0;
+  #drag = null;
+  #ultra;
+  #audio;
+
+  constructor({ ultra, audio }) {
+    this.#ultra = ultra;
+    this.#audio = audio;
+  }
+
+  #storagePrefix() {
+    return (typeof LS_KEY === 'string' ? LS_KEY : 'anime-tierlist-v2') + ':keepsake:';
+  }
+
+  #pool() {
+    const scope = typeof readOnly !== 'undefined' && readOnly ? 'published' : 'personal';
+    const prefix = this.#storagePrefix() + scope + ':';
+    const entries = [];
+    if (typeof state === 'object' && Array.isArray(state?.tiers)) {
+      for (const tier of state.tiers) {
+        for (const item of tier.items || []) {
+          const watched = typeof watchedAnime === 'function' ? watchedAnime(item) : true;
+          const rxKey = typeof personalReactionKey === 'function'
+            ? personalReactionKey(item)
+            : JSON.stringify([item.uid, item.name]);
+          const storageKey = prefix + rxKey;
+          let collected = false;
+          try { collected = localStorage.getItem(storageKey) === '1'; } catch {}
+          entries.push({
+            uid: item.uid,
+            title: item.name,
+            tierId: tier.id,
+            src: typeof itemCover === 'function' ? itemCover(item) : (item.cover || ''),
+            watched,
+            collected,
+            storageKey
+          });
+        }
+      }
+    }
+    return entries;
+  }
+
+  #drawThree() {
+    const all = this.#pool();
+    const uncollected = all.filter(c => c.watched && !c.collected);
+    const source = uncollected.length >= 3
+      ? [...uncollected]
+      : all.length >= 3
+        ? [...uncollected, ...all.filter(c => !uncollected.includes(c))]
+        : [...all];
+    const picked = [];
+    const pool = [...source];
+    while (pool.length && picked.length < 3) {
+      const idx = Math.floor(Math.random() * pool.length);
+      picked.push(pool.splice(idx, 1)[0]);
+    }
+    return picked;
+  }
+
+  #ensure() {
+    if (this.#dialog) return this.#dialog;
+    const dialog = document.createElement('dialog');
+    dialog.className = 'anext-dialog anext-booster-dialog';
+    dialog.setAttribute('aria-labelledby', 'anextBoosterTitle');
+    dialog.setAttribute('data-html2canvas-ignore', '');
+    dialog.innerHTML = `
+      <div class="anext-booster-shell">
+        <header class="anext-helix-head">
+          <div>
+            <span class="anext-kicker">ASTRAVA · COLLECTOR RITUAL</span>
+            <h2 class="anext-title" id="anextBoosterTitle">3D-Бустер воспоминаний</h2>
+          </div>
+          <button type="button" class="anext-close" data-booster-close aria-label="Закрыть 3D-бустер">✕</button>
+        </header>
+        <div class="anext-booster-stage">
+          <div class="anext-booster-flash" data-booster-flash aria-hidden="true"></div>
+          <div class="anext-pack-3d" data-booster-pack>
+            <div class="anext-pack-cap" aria-hidden="true"></div>
+            <div class="anext-pack-seam" data-booster-seam role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Проведи вправо, чтобы сорвать пломбу бустера">
+              <div class="anext-pack-seam-line"><div class="anext-pack-seam-plasma"></div></div>
+              <div class="anext-pack-seam-knob">✂</div>
+            </div>
+            <div class="anext-pack-body">
+              <div class="anext-pack-holo" aria-hidden="true"></div>
+              <span class="anext-pack-sub">EXOVANCE FOIL EDITION</span>
+              <div class="anext-pack-crest" aria-hidden="true">✦</div>
+              <div class="anext-pack-brand">
+                <span>THE ASTRAL CHAPTER</span>
+                <strong>ASTRAVA</strong>
+              </div>
+              <span class="anext-pack-sub">3 КОЛЛЕКЦИОННЫЕ КАРТЫ</span>
+            </div>
+          </div>
+          <div class="anext-booster-fan" data-booster-fan hidden></div>
+        </div>
+        <footer class="anext-booster-foot">
+          <p class="anext-booster-hint" data-booster-hint role="status">Потяни золотую линию среза вправо или нажми «Вскрыть пакет».</p>
+          <div class="anext-booster-actions">
+            <button type="button" class="anext-btn-primary" data-booster-rip>⚡ Вскрыть пакет</button>
+            <button type="button" class="anext-pill" data-booster-flipall hidden>↻ Перевернуть все</button>
+            <button type="button" class="anext-pill" data-booster-again hidden>✦ Новый бустер</button>
+          </div>
+        </footer>
+      </div>`;
+    document.body.appendChild(dialog);
+
+    this.#dialog = dialog;
+    this.#pack = dialog.querySelector('[data-booster-pack]');
+    this.#seam = dialog.querySelector('[data-booster-seam]');
+    this.#fan = dialog.querySelector('[data-booster-fan]');
+    this.#flash = dialog.querySelector('[data-booster-flash]');
+    this.#hint = dialog.querySelector('[data-booster-hint]');
+    this.#ripBtn = dialog.querySelector('[data-booster-rip]');
+    this.#flipAllBtn = dialog.querySelector('[data-booster-flipall]');
+    this.#againBtn = dialog.querySelector('[data-booster-again]');
+
+    dialog.querySelector('[data-booster-close]').onclick = () => dialog.close();
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+
+    const stage = dialog.querySelector('.anext-booster-stage');
+    stage.addEventListener('pointermove', e => {
+      if (this.#opened || reducedEffects() || e.pointerType === 'touch') return;
+      const r = this.#pack.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+      this.#pack.style.setProperty('--pry', (nx * 16).toFixed(2) + 'deg');
+      this.#pack.style.setProperty('--prx', (-ny * 13).toFixed(2) + 'deg');
+      this.#pack.style.setProperty('--pgx', (50 + nx * 36).toFixed(1) + '%');
+      this.#pack.style.setProperty('--pgy', (45 + ny * 36).toFixed(1) + '%');
+    }, { passive: true });
+    stage.addEventListener('pointerleave', () => {
+      if (this.#opened) return;
+      this.#pack.style.setProperty('--pry', '0deg');
+      this.#pack.style.setProperty('--prx', '0deg');
+    }, { passive: true });
+
+    // Tactile Drag-to-Tear interaction
+    this.#seam.addEventListener('pointerdown', e => {
+      if (this.#opened || e.button !== 0) return;
+      const rect = this.#seam.getBoundingClientRect();
+      this.#drag = { id: e.pointerId, left: rect.left, width: Math.max(80, rect.width), lastTick: 0 };
+      this.#seam.setPointerCapture(e.pointerId);
+    });
+    this.#seam.addEventListener('pointermove', e => {
+      if (!this.#drag || this.#drag.id !== e.pointerId || this.#opened) return;
+      const prog = Math.max(0, Math.min(1, (e.clientX - this.#drag.left) / this.#drag.width));
+      this.#setTear(prog);
+      if (prog - this.#drag.lastTick >= 0.14) {
+        this.#drag.lastTick = prog;
+        this.#audio?.playFoley?.('packTear', prog);
+      }
+      if (prog >= 0.88) {
+        this.#drag = null;
+        this.#completeRip();
+      }
+    });
+    const cancelDrag = e => {
+      if (!this.#drag || this.#drag.id !== e.pointerId) return;
+      this.#drag = null;
+      if (!this.#opened && this.#tear < 0.88) this.#setTear(0);
+    };
+    this.#seam.addEventListener('pointerup', cancelDrag);
+    this.#seam.addEventListener('pointercancel', cancelDrag);
+    this.#seam.addEventListener('keydown', e => {
+      if (this.#opened) return;
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        this.#completeRip();
+      }
+    });
+
+    this.#ripBtn.onclick = () => this.#completeRip();
+    this.#flipAllBtn.onclick = () => this.#revealAll();
+    this.#againBtn.onclick = () => this.#resetPack();
+
+    return dialog;
+  }
+
+  #setTear(val) {
+    this.#tear = val;
+    this.#pack.style.setProperty('--tear', val.toFixed(3));
+    this.#seam.setAttribute('aria-valuenow', String(Math.round(val * 100)));
+  }
+
+  #resetPack() {
+    this.#opened = false;
+    this.#drag = null;
+    this.#pulls = this.#drawThree();
+    this.#pack.hidden = false;
+    this.#pack.classList.remove('is-opened');
+    this.#setTear(0);
+    this.#fan.hidden = true;
+    this.#fan.replaceChildren();
+    this.#flash.classList.remove('is-firing');
+    this.#ripBtn.hidden = false;
+    this.#flipAllBtn.hidden = true;
+    this.#againBtn.hidden = true;
+    this.#hint.textContent = this.#pulls.length
+      ? 'Потяни золотую линию среза вправо или нажми «Вскрыть пакет».'
+      : 'В коллекции пока нет тайтлов для бустера.';
+    this.#ripBtn.disabled = !this.#pulls.length;
+  }
+
+  #completeRip() {
+    if (this.#opened || !this.#pulls.length) return;
+    this.#opened = true;
+    this.#setTear(1);
+    this.#pack.classList.add('is-opened');
+    this.#ripBtn.hidden = true;
+
+    // Persist unlocked cards into keepsake storage
+    for (const card of this.#pulls) {
+      if (card.watched && card.storageKey) {
+        try { localStorage.setItem(card.storageKey, '1'); } catch {}
+      }
+    }
+
+    const bestTier = this.#pulls.some(c => c.tierId === 'S') ? 'S'
+      : this.#pulls.some(c => c.tierId === 'A') ? 'A'
+      : this.#pulls[0]?.tierId || 'B';
+    const burstPalette = TIER_PALETTE[bestTier] || TIER_PALETTE.S;
+    this.#flash.style.setProperty('--burst-color', burstPalette.color);
+    if (!reducedEffects()) {
+      this.#flash.classList.remove('is-firing');
+      void this.#flash.offsetWidth;
+      this.#flash.classList.add('is-firing');
+    }
+    this.#audio?.playFoley?.('packBurst', bestTier === 'S' ? 1 : 0.65);
+
+    const angles = [-7, 0, 7];
+    const arcs = [10, -6, 10];
+    this.#fan.replaceChildren(...this.#pulls.map((card, i) => {
+      const pal = TIER_PALETTE[card.tierId] || TIER_PALETTE.A;
+      const slot = document.createElement('div');
+      slot.className = 'anext-pull-slot';
+      slot.style.setProperty('--pull-i', String(i));
+      slot.style.setProperty('--pull-rot', String(angles[i] || 0));
+      slot.style.setProperty('--pull-arc', String(arcs[i] || 0));
+      slot.style.setProperty('--pull-color', pal.color);
+      slot.innerHTML = `
+        <div class="anext-pull-inner" role="button" tabindex="0" aria-label="Перевернуть карту ${card.title}">
+          <div class="anext-pull-face anext-pull-back">
+            <div class="anext-pull-back-seal"><b>✦</b><span>ASTRAVA · ${card.tierId}</span></div>
+          </div>
+          <div class="anext-pull-face anext-pull-front">
+            ${card.src ? `<img src="${card.src}" alt="" decoding="async">` : ''}
+            <div class="anext-pull-meta">
+              <span class="anext-pull-tier">${pal.rarity}</span>
+              <div class="anext-pull-title"></div>
+            </div>
+          </div>
+        </div>`;
+      slot.querySelector('.anext-pull-title').textContent = card.title;
+      const inner = slot.querySelector('.anext-pull-inner');
+      const interact = () => {
+        if (!slot.classList.contains('is-revealed')) {
+          slot.classList.add('is-revealed');
+          this.#audio?.playFoley?.('cardFlip', card.tierId === 'S' ? 1 : 0.5);
+          this.#syncRevealState();
+        } else {
+          this.#dialog.close();
+          this.#ultra.openGachaShowcase('collection', card.uid);
+        }
+      };
+      inner.addEventListener('click', interact);
+      inner.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); interact(); }
+      });
+      return slot;
+    }));
+
+    setTimeout(() => {
+      if (!this.#opened) return;
+      this.#pack.hidden = true;
+      this.#fan.hidden = false;
+      this.#flipAllBtn.hidden = false;
+      this.#againBtn.hidden = false;
+      this.#hint.textContent = 'Нажми на каждую карту, чтобы перевернуть, и ещё раз — чтобы рассмотреть на 3D-подиуме!';
+      if (reducedEffects()) this.#revealAll();
+    }, reducedEffects() ? 40 : 340);
+  }
+
+  #revealAll() {
+    this.#fan.querySelectorAll('.anext-pull-slot:not(.is-revealed)').forEach((slot, idx) => {
+      setTimeout(() => {
+        slot.classList.add('is-revealed');
+        this.#audio?.playFoley?.('cardFlip', 0.6);
+        this.#syncRevealState();
+      }, reducedEffects() ? 0 : idx * 110);
+    });
+  }
+
+  #syncRevealState() {
+    const remaining = this.#fan.querySelectorAll('.anext-pull-slot:not(.is-revealed)').length;
+    this.#flipAllBtn.hidden = remaining === 0;
+    if (remaining === 0) {
+      this.#hint.textContent = 'Все карты открыты! Нажми на любую карту, чтобы открыть её в полном 3D-подиуме.';
+    }
+  }
+
+  open() {
+    const dialog = this.#ensure();
+    this.#resetPack();
+    nextShowDialog(dialog, dialog.querySelector('[data-booster-close]'));
+  }
+}
+
+/**
+ * ASTRAVA · 60/120Hz Critically-Damped 3D Spring Board, Poster Color Bleed & Astral Bokeh
+ * - Frame-rate-independent Hooke spring 3D card tilt & lift (stiffness 185, damping 19)
+ * - Automatic dominant poster RGB extraction for ambient underglow (--card-bleed-rgb)
+ * - Hover-only "◈ 3D" quick-launch pill on cards
+ * - 60/120Hz world-reactive foreground depth bokeh & celestial fireflies
+ */
+class AstravaSpringBoard {
+  #ultra;
+  #springs = new Map();
+  #colorCache = new Map();
+  #sampleCanvas;
+  #sampleCtx;
+  #hoveredCard = null;
+  #springFrame = 0;
+  #lastSpringTs = 0;
+
+  #bokehCanvas;
+  #bokehCtx;
+  #bokehOrbs = [];
+  #bokehFrame = 0;
+  #lastBokehTs = 0;
+  #pointerNorm = { x: 0, y: 0 };
+
+  constructor({ ultra }) {
+    this.#ultra = ultra;
+  }
+
+  init() {
+    this.#decorateCards();
+    addEventListener('collection-rendered', () => {
+      this.#clearAllSprings();
+      this.#decorateCards();
+    });
+
+    const board = document.getElementById('board');
+    if (board) {
+      board.addEventListener('click', e => {
+        const quick = e.target.closest?.('.anext-card-3d-quick');
+        if (!quick) return;
+        const card = quick.closest('.card[data-uid]');
+        if (!card || document.body.classList.contains('editing')) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        this.#clearAllSprings();
+        this.#ultra?.openGachaShowcase?.('collection', Number(card.dataset.uid));
+      }, true);
+    }
+
+    document.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      if (innerWidth > 0 && innerHeight > 0) {
+        this.#pointerNorm.x = (e.clientX / innerWidth) * 2 - 1;
+        this.#pointerNorm.y = (e.clientY / innerHeight) * 2 - 1;
+      }
+      if (!this.#canSpring()) {
+        if (this.#springs.size) this.#clearAllSprings();
+        return;
+      }
+      const card = e.target.closest?.('#board .card');
+      if (this.#hoveredCard && this.#hoveredCard !== card) {
+        const prev = this.#springs.get(this.#hoveredCard);
+        if (prev) {
+          prev.hovered = false;
+          prev.tx = 0;
+          prev.ty = 0;
+          prev.tlift = 0;
+        }
+      }
+      this.#hoveredCard = card || null;
+      if (!card) return;
+
+      this.#ensureCardBleed(card);
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = Math.max(-0.5, Math.min(0.5, (e.clientX - rect.left) / rect.width - 0.5));
+      const ny = Math.max(-0.5, Math.min(0.5, (e.clientY - rect.top) / rect.height - 0.5));
+      const tier = card.dataset.tier || card.closest('.tier')?.dataset.tier || 'A';
+      const maxDeg = { S: 13.5, A: 11.2, B: 9.5, C: 8.2 }[tier] || 9.5;
+
+      let state = this.#springs.get(card);
+      if (!state) {
+        state = {
+          rx: 0, ry: 0, lift: 0,
+          vx: 0, vy: 0, vlift: 0,
+          tx: 0, ty: 0, tlift: 0,
+          px: 50, py: 50,
+          hovered: true
+        };
+        this.#springs.set(card, state);
+      }
+      state.hovered = true;
+      state.tx = nx * maxDeg * 2;
+      state.ty = -ny * maxDeg * 2;
+      state.tlift = 1;
+      state.px = (nx + 0.5) * 100;
+      state.py = (ny + 0.5) * 100;
+      card.classList.add('is-spring-active');
+
+      if (!this.#springFrame) {
+        this.#lastSpringTs = performance.now();
+        this.#springFrame = requestAnimationFrame(this.#stepSprings);
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerout', e => {
+      const card = e.target.closest?.('#board .card');
+      if (!card || (e.relatedTarget instanceof Node && card.contains(e.relatedTarget))) return;
+      const state = this.#springs.get(card);
+      if (state) {
+        state.hovered = false;
+        state.tx = 0;
+        state.ty = 0;
+        state.tlift = 0;
+      }
+      if (this.#hoveredCard === card) this.#hoveredCard = null;
+    }, { passive: true });
+
+    this.#initBokeh();
+
+    const syncAll = () => {
+      if (!this.#canSpring()) this.#clearAllSprings();
+      this.#syncBokeh();
+    };
+    for (const ev of ['motion-change', 'quality-change', 'capture-start', 'astral-atmosphere-change', 'fx-change']) {
+      addEventListener(ev, syncAll);
+    }
+    document.addEventListener('visibilitychange', syncAll);
+    motionPreference.addEventListener('change', syncAll);
+    const bodyObs = new MutationObserver(syncAll);
+    bodyObs.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-quality', 'data-as-skin'] });
+  }
+
+  #canSpring() {
+    return finePointer.matches &&
+      !reducedEffects() &&
+      document.body.classList.contains('fx-tilt') &&
+      !document.body.classList.contains('editing') &&
+      !document.querySelector('dialog[open], .overlay.show');
+  }
+
+  #clearAllSprings() {
+    if (this.#springFrame) {
+      cancelAnimationFrame(this.#springFrame);
+      this.#springFrame = 0;
+    }
+    this.#hoveredCard = null;
+    for (const card of this.#springs.keys()) {
+      card.style.removeProperty('transform');
+      card.classList.remove('is-spring-active');
+    }
+    this.#springs.clear();
+  }
+
+  #stepSprings = now => {
+    this.#springFrame = 0;
+    if (!this.#canSpring()) {
+      this.#clearAllSprings();
+      return;
+    }
+    const rawDt = Math.min(0.034, Math.max(0.001, (now - this.#lastSpringTs) * 0.001));
+    this.#lastSpringTs = now;
+
+    // Sub-step integration for identical critically-damped feel across 60Hz, 120Hz & 240Hz
+    const steps = Math.max(1, Math.ceil(rawDt / 0.008));
+    const dt = rawDt / steps;
+    const k = 185;
+    const c = 19.5;
+
+    for (const [card, s] of this.#springs) {
+      if (!card.isConnected) {
+        this.#springs.delete(card);
+        continue;
+      }
+      for (let i = 0; i < steps; i++) {
+        s.vx += ((s.tx - s.rx) * k - s.vx * c) * dt;
+        s.vy += ((s.ty - s.ry) * k - s.vy * c) * dt;
+        s.vlift += ((s.tlift - s.lift) * 210 - s.vlift * 22) * dt;
+        s.rx += s.vx * dt;
+        s.ry += s.vy * dt;
+        s.lift += s.vlift * dt;
+      }
+
+      const settled = !s.hovered &&
+        Math.abs(s.rx) < 0.045 &&
+        Math.abs(s.ry) < 0.045 &&
+        Math.abs(s.lift) < 0.012 &&
+        Math.abs(s.vx) < 0.08 &&
+        Math.abs(s.vy) < 0.08;
+
+      if (settled) {
+        card.style.removeProperty('transform');
+        card.classList.remove('is-spring-active');
+        this.#springs.delete(card);
+        continue;
+      }
+
+      const yPx = (-9.5 * s.lift).toFixed(2);
+      const scale = (1 + 0.044 * s.lift).toFixed(4);
+      card.style.transform = `perspective(760px) rotateY(${s.rx.toFixed(2)}deg) rotateX(${s.ry.toFixed(2)}deg) translateY(${yPx}px) scale(${scale})`;
+      card.style.setProperty('--poster-x', s.px.toFixed(1) + '%');
+      card.style.setProperty('--poster-y', s.py.toFixed(1) + '%');
+      card.style.setProperty('--rf-rx', (s.rx * 0.36).toFixed(2) + 'deg');
+      card.style.setProperty('--rf-ry', (s.ry * 0.36).toFixed(2) + 'deg');
+    }
+
+    if (this.#springs.size) {
+      this.#springFrame = requestAnimationFrame(this.#stepSprings);
+    }
+  };
+
+  #decorateCards() {
+    const cards = document.querySelectorAll('#board .card[data-uid]');
+    for (const card of cards) {
+      if (!card.querySelector('.anext-card-3d-quick')) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'anext-card-3d-quick';
+        btn.tabIndex = -1;
+        btn.setAttribute('data-html2canvas-ignore', '');
+        btn.setAttribute('aria-label', 'Открыть в 3D');
+        btn.textContent = '◈ 3D';
+        card.appendChild(btn);
+      }
+      const img = card.querySelector('img');
+      if (img?.complete && img.naturalWidth > 0) {
+        this.#ensureCardBleed(card);
+      } else if (img) {
+        img.addEventListener('load', () => this.#ensureCardBleed(card), { once: true });
+      }
+    }
+  }
+
+  #ensureCardBleed(card) {
+    if (card.dataset.bleedReady === '1') return;
+    const tier = card.dataset.tier || card.closest('.tier')?.dataset.tier || 'A';
+    const fallback = {
+      S: '255, 198, 92',
+      A: '78, 226, 236',
+      B: '176, 132, 255',
+      C: '255, 196, 98'
+    }[tier] || '233, 198, 125';
+
+    const img = card.querySelector('img');
+    const key = img?.currentSrc || img?.getAttribute('src') || '';
+    if (!img || !key || !img.complete || !img.naturalWidth) {
+      card.style.setProperty('--card-bleed-rgb', fallback);
+      return;
+    }
+    if (this.#colorCache.has(key)) {
+      card.style.setProperty('--card-bleed-rgb', this.#colorCache.get(key));
+      card.dataset.bleedReady = '1';
+      return;
+    }
+
+    try {
+      if (!this.#sampleCanvas) {
+        this.#sampleCanvas = document.createElement('canvas');
+        this.#sampleCanvas.width = 10;
+        this.#sampleCanvas.height = 10;
+        this.#sampleCtx = this.#sampleCanvas.getContext('2d', { willReadFrequently: true });
+      }
+      this.#sampleCtx.clearRect(0, 0, 10, 10);
+      this.#sampleCtx.drawImage(img, 0, 0, 10, 10);
+      const d = this.#sampleCtx.getImageData(0, 0, 10, 10).data;
+      let rSum = 0, gSum = 0, bSum = 0, wSum = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        const sat = max ? (max - min) / max : 0;
+        const lum = (r * 0.299 + g * 0.587 + b * 0.114) / 255;
+        // Favor saturated, mid-to-bright poster accents over dark shadows or white borders
+        const weight = 0.15 + sat * 2.2 * (lum > 0.14 && lum < 0.92 ? 1 : 0.2);
+        rSum += r * weight;
+        gSum += g * weight;
+        bSum += b * weight;
+        wSum += weight;
+      }
+      if (wSum > 0) {
+        // Boost vibrancy slightly for atmospheric neon-glass underglow
+        let rr = rSum / wSum, gg = gSum / wSum, bb = bSum / wSum;
+        const avg = (rr + gg + bb) / 3;
+        rr = Math.min(255, Math.max(55, Math.round(avg + (rr - avg) * 1.35 + 18)));
+        gg = Math.min(255, Math.max(55, Math.round(avg + (gg - avg) * 1.35 + 18)));
+        bb = Math.min(255, Math.max(55, Math.round(avg + (bb - avg) * 1.35 + 18)));
+        const rgb = `${rr}, ${gg}, ${bb}`;
+        this.#colorCache.set(key, rgb);
+        card.style.setProperty('--card-bleed-rgb', rgb);
+        card.dataset.bleedReady = '1';
+        return;
+      }
+    } catch {
+      this.#colorCache.set(key, fallback);
+    }
+    card.style.setProperty('--card-bleed-rgb', fallback);
+    card.dataset.bleedReady = '1';
+  }
+
+  /* ── 60/120Hz World-Reactive Foreground Bokeh & Celestial Fireflies ── */
+  #initBokeh() {
+    if (document.querySelector('.anext-bokeh-canvas')) return;
+    const canvas = document.createElement('canvas');
+    canvas.className = 'anext-bokeh-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.setAttribute('data-html2canvas-ignore', '');
+    document.body.appendChild(canvas);
+    this.#bokehCanvas = canvas;
+    this.#bokehCtx = canvas.getContext('2d');
+
+    this.#seedBokeh();
+    addEventListener('resize', () => this.#resizeBokeh(), { passive: true });
+    this.#resizeBokeh();
+    this.#syncBokeh();
+  }
+
+  #seedBokeh() {
+    this.#bokehOrbs = Array.from({ length: 24 }, (_, i) => ({
+      x: Math.random(),
+      y: Math.random(),
+      z: 0.25 + (i / 24) * 0.75,
+      r: 2.2 + Math.random() * 8.5,
+      vx: (Math.random() - 0.5) * 0.014,
+      vy: -0.008 - Math.random() * 0.018,
+      phase: Math.random() * Math.PI * 2,
+      hueAlt: i % 3 === 0
+    }));
+  }
+
+  #resizeBokeh() {
+    if (!this.#bokehCanvas) return;
+    const rect = this.#bokehCanvas.getBoundingClientRect();
+    const w = Math.max(1, Math.round(rect.width || innerWidth));
+    const h = Math.max(1, Math.round(rect.height || innerHeight));
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    this.#bokehCanvas.width = Math.round(w * dpr);
+    this.#bokehCanvas.height = Math.round(h * dpr);
+    this.#bokehCtx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  #canBokeh() {
+    return Boolean(this.#bokehCtx) &&
+      !reducedEffects() &&
+      document.body.classList.contains('fx-particles') &&
+      document.body.dataset.asSkin !== 'pearl' &&
+      !document.querySelector('dialog[open], .overlay.show');
+  }
+
+  #worldPalette() {
+    const world = window.AstralStudio?.effective?.().atmosphere || 'midnight';
+    const palettes = {
+      midnight: [[233, 198, 125], [134, 172, 255]],
+      ember: [[255, 164, 92], [255, 220, 142]],
+      abyss: [[78, 224, 248], [126, 156, 255]],
+      sakura: [[255, 176, 214], [255, 228, 196]],
+      shibuya: [[118, 218, 255], [244, 152, 255]],
+      midori: [[144, 240, 182], [238, 220, 148]],
+      hinode: [[255, 206, 134], [255, 152, 168]],
+      storm: [[188, 148, 255], [132, 214, 255]],
+      snow: [[220, 242, 255], [180, 216, 255]]
+    };
+    return palettes[world] || palettes.midnight;
+  }
+
+  #syncBokeh() {
+    if (!this.#bokehCanvas) return;
+    if (this.#canBokeh()) {
+      this.#bokehCanvas.hidden = false;
+      if (!this.#bokehFrame) {
+        this.#lastBokehTs = performance.now();
+        this.#bokehFrame = requestAnimationFrame(this.#tickBokeh);
+      }
+    } else {
+      if (this.#bokehFrame) {
+        cancelAnimationFrame(this.#bokehFrame);
+        this.#bokehFrame = 0;
+      }
+      this.#bokehCanvas.hidden = true;
+    }
+  }
+
+  #tickBokeh = now => {
+    this.#bokehFrame = 0;
+    if (!this.#canBokeh()) {
+      this.#bokehCanvas.hidden = true;
+      return;
+    }
+    const dt = Math.min(0.05, Math.max(0.001, (now - this.#lastBokehTs) * 0.001));
+    this.#lastBokehTs = now;
+
+    const w = this.#bokehCanvas.clientWidth || innerWidth;
+    const h = this.#bokehCanvas.clientHeight || innerHeight;
+    if (!w || !h) return;
+
+    const ctx = this.#bokehCtx;
+    ctx.clearRect(0, 0, w, h);
+
+    const [c1, c2] = this.#worldPalette();
+    const bands = window.AstravaNext?.audio?.getBands?.() || { bass: 0, high: 0 };
+    const audioBoost = 1 + bands.bass * 0.45 + bands.high * 0.35;
+    const t = now * 0.001;
+
+    for (const orb of this.#bokehOrbs) {
+      orb.x += (orb.vx + Math.sin(t * 0.45 + orb.phase) * 0.006) * dt * orb.z;
+      orb.y += orb.vy * dt * orb.z;
+      if (orb.y < -0.06) { orb.y = 1.06; orb.x = Math.random(); }
+      if (orb.x < -0.06) orb.x = 1.06;
+      else if (orb.x > 1.06) orb.x = -0.06;
+
+      const px = orb.x * w - this.#pointerNorm.x * 16 * orb.z;
+      const py = orb.y * h - this.#pointerNorm.y * 12 * orb.z;
+      const radius = orb.r * (0.65 + orb.z * 0.65) * audioBoost;
+      const alpha = (0.055 + 0.085 * (0.5 + 0.5 * Math.sin(t * 1.4 + orb.phase))) * orb.z;
+      const [r, g, b] = orb.hueAlt ? c2 : c1;
+
+      const grad = ctx.createRadialGradient(px, py, 0, px, py, radius * 2.2);
+      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(alpha * 1.8).toFixed(3)})`);
+      grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.65).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(px, py, radius * 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    this.#bokehFrame = requestAnimationFrame(this.#tickBokeh);
+  };
+}
+
+/**
  * ASTRAVA · Luxury UI Layer:
  * - Film grain overlay
  * - Cursor-tracking Spotlight Borders on Bento cards & stat tiles
@@ -16657,7 +18944,7 @@ class AstravaUltraFX {
  * - Studio Bento integration inside #asStudio
  */
 
-function initLuxuryUI({ audio, helix, importer, ultra }) {
+function initLuxuryUI({ audio, helix, importer, ultra, booster }) {
   // 1. Film Grain Overlay
   if (!document.querySelector('.anext-grain')) {
     const grain = document.createElement('div');
@@ -16703,7 +18990,7 @@ function initLuxuryUI({ audio, helix, importer, ultra }) {
 
   // 4. Raycast-style Instant Command Palette (Alt+K) & Standalone Settings Hub (Alt+S)
   const settingsHub = createSettingsHub({ audio, ultra });
-  const palette = createCommandPalette({ audio, helix, importer, ultra, settingsHub });
+  const palette = createCommandPalette({ audio, helix, importer, ultra, settingsHub, booster });
   document.addEventListener('keydown', (e) => {
     if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat ||
         e.target.matches?.('input, textarea, select, [contenteditable]') ||
@@ -16723,8 +19010,12 @@ function initLuxuryUI({ audio, helix, importer, ultra }) {
     } else if (e.altKey && e.code === 'KeyI') {
       e.preventDefault();
       importer.open();
+    } else if (e.code === 'KeyB' && booster) {
+      e.preventDefault();
+      booster.open();
     }
   });
+  if (booster) addEventListener('astrava-open-booster', () => booster.open());
 
   // 5. Inject ASTRAVA Next Bento Section directly inside Студия (#asStudio)
   injectIntoStudio({ audio, helix, importer, ultra, palette, settingsHub });
@@ -16734,6 +19025,8 @@ function initLuxuryUI({ audio, helix, importer, ultra }) {
 
   // 7. Add "◈ Крутить в 3D" button in "Альбом шедевров · S" header
   injectAlbum3DButton(ultra);
+  // 8. "✦ 3D-Бустер" entry points (sidebar, Studio header, keepsake deck)
+  if (booster) injectBoosterEntryPoints(booster);
   const view = document.createElement('button');
   view.type = 'button';
   view.id = 'previewNextCard';
@@ -17352,7 +19645,47 @@ function injectIntoStudio({ audio, helix, importer, ultra, palette, settingsHub 
   section.querySelector('[data-anext-cmd]').addEventListener('click', () => { closeStudio(); palette.open(); });
 }
 
-function createCommandPalette({ audio, helix, importer, ultra, settingsHub }) {
+function injectBoosterEntryPoints(booster) {
+  const nav = document.querySelector('.site-nav nav');
+  if (nav && !nav.querySelector('#asBoosterNav')) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'asBoosterNav';
+    btn.className = 'as-rail-button';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.innerHTML = `<span class="as-nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1 4H7z"/><path d="M7 7h10v14H7z"/><path d="M12 11l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></svg></span>3D-Бустер`;
+    btn.addEventListener('click', () => booster.open());
+    const cardNav = nav.querySelector('#asCardNav');
+    if (cardNav) cardNav.after(btn);
+    else nav.appendChild(btn);
+  }
+  const head = document.querySelector('#asStudio .anext-studio-bento .as-section-head');
+  if (head && !head.querySelector('[data-anext-booster]')) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'anext-bento-btn';
+    b.setAttribute('data-anext-booster', '');
+    b.textContent = '✦ 3D-Бустер ↗';
+    b.addEventListener('click', () => { document.getElementById('asStudio')?.close?.(); booster.open(); });
+    head.appendChild(b);
+  }
+  const deck = document.getElementById('keepsakeDeck');
+  const actions = deck?.querySelector('.deck-actions');
+  if (actions && !actions.querySelector('[data-deck-booster3d]')) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn';
+    b.setAttribute('data-deck-booster3d', '');
+    b.textContent = '✦ Открыть в 3D';
+    b.addEventListener('click', () => {
+      deck.close();
+      requestAnimationFrame(() => booster.open());
+    });
+    actions.appendChild(b);
+  }
+}
+
+function createCommandPalette({ audio, helix, importer, ultra, settingsHub, booster }) {
   let dlg = null;
   let selectedIdx = 0;
   let filtered = [];
@@ -17361,6 +19694,7 @@ function createCommandPalette({ audio, helix, importer, ultra, settingsHub }) {
     { id: 'settings', title: 'Открыть Настройки и Музыку', sub: '3D-эффекты, 5 мелодий и внешний вид', kbd: 'Alt+S', run: () => settingsHub.open() },
     { id: 'gacha', title: 'Открыть крутящуюся 3D-карту', sub: 'Коллекционная витрина', kbd: 'Alt+C', run: () => ultra.openGachaShowcase() },
     { id: 'helix', title: 'Открыть Спираль памяти 3D', sub: 'Вся коллекция с фильтром по тиру', kbd: 'Alt+H', run: () => helix.open() },
+    ...(booster ? [{ id: 'booster', title: 'Открыть 3D-Бустер воспоминаний', sub: 'Сорви фольгу и получи 3 карты', kbd: 'Alt+B', run: () => booster.open() }] : []),
     { id: 'import', title: 'Поиск и импорт из AniList', sub: 'Обложки и серии', kbd: 'Alt+I', run: () => importer.open() },
     { id: 'ultra', title: 'Переключить Ультра FX', sub: 'Пламя, аура и голография', kbd: 'FX', run: () => ultra.setEnabled(!ultra.enabled) },
     { id: 'audio', title: 'Переключить музыку ASTRAVA', sub: '5 композиций и эмбиент миров', kbd: 'Audio', run: () => audio.toggle() },
@@ -17507,13 +19841,18 @@ function bootNext() {
   const importer = new CatalogImporterUI();
   const ultra = new AstravaUltraFX();
   ultra.init();
-  initLuxuryUI({audio, helix, importer, ultra});
+  const booster = new AstravaBooster3D({ultra, audio});
+  const observatory = new ObservatoryDiorama3D();
+  const springBoard = new AstravaSpringBoard({ultra});
+  try { observatory.init(); } catch {}
+  try { springBoard.init(); } catch {}
+  initLuxuryUI({audio, helix, importer, ultra, booster});
   initViewTransitions();
   registerPWA();
 
   audio.setWorld(window.AstralStudio?.effective().atmosphere);
   addEventListener('astral-atmosphere-change', event => audio.setWorld(event.detail.atmosphere));
-  window.AstravaNext = Object.freeze({audio, helix, importer, ultra});
+  window.AstravaNext = Object.freeze({audio, helix, importer, ultra, booster, observatory, springBoard});
 }
 bootNext();
 })();

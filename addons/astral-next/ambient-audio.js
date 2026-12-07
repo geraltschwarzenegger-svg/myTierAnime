@@ -438,6 +438,45 @@ class AmbientAudioEngine {
     osc.stop(now + duration + 0.05);
   }
 
+  /** Tactile collector Foley cues (plays only when user audio is active & running). */
+  playFoley(kind, intensity = 0.6) {
+    if (!this.enabled || document.hidden || !this.ctx || !this.master || this.ctx.state !== 'running') return;
+    const now = this.ctx.currentTime;
+    const lvl = Math.max(0.15, Math.min(1, Number(intensity) || 0.6));
+
+    if (kind === 'packTear') {
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.#createNoiseBuffer('white');
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(1600 + lvl * 2400, now);
+      bp.Q.value = 2.4;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.055, now + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(this.master);
+      src.start(now);
+      src.stop(now + 0.085);
+      this.playTone(520 + lvl * 640, 0.09, 0.032, (lvl - 0.5) * 0.6, 'triangle');
+    } else if (kind === 'packBurst') {
+      const notes = lvl >= 0.9 ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [440.0, 554.37, 659.25, 880.0];
+      notes.forEach((f, idx) => {
+        setTimeout(() => {
+          this.playTone(f, 0.75, 0.052, (idx - 2) * 0.22, 'triangle');
+        }, idx * 45);
+      });
+      if (lvl >= 0.9) this.playTone(110, 0.55, 0.08, 0, 'sine');
+    } else if (kind === 'cardFlip') {
+      this.playTone(lvl >= 0.9 ? 1046.5 : 783.99, 0.32, 0.045, 0.12, 'sine');
+      this.playTone(lvl >= 0.9 ? 1567.98 : 1174.66, 0.24, 0.025, -0.12, 'triangle');
+    } else if (kind === 'carouselTick') {
+      this.playTone(880, 0.045, 0.024, 0, 'sine');
+    }
+  }
+
   async #resumeContext() {
     this.#ensureContext();
     if (!this.ctx) return false;

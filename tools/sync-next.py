@@ -8,9 +8,10 @@ addon = root / 'addons/astral-next'
 app = root / 'src/app.html'
 start = '<!-- ASTRAL NEXT BEGIN -->'
 end = '<!-- ASTRAL NEXT END -->'
-styles = ('astral-next.css', 'luxury-ui.css', 'fx-ultra.css')
+styles = ('astral-next.css', 'luxury-ui.css', 'fx-ultra.css', 'luxe-stage.css')
 scripts = (
     'ambient-audio.js', 'catalog-import.js', 'helix-canvas.js', 'card-motion.js', 'fx-ultra.js',
+    'observatory-3d.js', 'booster-3d.js', 'spring-board.js',
     'luxury-ui.js', 'view-transitions.js', 'astral-next.js',
 )
 

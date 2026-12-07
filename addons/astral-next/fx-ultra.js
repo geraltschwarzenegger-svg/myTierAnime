@@ -28,6 +28,7 @@ const COLLECTOR_TEMPLATE = `
           <div class="anext-gacha-mode" data-gacha-mode>
             <button type="button" class="anext-pill is-active" data-mode="collection">Коллекция</button>
             <button type="button" class="anext-pill" data-mode="album">Альбом шедевров · S</button>
+            <button type="button" class="anext-pill anext-Booster-chip" data-gacha-booster>✦ 3D-Бустер</button>
             <button type="button" class="anext-pill anext-gacha-settings-pill" data-gacha-settings>⚙ Настройки</button>
           </div>
           <p class="anext-gacha-status" data-gacha-status role="status"></p>
@@ -39,6 +40,10 @@ const COLLECTOR_TEMPLATE = `
             </filter>
           </svg>
           <div class="anext-gacha-stage">
+            <div class="anext-gacha-godray" aria-hidden="true"></div>
+            <button type="button" class="anext-gacha-wing is-prev" data-wing-prev aria-label="Предыдущая карта" hidden></button>
+            <button type="button" class="anext-gacha-wing is-next" data-wing-next aria-label="Следующая карта" hidden></button>
+            <div class="anext-gacha-reflection" data-gacha-reflection aria-hidden="true"></div>
             <div class="anext-gacha-floor"></div>
             <div class="anext-gacha-motion">
               <div class="anext-gacha-card" data-gacha-card data-rarity="diamond">
@@ -200,6 +205,18 @@ function buildPosterFeatureMap(img) {
   const out = ctx.createImageData(w, h);
   const o = out.data;
 
+  // Estimate border background chroma so foreground subject separates cleanly without lens bulge
+  let bgR = 0, bgG = 0, bgB = 0, bgN = 0;
+  for (let x = 0; x < w; x += 2) {
+    for (const y of [2, 10, h - 4]) {
+      const bi = (y * w + x) * 4;
+      bgR += d[bi]; bgG += d[bi + 1]; bgB += d[bi + 2]; bgN++;
+    }
+  }
+  bgR /= Math.max(1, bgN) * 255;
+  bgG /= Math.max(1, bgN) * 255;
+  bgB /= Math.max(1, bgN) * 255;
+
   for (let y = 0; y < h; y++) {
     const ny = y / h;
     for (let x = 0; x < w; x++) {
@@ -207,17 +224,19 @@ function buildPosterFeatureMap(img) {
       const i = (y * w + x) * 4;
       const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
       const luma = 0.299 * r + 0.587 * g + 0.114 * b;
-      const cx = (nx - 0.5) * 1.9, cy = (ny - 0.44) * 1.45;
+      const cx = (nx - 0.5) * 1.72, cy = (ny - 0.46) * 1.36;
       const centerWeight = Math.max(0, 1 - (cx * cx + cy * cy));
       const ir = (y * w + Math.min(w - 1, x + 1)) * 4;
       const id = (Math.min(h - 1, y + 1) * w + x) * 4;
-      const edge = Math.min(1, (Math.abs(d[i] - d[ir]) + Math.abs(d[i] - d[id])) / 110);
+      const edge = Math.min(1, (Math.abs(d[i] - d[ir]) + Math.abs(d[i] - d[id])) / 95);
+      const fgDiff = Math.min(1, Math.hypot(r - bgR, g - bgG, b - bgB) * 1.65);
 
-      const depth = Math.min(1, centerWeight * 0.72 + (1 - luma) * 0.12 + edge * 0.22);
-      const windZone = Math.min(1, (1 - Math.abs(nx - 0.5) * 0.4) * (1 - ny * 0.65));
-      const wind = Math.min(1, windZone * (0.35 + edge * 0.9) * centerWeight * 1.6);
-      const isSkinOrFace = (r > b + 0.06 && luma > 0.48 && ny > 0.16 && ny < 0.62 && Math.abs(nx - 0.5) < 0.28) ? 1 : 0;
-      const holoAllow = Math.max(0.15, 1.0 - isSkinOrFace * 0.78 - Math.max(0, luma - 0.78) * 1.2);
+      const subject = Math.min(1, centerWeight * (0.48 + fgDiff * 0.52) + edge * 0.26);
+      const depth = Math.min(1, subject * 0.84 + (1 - ny) * 0.08 + (1 - luma) * 0.08);
+      const windZone = Math.min(1, (1 - Math.abs(nx - 0.5) * 0.4) * (1 - ny * 0.62));
+      const wind = Math.min(1, windZone * (0.32 + edge * 0.95) * centerWeight * 1.6);
+      const isSkinOrFace = (r > b + 0.06 && luma > 0.48 && ny > 0.14 && ny < 0.62 && Math.abs(nx - 0.5) < 0.30) ? 1 : 0;
+      const holoAllow = Math.max(0.14, 1.0 - isSkinOrFace * 0.80 - Math.max(0, luma - 0.80) * 1.2);
 
       o[i] = Math.round(depth * 255);
       o[i + 1] = Math.round(wind * 255);
@@ -816,6 +835,10 @@ class AstravaUltraFX {
       const btn = event.target.closest('button');
       if (!btn) return;
       if (btn.hasAttribute('data-gacha-close')) dialog.close();
+      else if (btn.hasAttribute('data-gacha-booster')) {
+        dialog.close();
+        dispatchEvent(new CustomEvent('astrava-open-booster'));
+      }
       else if (btn.hasAttribute('data-gacha-settings')) {
         dispatchEvent(new CustomEvent('astrava-open-settings', { detail: { tab: 'card3d', returnTo: dialog } }));
       }
@@ -825,17 +848,32 @@ class AstravaUltraFX {
       else if (btn.hasAttribute('data-gacha-flip')) {
         this.#cardScene.releasePointer();
         this.#setAngle(this.#angle + 180, true);
+        window.AstravaNext?.audio?.playFoley?.('cardFlip', 0.7);
       } else if (btn.hasAttribute('data-gacha-motion')) {
         const enable = btn.getAttribute('aria-pressed') !== 'true';
         this.#cardMotion = enable === !reduceMotion ? 'auto' : enable ? 'on' : 'off';
         try { localStorage.setItem(CARD_MOTION_STORAGE_KEY, this.#cardMotion); } catch {}
         syncMotion();
-      } else if (btn.hasAttribute('data-gacha-prev')) this.#move(this.#index - 1);
-      else if (btn.hasAttribute('data-gacha-next')) this.#move(this.#index + 1);
+      } else if (btn.hasAttribute('data-gacha-prev') || btn.hasAttribute('data-wing-prev')) {
+        this.#move(this.#index - 1);
+      }
+      else if (btn.hasAttribute('data-gacha-next') || btn.hasAttribute('data-wing-next')) {
+        this.#move(this.#index + 1);
+      }
       else if (btn.hasAttribute('data-gacha-rand') && this.#cards.length > 1) {
         this.#move(this.#index + 1 + Math.floor(Math.random() * (this.#cards.length - 1)));
       }
     });
+    let lastWheel = 0;
+    dialog.querySelector('.anext-gacha-stage').addEventListener('wheel', event => {
+      const delta = event.deltaY || event.deltaX;
+      if (!delta || event.ctrlKey || this.#cards.length < 2) return;
+      const now = performance.now();
+      if (now - lastWheel < 220) return;
+      lastWheel = now;
+      event.preventDefault();
+      this.#move(this.#index + Math.sign(delta));
+    }, { passive: false });
     dialog.addEventListener('keydown', event => {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
@@ -1054,13 +1092,34 @@ class AstravaUltraFX {
       : 'Коллекция пуста. Добавь аниме или открой альбом.';
     if (!item) return;
     const theme = TIER_PALETTE[item.tierId];
-    card.style.setProperty('--card-metal', theme?.color || '#e1cba9');
+    const accentColor = theme?.color || '#e1cba9';
+    card.style.setProperty('--card-metal', accentColor);
+    dialog.style.setProperty('--stage-accent', accentColor);
     card.dataset.tier = item.tierId;
     card.classList.toggle('is-album', Boolean(item.photo));
     const art = dialog.querySelector('[data-gacha-art]');
     const backdrop = dialog.querySelector('[data-gacha-backdrop]');
+    const reflection = dialog.querySelector('[data-gacha-reflection]');
+    const wingPrev = dialog.querySelector('[data-wing-prev]');
+    const wingNext = dialog.querySelector('[data-wing-next]');
     art.replaceChildren();
     if (backdrop) backdrop.style.backgroundImage = 'none';
+    if (reflection) reflection.style.backgroundImage = 'none';
+    if (wingPrev && wingNext) {
+      if (count >= 3 && !item.photo) {
+        const prevItem = this.#cards[(this.#index - 1 + count) % count];
+        const nextItem = this.#cards[(this.#index + 1) % count];
+        wingPrev.hidden = false;
+        wingNext.hidden = false;
+        wingPrev.style.backgroundImage = prevItem?.src ? `url("${prevItem.src}")` : 'none';
+        wingNext.style.backgroundImage = nextItem?.src ? `url("${nextItem.src}")` : 'none';
+        wingPrev.setAttribute('data-wing-title', prevItem?.title || '');
+        wingNext.setAttribute('data-wing-title', nextItem?.title || '');
+      } else {
+        wingPrev.hidden = true;
+        wingNext.hidden = true;
+      }
+    }
 
     const glCanvas = document.createElement('canvas');
     glCanvas.className = 'anext-gacha-gl';
@@ -1081,6 +1140,7 @@ class AstravaUltraFX {
       const albumImgSrc = image.querySelector('img')?.currentSrc || image.querySelector('img')?.src;
       const isDirect = image.classList.contains('album-photo-direct');
       if (albumImgSrc && backdrop && isDirect) backdrop.style.backgroundImage = `url("${albumImgSrc}")`;
+      if (albumImgSrc && reflection && isDirect) reflection.style.backgroundImage = `url("${albumImgSrc}")`;
       if (albumImgSrc) this.#artGL.loadFromImage({ src: albumImgSrc, direct: isDirect, cropTop: item.cropTop, cropSize: item.cropSize }, item.title);
     } else if (item.src) {
       const image = new Image(200,300);
@@ -1091,6 +1151,7 @@ class AstravaUltraFX {
       image.addEventListener('error', () => image.remove(), {once:true});
       art.append(image, glCanvas);
       if (backdrop) backdrop.style.backgroundImage = `url("${item.src}")`;
+      if (reflection) reflection.style.backgroundImage = `url("${item.src}")`;
       this.#artGL.loadFromImage(item.src, item.title);
     }
     const label = theme?.rarity || ('Тир '+item.tierId);

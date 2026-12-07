@@ -7,7 +7,7 @@
  * - Studio Bento integration inside #asStudio
  */
 
-function initLuxuryUI({ audio, helix, importer, ultra }) {
+function initLuxuryUI({ audio, helix, importer, ultra, booster }) {
   // 1. Film Grain Overlay
   if (!document.querySelector('.anext-grain')) {
     const grain = document.createElement('div');
@@ -53,7 +53,7 @@ function initLuxuryUI({ audio, helix, importer, ultra }) {
 
   // 4. Raycast-style Instant Command Palette (Alt+K) & Standalone Settings Hub (Alt+S)
   const settingsHub = createSettingsHub({ audio, ultra });
-  const palette = createCommandPalette({ audio, helix, importer, ultra, settingsHub });
+  const palette = createCommandPalette({ audio, helix, importer, ultra, settingsHub, booster });
   document.addEventListener('keydown', (e) => {
     if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat ||
         e.target.matches?.('input, textarea, select, [contenteditable]') ||
@@ -73,8 +73,12 @@ function initLuxuryUI({ audio, helix, importer, ultra }) {
     } else if (e.altKey && e.code === 'KeyI') {
       e.preventDefault();
       importer.open();
+    } else if (e.code === 'KeyB' && booster) {
+      e.preventDefault();
+      booster.open();
     }
   });
+  if (booster) addEventListener('astrava-open-booster', () => booster.open());
 
   // 5. Inject ASTRAVA Next Bento Section directly inside Студия (#asStudio)
   injectIntoStudio({ audio, helix, importer, ultra, palette, settingsHub });
@@ -84,6 +88,8 @@ function initLuxuryUI({ audio, helix, importer, ultra }) {
 
   // 7. Add "◈ Крутить в 3D" button in "Альбом шедевров · S" header
   injectAlbum3DButton(ultra);
+  // 8. "✦ 3D-Бустер" entry points (sidebar, Studio header, keepsake deck)
+  if (booster) injectBoosterEntryPoints(booster);
   const view = document.createElement('button');
   view.type = 'button';
   view.id = 'previewNextCard';
@@ -702,7 +708,47 @@ function injectIntoStudio({ audio, helix, importer, ultra, palette, settingsHub 
   section.querySelector('[data-anext-cmd]').addEventListener('click', () => { closeStudio(); palette.open(); });
 }
 
-function createCommandPalette({ audio, helix, importer, ultra, settingsHub }) {
+function injectBoosterEntryPoints(booster) {
+  const nav = document.querySelector('.site-nav nav');
+  if (nav && !nav.querySelector('#asBoosterNav')) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'asBoosterNav';
+    btn.className = 'as-rail-button';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.innerHTML = `<span class="as-nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1 4H7z"/><path d="M7 7h10v14H7z"/><path d="M12 11l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></svg></span>3D-Бустер`;
+    btn.addEventListener('click', () => booster.open());
+    const cardNav = nav.querySelector('#asCardNav');
+    if (cardNav) cardNav.after(btn);
+    else nav.appendChild(btn);
+  }
+  const head = document.querySelector('#asStudio .anext-studio-bento .as-section-head');
+  if (head && !head.querySelector('[data-anext-booster]')) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'anext-bento-btn';
+    b.setAttribute('data-anext-booster', '');
+    b.textContent = '✦ 3D-Бустер ↗';
+    b.addEventListener('click', () => { document.getElementById('asStudio')?.close?.(); booster.open(); });
+    head.appendChild(b);
+  }
+  const deck = document.getElementById('keepsakeDeck');
+  const actions = deck?.querySelector('.deck-actions');
+  if (actions && !actions.querySelector('[data-deck-booster3d]')) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn';
+    b.setAttribute('data-deck-booster3d', '');
+    b.textContent = '✦ Открыть в 3D';
+    b.addEventListener('click', () => {
+      deck.close();
+      requestAnimationFrame(() => booster.open());
+    });
+    actions.appendChild(b);
+  }
+}
+
+function createCommandPalette({ audio, helix, importer, ultra, settingsHub, booster }) {
   let dlg = null;
   let selectedIdx = 0;
   let filtered = [];
@@ -711,6 +757,7 @@ function createCommandPalette({ audio, helix, importer, ultra, settingsHub }) {
     { id: 'settings', title: 'Открыть Настройки и Музыку', sub: '3D-эффекты, 5 мелодий и внешний вид', kbd: 'Alt+S', run: () => settingsHub.open() },
     { id: 'gacha', title: 'Открыть крутящуюся 3D-карту', sub: 'Коллекционная витрина', kbd: 'Alt+C', run: () => ultra.openGachaShowcase() },
     { id: 'helix', title: 'Открыть Спираль памяти 3D', sub: 'Вся коллекция с фильтром по тиру', kbd: 'Alt+H', run: () => helix.open() },
+    ...(booster ? [{ id: 'booster', title: 'Открыть 3D-Бустер воспоминаний', sub: 'Сорви фольгу и получи 3 карты', kbd: 'Alt+B', run: () => booster.open() }] : []),
     { id: 'import', title: 'Поиск и импорт из AniList', sub: 'Обложки и серии', kbd: 'Alt+I', run: () => importer.open() },
     { id: 'ultra', title: 'Переключить Ультра FX', sub: 'Пламя, аура и голография', kbd: 'FX', run: () => ultra.setEnabled(!ultra.enabled) },
     { id: 'audio', title: 'Переключить музыку ASTRAVA', sub: '5 композиций и эмбиент миров', kbd: 'Audio', run: () => audio.toggle() },

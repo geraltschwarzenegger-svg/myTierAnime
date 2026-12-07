@@ -1,0 +1,832 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ASTRAVA · ASTRAL LUXE 3D STAGE & EDITORIAL ARCHITECTURE
+   - Living WebGL2 2.5D Observatory Diorama Stage
+   - Grand Editorial Poster Scale, Ambient Color Bleed & Quick 3D Pill
+   - Asymmetric Magazine Bento S-Album
+   - Full-Stage 3D Card Showcase Theatre (Volumetric God-Ray, Wings, Reflection)
+   - Interactive 3D Foil Booster Pack Opening Ritual
+   - Scroll-Driven Reveal Choreography & 60/120Hz Bokeh Canvas
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Fix floating status pill overlap & refine global spatial tokens */
+body.as-enabled #saveState {
+  bottom: 16px;
+  z-index: 85;
+  pointer-events: none;
+  backdrop-filter: blur(14px);
+}
+body.as-enabled.read-only:has(#guestBar:not([hidden])) #saveState {
+  opacity: 0;
+  visibility: hidden;
+}
+/* Single clean film-grain layer instead of doubled grain overlays */
+body.as-enabled .grain {
+  display: none;
+}
+
+/* 60/120Hz Foreground Astral Bokeh & Starlight Layer */
+.anext-bokeh-canvas {
+  position: fixed;
+  inset: 0;
+  left: 214px;
+  width: calc(100% - 214px);
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.88;
+}
+@media (max-width: 1099px) {
+  .anext-bokeh-canvas {
+    left: 0;
+    width: 100%;
+  }
+}
+body:is(.as-lite, .performance-lite, .motion-calm, .as-still, .exporting) .anext-bokeh-canvas,
+body[data-as-skin="pearl"] .anext-bokeh-canvas {
+  display: none !important;
+}
+
+/* 2. Living 2.5D Observatory Diorama & Cinema Hero Polish */
+body.scene-layout-ready.as-enabled .masthead {
+  border-radius: 26px;
+  border: 1px solid color-mix(in srgb, var(--as-brand, #e9c67d) 28%, var(--as-line));
+  box-shadow:
+    0 34px 90px -28px rgba(2, 5, 16, 0.82),
+    0 0 70px -26px color-mix(in srgb, var(--as-world, #7c9ed0) 34%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+body.scene-layout-ready.as-enabled .hero-art-photo {
+  position: relative;
+  isolation: isolate;
+}
+.anext-observatory-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+.anext-observatory-gl.is-ready {
+  opacity: 1;
+}
+body:is(.as-lite, .performance-lite, .motion-calm, .as-still, .exporting) .anext-observatory-gl {
+  display: none !important;
+}
+/* Seamless atmospheric vignette blending Observatory terrace into hero copy */
+body.scene-layout-ready.as-enabled:not([data-as-skin="pearl"]) .hero-art-photo::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 24%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--as-page) 86%, transparent) 100%);
+}
+body.scene-layout-ready.as-enabled .hero-edition {
+  z-index: 3;
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(248, 226, 178, 0.34);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+body.scene-layout-ready.as-enabled .hero-copy {
+  background:
+    radial-gradient(ellipse 65% 120% at 15% 0%, color-mix(in srgb, var(--as-brand, #cfb6fc) 11%, transparent), transparent 65%),
+    linear-gradient(155deg, color-mix(in srgb, var(--as-surface) 96%, #1b2845), var(--as-page));
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+}
+body.scene-layout-ready.as-enabled .hero-cta {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 28px -8px rgba(233, 212, 173, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.24s ease;
+}
+body.scene-layout-ready.as-enabled .hero-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 16px 34px -8px rgba(233, 212, 173, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* 3. 3D Spatial Stat Tiles & Dashboard Bento Luxury */
+.as-enabled .as-overview-stats {
+  gap: 14px;
+}
+.as-enabled .as-overview-stats .stat {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 22px 22px 20px;
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(255, 255, 255, 0.055), transparent 58%),
+    color-mix(in srgb, var(--as-surface) 94%, transparent);
+  box-shadow: 0 16px 38px -22px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.as-enabled:not([data-as-skin="pearl"]) .as-overview-stats .stat:hover {
+  border-color: rgba(233, 198, 125, 0.42);
+  box-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.8), 0 0 32px -12px rgba(233, 198, 125, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.as-enabled .as-overview-stats .stat b {
+  font-size: clamp(30px, 2.8vw, 38px);
+  background: linear-gradient(135deg, var(--as-ink) 35%, color-mix(in srgb, var(--as-brand, #e9c67d) 65%, var(--as-ink)));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.as-enabled:not([data-as-skin="pearl"]) .as-overview-stats .stat b {
+  -webkit-text-fill-color: transparent;
+}
+
+/* 4. Grand Poster Scale, Ambient Color Bleed & Quick 3D Action Pill */
+@media (min-width: 1200px) {
+  .as-enabled .board .items.grid {
+    grid-template-columns: repeat(auto-fill, minmax(max(var(--card-min, 152px), 148px), 1fr));
+    gap: 16px;
+  }
+  body.as-enabled.rhythm-cozy .board .items.grid {
+    grid-template-columns: repeat(auto-fill, minmax(var(--card-min, 104px), 1fr));
+    gap: 11px;
+  }
+  body.as-enabled.rhythm-grand .board .items.grid {
+    grid-template-columns: repeat(auto-fill, minmax(max(var(--card-min, 184px), 178px), 1fr));
+    gap: 20px;
+  }
+}
+.as-enabled .card {
+  border-radius: 15px;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 12px 28px -14px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+/* Dynamic ambient poster color bleed underneath hovered card */
+.as-enabled:not(.as-lite, .performance-lite, .motion-calm, .as-still, .exporting) .card.is-spring-active {
+  z-index: 12;
+  transition: box-shadow 0.28s ease, border-color 0.28s ease !important;
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 24px 48px -14px rgba(0, 0, 0, 0.88),
+    0 10px 36px -6px rgba(var(--card-bleed-rgb, 233, 198, 125), 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+/* Iridescent diagonal glass sheen across poster on 3D tilt */
+.as-enabled:not(.as-lite, .performance-lite, .motion-calm, .as-still, .exporting) .card.is-spring-active .poster-optics {
+  display: block;
+  opacity: 0.78;
+  background:
+    radial-gradient(190px circle at var(--poster-x, 50%) var(--poster-y, 50%), rgba(255, 255, 255, 0.42), transparent 66%),
+    linear-gradient(122deg, transparent 20%, rgba(255, 235, 190, 0.18) 46%, rgba(160, 235, 255, 0.2) 54%, transparent 74%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Quick "◈ 3D" floating pill on card hover (clear of .rk, .fav-mark, and .neko-mark) */
+.anext-card-3d-quick {
+  position: absolute;
+  top: 6px;
+  left: 34px;
+  z-index: 9;
+  appearance: none;
+  border: 1px solid rgba(248, 226, 178, 0.55);
+  background: rgba(10, 14, 28, 0.84);
+  backdrop-filter: blur(10px);
+  color: #fff3d1;
+  border-radius: 999px;
+  padding: 3px 7px;
+  font: 700 9px/1.2 var(--sans, system-ui);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px) scale(0.92);
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+}
+.card:hover .anext-card-3d-quick {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+.anext-card-3d-quick:hover {
+  background: linear-gradient(135deg, rgba(233, 198, 125, 0.96), rgba(255, 226, 162, 0.96));
+  color: #141826;
+  border-color: #fff;
+}
+body:is(.editing, .exporting, .motion-calm, .as-still) .anext-card-3d-quick {
+  display: none !important;
+}
+@media (hover: none), (max-width: 640px) {
+  .anext-card-3d-quick {
+    display: none !important;
+  }
+}
+
+/* 5. Clean Luxury Toolbar Grouping (preserving every button ID & test hook) */
+.as-enabled .toolbar {
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--as-brand, #cfb6fc) 22%, var(--as-line));
+  box-shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+.anext-Booster-chip {
+  border-color: rgba(233, 198, 125, 0.48) !important;
+  background: linear-gradient(135deg, rgba(233, 198, 125, 0.18), rgba(167, 121, 255, 0.14)) !important;
+  color: #fff2ce !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 22px -10px rgba(233, 198, 125, 0.45);
+}
+.anext-Booster-chip:hover {
+  border-color: #ffd98e !important;
+  background: linear-gradient(135deg, rgba(233, 198, 125, 0.3), rgba(167, 121, 255, 0.24)) !important;
+  transform: translateY(-1px);
+}
+
+/* 6. Editorial Bento Masterpiece Album (.s-album) */
+.as-enabled .s-album {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  padding: clamp(20px, 3vw, 34px);
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(233, 198, 125, 0.08), transparent 70%),
+    var(--as-surface);
+  box-shadow: 0 30px 80px -34px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+@media (min-width: 1120px) {
+  .as-enabled .s-album-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  /* Curated panoramic flagship spreads in the 4-column Bento grid (total cells = 24 = 6 clean rows of 4!) */
+  .as-enabled .s-album-grid .album-frame:nth-child(1),
+  .as-enabled .s-album-grid .album-frame:nth-child(4),
+  .as-enabled .s-album-grid .album-frame:nth-child(10),
+  .as-enabled .s-album-grid .album-frame:nth-child(16),
+  .as-enabled .s-album-grid .album-frame:nth-child(17),
+  .as-enabled .s-album-grid .album-frame:nth-child(18) {
+    grid-column: span 2;
+  }
+}
+.as-enabled .s-album .album-frame {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  overflow: hidden;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.as-enabled:not([data-as-skin="pearl"]) .s-album .album-frame:hover {
+  border-color: rgba(233, 198, 125, 0.52);
+  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.85), 0 0 34px -10px rgba(233, 198, 125, 0.28);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .s-album .album-frame {
+    transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  body.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .s-album .album-open .album-photo img {
+    transition: scale 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  body.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .s-album .album-frame:hover {
+    transform: translateY(-4px);
+  }
+  body.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .s-album .album-frame:hover .album-open .album-photo img {
+    scale: 1.045;
+  }
+}
+
+/* 7. Grand 3D Card Showcase Theatre (Volumetric God-Ray, 3D Coverflow Wings, Mirror Reflection) */
+.anext-gacha-dialog {
+  width: min(980px, calc(100vw - 20px));
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse 68% 54% at 50% 36%, rgba(36, 48, 82, 0.58), transparent 72%),
+    linear-gradient(170deg, #0d1323 0%, #070a14 100%);
+  border: 1px solid rgba(238, 214, 168, 0.22);
+  box-shadow: 0 42px 130px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.anext-gacha-stage {
+  min-height: min(500px, calc(100dvh - 250px));
+  padding: 28px 22px 44px;
+  perspective: 1300px;
+}
+@media (min-width: 860px) {
+  .anext-gacha-card {
+    width: min(352px, 72vw, calc((100dvh - 280px) * 0.65));
+  }
+  .anext-gacha-card.is-album {
+    width: min(560px, calc(100cqw - 36px), calc((100dvh - 280px) * 1.56));
+  }
+  .anext-gacha-card.is-album.is-slab {
+    width: min(548px, calc(100cqw - 44px), calc((100dvh - 332px) * 1.54));
+  }
+}
+/* Volumetric Spotlight God-Ray Cone behind the 3D card */
+.anext-gacha-godray {
+  position: absolute;
+  top: -18%;
+  left: 50%;
+  width: min(560px, 92%);
+  height: 118%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  background:
+    conic-gradient(from 164deg at 50% 0%, transparent 0deg, color-mix(in srgb, var(--stage-accent, #ffbe4d) 20%, transparent) 14deg, rgba(255, 255, 255, 0.09) 16deg, color-mix(in srgb, var(--stage-accent, #ffbe4d) 18%, transparent) 18deg, transparent 32deg),
+    radial-gradient(ellipse 52% 46% at 50% 52%, color-mix(in srgb, var(--stage-accent, #ffbe4d) 18%, transparent), transparent 72%);
+  filter: blur(18px);
+  opacity: 0.88;
+  mix-blend-mode: screen;
+}
+.anext-gacha-dialog:not(.is-living) .anext-gacha-godray {
+  opacity: 0.35;
+}
+/* Glossy Obsidian Mirror Floor Reflection */
+.anext-gacha-reflection {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: min(310px, 56%);
+  height: 54px;
+  transform: translateX(calc(-50% + var(--px, 0) * -14px)) perspective(500px) rotateX(68deg) scaleY(-1);
+  background-position: center bottom;
+  background-size: cover;
+  border-radius: 18px;
+  filter: blur(11px) saturate(1.4) brightness(0.75);
+  opacity: 0.34;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 88%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 88%);
+}
+.anext-gacha-dialog:not(.is-living) .anext-gacha-reflection {
+  display: none;
+}
+
+/* 3D Coverflow Neighbor Wings on Desktop Showcase */
+.anext-gacha-wing {
+  position: absolute;
+  top: 50%;
+  width: min(195px, 22cqw);
+  aspect-ratio: 2 / 3;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0d1426 center / cover no-repeat;
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.78);
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.44;
+  filter: brightness(0.68) saturate(0.88);
+  z-index: 0;
+  transition: opacity 0.32s ease, filter 0.32s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+.anext-gacha-wing::after {
+  content: attr(data-wing-title);
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 22px 10px 9px;
+  background: linear-gradient(to top, rgba(6, 9, 20, 0.94), transparent);
+  color: #e8eefc;
+  font: 600 11px/1.25 var(--sans, system-ui);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.anext-gacha-wing.is-prev {
+  left: clamp(14px, 4cqw, 44px);
+  transform: translateY(-52%) perspective(900px) rotateY(34deg) scale(0.84);
+}
+.anext-gacha-wing.is-next {
+  right: clamp(14px, 4cqw, 44px);
+  transform: translateY(-52%) perspective(900px) rotateY(-34deg) scale(0.84);
+}
+.anext-gacha-wing:hover {
+  opacity: 0.82;
+  filter: brightness(0.95) saturate(1.08);
+  border-color: rgba(233, 198, 125, 0.65);
+}
+.anext-gacha-wing.is-prev:hover {
+  transform: translateY(-52%) perspective(900px) rotateY(25deg) scale(0.89);
+}
+.anext-gacha-wing.is-next:hover {
+  transform: translateY(-52%) perspective(900px) rotateY(-25deg) scale(0.89);
+}
+.anext-gacha-stage:has(.is-album) .anext-gacha-wing,
+.anext-gacha-wing[hidden] {
+  display: none !important;
+}
+@media (max-width: 859px) {
+  .anext-gacha-wing {
+    display: none !important;
+  }
+  .anext-gacha-stage {
+    min-height: 0;
+    padding: 20px 18px 26px;
+  }
+}
+
+/* 8. Interactive 3D Foil Booster Pack Opening Ritual (.anext-booster-dialog) */
+.anext-booster-dialog {
+  width: min(940px, calc(100vw - 20px));
+  min-height: min(650px, calc(100dvh - 24px));
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 42%, rgba(45, 58, 102, 0.52), transparent 70%),
+    linear-gradient(168deg, #0d1222 0%, #060811 100%);
+  border: 1px solid rgba(233, 198, 125, 0.28);
+  box-shadow: 0 44px 130px rgba(0, 0, 0, 0.94), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+.anext-booster-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: inherit;
+}
+.anext-booster-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 26px 18px;
+  perspective: 1200px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.anext-booster-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 45%, #fffef4 0%, var(--burst-color, #ffd76a) 28%, transparent 72%);
+  mix-blend-mode: screen;
+}
+.anext-booster-flash.is-firing {
+  animation: anextBoosterFlash 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes anextBoosterFlash {
+  0% { opacity: 0; transform: scale(0.45); }
+  18% { opacity: 0.96; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+
+/* 3D Sculpted Metallic Foil Booster Wrapper */
+.anext-pack-3d {
+  --prx: 0deg;
+  --pry: 0deg;
+  --pgx: 50%;
+  --pgy: 40%;
+  --tear: 0;
+  position: relative;
+  width: min(276px, 68vw);
+  aspect-ratio: 2 / 3.05;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--prx)) rotateY(var(--pry));
+  transition: opacity 0.4s ease, transform 0.12s ease-out;
+  user-select: none;
+  z-index: 4;
+}
+.anext-pack-3d.is-opened {
+  pointer-events: none;
+  animation: anextPackExit 0.68s 0.14s cubic-bezier(0.32, 0, 0.2, 1) forwards;
+}
+@keyframes anextPackExit {
+  to {
+    opacity: 0;
+    transform: translate3d(0, 110px, -140px) rotateX(28deg) scale(0.82);
+  }
+}
+.anext-pack-body {
+  position: absolute;
+  inset: 14% 0 0 0;
+  border-radius: 6px 6px 16px 16px;
+  background:
+    radial-gradient(210px circle at var(--pgx) var(--pgy), rgba(255, 255, 255, 0.45), rgba(255, 214, 130, 0.16) 38%, transparent 70%),
+    repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 7px),
+    linear-gradient(148deg, #1b2440 0%, #0e1529 38%, #2a1f3d 72%, #121a30 100%);
+  border: 1.5px solid rgba(245, 215, 152, 0.58);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.85),
+    0 0 42px rgba(233, 198, 125, 0.22),
+    inset 0 2px 6px rgba(255, 255, 255, 0.28),
+    inset 0 -14px 26px rgba(4, 6, 15, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 18px 20px;
+  overflow: hidden;
+}
+/* Bottom foil crimp */
+.anext-pack-body::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, rgba(255, 232, 178, 0.34) 0 3px, rgba(12, 16, 30, 0.65) 3px 6px);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+/* Holo prism sweep over foil wrapper */
+.anext-pack-holo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    125deg,
+    transparent 0%,
+    rgba(255, 125, 205, 0.24) 8%,
+    rgba(105, 238, 255, 0.26) 16%,
+    rgba(255, 224, 128, 0.26) 24%,
+    transparent 34%
+  );
+  background-size: 240% 240%;
+  background-position: var(--pgx) var(--pgy);
+  mix-blend-mode: color-dodge;
+  opacity: 0.62;
+}
+.anext-pack-crest {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid rgba(248, 222, 162, 0.65);
+  background: radial-gradient(circle, rgba(248, 222, 162, 0.22), rgba(14, 20, 38, 0.85) 70%);
+  box-shadow: 0 0 34px rgba(233, 198, 125, 0.34), inset 0 0 18px rgba(255, 255, 255, 0.18);
+  color: #ffe8b3;
+  font: 700 34px/1 var(--serif, Georgia, serif);
+  transform: translateZ(14px);
+}
+.anext-pack-brand {
+  text-align: center;
+  transform: translateZ(18px);
+}
+.anext-pack-brand span {
+  display: block;
+  font: 700 9px/1.3 var(--sans, system-ui);
+  letter-spacing: 0.24em;
+  color: #e9c67d;
+  text-transform: uppercase;
+}
+.anext-pack-brand strong {
+  display: block;
+  margin-top: 6px;
+  font: 600 22px/1.1 var(--serif, Georgia, serif);
+  letter-spacing: 0.08em;
+  color: #fff6e5;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+.anext-pack-sub {
+  font: 600 10px/1.4 var(--sans, system-ui);
+  letter-spacing: 0.12em;
+  color: #b9c7e6;
+  text-transform: uppercase;
+}
+
+/* Top tearable foil crown */
+.anext-pack-cap {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 15%;
+  border-radius: 14px 14px 3px 3px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 236, 190, 0.22) 0 3px, rgba(15, 20, 36, 0.5) 3px 6px),
+    linear-gradient(135deg, #d9b874, #7c8eb8 48%, #f7dfb0 85%);
+  border: 1.5px solid rgba(255, 236, 192, 0.72);
+  transform-origin: right top;
+  transform: translateZ(4px) rotateZ(calc(var(--tear, 0) * -8deg)) translateY(calc(var(--tear, 0) * -6px));
+  transition: transform 0.08s linear;
+}
+.anext-pack-3d.is-opened .anext-pack-cap {
+  transition: transform 0.55s cubic-bezier(0.18, 0.9, 0.3, 1), opacity 0.45s ease;
+  transform: translate3d(68px, -96px, 90px) rotateZ(-32deg) rotateX(45deg);
+  opacity: 0;
+}
+
+/* Interactive Drag-to-Rip Laser Seam */
+.anext-pack-seam {
+  position: absolute;
+  top: 11.5%;
+  left: -6%;
+  right: -6%;
+  height: 36px;
+  z-index: 8;
+  cursor: ew-resize;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+}
+.anext-pack-seam-line {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(90deg, rgba(255, 240, 198, 0.78) 0 6px, transparent 6px 11px);
+  box-shadow: 0 0 12px rgba(233, 198, 125, 0.55);
+  overflow: hidden;
+}
+.anext-pack-seam-plasma {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--tear, 0) * 100%);
+  background: linear-gradient(90deg, #5ef2e4, #ffe596, #fff);
+  box-shadow: 0 0 18px #ffe596, 0 0 32px #5ef2e4;
+}
+.anext-pack-seam-knob {
+  position: absolute;
+  left: calc(var(--tear, 0) * 92% + 4%);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffef6 20%, #f5cb72 72%, #b57e24 100%);
+  border: 1.5px solid #fff;
+  box-shadow: 0 0 18px rgba(255, 218, 120, 0.92);
+  display: grid;
+  place-items: center;
+  color: #1c1406;
+  font: 800 12px/1 var(--sans);
+  pointer-events: none;
+}
+
+/* 3-Card 3D Fan Reveal after Rip */
+.anext-booster-fan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 2.6vw, 26px);
+  flex-wrap: wrap;
+  z-index: 6;
+  width: 100%;
+  padding: 10px;
+}
+.anext-booster-fan[hidden] {
+  display: none !important;
+}
+.anext-pull-slot {
+  width: min(210px, 28vw);
+  min-width: 142px;
+  aspect-ratio: 2 / 3;
+  perspective: 1000px;
+  opacity: 0;
+  transform: translateY(48px) scale(0.78);
+  animation: anextPullDeal 0.62s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+  animation-delay: calc(var(--pull-i, 0) * 130ms + 120ms);
+}
+@keyframes anextPullDeal {
+  to {
+    opacity: 1;
+    transform: translateY(calc(var(--pull-arc, 0) * 1px)) rotateZ(calc(var(--pull-rot, 0) * 1deg)) scale(1);
+  }
+}
+.anext-pull-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.68s cubic-bezier(0.22, 0.78, 0.18, 1);
+  cursor: pointer;
+  border-radius: 15px;
+}
+.anext-pull-slot.is-revealed .anext-pull-inner {
+  transform: rotateY(180deg);
+}
+.anext-pull-face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  overflow: hidden;
+  border: 1.5px solid var(--pull-color, #e9c67d);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.8), 0 0 28px color-mix(in srgb, var(--pull-color, #e9c67d) 36%, transparent);
+}
+.anext-pull-back {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(233, 198, 125, 0.22), transparent 62%),
+    linear-gradient(145deg, #17223b, #0b1020 68%, #1e1936);
+}
+.anext-pull-back-seal {
+  text-align: center;
+  color: #ffe9b8;
+}
+.anext-pull-back-seal b {
+  display: block;
+  font: 700 28px/1 var(--serif, Georgia, serif);
+  margin-bottom: 6px;
+}
+.anext-pull-back-seal span {
+  font: 700 9px/1.3 var(--sans, system-ui);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c6d2ec;
+}
+.anext-pull-front {
+  transform: rotateY(180deg);
+  background: #0d1324;
+}
+.anext-pull-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.anext-pull-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(125deg, transparent 25%, rgba(255, 255, 255, 0.28) 48%, transparent 68%),
+    linear-gradient(to top, rgba(6, 9, 20, 0.94) 8%, rgba(6, 9, 20, 0.25) 44%, transparent 68%);
+  pointer-events: none;
+}
+.anext-pull-meta {
+  position: absolute;
+  inset: auto 10px 10px 10px;
+  z-index: 2;
+  text-align: left;
+}
+.anext-pull-tier {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 800 9px/1.3 var(--sans);
+  letter-spacing: 0.1em;
+  background: rgba(8, 12, 24, 0.84);
+  color: var(--pull-color, #ffe29a);
+  border: 1px solid var(--pull-color, #ffe29a);
+  margin-bottom: 4px;
+}
+.anext-pull-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font: 600 13px/1.2 var(--serif, Georgia, serif);
+  color: #fff6e6;
+  text-shadow: 0 2px 6px #000;
+}
+.anext-booster-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(8, 11, 22, 0.65);
+}
+.anext-booster-hint {
+  margin: 0;
+  font: 500 12.5px/1.4 var(--sans, system-ui);
+  color: #c4cfe8;
+}
+.anext-booster-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 9. Upgraded CSS Memory Helix & Canvas 3D Helix Galaxy Atmosphere */
+#memoryHelix .memory-viewport {
+  background:
+    radial-gradient(ellipse 68% 42% at 50% 52%, rgba(114, 152, 242, 0.14), transparent 70%),
+    radial-gradient(ellipse 52% 14% at 50% 82%, rgba(233, 198, 125, 0.14), transparent 72%);
+}
+.anext-helix-dialog {
+  background:
+    radial-gradient(ellipse 72% 58% at 50% 46%, rgba(34, 54, 98, 0.45), transparent 70%),
+    linear-gradient(175deg, #0b1122 0%, #050812 100%);
+  border: 1px solid rgba(233, 198, 125, 0.22);
+}
+
+/* 10. Scroll-Driven Reveal Choreography (Zero JS overhead, strictly motion-safe) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .s-album .album-frame {
+      animation: anextScrollReveal linear both !important;
+      animation-timeline: view() !important;
+      animation-range: entry 0% cover 20% !important;
+    }
+  }
+}
+@keyframes anextScrollReveal {
+  from {
+    opacity: 0.72;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Shared-Element Poster View Transition Polish */
+::view-transition-group(astrava-active-poster) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}

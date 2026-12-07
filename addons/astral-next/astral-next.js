@@ -43,12 +43,17 @@ function bootNext() {
   const importer = new CatalogImporterUI();
   const ultra = new AstravaUltraFX();
   ultra.init();
-  initLuxuryUI({audio, helix, importer, ultra});
+  const booster = new AstravaBooster3D({ultra, audio});
+  const observatory = new ObservatoryDiorama3D();
+  const springBoard = new AstravaSpringBoard({ultra});
+  try { observatory.init(); } catch {}
+  try { springBoard.init(); } catch {}
+  initLuxuryUI({audio, helix, importer, ultra, booster});
   initViewTransitions();
   registerPWA();
 
   audio.setWorld(window.AstralStudio?.effective().atmosphere);
   addEventListener('astral-atmosphere-change', event => audio.setWorld(event.detail.atmosphere));
-  window.AstravaNext = Object.freeze({audio, helix, importer, ultra});
+  window.AstravaNext = Object.freeze({audio, helix, importer, ultra, booster, observatory, springBoard});
 }
 bootNext();
