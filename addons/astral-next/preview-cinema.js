@@ -8,6 +8,7 @@
 class AstravaPreviewCinema {
   #lastTitle = '';
   #lastShow = false;
+  #lastClosedAt = 0;
   #imgFrame = 0;
   #animFrame = 0;
 
@@ -27,6 +28,7 @@ class AstravaPreviewCinema {
       const showing = preview.classList.contains('show');
       const title = titleEl?.textContent || '';
       if (!showing) {
+        if (this.#lastShow) this.#lastClosedAt = performance.now();
         this.#lastShow = false;
         this.#lastTitle = '';
         if (this.#animFrame) {
@@ -36,8 +38,8 @@ class AstravaPreviewCinema {
         card?.removeAttribute('data-pv-anim');
         return;
       }
-      const wasOpen = this.#lastShow;
-      const changed = !wasOpen || title !== this.#lastTitle;
+      const wasOpen = this.#lastShow || (performance.now() - this.#lastClosedAt < 180);
+      const changed = !this.#lastShow || title !== this.#lastTitle;
       this.#lastShow = true;
       this.#lastTitle = title;
       if (!changed) return;

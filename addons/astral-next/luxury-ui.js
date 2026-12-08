@@ -80,15 +80,15 @@ function initLuxuryUI({ audio, helix, importer, ultra, booster, tierCrests }) {
   });
   if (booster) addEventListener('astrava-open-booster', () => booster.open());
 
-  // 5. Inject ASTRAVA Next Bento Section directly inside Студия (#asStudio)
-  injectIntoStudio({ audio, helix, importer, ultra, palette, settingsHub });
+  // 5. Inject ASTRAVA Next Bento Section + Quick-Launch Hub (3D-Карта, 3D-Бустер, Настройки) inside Студия (#asStudio)
+  injectIntoStudio({ audio, helix, importer, ultra, palette, settingsHub, booster });
 
-  // 6. Add "3D-Карта" & "Настройки" + Live Music Pill in the navigation bar
+  // 6. Add Live Music Pill + Next Track button in the top appbar (sidebar stays clean!)
   injectSidebarCardNav(ultra, settingsHub, audio);
 
   // 7. Add "◈ Крутить в 3D" button in "Альбом шедевров · S" header
   injectAlbum3DButton(ultra);
-  // 8. "✦ 3D-Бустер" entry points (sidebar, Studio header, keepsake deck)
+  // 8. "✦ 3D-Бустер" entry points (Studio hub + keepsake deck — removed from sidebar)
   if (booster) injectBoosterEntryPoints(booster);
   // 9. Quick 3D Sculpture switcher pill right in the main collection toolbar
   injectToolbarSculptureSwitcher();
@@ -866,29 +866,7 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
 }
 
 function injectSidebarCardNav(ultra, settingsHub, audio) {
-  const nav = document.querySelector('.site-nav nav');
-  if (nav && !nav.querySelector('#asCardNav')) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'asCardNav';
-    btn.className = 'as-rail-button';
-    btn.setAttribute('aria-haspopup','dialog');
-    btn.innerHTML = `<span class="as-nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 3m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M12 8l3 4l-3 4l-3 -4z"/></svg></span>3D-Карта`;
-    btn.addEventListener('click', () => ultra.openGachaShowcase('collection'));
-    const helixNav = nav.querySelector('#asHelixNav');
-    if (helixNav) helixNav.after(btn);
-    else nav.appendChild(btn);
-  }
-  if (nav && !nav.querySelector('#asSettingsNav')) {
-    const sBtn = document.createElement('button');
-    sBtn.type = 'button';
-    sBtn.id = 'asSettingsNav';
-    sBtn.className = 'as-rail-button';
-    sBtn.setAttribute('aria-haspopup','dialog');
-    sBtn.innerHTML = `<span class="as-nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path></svg></span>Настройки`;
-    sBtn.addEventListener('click', () => settingsHub.open());
-    nav.appendChild(sBtn);
-  }
+  // 3D-Карта, 3D-Бустер and Настройки now live cleanly inside Студия (#asStudio) so the left rail stays spacious.
   const appbar = document.querySelector('.as-appbar');
   if (appbar && !document.getElementById('navMusicPill')) {
     const mp = document.createElement('button');
@@ -935,16 +913,29 @@ function injectAlbum3DButton(ultra) {
   head.appendChild(btn);
 }
 
-function injectIntoStudio({ audio, helix, importer, ultra, palette, settingsHub }) {
+function injectIntoStudio({ audio, helix, importer, ultra, palette, settingsHub, booster }) {
   const studioBody = document.querySelector('#asStudio .as-studio-body');
   if (!studioBody || studioBody.querySelector('.anext-studio-bento')) return;
 
   const section = document.createElement('section');
   section.className = 'as-section wide anext-studio-bento';
   section.innerHTML = `
+    <div class="anext-studio-launchpad" role="region" aria-label="Быстрый запуск из Студии">
+      <button type="button" class="anext-launch-pill is-card" data-studio-card3d>
+        <span class="anext-lp-ico" aria-hidden="true">◈</span>
+        <span class="anext-lp-txt"><b>3D-Карта</b><small>Витрина с 5 отделками</small></span>
+      </button>
+      <button type="button" class="anext-launch-pill is-booster" data-anext-booster>
+        <span class="anext-lp-ico" aria-hidden="true">✦</span>
+        <span class="anext-lp-txt"><b>3D-Бустер</b><small>Вскрыть фольгу · 3 карты</small></span>
+      </button>
+      <button type="button" class="anext-launch-pill is-settings" data-anext-open-settings>
+        <span class="anext-lp-ico" aria-hidden="true">⚙</span>
+        <span class="anext-lp-txt"><b>Настройки и музыка</b><small>OP/ED, треки, FX и вид</small></span>
+      </button>
+    </div>
     <div class="as-section-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
       <h3>Эффекты и инструменты</h3>
-      <button type="button" class="anext-bento-btn" data-anext-open-settings>⚙ Центр настроек и музыки ↗</button>
     </div>
     <div class="anext-bento-grid">
       <div class="anext-bento-card anext-spotlight">
@@ -1072,6 +1063,8 @@ function injectIntoStudio({ audio, helix, importer, ultra, palette, settingsHub 
     volTxt.textContent = `${Math.round(Number(volInput.value) * 100)}%`;
   });
 
+  section.querySelector('[data-studio-card3d]')?.addEventListener('click', () => { closeStudio(); ultra.openGachaShowcase('collection'); });
+  section.querySelector('[data-anext-booster]')?.addEventListener('click', () => { closeStudio(); booster?.open?.(); });
   section.querySelector('[data-anext-open-settings]')?.addEventListener('click', () => { closeStudio(); settingsHub.open(); });
   section.querySelector('[data-anext-gacha]').addEventListener('click', () => { closeStudio(); ultra.openGachaShowcase(); });
   section.querySelector('[data-anext-helix]').addEventListener('click', () => { closeStudio(); helix.open(); });
@@ -1112,29 +1105,7 @@ function injectToolbarSculptureSwitcher() {
 }
 
 function injectBoosterEntryPoints(booster) {
-  const nav = document.querySelector('.site-nav nav');
-  if (nav && !nav.querySelector('#asBoosterNav')) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'asBoosterNav';
-    btn.className = 'as-rail-button';
-    btn.setAttribute('aria-haspopup', 'dialog');
-    btn.innerHTML = `<span class="as-nav-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1 4H7z"/><path d="M7 7h10v14H7z"/><path d="M12 11l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></svg></span>3D-Бустер`;
-    btn.addEventListener('click', () => booster.open());
-    const cardNav = nav.querySelector('#asCardNav');
-    if (cardNav) cardNav.after(btn);
-    else nav.appendChild(btn);
-  }
-  const head = document.querySelector('#asStudio .anext-studio-bento .as-section-head');
-  if (head && !head.querySelector('[data-anext-booster]')) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'anext-bento-btn';
-    b.setAttribute('data-anext-booster', '');
-    b.textContent = '✦ 3D-Бустер ↗';
-    b.addEventListener('click', () => { document.getElementById('asStudio')?.close?.(); booster.open(); });
-    head.appendChild(b);
-  }
+  // 3D-Booster lives inside Студия (#asStudio) launchpad + keepsake deck (sidebar stays clean).
   const deck = document.getElementById('keepsakeDeck');
   const actions = deck?.querySelector('.deck-actions');
   if (actions && !actions.querySelector('[data-deck-booster3d]')) {
