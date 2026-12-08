@@ -94,7 +94,7 @@ def build(app_path: str, out_path: str) -> None:
     policy = "; ".join([
         "default-src 'self'", "script-src 'self' " + ' '.join(hashes),
         "style-src 'self' 'unsafe-inline'", "img-src 'self' https: data: blob:",
-        "font-src 'self' data:", "connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io",
+        "font-src 'self' data:", "media-src 'self' blob:", "connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io",
         "worker-src 'self'",
         "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-src 'self'"
     ])
@@ -116,6 +116,9 @@ def build(app_path: str, out_path: str) -> None:
         reactions = REPO / 'assets/reactions'
         if reactions.exists():
             shutil.copytree(reactions, target.parent / 'reactions', dirs_exist_ok=True)
+        audio = REPO / 'assets/audio'
+        if audio.exists():
+            shutil.copytree(audio, target.parent / 'audio', dirs_exist_ok=True)
         shutil.copy2(REPO / 'assets/astrava-mark.svg', target.parent / 'astrava-mark.svg')
         shutil.copytree(REPO / 'assets/pwa', target.parent / 'pwa', dirs_exist_ok=True)
         for asset in ('manifest.webmanifest', 'sw.js'):

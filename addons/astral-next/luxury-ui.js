@@ -203,8 +203,31 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
                 <input id="setAmbRange" type="range" min="0" max="1" step="0.02" value="${audio.ambientLevel}" data-set-amb style="grid-column:1/-1">
               </div>
             </div>
+            <div class="anext-set-card wide anext-custom-audio" data-custom-dropzone>
+              <div class="anext-set-row">
+                <div>
+                  <strong>🎧 Мои треки и опенинги (MP3 / OGG / WAV / M4A)</strong>
+                  <small>Загрузи любимые опенинги с ПК — они сохранятся в браузере, а 3D-эффекты будут пульсировать в такт!</small>
+                </div>
+                <label class="anext-bento-btn anext-upload-btn">
+                  <span>+ Добавить треки</span>
+                  <input type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a,.flac,.webm" multiple hidden data-custom-file>
+                </label>
+              </div>
+              <div class="anext-player-bar" data-custom-player hidden>
+                <div class="anext-player-controls">
+                  <button type="button" class="anext-chip-btn" data-custom-prev aria-label="Предыдущий трек">⏮</button>
+                  <button type="button" class="anext-chip-btn" data-custom-play aria-label="Пауза или воспроизведение">▶</button>
+                  <button type="button" class="anext-chip-btn" data-custom-next aria-label="Следующий трек">⏭</button>
+                  <button type="button" class="anext-chip-btn" data-custom-repeat aria-pressed="false" title="Повтор одного трека">🔁</button>
+                  <span class="anext-player-time" data-custom-time>0:00 / 0:00</span>
+                </div>
+                <input type="range" class="anext-player-seek" data-custom-seek min="0" max="1000" step="1" value="0" aria-label="Перемотка трека">
+              </div>
+              <div class="anext-custom-list" data-custom-list></div>
+            </div>
             <div class="anext-set-card wide">
-              <div class="anext-set-row"><div><strong>Мелодия (10 аниме-композиций · Вайолет, Фрирен и др.)</strong><small>Выбор трека сразу включает или переключает звучание.</small></div></div>
+              <div class="anext-set-row"><div><strong>Встроенные мелодии (11 тем · Вайолет, 86, Фрирен и др.)</strong><small>Выбор трека сразу включает или переключает звучание.</small></div></div>
               <div class="anext-tracks-grid">${tracksHtml}</div>
             </div>
           </div>
@@ -332,6 +355,41 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
       });
     });
 
+    const fileInput = dlg.querySelector('[data-custom-file]');
+    const dropzone = dlg.querySelector('[data-custom-dropzone]');
+    const handleFiles = async files => {
+      const added = await audio.addLocalFiles(files);
+      if (added > 0) toast(`Добавлено треков: ${added}`);
+      else toast('Выбери аудиофайлы (MP3, OGG, M4A, WAV)');
+      syncAll();
+    };
+    fileInput?.addEventListener('change', async () => {
+      if (fileInput.files?.length) await handleFiles(fileInput.files);
+      fileInput.value = '';
+    });
+    if (dropzone) {
+      dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('is-dragover'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('is-dragover'));
+      dropzone.addEventListener('drop', async e => {
+        e.preventDefault();
+        dropzone.classList.remove('is-dragover');
+        if (e.dataTransfer?.files?.length) await handleFiles(e.dataTransfer.files);
+      });
+    }
+    dlg.querySelector('[data-custom-prev]')?.addEventListener('click', () => audio.stepCustomTrack(-1));
+    dlg.querySelector('[data-custom-next]')?.addEventListener('click', () => audio.stepCustomTrack(1));
+    dlg.querySelector('[data-custom-play]')?.addEventListener('click', async () => {
+      if (!audio.customActiveId && audio.customTracks.length) await audio.playCustomTrack(audio.customTracks[0].id);
+      else await audio.toggle();
+      syncAll();
+    });
+    dlg.querySelector('[data-custom-repeat]')?.addEventListener('click', () => {
+      audio.toggleRepeatOne();
+      syncAll();
+    });
+    const seekInput = dlg.querySelector('[data-custom-seek]');
+    seekInput?.addEventListener('input', () => audio.seekCustom(Number(seekInput.value) / 1000));
+
     dlg.querySelectorAll('[data-set-cardfx]').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.setCardfx;
@@ -431,6 +489,13 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
     dlg.querySelectorAll('[data-set-panel]').forEach(p => { p.hidden = p.dataset.setPanel !== activeTab; });
   }
 
+  const fmtTime = sec => {
+    if (!Number.isFinite(sec) || sec <= 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  };
+
   function animateViz() {
     if (!dlg?.open) return;
     const bars = dlg.querySelectorAll('[data-set-viz] i');
@@ -441,7 +506,70 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
       const h = audio.enabled ? Math.max(4, Math.min(26, 4 + energy * 48 + Math.sin(t + i * 0.7) * (energy > 0.01 ? 5 : 1))) : 4;
       bar.style.height = `${h.toFixed(1)}px`;
     });
+    const prog = audio.getMediaProgress();
+    const seek = dlg.querySelector('[data-custom-seek]');
+    const timeEl = dlg.querySelector('[data-custom-time]');
+    if (seek && timeEl && audio.customActiveId) {
+      if (document.activeElement !== seek && prog.duration > 0) {
+        seek.value = String(Math.round((prog.currentTime / prog.duration) * 1000));
+      }
+      timeEl.textContent = `${fmtTime(prog.currentTime)} / ${fmtTime(prog.duration)}`;
+    }
     vizFrame = requestAnimationFrame(animateViz);
+  }
+
+  function renderCustomTracks() {
+    if (!dlg) return;
+    const list = dlg.querySelector('[data-custom-list]');
+    const bar = dlg.querySelector('[data-custom-player]');
+    if (!list || !bar) return;
+    const tracks = audio.customTracks || [];
+    bar.hidden = !tracks.length;
+    const playBtn = dlg.querySelector('[data-custom-play]');
+    if (playBtn) playBtn.textContent = audio.enabled && audio.customActiveId ? '⏸' : '▶';
+    const repBtn = dlg.querySelector('[data-custom-repeat]');
+    if (repBtn) {
+      repBtn.setAttribute('aria-pressed', String(audio.customRepeatOne));
+      repBtn.textContent = audio.customRepeatOne ? '🔂' : '🔁';
+    }
+    list.replaceChildren();
+    if (!tracks.length) {
+      const empty = document.createElement('p');
+      empty.className = 'anext-custom-empty';
+      empty.textContent = 'Пока пусто. Нажми «+ Добавить треки» или перетащи сюда MP3-опенинги (86, Violet Evergarden и др.).';
+      list.appendChild(empty);
+      return;
+    }
+    for (const track of tracks) {
+      const row = document.createElement('div');
+      row.className = 'anext-custom-row';
+      const active = audio.customActiveId === track.id;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'anext-track-card anext-custom-track';
+      btn.dataset.customTrack = track.id;
+      btn.setAttribute('aria-pressed', String(active));
+      const b = document.createElement('b');
+      b.textContent = `${active && audio.enabled ? '▶ ' : '♫ '}${track.title}`;
+      const sp = document.createElement('span');
+      sp.textContent = track.artist;
+      btn.append(b, sp);
+      btn.addEventListener('click', async () => {
+        await audio.playCustomTrack(track.id);
+        syncAll();
+      });
+      row.appendChild(btn);
+      if (track.source === 'local') {
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'anext-custom-del';
+        del.setAttribute('aria-label', `Удалить ${track.title}`);
+        del.textContent = '×';
+        del.addEventListener('click', () => audio.removeLocalTrack(track.id));
+        row.appendChild(del);
+      }
+      list.appendChild(row);
+    }
   }
 
   function syncAll() {
@@ -450,7 +578,8 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
     const rarity = ultra.getRarity();
 
     dlg.querySelector('[data-set-audio-toggle]').setAttribute('aria-checked', String(audio.enabled));
-    dlg.querySelectorAll('[data-set-track]').forEach(b => b.setAttribute('aria-pressed', String(audio.track === b.dataset.setTrack)));
+    dlg.querySelectorAll('[data-set-track]').forEach(b => b.setAttribute('aria-pressed', String(!audio.customActiveId && audio.track === b.dataset.setTrack)));
+    renderCustomTracks();
     const volRange = dlg.querySelector('[data-set-vol]');
     if (volRange) {
       volRange.value = String(audio.volume);
@@ -561,7 +690,7 @@ function injectSidebarCardNav(ultra, settingsHub, audio) {
     else appbar.appendChild(mp);
     const syncPill = () => {
       mp.setAttribute('aria-pressed', String(audio.enabled));
-      mp.querySelector('.anext-mp-label').textContent = `${audio.enabled ? '♫' : '♪'} ${audio.getTrack().title}`;
+      mp.querySelector('.anext-mp-label').textContent = `${audio.enabled ? '♫' : '♪'} ${audio.getActiveDisplayTitle()}`;
     };
     addEventListener('astrava-next-audio', syncPill);
     syncPill();

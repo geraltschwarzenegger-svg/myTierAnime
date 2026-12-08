@@ -1026,3 +1026,86 @@ body[data-letter-style="classic"] .anext-tier-crest {
     font-size: 56px;
   }
 }
+
+/* 12. Custom User MP3/OGG Opening Player in Settings */
+.anext-custom-audio.is-dragover {
+  border-color: rgba(233, 198, 125, 0.78) !important;
+  box-shadow: 0 0 0 2px rgba(233, 198, 125, 0.32), inset 0 0 28px rgba(233, 198, 125, 0.12);
+}
+.anext-upload-btn {
+  cursor: pointer;
+  flex: none;
+  border-color: rgba(233, 198, 125, 0.52) !important;
+  background: linear-gradient(135deg, rgba(233, 198, 125, 0.22), rgba(140, 120, 255, 0.18)) !important;
+  color: #fff4d2 !important;
+}
+.anext-upload-btn:hover {
+  border-color: #ffe29a !important;
+  filter: brightness(1.08);
+}
+.anext-player-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(9, 13, 26, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.anext-player-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.anext-player-time {
+  margin-left: auto;
+  font: 600 11px/1 var(--sans, system-ui);
+  color: #b7c6e4;
+  font-variant-numeric: tabular-nums;
+}
+.anext-player-seek {
+  width: 100%;
+  accent-color: #e9c67d;
+  cursor: pointer;
+}
+.anext-custom-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.anext-custom-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+.anext-custom-track {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.anext-custom-del {
+  flex: none;
+  width: 32px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 132, 162, 0.28);
+  background: rgba(255, 92, 149, 0.08);
+  color: #ff9ab4;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.anext-custom-del:hover {
+  background: #ff4d7d;
+  color: #fff;
+  border-color: transparent;
+}
+.anext-custom-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  color: #9cb0d4;
+  font-size: 12px;
+  text-align: center;
+}

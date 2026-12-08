@@ -62,6 +62,24 @@ const MUSIC_TRACKS = {
     ],
     melody: [587.33, 659.25, 698.46, 880.0, 783.99, 698.46, 659.25, 523.25, 587.33, 659.25, 783.99, 698.46, 659.25, 587.33, 523.25, 440.0],
   },
+  eighty_six: {
+    id: 'eighty_six',
+    title: '86 · Голоса горизонта',
+    subtitle: 'Драматические струнные, фортепиано и эхо битвы',
+    bpm: 78,
+    wave: 'triangle',
+    subWave: 'sawtooth',
+    cutoff: 2050,
+    arp: true,
+    strings: true,
+    chords: [
+      [146.83, 174.61, 220.0, 293.66], // Dm
+      [116.54, 146.83, 174.61, 233.08], // Bb
+      [174.61, 220.0, 261.63, 349.23], // F
+      [130.81, 164.81, 196.0, 261.63], // C
+    ],
+    melody: [587.33, 659.25, 698.46, 659.25, 587.33, 523.25, 440.0, 523.25, 587.33, 698.46, 880.0, 783.99, 698.46, 659.25, 587.33, 440.0],
+  },
   frieren: {
     id: 'frieren',
     title: 'Фрирен · Дорога на север',
@@ -221,17 +239,29 @@ class AmbientAudioEngine {
     this.autoPlay = true;
     this.volume = 0.34;
     this.ambientLevel = 0.22;
+    this.customTracks = [];
+    this.customActiveId = null;
+    this.customRepeatOne = false;
+    this.mediaEl = null;
+    this.mediaSource = null;
+    this.mediaGain = null;
+    this.mediaObjectUrl = '';
     this.#loadState();
 
     document.addEventListener('visibilitychange', () => {
       if (!this.ctx || !this.master) return;
-      if (document.hidden) this.#stopLayers();
-      else if (this.enabled) this.#startLayers();
+      if (document.hidden) {
+        this.#stopLayers();
+        if (this.mediaEl && !this.mediaEl.paused) this.mediaEl.pause();
+      } else if (this.enabled) {
+        this.#startLayers();
+      }
       const target = document.hidden || !this.enabled ? 0 : this.volume;
       this.master.gain.setTargetAtTime(target, this.ctx.currentTime, 0.15);
     });
 
     this.#armFirstGesture();
+    this.loadCustomTracks();
   }
 
   #loadState() {
@@ -241,6 +271,8 @@ class AmbientAudioEngine {
       if (typeof saved.ambientLevel === 'number') this.ambientLevel = Math.max(0, Math.min(1, saved.ambientLevel));
       if (typeof saved.track === 'string' && Object.hasOwn(MUSIC_TRACKS, saved.track)) this.track = saved.track;
       if (typeof saved.autoPlay === 'boolean') this.autoPlay = saved.autoPlay;
+      if (typeof saved.customActiveId === 'string') this.customActiveId = saved.customActiveId;
+      if (typeof saved.customRepeatOne === 'boolean') this.customRepeatOne = saved.customRepeatOne;
     } catch { /* ignore */ }
   }
 
@@ -250,7 +282,9 @@ class AmbientAudioEngine {
         volume: this.volume,
         ambientLevel: this.ambientLevel,
         track: this.track,
-        autoPlay: this.autoPlay
+        autoPlay: this.autoPlay,
+        customActiveId: this.customActiveId,
+        customRepeatOne: this.customRepeatOne
       }));
     } catch { /* ignore */ }
   }
@@ -503,6 +537,15 @@ class AmbientAudioEngine {
     this.layerGain = bedGain;
     this.lfo = lfo;
 
+    // If a custom MP3/OGG track is selected & loaded, play it through Web Audio analyser
+    const custom = this.customActiveId ? this.customTracks.find(t => t.id === this.customActiveId) : null;
+    if (custom) {
+      this.#playMediaTrack(custom);
+      return;
+    } else if (this.mediaEl && !this.mediaEl.paused) {
+      this.mediaEl.pause();
+    }
+
     // Musical step sequencer (plays warm chord pads + lyrical lead melody)
     const stepMs = Math.round((60 / track.bpm) * 500); // eighth/quarter-feel groove
     const triggerStep = () => {
@@ -652,6 +695,7 @@ class AmbientAudioEngine {
       this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.3);
     } else {
       this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.2);
+      if (this.mediaEl && !this.mediaEl.paused) this.mediaEl.pause();
       setTimeout(() => { if (!this.enabled) this.#stopLayers(); }, 350);
     }
     dispatchEvent(new Event('astrava-next-audio'));
@@ -677,12 +721,221 @@ class AmbientAudioEngine {
   async setTrack(trackId) {
     const key = Object.hasOwn(MUSIC_TRACKS, trackId) ? trackId : 'nocturne';
     this.track = key;
+    this.customActiveId = null;
+    if (this.mediaEl && !this.mediaEl.paused) this.mediaEl.pause();
     this.stepIndex = 0;
     this.chordIndex = 0;
     this.#saveState();
     if (!this.enabled) await this.toggle(true, true);
     else this.#startLayers();
     dispatchEvent(new Event('astrava-next-audio'));
+  }
+
+  /* ── Custom User MP3/OGG/WAV/M4A Player (IndexedDB + assets/audio/playlist.json) ── */
+  #openAudioDB() {
+    return new Promise((resolve, reject) => {
+      if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
+      const req = indexedDB.open('astrava-custom-audio-v1', 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('tracks')) db.createObjectStore('tracks', { keyPath: 'id' });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async loadCustomTracks() {
+    const repoList = [];
+    if (location.protocol.startsWith('http')) {
+      try {
+        const res = await fetch('assets/audio/playlist.json', { cache: 'no-cache' });
+        if (res.ok) {
+          const items = await res.json();
+          if (Array.isArray(items)) {
+            items.forEach((item, idx) => {
+              if (item && typeof item.file === 'string' && /^assets\/audio\/[^./\\][^?#]*\.(mp3|ogg|wav|m4a|flac|webm)$/i.test(item.file)) {
+                repoList.push({
+                  id: 'repo:' + idx + ':' + item.file,
+                  title: String(item.title || item.file.split('/').pop().replace(/\.[^.]+$/, '')),
+                  artist: String(item.artist || 'Из репозитория'),
+                  source: 'repo',
+                  url: item.file
+                });
+              }
+            });
+          }
+        }
+      } catch { /* optional playlist */ }
+    }
+
+    const localList = [];
+    try {
+      const db = await this.#openAudioDB();
+      const rows = await new Promise((resolve, reject) => {
+        const tx = db.transaction('tracks', 'readonly');
+        const req = tx.objectStore('tracks').getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+      rows.sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0));
+      for (const row of rows) {
+        if (row?.id && row?.blob) {
+          localList.push({
+            id: row.id,
+            title: String(row.title || 'Трек'),
+            artist: String(row.artist || 'Локальный файл'),
+            source: 'local',
+            blob: row.blob
+          });
+        }
+      }
+    } catch { /* ignore IDB issues */ }
+
+    this.customTracks = [...repoList, ...localList];
+    if (this.customActiveId && !this.customTracks.some(t => t.id === this.customActiveId)) {
+      this.customActiveId = null;
+    }
+    dispatchEvent(new Event('astrava-next-audio'));
+    return this.customTracks;
+  }
+
+  async addLocalFiles(fileList) {
+    const files = [...(fileList || [])].filter(f => f && (f.type.startsWith('audio/') || /\.(mp3|ogg|wav|m4a|flac|webm|aac)$/i.test(f.name)));
+    if (!files.length) return 0;
+    const db = await this.#openAudioDB();
+    let firstId = null;
+    for (const file of files) {
+      const cleanName = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim() || 'Мой трек';
+      const id = 'local:' + Date.now() + ':' + Math.random().toString(36).slice(2, 8);
+      if (!firstId) firstId = id;
+      const entry = { id, title: cleanName, artist: 'Мой трек · ' + (file.name.split('.').pop() || 'AUDIO').toUpperCase(), blob: file, addedAt: Date.now() };
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction('tracks', 'readwrite');
+        tx.objectStore('tracks').put(entry);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+    await this.loadCustomTracks();
+    if (firstId) await this.playCustomTrack(firstId);
+    return files.length;
+  }
+
+  async removeLocalTrack(id) {
+    try {
+      const db = await this.#openAudioDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction('tracks', 'readwrite');
+        tx.objectStore('tracks').delete(id);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch {}
+    const wasActive = this.customActiveId === id;
+    await this.loadCustomTracks();
+    if (wasActive) {
+      if (this.customTracks.length) await this.playCustomTrack(this.customTracks[0].id);
+      else {
+        this.customActiveId = null;
+        this.#saveState();
+        if (this.mediaEl) this.mediaEl.pause();
+        if (this.enabled) this.#startLayers();
+      }
+    }
+    dispatchEvent(new Event('astrava-next-audio'));
+  }
+
+  #ensureMediaElement() {
+    if (this.mediaEl) return;
+    const el = document.createElement('audio');
+    el.preload = 'metadata';
+    el.crossOrigin = 'anonymous';
+    el.addEventListener('ended', () => {
+      if (!this.enabled || !this.customActiveId) return;
+      if (this.customRepeatOne) {
+        el.currentTime = 0;
+        el.play().catch(() => {});
+      } else {
+        this.stepCustomTrack(1);
+      }
+    });
+    this.mediaEl = el;
+    if (this.ctx && this.master) {
+      try {
+        this.mediaSource = this.ctx.createMediaElementSource(el);
+        this.mediaGain = this.ctx.createGain();
+        this.mediaGain.gain.value = 1.15;
+        this.mediaSource.connect(this.mediaGain);
+        this.mediaGain.connect(this.master);
+      } catch { /* fallback direct output */ }
+    }
+  }
+
+  #playMediaTrack(track) {
+    this.#ensureMediaElement();
+    if (!this.mediaEl) return;
+    const currentId = this.mediaEl.dataset.trackId;
+    if (currentId !== track.id) {
+      if (this.mediaObjectUrl) {
+        URL.revokeObjectURL(this.mediaObjectUrl);
+        this.mediaObjectUrl = '';
+      }
+      if (track.blob) {
+        this.mediaObjectUrl = URL.createObjectURL(track.blob);
+        this.mediaEl.src = this.mediaObjectUrl;
+      } else {
+        this.mediaEl.src = track.url;
+      }
+      this.mediaEl.dataset.trackId = track.id;
+    }
+    this.mediaEl.play().catch(() => {});
+  }
+
+  async playCustomTrack(id) {
+    const track = this.customTracks.find(t => t.id === id);
+    if (!track) return;
+    this.customActiveId = track.id;
+    this.#saveState();
+    if (!this.enabled) await this.toggle(true, true);
+    else this.#startLayers();
+    dispatchEvent(new Event('astrava-next-audio'));
+  }
+
+  stepCustomTrack(delta = 1) {
+    if (!this.customTracks.length) return;
+    const idx = this.customTracks.findIndex(t => t.id === this.customActiveId);
+    const nextIdx = idx < 0 ? 0 : (idx + delta + this.customTracks.length) % this.customTracks.length;
+    this.playCustomTrack(this.customTracks[nextIdx].id);
+  }
+
+  seekCustom(fraction) {
+    if (!this.mediaEl || !Number.isFinite(this.mediaEl.duration) || this.mediaEl.duration <= 0) return;
+    this.mediaEl.currentTime = Math.max(0, Math.min(1, Number(fraction) || 0)) * this.mediaEl.duration;
+  }
+
+  toggleRepeatOne() {
+    this.customRepeatOne = !this.customRepeatOne;
+    this.#saveState();
+    dispatchEvent(new Event('astrava-next-audio'));
+    return this.customRepeatOne;
+  }
+
+  getMediaProgress() {
+    if (!this.mediaEl || !this.customActiveId) return { currentTime: 0, duration: 0, playing: false };
+    return {
+      currentTime: this.mediaEl.currentTime || 0,
+      duration: Number.isFinite(this.mediaEl.duration) ? this.mediaEl.duration : 0,
+      playing: this.enabled && !this.mediaEl.paused
+    };
+  }
+
+  getActiveDisplayTitle() {
+    if (this.customActiveId) {
+      const t = this.customTracks.find(item => item.id === this.customActiveId);
+      if (t) return t.title;
+    }
+    return this.getTrack().title;
   }
 
   getTracks() {
