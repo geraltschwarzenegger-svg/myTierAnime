@@ -15,7 +15,8 @@ const MUSIC_TRACKS = {
     bpm: 72,
     wave: 'triangle',
     subWave: 'sine',
-    cutoff: 1450,
+    cutoff: 1550,
+    arp: true,
     chords: [
       [174.61, 220.0, 261.63, 329.63], // Fmaj7
       [164.81, 196.0, 246.94, 293.66], // Em7
@@ -26,19 +27,112 @@ const MUSIC_TRACKS = {
   },
   violet: {
     id: 'violet',
-    title: 'Шкатулка Вайолет',
-    subtitle: 'Хрустальная челеста и вальс струнных',
-    bpm: 84,
+    title: 'Вайолет · Шкатулка писем',
+    subtitle: 'Хрустальная челеста, арфа и вальс струнных',
+    bpm: 82,
     wave: 'sine',
     subWave: 'triangle',
-    cutoff: 2400,
+    cutoff: 2650,
+    bell: true,
+    arp: true,
+    strings: true,
     chords: [
       [220.0, 261.63, 329.63, 392.0],  // Am7
-      [174.61, 220.0, 261.63, 349.23], // Fmaj
-      [130.81, 196.0, 261.63, 329.63], // Cmaj
-      [196.0, 246.94, 293.66, 392.0],  // Gmaj
+      [174.61, 220.0, 261.63, 349.23], // Fmaj7
+      [130.81, 196.0, 261.63, 329.63], // Cmaj7
+      [196.0, 246.94, 293.66, 392.0],  // G6
     ],
     melody: [659.25, 783.99, 880.0, 659.25, 587.33, 523.25, 659.25, 523.25, 587.33, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 587.33],
+  },
+  violet_orchestra: {
+    id: 'violet_orchestra',
+    title: 'Вайолет · Письмо сквозь время',
+    subtitle: 'Камерный оркестр, арфа и лирическое пианино',
+    bpm: 68,
+    wave: 'triangle',
+    subWave: 'sine',
+    cutoff: 1900,
+    arp: true,
+    strings: true,
+    chords: [
+      [146.83, 220.0, 261.63, 349.23], // Dm9
+      [116.54, 174.61, 220.0, 293.66], // Bbmaj7
+      [130.81, 196.0, 261.63, 329.63], // Cmaj
+      [164.81, 220.0, 261.63, 329.63], // Am/E
+    ],
+    melody: [587.33, 659.25, 698.46, 880.0, 783.99, 698.46, 659.25, 523.25, 587.33, 659.25, 783.99, 698.46, 659.25, 587.33, 523.25, 440.0],
+  },
+  frieren: {
+    id: 'frieren',
+    title: 'Фрирен · Дорога на север',
+    subtitle: 'Кельтская арфа, воздушная флейта и квинты',
+    bpm: 76,
+    wave: 'sine',
+    subWave: 'triangle',
+    cutoff: 2250,
+    pluck: true,
+    arp: true,
+    chords: [
+      [164.81, 246.94, 329.63, 392.0], // Em7
+      [130.81, 196.0, 261.63, 329.63], // Cmaj7
+      [196.0, 293.66, 392.0, 493.88],  // Gmaj7
+      [146.83, 220.0, 293.66, 369.99], // Dmaj
+    ],
+    melody: [659.25, 739.99, 783.99, 987.77, 880.0, 783.99, 739.99, 659.25, 587.33, 659.25, 783.99, 880.0, 987.77, 880.0, 739.99, 587.33],
+  },
+  yourname: {
+    id: 'yourname',
+    title: 'Твоё имя · Сумерки',
+    subtitle: 'Аниме-пианино, звёздная челеста и шлейф',
+    bpm: 74,
+    wave: 'triangle',
+    subWave: 'sine',
+    cutoff: 2450,
+    bell: true,
+    arp: true,
+    strings: true,
+    chords: [
+      [185.0, 220.0, 277.18, 329.63],  // F#m7
+      [146.83, 220.0, 277.18, 369.99], // Dmaj7
+      [220.0, 277.18, 329.63, 440.0],  // Amaj
+      [164.81, 246.94, 329.63, 415.3], // Emaj
+    ],
+    melody: [880.0, 987.77, 1108.73, 880.0, 739.99, 659.25, 739.99, 880.0, 659.25, 739.99, 880.0, 1108.73, 987.77, 880.0, 739.99, 659.25],
+  },
+  cyberpunk: {
+    id: 'cyberpunk',
+    title: 'Найт-Сити · Лунный синтвейв',
+    subtitle: 'Тёплый аналоговый бас и мечтательный неон',
+    bpm: 86,
+    wave: 'sawtooth',
+    subWave: 'triangle',
+    cutoff: 1280,
+    arp: true,
+    chords: [
+      [138.59, 207.65, 246.94, 329.63], // C#m7
+      [110.0, 164.81, 207.65, 246.94],  // Amaj7
+      [123.47, 185.0, 246.94, 311.13],  // Bmaj
+      [164.81, 207.65, 246.94, 329.63], // Emaj
+    ],
+    melody: [659.25, 622.25, 493.88, 554.37, 659.25, 739.99, 622.25, 493.88, 440.0, 493.88, 554.37, 659.25, 739.99, 659.25, 622.25, 493.88],
+  },
+  ghibli: {
+    id: 'ghibli',
+    title: 'Летний сад · Вальс облаков',
+    subtitle: 'Лёгкое фортепиано и пасторальная гармония',
+    bpm: 80,
+    wave: 'triangle',
+    subWave: 'sine',
+    cutoff: 2100,
+    arp: true,
+    strings: true,
+    chords: [
+      [174.61, 220.0, 261.63, 349.23], // Fmaj
+      [196.0, 246.94, 293.66, 392.0],  // Gmaj
+      [164.81, 196.0, 246.94, 329.63], // Em7
+      [220.0, 261.63, 329.63, 392.0],  // Am7
+    ],
+    melody: [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 440.0, 523.25, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33, 523.25],
   },
   lofi: {
     id: 'lofi',
@@ -81,6 +175,8 @@ const MUSIC_TRACKS = {
     wave: 'triangle',
     subWave: 'sawtooth',
     cutoff: 1950,
+    arp: true,
+    strings: true,
     chords: [
       [146.83, 220.0, 277.18, 329.63], // Dmaj9
       [185.0, 220.0, 277.18, 329.63],  // F#m7
@@ -187,24 +283,43 @@ class AmbientAudioEngine {
     this.analyser.smoothingTimeConstant = 0.8;
     this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
 
-    // Warm stereo ping-pong style echo bus for musical tails
+    // Studio-grade dual-tap concert hall echo + soft dynamics compressor
     this.musicBus = this.ctx.createGain();
     this.musicBus.gain.value = 0.92;
-    this.echoDelay = this.ctx.createDelay(1.0);
-    this.echoDelay.delayTime.value = 0.38;
+    this.echoDelay = this.ctx.createDelay(1.2);
+    this.echoDelay.delayTime.value = 0.34;
+    const echoDelay2 = this.ctx.createDelay(1.2);
+    echoDelay2.delayTime.value = 0.51;
     const feedback = this.ctx.createGain();
-    feedback.gain.value = 0.30;
+    feedback.gain.value = 0.28;
     const damp = this.ctx.createBiquadFilter();
     damp.type = 'lowpass';
-    damp.frequency.value = 1650;
+    damp.frequency.value = 1750;
+    const wetGain = this.ctx.createGain();
+    wetGain.gain.value = 0.42;
+
     this.musicBus.connect(this.master);
     this.musicBus.connect(this.echoDelay);
     this.echoDelay.connect(damp);
-    damp.connect(feedback);
+    damp.connect(echoDelay2);
+    echoDelay2.connect(feedback);
     feedback.connect(this.echoDelay);
-    damp.connect(this.master);
+    damp.connect(wetGain);
+    echoDelay2.connect(wetGain);
+    wetGain.connect(this.master);
 
-    this.master.connect(this.analyser);
+    if (typeof this.ctx.createDynamicsCompressor === 'function') {
+      const comp = this.ctx.createDynamicsCompressor();
+      comp.threshold.value = -18;
+      comp.knee.value = 18;
+      comp.ratio.value = 3.5;
+      comp.attack.value = 0.012;
+      comp.release.value = 0.22;
+      this.master.connect(comp);
+      comp.connect(this.analyser);
+    } else {
+      this.master.connect(this.analyser);
+    }
     this.analyser.connect(this.ctx.destination);
   }
 
@@ -279,9 +394,10 @@ class AmbientAudioEngine {
     filter.type = 'lowpass';
     filter.frequency.setValueAtTime(Math.min(1200, track.cutoff * 0.72), now);
     const padGain = this.ctx.createGain();
+    const peak = track.strings ? 0.085 : 0.07;
     padGain.gain.setValueAtTime(0.0001, now);
-    padGain.gain.linearRampToValueAtTime(0.075, now + Math.min(0.85, durationSec * 0.25));
-    padGain.gain.setTargetAtTime(0.0001, now + durationSec * 0.72, 0.38);
+    padGain.gain.linearRampToValueAtTime(peak, now + Math.min(track.strings ? 1.1 : 0.85, durationSec * 0.3));
+    padGain.gain.setTargetAtTime(0.0001, now + durationSec * 0.72, 0.42);
     filter.connect(padGain);
     padGain.connect(this.musicBus);
 
@@ -289,10 +405,22 @@ class AmbientAudioEngine {
       const osc = this.ctx.createOscillator();
       osc.type = track.subWave || 'sine';
       osc.frequency.setValueAtTime(freq * 0.5, now);
-      osc.detune.value = (Math.random() - 0.5) * 9;
+      osc.detune.value = (Math.random() - 0.5) * 10;
       osc.connect(filter);
       osc.start(now);
-      osc.stop(now + durationSec + 0.6);
+      osc.stop(now + durationSec + 0.65);
+      if (track.strings) {
+        const str = this.ctx.createOscillator();
+        str.type = 'sawtooth';
+        str.frequency.setValueAtTime(freq, now);
+        str.detune.value = (Math.random() - 0.5) * 14;
+        const sg = this.ctx.createGain();
+        sg.gain.value = 0.22;
+        str.connect(sg);
+        sg.connect(filter);
+        str.start(now);
+        str.stop(now + durationSec + 0.65);
+      }
     }
   }
 
@@ -310,7 +438,7 @@ class AmbientAudioEngine {
     harmonic.frequency.setValueAtTime(freq * 2, now);
 
     const hGain = this.ctx.createGain();
-    hGain.gain.value = track.id === 'violet' ? 0.32 : track.pluck ? 0.24 : 0.14;
+    hGain.gain.value = track.bell ? 0.34 : track.pluck ? 0.24 : 0.14;
 
     filter.type = 'lowpass';
     filter.frequency.setValueAtTime(track.cutoff || 1500, now);
@@ -380,12 +508,16 @@ class AmbientAudioEngine {
     const triggerStep = () => {
       if (!this.enabled || document.hidden || this.ctx?.state !== 'running') return;
       const step = this.stepIndex++;
+      const activeChord = track.chords[Math.floor(step / 4) % track.chords.length];
       if (step % 4 === 0) {
-        const chord = track.chords[this.chordIndex % track.chords.length];
-        this.#playPadChord(chord, (stepMs * 4) / 1000, track);
+        this.#playPadChord(activeChord, (stepMs * 4) / 1000, track);
         // Gentle root bass note on downbeat
-        this.#playVoiceNote(chord[0] * 0.5, (stepMs * 2.2) / 1000, track, 0.065, -0.1);
+        this.#playVoiceNote(activeChord[0] * 0.5, (stepMs * 2.2) / 1000, track, 0.065, -0.1);
         this.chordIndex++;
+      } else if (track.arp && activeChord) {
+        // Delicate harp/piano arpeggio weaving beneath the lead voice
+        const arpNote = activeChord[step % activeChord.length] * 2;
+        this.#playVoiceNote(arpNote, (stepMs * 1.45) / 1000, track, 0.036, (step % 2 ? -0.35 : 0.35));
       }
       // Subtle expressive rest probability so melody breathes organically
       if (step % 4 === 0 || Math.random() > 0.22) {
@@ -465,6 +597,7 @@ class AmbientAudioEngine {
       const notes = lvl >= 0.9 ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [440.0, 554.37, 659.25, 880.0];
       notes.forEach((f, idx) => {
         setTimeout(() => {
+          if (!this.enabled) return;
           this.playTone(f, 0.75, 0.052, (idx - 2) * 0.22, 'triangle');
         }, idx * 45);
       });

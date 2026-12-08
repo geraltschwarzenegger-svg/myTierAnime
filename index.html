@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IeNzPzH352aWX8tojM4FsjowL2hdHCW5bur8IROkOi4=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-p7yof/27/+ml4RAqp59zIqxCE6sFbjD4mp5WWU7g6lg=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-QNgFicY67ZilsCv5sjr8uAviYK/m4SA6W/WqB6iz9Og=' 'sha256-8CVeVf+qOz85urziABoXLpSvh13vabyl2zwKJwzClEk='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IeNzPzH352aWX8tojM4FsjowL2hdHCW5bur8IROkOi4=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-p7yof/27/+ml4RAqp59zIqxCE6sFbjD4mp5WWU7g6lg=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-QNgFicY67ZilsCv5sjr8uAviYK/m4SA6W/WqB6iz9Og=' 'sha256-oSQdjgCiAVXMnMXDMmJFS+3vqLNW97vJBxaF3GwwZqI='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0c1422">
@@ -12259,8 +12259,7 @@ body.scene-layout-ready.as-enabled .hero-cta:hover {
   z-index: 9;
   appearance: none;
   border: 1px solid rgba(248, 226, 178, 0.55);
-  background: rgba(10, 14, 28, 0.84);
-  backdrop-filter: blur(10px);
+  background: rgba(10, 14, 28, 0.86);
   color: #fff3d1;
   border-radius: 999px;
   padding: 3px 7px;
@@ -12276,6 +12275,7 @@ body.scene-layout-ready.as-enabled .hero-cta:hover {
 .card:hover .anext-card-3d-quick {
   opacity: 1;
   pointer-events: auto;
+  backdrop-filter: blur(10px);
   transform: translateY(0) scale(1);
 }
 .anext-card-3d-quick:hover {
@@ -12898,6 +12898,202 @@ body:is(.editing, .exporting, .motion-calm, .as-still) .anext-card-3d-quick {
   animation-duration: 320ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* 11. Premium 3D Tier Letters & Orbital Crests (S / A / B / C) — non-destructive */
+.as-enabled .tier {
+  contain: style;
+}
+.as-enabled .s-album .album-frame {
+  contain: layout paint style;
+}
+
+.anext-tier-crest {
+  position: absolute;
+  inset: -14px -10px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  z-index: 0;
+  color: var(--t);
+}
+.anext-crest-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: translateZ(-14px);
+  animation: anextCrestFloat 9s ease-in-out infinite;
+}
+.anext-crest-art svg {
+  width: 100%;
+  height: 100%;
+  max-width: 146px;
+  max-height: 146px;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px var(--tg));
+}
+.anext-crest-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--t) 55%, transparent);
+  box-shadow: 0 0 14px -2px var(--tg), inset 0 0 10px -4px var(--tg);
+}
+.anext-crest-ring.r1 {
+  width: 112px;
+  height: 112px;
+  margin: -56px 0 0 -56px;
+  border-top-color: color-mix(in srgb, var(--t2) 92%, #fff);
+  border-right-color: transparent;
+  animation: anextOrbitA 10s linear infinite;
+}
+.anext-crest-ring.r2 {
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  border-style: dashed;
+  opacity: 0.62;
+  animation: anextOrbitB 13s linear infinite reverse;
+}
+
+@keyframes anextCrestFloat {
+  0%, 100% { transform: translateZ(-14px) rotateZ(-4deg) scale(0.98); opacity: 0.78; }
+  50% { transform: translateZ(-6px) rotateZ(4deg) scale(1.03); opacity: 1; }
+}
+@keyframes anextOrbitA {
+  0% { transform: rotateX(64deg) rotateY(-22deg) rotateZ(0deg); }
+  100% { transform: rotateX(64deg) rotateY(-22deg) rotateZ(360deg); }
+}
+@keyframes anextOrbitB {
+  0% { transform: rotateX(58deg) rotateY(34deg) rotateZ(0deg); }
+  100% { transform: rotateX(58deg) rotateY(34deg) rotateZ(360deg); }
+}
+@keyframes anextImperialSheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes anextHaloBreathe {
+  0%, 100% { opacity: calc(0.45 * var(--glow-mult, 1)); transform: translateZ(-2px) scale(0.98); }
+  50% { opacity: calc(0.88 * var(--glow-mult, 1)); transform: translateZ(-2px) scale(1.04); }
+}
+@keyframes anextHoloSpectrum {
+  0% { background-position: 0% 50%; filter: drop-shadow(0 2px 10px rgba(130, 232, 255, 0.55)); }
+  50% { background-position: 100% 50%; filter: drop-shadow(0 2px 14px rgba(255, 178, 236, 0.65)); }
+  100% { background-position: 0% 50%; filter: drop-shadow(0 2px 10px rgba(130, 232, 255, 0.55)); }
+}
+
+/* Style 1 (Default): Imperial 3D Sculpted Gold / Aquamarine / Amethyst / Emerald */
+body[data-letter-style="imperial"] .badge .ll {
+  font-family: 'Prata', 'Shippori Mincho', Georgia, serif;
+  font-size: clamp(64px, 5.2vw, 82px);
+  letter-spacing: 0.02em;
+}
+body[data-letter-style="imperial"] .badge .ll.back {
+  color: color-mix(in srgb, var(--t) 48%, #070914);
+}
+body[data-letter-style="imperial"] .badge .ll.face {
+  background-size: 260% 260%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: translateZ(5px);
+  animation: anextImperialSheen 4.8s ease-in-out infinite;
+}
+body[data-letter-style="imperial"] .tier[data-rank="1"] .badge .ll.face {
+  background-image: linear-gradient(135deg, #fff9e6 0%, #ffd978 26%, #ffae42 48%, #fff4cf 64%, #e8893c 82%, #ffe39b 100%);
+  filter: drop-shadow(0 1px 0 rgba(255, 252, 232, 0.72)) drop-shadow(0 0 14px rgba(255, 198, 92, 0.68));
+}
+body[data-letter-style="imperial"] .tier[data-rank="2"] .badge .ll.face {
+  background-image: linear-gradient(135deg, #f2ffff 0%, #8ff6ff 28%, #34c9d8 52%, #e0ffff 68%, #5aaeff 100%);
+  filter: drop-shadow(0 1px 0 rgba(235, 255, 255, 0.68)) drop-shadow(0 0 13px rgba(72, 224, 236, 0.62));
+}
+body[data-letter-style="imperial"] .tier[data-rank="3"] .badge .ll.face {
+  background-image: linear-gradient(135deg, #f8f0ff 0%, #d4b0ff 28%, #986bff 52%, #f0e4ff 68%, #c77dff 100%);
+  filter: drop-shadow(0 1px 0 rgba(246, 236, 255, 0.65)) drop-shadow(0 0 13px rgba(172, 126, 255, 0.6));
+}
+body[data-letter-style="imperial"] .tier[data-rank="4"] .badge .ll.face {
+  background-image: linear-gradient(135deg, #f2fff8 0%, #9ff2c8 28%, #f0c975 52%, #e6fff2 68%, #58c996 100%);
+  filter: drop-shadow(0 1px 0 rgba(238, 255, 245, 0.62)) drop-shadow(0 0 12px rgba(124, 226, 174, 0.54));
+}
+body[data-letter-style="imperial"] .badge .ll.halo {
+  filter: blur(11px) saturate(155%);
+  animation: anextHaloBreathe 4.6s ease-in-out infinite;
+}
+
+/* Style 2: Hologram Prism Letters */
+body[data-letter-style="hologram"] .badge .ll {
+  font-family: 'Prata', 'Shippori Mincho', Georgia, serif;
+  font-size: clamp(64px, 5.2vw, 80px);
+}
+body[data-letter-style="hologram"] .badge .ll.face {
+  background-image: linear-gradient(125deg, #ffe59e 0%, #7ff4ff 22%, #ec9eff 44%, #9cffcb 66%, #fff5d6 84%, #7ff4ff 100%);
+  background-size: 280% 280%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: translateZ(5px);
+  animation: anextHoloSpectrum 5.2s ease-in-out infinite;
+}
+body[data-letter-style="hologram"] .badge .ll.halo {
+  animation: anextHaloBreathe 4.2s ease-in-out infinite;
+}
+
+/* Style 3: Neon Crystal Glass Letters */
+body[data-letter-style="neon"] .badge .ll {
+  font-family: 'Prata', 'Shippori Mincho', Georgia, serif;
+  font-size: clamp(64px, 5.2vw, 80px);
+}
+body[data-letter-style="neon"] .badge .ll.back {
+  color: color-mix(in srgb, var(--t) 28%, transparent);
+}
+body[data-letter-style="neon"] .badge .ll.face {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, color-mix(in srgb, var(--t) 42%, transparent) 62%, color-mix(in srgb, var(--t2) 85%, #fff) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--t) 85%, #fff);
+  filter: drop-shadow(0 0 8px var(--t)) drop-shadow(0 0 18px var(--tg));
+  transform: translateZ(6px);
+}
+body[data-letter-style="neon"] .badge .ll.halo {
+  animation: anextHaloBreathe 3.4s ease-in-out infinite;
+}
+
+/* Pearl (light skin) contrast tuning for premium letters */
+body[data-as-skin="pearl"][data-letter-style="imperial"] .badge .ll.back,
+body[data-as-skin="pearl"][data-letter-style="hologram"] .badge .ll.back {
+  color: color-mix(in srgb, var(--t) 55%, #1d2836);
+}
+body[data-as-skin="pearl"][data-letter-style="neon"] .badge .ll.face {
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--t) 80%, #192d36);
+}
+
+/* Classic mode: completely untouched original letters & emblems */
+body[data-letter-style="classic"] .anext-tier-crest {
+  display: none !important;
+}
+
+/* Strict zero-lag & reduced-motion gates for tier crests */
+.as-enabled .badge .lstage:not(.motion-visible) .anext-tier-crest *,
+.as-enabled:is(.motion-calm, .as-still, .tab-hidden, .exporting) .anext-tier-crest *,
+.as-enabled:not(.fx-tier-motion) .anext-tier-crest * {
+  animation-play-state: paused !important;
+}
+.as-enabled:is(.as-lite, .performance-lite, .exporting) .anext-tier-crest {
+  display: none !important;
+}
+@media (max-width: 720px) {
+  .anext-crest-ring.r1 { width: 82px; height: 82px; margin: -41px 0 0 -41px; }
+  .anext-crest-ring.r2 { width: 66px; height: 66px; margin: -33px 0 0 -33px; }
+  body[data-letter-style="imperial"] .badge .ll,
+  body[data-letter-style="hologram"] .badge .ll,
+  body[data-letter-style="neon"] .badge .ll {
+    font-size: 56px;
+  }
+}
 </style>
 <script>
 (() => {
@@ -12918,7 +13114,8 @@ const MUSIC_TRACKS = {
     bpm: 72,
     wave: 'triangle',
     subWave: 'sine',
-    cutoff: 1450,
+    cutoff: 1550,
+    arp: true,
     chords: [
       [174.61, 220.0, 261.63, 329.63], // Fmaj7
       [164.81, 196.0, 246.94, 293.66], // Em7
@@ -12929,19 +13126,112 @@ const MUSIC_TRACKS = {
   },
   violet: {
     id: 'violet',
-    title: 'Шкатулка Вайолет',
-    subtitle: 'Хрустальная челеста и вальс струнных',
-    bpm: 84,
+    title: 'Вайолет · Шкатулка писем',
+    subtitle: 'Хрустальная челеста, арфа и вальс струнных',
+    bpm: 82,
     wave: 'sine',
     subWave: 'triangle',
-    cutoff: 2400,
+    cutoff: 2650,
+    bell: true,
+    arp: true,
+    strings: true,
     chords: [
       [220.0, 261.63, 329.63, 392.0],  // Am7
-      [174.61, 220.0, 261.63, 349.23], // Fmaj
-      [130.81, 196.0, 261.63, 329.63], // Cmaj
-      [196.0, 246.94, 293.66, 392.0],  // Gmaj
+      [174.61, 220.0, 261.63, 349.23], // Fmaj7
+      [130.81, 196.0, 261.63, 329.63], // Cmaj7
+      [196.0, 246.94, 293.66, 392.0],  // G6
     ],
     melody: [659.25, 783.99, 880.0, 659.25, 587.33, 523.25, 659.25, 523.25, 587.33, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 587.33],
+  },
+  violet_orchestra: {
+    id: 'violet_orchestra',
+    title: 'Вайолет · Письмо сквозь время',
+    subtitle: 'Камерный оркестр, арфа и лирическое пианино',
+    bpm: 68,
+    wave: 'triangle',
+    subWave: 'sine',
+    cutoff: 1900,
+    arp: true,
+    strings: true,
+    chords: [
+      [146.83, 220.0, 261.63, 349.23], // Dm9
+      [116.54, 174.61, 220.0, 293.66], // Bbmaj7
+      [130.81, 196.0, 261.63, 329.63], // Cmaj
+      [164.81, 220.0, 261.63, 329.63], // Am/E
+    ],
+    melody: [587.33, 659.25, 698.46, 880.0, 783.99, 698.46, 659.25, 523.25, 587.33, 659.25, 783.99, 698.46, 659.25, 587.33, 523.25, 440.0],
+  },
+  frieren: {
+    id: 'frieren',
+    title: 'Фрирен · Дорога на север',
+    subtitle: 'Кельтская арфа, воздушная флейта и квинты',
+    bpm: 76,
+    wave: 'sine',
+    subWave: 'triangle',
+    cutoff: 2250,
+    pluck: true,
+    arp: true,
+    chords: [
+      [164.81, 246.94, 329.63, 392.0], // Em7
+      [130.81, 196.0, 261.63, 329.63], // Cmaj7
+      [196.0, 293.66, 392.0, 493.88],  // Gmaj7
+      [146.83, 220.0, 293.66, 369.99], // Dmaj
+    ],
+    melody: [659.25, 739.99, 783.99, 987.77, 880.0, 783.99, 739.99, 659.25, 587.33, 659.25, 783.99, 880.0, 987.77, 880.0, 739.99, 587.33],
+  },
+  yourname: {
+    id: 'yourname',
+    title: 'Твоё имя · Сумерки',
+    subtitle: 'Аниме-пианино, звёздная челеста и шлейф',
+    bpm: 74,
+    wave: 'triangle',
+    subWave: 'sine',
+    cutoff: 2450,
+    bell: true,
+    arp: true,
+    strings: true,
+    chords: [
+      [185.0, 220.0, 277.18, 329.63],  // F#m7
+      [146.83, 220.0, 277.18, 369.99], // Dmaj7
+      [220.0, 277.18, 329.63, 440.0],  // Amaj
+      [164.81, 246.94, 329.63, 415.3], // Emaj
+    ],
+    melody: [880.0, 987.77, 1108.73, 880.0, 739.99, 659.25, 739.99, 880.0, 659.25, 739.99, 880.0, 1108.73, 987.77, 880.0, 739.99, 659.25],
+  },
+  cyberpunk: {
+    id: 'cyberpunk',
+    title: 'Найт-Сити · Лунный синтвейв',
+    subtitle: 'Тёплый аналоговый бас и мечтательный неон',
+    bpm: 86,
+    wave: 'sawtooth',
+    subWave: 'triangle',
+    cutoff: 1280,
+    arp: true,
+    chords: [
+      [138.59, 207.65, 246.94, 329.63], // C#m7
+      [110.0, 164.81, 207.65, 246.94],  // Amaj7
+      [123.47, 185.0, 246.94, 311.13],  // Bmaj
+      [164.81, 207.65, 246.94, 329.63], // Emaj
+    ],
+    melody: [659.25, 622.25, 493.88, 554.37, 659.25, 739.99, 622.25, 493.88, 440.0, 493.88, 554.37, 659.25, 739.99, 659.25, 622.25, 493.88],
+  },
+  ghibli: {
+    id: 'ghibli',
+    title: 'Летний сад · Вальс облаков',
+    subtitle: 'Лёгкое фортепиано и пасторальная гармония',
+    bpm: 80,
+    wave: 'triangle',
+    subWave: 'sine',
+    cutoff: 2100,
+    arp: true,
+    strings: true,
+    chords: [
+      [174.61, 220.0, 261.63, 349.23], // Fmaj
+      [196.0, 246.94, 293.66, 392.0],  // Gmaj
+      [164.81, 196.0, 246.94, 329.63], // Em7
+      [220.0, 261.63, 329.63, 392.0],  // Am7
+    ],
+    melody: [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 440.0, 523.25, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33, 523.25],
   },
   lofi: {
     id: 'lofi',
@@ -12984,6 +13274,8 @@ const MUSIC_TRACKS = {
     wave: 'triangle',
     subWave: 'sawtooth',
     cutoff: 1950,
+    arp: true,
+    strings: true,
     chords: [
       [146.83, 220.0, 277.18, 329.63], // Dmaj9
       [185.0, 220.0, 277.18, 329.63],  // F#m7
@@ -13090,24 +13382,43 @@ class AmbientAudioEngine {
     this.analyser.smoothingTimeConstant = 0.8;
     this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
 
-    // Warm stereo ping-pong style echo bus for musical tails
+    // Studio-grade dual-tap concert hall echo + soft dynamics compressor
     this.musicBus = this.ctx.createGain();
     this.musicBus.gain.value = 0.92;
-    this.echoDelay = this.ctx.createDelay(1.0);
-    this.echoDelay.delayTime.value = 0.38;
+    this.echoDelay = this.ctx.createDelay(1.2);
+    this.echoDelay.delayTime.value = 0.34;
+    const echoDelay2 = this.ctx.createDelay(1.2);
+    echoDelay2.delayTime.value = 0.51;
     const feedback = this.ctx.createGain();
-    feedback.gain.value = 0.30;
+    feedback.gain.value = 0.28;
     const damp = this.ctx.createBiquadFilter();
     damp.type = 'lowpass';
-    damp.frequency.value = 1650;
+    damp.frequency.value = 1750;
+    const wetGain = this.ctx.createGain();
+    wetGain.gain.value = 0.42;
+
     this.musicBus.connect(this.master);
     this.musicBus.connect(this.echoDelay);
     this.echoDelay.connect(damp);
-    damp.connect(feedback);
+    damp.connect(echoDelay2);
+    echoDelay2.connect(feedback);
     feedback.connect(this.echoDelay);
-    damp.connect(this.master);
+    damp.connect(wetGain);
+    echoDelay2.connect(wetGain);
+    wetGain.connect(this.master);
 
-    this.master.connect(this.analyser);
+    if (typeof this.ctx.createDynamicsCompressor === 'function') {
+      const comp = this.ctx.createDynamicsCompressor();
+      comp.threshold.value = -18;
+      comp.knee.value = 18;
+      comp.ratio.value = 3.5;
+      comp.attack.value = 0.012;
+      comp.release.value = 0.22;
+      this.master.connect(comp);
+      comp.connect(this.analyser);
+    } else {
+      this.master.connect(this.analyser);
+    }
     this.analyser.connect(this.ctx.destination);
   }
 
@@ -13182,9 +13493,10 @@ class AmbientAudioEngine {
     filter.type = 'lowpass';
     filter.frequency.setValueAtTime(Math.min(1200, track.cutoff * 0.72), now);
     const padGain = this.ctx.createGain();
+    const peak = track.strings ? 0.085 : 0.07;
     padGain.gain.setValueAtTime(0.0001, now);
-    padGain.gain.linearRampToValueAtTime(0.075, now + Math.min(0.85, durationSec * 0.25));
-    padGain.gain.setTargetAtTime(0.0001, now + durationSec * 0.72, 0.38);
+    padGain.gain.linearRampToValueAtTime(peak, now + Math.min(track.strings ? 1.1 : 0.85, durationSec * 0.3));
+    padGain.gain.setTargetAtTime(0.0001, now + durationSec * 0.72, 0.42);
     filter.connect(padGain);
     padGain.connect(this.musicBus);
 
@@ -13192,10 +13504,22 @@ class AmbientAudioEngine {
       const osc = this.ctx.createOscillator();
       osc.type = track.subWave || 'sine';
       osc.frequency.setValueAtTime(freq * 0.5, now);
-      osc.detune.value = (Math.random() - 0.5) * 9;
+      osc.detune.value = (Math.random() - 0.5) * 10;
       osc.connect(filter);
       osc.start(now);
-      osc.stop(now + durationSec + 0.6);
+      osc.stop(now + durationSec + 0.65);
+      if (track.strings) {
+        const str = this.ctx.createOscillator();
+        str.type = 'sawtooth';
+        str.frequency.setValueAtTime(freq, now);
+        str.detune.value = (Math.random() - 0.5) * 14;
+        const sg = this.ctx.createGain();
+        sg.gain.value = 0.22;
+        str.connect(sg);
+        sg.connect(filter);
+        str.start(now);
+        str.stop(now + durationSec + 0.65);
+      }
     }
   }
 
@@ -13213,7 +13537,7 @@ class AmbientAudioEngine {
     harmonic.frequency.setValueAtTime(freq * 2, now);
 
     const hGain = this.ctx.createGain();
-    hGain.gain.value = track.id === 'violet' ? 0.32 : track.pluck ? 0.24 : 0.14;
+    hGain.gain.value = track.bell ? 0.34 : track.pluck ? 0.24 : 0.14;
 
     filter.type = 'lowpass';
     filter.frequency.setValueAtTime(track.cutoff || 1500, now);
@@ -13283,12 +13607,16 @@ class AmbientAudioEngine {
     const triggerStep = () => {
       if (!this.enabled || document.hidden || this.ctx?.state !== 'running') return;
       const step = this.stepIndex++;
+      const activeChord = track.chords[Math.floor(step / 4) % track.chords.length];
       if (step % 4 === 0) {
-        const chord = track.chords[this.chordIndex % track.chords.length];
-        this.#playPadChord(chord, (stepMs * 4) / 1000, track);
+        this.#playPadChord(activeChord, (stepMs * 4) / 1000, track);
         // Gentle root bass note on downbeat
-        this.#playVoiceNote(chord[0] * 0.5, (stepMs * 2.2) / 1000, track, 0.065, -0.1);
+        this.#playVoiceNote(activeChord[0] * 0.5, (stepMs * 2.2) / 1000, track, 0.065, -0.1);
         this.chordIndex++;
+      } else if (track.arp && activeChord) {
+        // Delicate harp/piano arpeggio weaving beneath the lead voice
+        const arpNote = activeChord[step % activeChord.length] * 2;
+        this.#playVoiceNote(arpNote, (stepMs * 1.45) / 1000, track, 0.036, (step % 2 ? -0.35 : 0.35));
       }
       // Subtle expressive rest probability so melody breathes organically
       if (step % 4 === 0 || Math.random() > 0.22) {
@@ -13368,6 +13696,7 @@ class AmbientAudioEngine {
       const notes = lvl >= 0.9 ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [440.0, 554.37, 659.25, 880.0];
       notes.forEach((f, idx) => {
         setTimeout(() => {
+          if (!this.enabled) return;
           this.playTone(f, 0.75, 0.052, (idx - 2) * 0.22, 'triangle');
         }, idx * 45);
       });
@@ -15572,6 +15901,8 @@ class ObservatoryDiorama3D {
   #startTime = 0;
   #target = { x: 0, y: 0 };
   #current = { x: 0, y: 0 };
+  #cachedWorld = '';
+  #cachedTint = [0.55, 0.68, 1.0];
   #observer;
 
   init() {
@@ -15587,7 +15918,7 @@ class ObservatoryDiorama3D {
     this.#canvas = canvas;
 
     try {
-      const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'default' });
+      const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'default' });
       if (!gl) return;
       this.#gl = gl;
       if (!this.#compile()) return;
@@ -15845,7 +16176,7 @@ class ObservatoryDiorama3D {
     if (!this.#canvas || !this.#host) return;
     const w = this.#host.clientWidth, h = this.#host.clientHeight;
     if (!w || !h) return;
-    const dpr = Math.min(devicePixelRatio || 1, 1.75);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     const rw = Math.round(w * dpr), rh = Math.round(h * dpr);
     if (this.#canvas.width !== rw || this.#canvas.height !== rh) {
       this.#canvas.width = rw;
@@ -15855,6 +16186,8 @@ class ObservatoryDiorama3D {
 
   #worldRgb() {
     const world = window.AstralStudio?.effective?.().atmosphere || 'midnight';
+    if (this.#cachedWorld === world) return this.#cachedTint;
+    this.#cachedWorld = world;
     const map = {
       midnight: [0.55, 0.68, 1.0],
       ember: [1.0, 0.62, 0.36],
@@ -15866,7 +16199,8 @@ class ObservatoryDiorama3D {
       storm: [0.76, 0.62, 1.0],
       snow: [0.82, 0.94, 1.0]
     };
-    return map[world] || map.midnight;
+    this.#cachedTint = map[world] || map.midnight;
+    return this.#cachedTint;
   }
 
   #canAnimate() {
@@ -16273,9 +16607,13 @@ class AstravaSpringBoard {
   #bokehCanvas;
   #bokehCtx;
   #bokehOrbs = [];
+  #bokehSprites = null;
+  #bokehWorld = '';
   #bokehFrame = 0;
   #lastBokehTs = 0;
   #pointerNorm = { x: 0, y: 0 };
+  #bleedQueue = [];
+  #bleedIdleId = 0;
 
   constructor({ ultra }) {
     this.#ultra = ultra;
@@ -16466,6 +16804,7 @@ class AstravaSpringBoard {
 
   #decorateCards() {
     const cards = document.querySelectorAll('#board .card[data-uid]');
+    this.#bleedQueue.length = 0;
     for (const card of cards) {
       if (!card.querySelector('.anext-card-3d-quick')) {
         const btn = document.createElement('button');
@@ -16477,12 +16816,32 @@ class AstravaSpringBoard {
         btn.textContent = '◈ 3D';
         card.appendChild(btn);
       }
-      const img = card.querySelector('img');
-      if (img?.complete && img.naturalWidth > 0) {
-        this.#ensureCardBleed(card);
-      } else if (img) {
-        img.addEventListener('load', () => this.#ensureCardBleed(card), { once: true });
+      if (card.dataset.bleedReady !== '1') this.#bleedQueue.push(card);
+    }
+    this.#scheduleBleedBatch();
+  }
+
+  #scheduleBleedBatch() {
+    if (this.#bleedIdleId || !this.#bleedQueue.length) return;
+    const run = deadline => {
+      this.#bleedIdleId = 0;
+      let count = 0;
+      while (this.#bleedQueue.length && count < 6) {
+        if (deadline && typeof deadline.timeRemaining === 'function' && deadline.timeRemaining() < 4) break;
+        const card = this.#bleedQueue.shift();
+        if (card?.isConnected && card.dataset.bleedReady !== '1') {
+          const img = card.querySelector('img');
+          if (img?.complete && img.naturalWidth > 0) this.#ensureCardBleed(card);
+          else if (img) img.addEventListener('load', () => this.#ensureCardBleed(card), { once: true });
+        }
+        count++;
       }
+      if (this.#bleedQueue.length) this.#scheduleBleedBatch();
+    };
+    if (typeof requestIdleCallback === 'function') {
+      this.#bleedIdleId = requestIdleCallback(run, { timeout: 350 });
+    } else {
+      this.#bleedIdleId = setTimeout(() => run(null), 40);
     }
   }
 
@@ -16633,6 +16992,28 @@ class AstravaSpringBoard {
     }
   }
 
+  #ensureBokehSprites() {
+    const world = window.AstralStudio?.effective?.().atmosphere || 'midnight';
+    if (this.#bokehSprites && this.#bokehWorld === world) return this.#bokehSprites;
+    this.#bokehWorld = world;
+    const [c1, c2] = this.#worldPalette();
+    const makeSprite = ([r, g, b]) => {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      const gctx = c.getContext('2d');
+      const grad = gctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.95)`);
+      grad.addColorStop(0.42, `rgba(${r}, ${g}, ${b}, 0.36)`);
+      grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+      gctx.fillStyle = grad;
+      gctx.fillRect(0, 0, 64, 64);
+      return c;
+    };
+    this.#bokehSprites = [makeSprite(c1), makeSprite(c2)];
+    return this.#bokehSprites;
+  }
+
   #tickBokeh = now => {
     this.#bokehFrame = 0;
     if (!this.#canBokeh()) {
@@ -16649,9 +17030,9 @@ class AstravaSpringBoard {
     const ctx = this.#bokehCtx;
     ctx.clearRect(0, 0, w, h);
 
-    const [c1, c2] = this.#worldPalette();
+    const [sp1, sp2] = this.#ensureBokehSprites();
     const bands = window.AstravaNext?.audio?.getBands?.() || { bass: 0, high: 0 };
-    const audioBoost = 1 + bands.bass * 0.45 + bands.high * 0.35;
+    const audioBoost = 1 + bands.bass * 0.42 + bands.high * 0.32;
     const t = now * 0.001;
 
     for (const orb of this.#bokehOrbs) {
@@ -16663,22 +17044,123 @@ class AstravaSpringBoard {
 
       const px = orb.x * w - this.#pointerNorm.x * 16 * orb.z;
       const py = orb.y * h - this.#pointerNorm.y * 12 * orb.z;
-      const radius = orb.r * (0.65 + orb.z * 0.65) * audioBoost;
-      const alpha = (0.055 + 0.085 * (0.5 + 0.5 * Math.sin(t * 1.4 + orb.phase))) * orb.z;
-      const [r, g, b] = orb.hueAlt ? c2 : c1;
-
-      const grad = ctx.createRadialGradient(px, py, 0, px, py, radius * 2.2);
-      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(alpha * 1.8).toFixed(3)})`);
-      grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.65).toFixed(3)})`);
-      grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(px, py, radius * 2.2, 0, Math.PI * 2);
-      ctx.fill();
+      const radius = orb.r * (0.65 + orb.z * 0.65) * audioBoost * 2.2;
+      ctx.globalAlpha = (0.1 + 0.16 * (0.5 + 0.5 * Math.sin(t * 1.4 + orb.phase))) * orb.z;
+      ctx.drawImage(orb.hueAlt ? sp2 : sp1, px - radius, py - radius, radius * 2, radius * 2);
     }
+    ctx.globalAlpha = 1;
 
     this.#bokehFrame = requestAnimationFrame(this.#tickBokeh);
   };
+}
+
+/**
+ * ASTRAVA · Premium 3D Tier Letters & Orbital Crests (S / A / B / C)
+ * Non-destructive layer: preserves all original Studio emblems & classic letters.
+ * Styles: 'imperial' (default), 'hologram', 'neon', 'classic'.
+ */
+const LETTER_STYLE_KEY = 'astrava.next.letter-style.v1';
+const LETTER_STYLES = {
+  imperial: '✦ Королевский 3D',
+  hologram: '◈ Голограмма',
+  neon: '✧ Неон-хрусталь',
+  classic: 'Оригинал'
+};
+
+class AstravaTierCrests {
+  style = 'imperial';
+
+  init() {
+    try {
+      const saved = localStorage.getItem(LETTER_STYLE_KEY);
+      if (saved && Object.hasOwn(LETTER_STYLES, saved)) this.style = saved;
+    } catch {}
+    this.setStyle(this.style, false);
+    this.#mountAll();
+    addEventListener('collection-rendered', () => this.#mountAll());
+  }
+
+  getStyles() {
+    return Object.entries(LETTER_STYLES);
+  }
+
+  setStyle(nextStyle, persist = true) {
+    const valid = Object.hasOwn(LETTER_STYLES, nextStyle) ? nextStyle : 'imperial';
+    this.style = valid;
+    document.body.dataset.letterStyle = valid;
+    if (persist) {
+      try { localStorage.setItem(LETTER_STYLE_KEY, valid); } catch {}
+    }
+    this.#mountAll();
+    dispatchEvent(new CustomEvent('astrava-letter-style-change', { detail: { style: valid } }));
+    return valid;
+  }
+
+  #crestSvg(rank) {
+    const idx = ((Number(rank) || 1) - 1) % 4;
+    if (idx === 0) {
+      // S · Imperial Sun Astrolabe & Crown Star
+      return `<svg viewBox="0 0 180 180" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor">
+          <circle cx="90" cy="90" r="76" stroke-width="1.2" stroke-opacity=".55" stroke-dasharray="6 4 2 4"/>
+          <circle cx="90" cy="90" r="62" stroke-width="1" stroke-opacity=".35"/>
+          <path d="M90 6 95 22 90 30 85 22Z M90 174 95 158 90 150 85 158Z M6 90 22 95 30 90 22 85Z M174 90 158 95 150 90 158 85Z" fill="currentColor" fill-opacity=".85" stroke="none"/>
+          <path d="M64 26 74 16 90 24 106 16 116 26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".9"/>
+        </g>
+      </svg>`;
+    }
+    if (idx === 1) {
+      // A · Celestial Faceted Prism
+      return `<svg viewBox="0 0 180 180" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor">
+          <polygon points="90,12 162,90 90,168 18,90" stroke-width="1.35" stroke-opacity=".6"/>
+          <polygon points="90,26 148,90 90,154 32,90" stroke-width=".9" stroke-opacity=".34" stroke-dasharray="5 5"/>
+          <path d="M90 8 94 18 90 24 86 18Z M172 90 162 94 156 90 162 86Z M90 172 94 162 90 156 86 162Z M8 90 18 94 24 90 18 86Z" fill="currentColor" fill-opacity=".8" stroke="none"/>
+        </g>
+      </svg>`;
+    }
+    if (idx === 2) {
+      // B · Amethyst Eclipse Ring
+      return `<svg viewBox="0 0 180 180" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor">
+          <circle cx="90" cy="90" r="72" stroke-width="1.2" stroke-opacity=".5" stroke-dasharray="26 8 4 8"/>
+          <path d="M126 24A68 68 0 0 0 46 146 58 58 0 0 1 126 24Z" fill="currentColor" fill-opacity=".18" stroke-opacity=".75"/>
+          <circle cx="144" cy="48" r="3.2" fill="currentColor" stroke="none"/>
+          <circle cx="36" cy="132" r="2.6" fill="currentColor" stroke="none"/>
+        </g>
+      </svg>`;
+    }
+    // C · Emerald Botanical Halo
+    return `<svg viewBox="0 0 180 180" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor">
+        <circle cx="90" cy="90" r="70" stroke-width="1.15" stroke-opacity=".48" stroke-dasharray="14 6"/>
+        <path d="M36 128Q24 72 68 34M144 52Q156 108 112 146" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".72"/>
+        <circle cx="68" cy="34" r="3" fill="currentColor" stroke="none"/>
+        <circle cx="112" cy="146" r="3" fill="currentColor" stroke="none"/>
+      </g>
+    </svg>`;
+  }
+
+  #mountAll() {
+    document.querySelectorAll('#board .tier .badge .lstage').forEach((stage, i) => {
+      const tier = stage.closest('.tier');
+      const rank = Number(tier?.dataset.rank) || i + 1;
+      let crest = stage.querySelector('.anext-tier-crest');
+      if (this.style === 'classic') {
+        crest?.remove();
+        return;
+      }
+      if (!crest) {
+        crest = document.createElement('div');
+        crest.className = 'anext-tier-crest';
+        crest.setAttribute('aria-hidden', 'true');
+        crest.setAttribute('data-html2canvas-ignore', '');
+        crest.innerHTML = `<span class="anext-crest-ring r1"></span><span class="anext-crest-ring r2"></span><span class="anext-crest-art">${this.#crestSvg(rank)}</span>`;
+        stage.prepend(crest);
+      }
+      crest.dataset.rank = String(rank);
+    });
+  }
 }
 
 /**
@@ -16690,7 +17172,7 @@ class AstravaSpringBoard {
  * - Studio Bento integration inside #asStudio
  */
 
-function initLuxuryUI({ audio, helix, importer, ultra, booster }) {
+function initLuxuryUI({ audio, helix, importer, ultra, booster, tierCrests }) {
   // 1. Film Grain Overlay
   if (!document.querySelector('.anext-grain')) {
     const grain = document.createElement('div');
@@ -16735,8 +17217,8 @@ function initLuxuryUI({ audio, helix, importer, ultra, booster }) {
   for (const event of ['motion-change','quality-change','capture-start']) addEventListener(event, clearSpotlight);
 
   // 4. Raycast-style Instant Command Palette (Alt+K) & Standalone Settings Hub (Alt+S)
-  const settingsHub = createSettingsHub({ audio, ultra });
-  const palette = createCommandPalette({ audio, helix, importer, ultra, settingsHub, booster });
+  const settingsHub = createSettingsHub({ audio, ultra, tierCrests });
+  const palette = createCommandPalette({ audio, helix, importer, ultra, settingsHub, booster, tierCrests });
   document.addEventListener('keydown', (e) => {
     if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat ||
         e.target.matches?.('input, textarea, select, [contenteditable]') ||
@@ -16785,7 +17267,7 @@ function initLuxuryUI({ audio, helix, importer, ultra, booster }) {
   document.querySelector('.preview-utilities').prepend(view);
 }
 
-function createSettingsHub({ audio, ultra }) {
+function createSettingsHub({ audio, ultra, tierCrests }) {
   let dlg = null;
   let activeTab = 'music';
   let vizFrame = 0;
@@ -16887,7 +17369,7 @@ function createSettingsHub({ audio, ultra }) {
               </div>
             </div>
             <div class="anext-set-card wide">
-              <div class="anext-set-row"><div><strong>Мелодия (5 процедурных композиций)</strong><small>Выбор трека сразу включает или переключает звучание.</small></div></div>
+              <div class="anext-set-row"><div><strong>Мелодия (10 аниме-композиций · Вайолет, Фрирен и др.)</strong><small>Выбор трека сразу включает или переключает звучание.</small></div></div>
               <div class="anext-tracks-grid">${tracksHtml}</div>
             </div>
           </div>
@@ -16955,6 +17437,12 @@ function createSettingsHub({ audio, ultra }) {
               <div class="anext-range-row">
                 <input type="range" min="0.3" max="1.6" step="0.05" value="1" data-set-glow aria-label="Свечение">
                 <output data-set-glow-out>100%</output>
+              </div>
+            </div>
+            <div class="anext-set-card">
+              <div class="anext-set-row"><div><strong>Стиль букв тиров S / A / B / C</strong><small>Новые 3D-эффекты и шрифт поверх тиров. Старые эмблемы сохраняются.</small></div></div>
+              <div class="anext-chip-row">
+                ${(tierCrests?.getStyles?.() || [['imperial', '✦ Королевский 3D'], ['hologram', '◈ Голограмма'], ['neon', '✧ Неон-хрусталь'], ['classic', 'Оригинал']]).map(([id, label]) => `<button type="button" class="anext-chip-btn" data-set-letterstyle="${id}" aria-pressed="false">${label}</button>`).join('')}
               </div>
             </div>
             <div class="anext-set-card">
@@ -17084,12 +17572,19 @@ function createSettingsHub({ audio, ultra }) {
       document.getElementById('fxGlow')?.dispatchEvent(new Event('change', { bubbles: true }));
     });
 
+    dlg.querySelectorAll('[data-set-letterstyle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        tierCrests?.setStyle(btn.dataset.setLetterstyle);
+        syncAll();
+      });
+    });
+
     dlg.querySelector('[data-set-open-studio]').addEventListener('click', () => {
       dlg.close();
       document.getElementById('asOpen')?.click();
     });
 
-    for (const ev of ['astrava-next-audio', 'astrava-next-effects', 'astrava-next-cardfx', 'fx-change', 'quality-change', 'motion-change', 'astral-atmosphere-change']) {
+    for (const ev of ['astrava-next-audio', 'astrava-next-effects', 'astrava-next-cardfx', 'astrava-letter-style-change', 'fx-change', 'quality-change', 'motion-change', 'astral-atmosphere-change']) {
       addEventListener(ev, () => { if (dlg.open) syncAll(); });
     }
   }
@@ -17152,6 +17647,9 @@ function createSettingsHub({ audio, ultra }) {
       const legacyBtn = document.querySelector(`#fxPanel .fx-seg[data-seg="${seg}"] [data-v="${val}"]`);
       b.setAttribute('aria-pressed', String(Boolean(legacyBtn?.classList.contains('on'))));
     });
+
+    const curLetter = tierCrests?.style || document.body.dataset.letterStyle || 'imperial';
+    dlg.querySelectorAll('[data-set-letterstyle]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLetterstyle === curLetter)));
 
     const legacySize = document.getElementById('cardSize');
     if (legacySize) {
@@ -17431,7 +17929,7 @@ function injectBoosterEntryPoints(booster) {
   }
 }
 
-function createCommandPalette({ audio, helix, importer, ultra, settingsHub, booster }) {
+function createCommandPalette({ audio, helix, importer, ultra, settingsHub, booster, tierCrests }) {
   let dlg = null;
   let selectedIdx = 0;
   let filtered = [];
@@ -17443,7 +17941,8 @@ function createCommandPalette({ audio, helix, importer, ultra, settingsHub, boos
     ...(booster ? [{ id: 'booster', title: 'Открыть 3D-Бустер воспоминаний', sub: 'Сорви фольгу и получи 3 карты', kbd: 'Alt+B', run: () => booster.open() }] : []),
     { id: 'import', title: 'Поиск и импорт из AniList', sub: 'Обложки и серии', kbd: 'Alt+I', run: () => importer.open() },
     { id: 'ultra', title: 'Переключить Ультра FX', sub: 'Пламя, аура и голография', kbd: 'FX', run: () => ultra.setEnabled(!ultra.enabled) },
-    { id: 'audio', title: 'Переключить музыку ASTRAVA', sub: '5 композиций и эмбиент миров', kbd: 'Audio', run: () => audio.toggle() },
+    { id: 'audio', title: 'Переключить музыку ASTRAVA', sub: '10 композиций (Вайолет, Фрирен и др.)', kbd: 'Audio', run: () => audio.toggle() },
+    ...(tierCrests ? [{ id: 'letters', title: 'Сменить стиль букв S / A / B / C', sub: 'Королевский 3D · Голограмма · Неон · Оригинал', kbd: '3D', run: () => { const order = ['imperial', 'hologram', 'neon', 'classic']; const next = order[(order.indexOf(tierCrests.style) + 1) % order.length]; tierCrests.setStyle(next); } }] : []),
     { id: 'studio', title: 'Открыть Студию оформления', sub: '9 миров и 4 темы', kbd: 'Studio', run: () => document.getElementById('asOpen')?.click() }
   ];
 
@@ -17590,15 +18089,17 @@ function bootNext() {
   const booster = new AstravaBooster3D({ultra, audio});
   const observatory = new ObservatoryDiorama3D();
   const springBoard = new AstravaSpringBoard({ultra});
+  const tierCrests = new AstravaTierCrests();
   try { observatory.init(); } catch {}
   try { springBoard.init(); } catch {}
-  initLuxuryUI({audio, helix, importer, ultra, booster});
+  try { tierCrests.init(); } catch {}
+  initLuxuryUI({audio, helix, importer, ultra, booster, tierCrests});
   initViewTransitions();
   registerPWA();
 
   audio.setWorld(window.AstralStudio?.effective().atmosphere);
   addEventListener('astral-atmosphere-change', event => audio.setWorld(event.detail.atmosphere));
-  window.AstravaNext = Object.freeze({audio, helix, importer, ultra, booster, observatory, springBoard});
+  window.AstravaNext = Object.freeze({audio, helix, importer, ultra, booster, observatory, springBoard, tierCrests});
 }
 bootNext();
 })();

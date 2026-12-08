@@ -7,7 +7,7 @@
  * - Studio Bento integration inside #asStudio
  */
 
-function initLuxuryUI({ audio, helix, importer, ultra, booster }) {
+function initLuxuryUI({ audio, helix, importer, ultra, booster, tierCrests }) {
   // 1. Film Grain Overlay
   if (!document.querySelector('.anext-grain')) {
     const grain = document.createElement('div');
@@ -52,8 +52,8 @@ function initLuxuryUI({ audio, helix, importer, ultra, booster }) {
   for (const event of ['motion-change','quality-change','capture-start']) addEventListener(event, clearSpotlight);
 
   // 4. Raycast-style Instant Command Palette (Alt+K) & Standalone Settings Hub (Alt+S)
-  const settingsHub = createSettingsHub({ audio, ultra });
-  const palette = createCommandPalette({ audio, helix, importer, ultra, settingsHub, booster });
+  const settingsHub = createSettingsHub({ audio, ultra, tierCrests });
+  const palette = createCommandPalette({ audio, helix, importer, ultra, settingsHub, booster, tierCrests });
   document.addEventListener('keydown', (e) => {
     if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat ||
         e.target.matches?.('input, textarea, select, [contenteditable]') ||
@@ -102,7 +102,7 @@ function initLuxuryUI({ audio, helix, importer, ultra, booster }) {
   document.querySelector('.preview-utilities').prepend(view);
 }
 
-function createSettingsHub({ audio, ultra }) {
+function createSettingsHub({ audio, ultra, tierCrests }) {
   let dlg = null;
   let activeTab = 'music';
   let vizFrame = 0;
@@ -204,7 +204,7 @@ function createSettingsHub({ audio, ultra }) {
               </div>
             </div>
             <div class="anext-set-card wide">
-              <div class="anext-set-row"><div><strong>Мелодия (5 процедурных композиций)</strong><small>Выбор трека сразу включает или переключает звучание.</small></div></div>
+              <div class="anext-set-row"><div><strong>Мелодия (10 аниме-композиций · Вайолет, Фрирен и др.)</strong><small>Выбор трека сразу включает или переключает звучание.</small></div></div>
               <div class="anext-tracks-grid">${tracksHtml}</div>
             </div>
           </div>
@@ -272,6 +272,12 @@ function createSettingsHub({ audio, ultra }) {
               <div class="anext-range-row">
                 <input type="range" min="0.3" max="1.6" step="0.05" value="1" data-set-glow aria-label="Свечение">
                 <output data-set-glow-out>100%</output>
+              </div>
+            </div>
+            <div class="anext-set-card">
+              <div class="anext-set-row"><div><strong>Стиль букв тиров S / A / B / C</strong><small>Новые 3D-эффекты и шрифт поверх тиров. Старые эмблемы сохраняются.</small></div></div>
+              <div class="anext-chip-row">
+                ${(tierCrests?.getStyles?.() || [['imperial', '✦ Королевский 3D'], ['hologram', '◈ Голограмма'], ['neon', '✧ Неон-хрусталь'], ['classic', 'Оригинал']]).map(([id, label]) => `<button type="button" class="anext-chip-btn" data-set-letterstyle="${id}" aria-pressed="false">${label}</button>`).join('')}
               </div>
             </div>
             <div class="anext-set-card">
@@ -401,12 +407,19 @@ function createSettingsHub({ audio, ultra }) {
       document.getElementById('fxGlow')?.dispatchEvent(new Event('change', { bubbles: true }));
     });
 
+    dlg.querySelectorAll('[data-set-letterstyle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        tierCrests?.setStyle(btn.dataset.setLetterstyle);
+        syncAll();
+      });
+    });
+
     dlg.querySelector('[data-set-open-studio]').addEventListener('click', () => {
       dlg.close();
       document.getElementById('asOpen')?.click();
     });
 
-    for (const ev of ['astrava-next-audio', 'astrava-next-effects', 'astrava-next-cardfx', 'fx-change', 'quality-change', 'motion-change', 'astral-atmosphere-change']) {
+    for (const ev of ['astrava-next-audio', 'astrava-next-effects', 'astrava-next-cardfx', 'astrava-letter-style-change', 'fx-change', 'quality-change', 'motion-change', 'astral-atmosphere-change']) {
       addEventListener(ev, () => { if (dlg.open) syncAll(); });
     }
   }
@@ -469,6 +482,9 @@ function createSettingsHub({ audio, ultra }) {
       const legacyBtn = document.querySelector(`#fxPanel .fx-seg[data-seg="${seg}"] [data-v="${val}"]`);
       b.setAttribute('aria-pressed', String(Boolean(legacyBtn?.classList.contains('on'))));
     });
+
+    const curLetter = tierCrests?.style || document.body.dataset.letterStyle || 'imperial';
+    dlg.querySelectorAll('[data-set-letterstyle]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLetterstyle === curLetter)));
 
     const legacySize = document.getElementById('cardSize');
     if (legacySize) {
@@ -748,7 +764,7 @@ function injectBoosterEntryPoints(booster) {
   }
 }
 
-function createCommandPalette({ audio, helix, importer, ultra, settingsHub, booster }) {
+function createCommandPalette({ audio, helix, importer, ultra, settingsHub, booster, tierCrests }) {
   let dlg = null;
   let selectedIdx = 0;
   let filtered = [];
@@ -760,7 +776,8 @@ function createCommandPalette({ audio, helix, importer, ultra, settingsHub, boos
     ...(booster ? [{ id: 'booster', title: 'Открыть 3D-Бустер воспоминаний', sub: 'Сорви фольгу и получи 3 карты', kbd: 'Alt+B', run: () => booster.open() }] : []),
     { id: 'import', title: 'Поиск и импорт из AniList', sub: 'Обложки и серии', kbd: 'Alt+I', run: () => importer.open() },
     { id: 'ultra', title: 'Переключить Ультра FX', sub: 'Пламя, аура и голография', kbd: 'FX', run: () => ultra.setEnabled(!ultra.enabled) },
-    { id: 'audio', title: 'Переключить музыку ASTRAVA', sub: '5 композиций и эмбиент миров', kbd: 'Audio', run: () => audio.toggle() },
+    { id: 'audio', title: 'Переключить музыку ASTRAVA', sub: '10 композиций (Вайолет, Фрирен и др.)', kbd: 'Audio', run: () => audio.toggle() },
+    ...(tierCrests ? [{ id: 'letters', title: 'Сменить стиль букв S / A / B / C', sub: 'Королевский 3D · Голограмма · Неон · Оригинал', kbd: '3D', run: () => { const order = ['imperial', 'hologram', 'neon', 'classic']; const next = order[(order.indexOf(tierCrests.style) + 1) % order.length]; tierCrests.setStyle(next); } }] : []),
     { id: 'studio', title: 'Открыть Студию оформления', sub: '9 миров и 4 темы', kbd: 'Studio', run: () => document.getElementById('asOpen')?.click() }
   ];
 

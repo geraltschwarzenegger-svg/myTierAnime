@@ -20,6 +20,8 @@ class ObservatoryDiorama3D {
   #startTime = 0;
   #target = { x: 0, y: 0 };
   #current = { x: 0, y: 0 };
+  #cachedWorld = '';
+  #cachedTint = [0.55, 0.68, 1.0];
   #observer;
 
   init() {
@@ -35,7 +37,7 @@ class ObservatoryDiorama3D {
     this.#canvas = canvas;
 
     try {
-      const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'default' });
+      const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'default' });
       if (!gl) return;
       this.#gl = gl;
       if (!this.#compile()) return;
@@ -293,7 +295,7 @@ class ObservatoryDiorama3D {
     if (!this.#canvas || !this.#host) return;
     const w = this.#host.clientWidth, h = this.#host.clientHeight;
     if (!w || !h) return;
-    const dpr = Math.min(devicePixelRatio || 1, 1.75);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     const rw = Math.round(w * dpr), rh = Math.round(h * dpr);
     if (this.#canvas.width !== rw || this.#canvas.height !== rh) {
       this.#canvas.width = rw;
@@ -303,6 +305,8 @@ class ObservatoryDiorama3D {
 
   #worldRgb() {
     const world = window.AstralStudio?.effective?.().atmosphere || 'midnight';
+    if (this.#cachedWorld === world) return this.#cachedTint;
+    this.#cachedWorld = world;
     const map = {
       midnight: [0.55, 0.68, 1.0],
       ember: [1.0, 0.62, 0.36],
@@ -314,7 +318,8 @@ class ObservatoryDiorama3D {
       storm: [0.76, 0.62, 1.0],
       snow: [0.82, 0.94, 1.0]
     };
-    return map[world] || map.midnight;
+    this.#cachedTint = map[world] || map.midnight;
+    return this.#cachedTint;
   }
 
   #canAnimate() {

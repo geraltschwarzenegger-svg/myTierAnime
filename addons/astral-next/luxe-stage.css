@@ -191,8 +191,7 @@ body.scene-layout-ready.as-enabled .hero-cta:hover {
   z-index: 9;
   appearance: none;
   border: 1px solid rgba(248, 226, 178, 0.55);
-  background: rgba(10, 14, 28, 0.84);
-  backdrop-filter: blur(10px);
+  background: rgba(10, 14, 28, 0.86);
   color: #fff3d1;
   border-radius: 999px;
   padding: 3px 7px;
@@ -208,6 +207,7 @@ body.scene-layout-ready.as-enabled .hero-cta:hover {
 .card:hover .anext-card-3d-quick {
   opacity: 1;
   pointer-events: auto;
+  backdrop-filter: blur(10px);
   transform: translateY(0) scale(1);
 }
 .anext-card-3d-quick:hover {
@@ -829,4 +829,200 @@ body:is(.editing, .exporting, .motion-calm, .as-still) .anext-card-3d-quick {
 ::view-transition-group(astrava-active-poster) {
   animation-duration: 320ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 11. Premium 3D Tier Letters & Orbital Crests (S / A / B / C) — non-destructive */
+.as-enabled .tier {
+  contain: style;
+}
+.as-enabled .s-album .album-frame {
+  contain: layout paint style;
+}
+
+.anext-tier-crest {
+  position: absolute;
+  inset: -14px -10px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  z-index: 0;
+  color: var(--t);
+}
+.anext-crest-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: translateZ(-14px);
+  animation: anextCrestFloat 9s ease-in-out infinite;
+}
+.anext-crest-art svg {
+  width: 100%;
+  height: 100%;
+  max-width: 146px;
+  max-height: 146px;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px var(--tg));
+}
+.anext-crest-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--t) 55%, transparent);
+  box-shadow: 0 0 14px -2px var(--tg), inset 0 0 10px -4px var(--tg);
+}
+.anext-crest-ring.r1 {
+  width: 112px;
+  height: 112px;
+  margin: -56px 0 0 -56px;
+  border-top-color: color-mix(in srgb, var(--t2) 92%, #fff);
+  border-right-color: transparent;
+  animation: anextOrbitA 10s linear infinite;
+}
+.anext-crest-ring.r2 {
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  border-style: dashed;
+  opacity: 0.62;
+  animation: anextOrbitB 13s linear infinite reverse;
+}
+
+@keyframes anextCrestFloat {
+  0%, 100% { transform: translateZ(-14px) rotateZ(-4deg) scale(0.98); opacity: 0.78; }
+  50% { transform: translateZ(-6px) rotateZ(4deg) scale(1.03); opacity: 1; }
+}
+@keyframes anextOrbitA {
+  0% { transform: rotateX(64deg) rotateY(-22deg) rotateZ(0deg); }
+  100% { transform: rotateX(64deg) rotateY(-22deg) rotateZ(360deg); }
+}
+@keyframes anextOrbitB {
+  0% { transform: rotateX(58deg) rotateY(34deg) rotateZ(0deg); }
+  100% { transform: rotateX(58deg) rotateY(34deg) rotateZ(360deg); }
+}
+@keyframes anextImperialSheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes anextHaloBreathe {
+  0%, 100% { opacity: calc(0.45 * var(--glow-mult, 1)); transform: translateZ(-2px) scale(0.98); }
+  50% { opacity: calc(0.88 * var(--glow-mult, 1)); transform: translateZ(-2px) scale(1.04); }
+}
+@keyframes anextHoloSpectrum {
+  0% { background-position: 0% 50%; filter: drop-shadow(0 2px 10px rgba(130, 232, 255, 0.55)); }
+  50% { background-position: 100% 50%; filter: drop-shadow(0 2px 14px rgba(255, 178, 236, 0.65)); }
+  100% { background-position: 0% 50%; filter: drop-shadow(0 2px 10px rgba(130, 232, 255, 0.55)); }
+}
+
+/* Style 1 (Default): Imperial 3D Sculpted Gold / Aquamarine / Amethyst / Emerald */
+body[data-letter-style="imperial"] .badge .ll {
+  font-family: 'Prata', 'Shippori Mincho', Georgia, serif;
+  font-size: clamp(64px, 5.2vw, 82px);
+  letter-spacing: 0.02em;
+}
+body[data-letter-style="imperial"] .badge .ll.back {
+  color: color-mix(in srgb, var(--t) 48%, #070914);
+}
+body[data-letter-style="imperial"] .badge .ll.face {
+  background-size: 260% 260%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: translateZ(5px);
+  animation: anextImperialSheen 4.8s ease-in-out infinite;
+}
+body[data-letter-style="imperial"] .tier[data-rank="1"] .badge .ll.face {
+  background-image: linear-gradient(135deg, #fff9e6 0%, #ffd978 26%, #ffae42 48%, #fff4cf 64%, #e8893c 82%, #ffe39b 100%);
+  filter: drop-shadow(0 1px 0 rgba(255, 252, 232, 0.72)) drop-shadow(0 0 14px rgba(255, 198, 92, 0.68));
+}
+body[data-letter-style="imperial"] .tier[data-rank="2"] .badge .ll.face {
+  background-image: linear-gradient(135deg, #f2ffff 0%, #8ff6ff 28%, #34c9d8 52%, #e0ffff 68%, #5aaeff 100%);
+  filter: drop-shadow(0 1px 0 rgba(235, 255, 255, 0.68)) drop-shadow(0 0 13px rgba(72, 224, 236, 0.62));
+}
+body[data-letter-style="imperial"] .tier[data-rank="3"] .badge .ll.face {
+  background-image: linear-gradient(135deg, #f8f0ff 0%, #d4b0ff 28%, #986bff 52%, #f0e4ff 68%, #c77dff 100%);
+  filter: drop-shadow(0 1px 0 rgba(246, 236, 255, 0.65)) drop-shadow(0 0 13px rgba(172, 126, 255, 0.6));
+}
+body[data-letter-style="imperial"] .tier[data-rank="4"] .badge .ll.face {
+  background-image: linear-gradient(135deg, #f2fff8 0%, #9ff2c8 28%, #f0c975 52%, #e6fff2 68%, #58c996 100%);
+  filter: drop-shadow(0 1px 0 rgba(238, 255, 245, 0.62)) drop-shadow(0 0 12px rgba(124, 226, 174, 0.54));
+}
+body[data-letter-style="imperial"] .badge .ll.halo {
+  filter: blur(11px) saturate(155%);
+  animation: anextHaloBreathe 4.6s ease-in-out infinite;
+}
+
+/* Style 2: Hologram Prism Letters */
+body[data-letter-style="hologram"] .badge .ll {
+  font-family: 'Prata', 'Shippori Mincho', Georgia, serif;
+  font-size: clamp(64px, 5.2vw, 80px);
+}
+body[data-letter-style="hologram"] .badge .ll.face {
+  background-image: linear-gradient(125deg, #ffe59e 0%, #7ff4ff 22%, #ec9eff 44%, #9cffcb 66%, #fff5d6 84%, #7ff4ff 100%);
+  background-size: 280% 280%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: translateZ(5px);
+  animation: anextHoloSpectrum 5.2s ease-in-out infinite;
+}
+body[data-letter-style="hologram"] .badge .ll.halo {
+  animation: anextHaloBreathe 4.2s ease-in-out infinite;
+}
+
+/* Style 3: Neon Crystal Glass Letters */
+body[data-letter-style="neon"] .badge .ll {
+  font-family: 'Prata', 'Shippori Mincho', Georgia, serif;
+  font-size: clamp(64px, 5.2vw, 80px);
+}
+body[data-letter-style="neon"] .badge .ll.back {
+  color: color-mix(in srgb, var(--t) 28%, transparent);
+}
+body[data-letter-style="neon"] .badge .ll.face {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, color-mix(in srgb, var(--t) 42%, transparent) 62%, color-mix(in srgb, var(--t2) 85%, #fff) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--t) 85%, #fff);
+  filter: drop-shadow(0 0 8px var(--t)) drop-shadow(0 0 18px var(--tg));
+  transform: translateZ(6px);
+}
+body[data-letter-style="neon"] .badge .ll.halo {
+  animation: anextHaloBreathe 3.4s ease-in-out infinite;
+}
+
+/* Pearl (light skin) contrast tuning for premium letters */
+body[data-as-skin="pearl"][data-letter-style="imperial"] .badge .ll.back,
+body[data-as-skin="pearl"][data-letter-style="hologram"] .badge .ll.back {
+  color: color-mix(in srgb, var(--t) 55%, #1d2836);
+}
+body[data-as-skin="pearl"][data-letter-style="neon"] .badge .ll.face {
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--t) 80%, #192d36);
+}
+
+/* Classic mode: completely untouched original letters & emblems */
+body[data-letter-style="classic"] .anext-tier-crest {
+  display: none !important;
+}
+
+/* Strict zero-lag & reduced-motion gates for tier crests */
+.as-enabled .badge .lstage:not(.motion-visible) .anext-tier-crest *,
+.as-enabled:is(.motion-calm, .as-still, .tab-hidden, .exporting) .anext-tier-crest *,
+.as-enabled:not(.fx-tier-motion) .anext-tier-crest * {
+  animation-play-state: paused !important;
+}
+.as-enabled:is(.as-lite, .performance-lite, .exporting) .anext-tier-crest {
+  display: none !important;
+}
+@media (max-width: 720px) {
+  .anext-crest-ring.r1 { width: 82px; height: 82px; margin: -41px 0 0 -41px; }
+  .anext-crest-ring.r2 { width: 66px; height: 66px; margin: -33px 0 0 -33px; }
+  body[data-letter-style="imperial"] .badge .ll,
+  body[data-letter-style="hologram"] .badge .ll,
+  body[data-letter-style="neon"] .badge .ll {
+    font-size: 56px;
+  }
 }

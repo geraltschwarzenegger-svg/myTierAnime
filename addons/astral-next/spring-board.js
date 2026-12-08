@@ -18,9 +18,13 @@ class AstravaSpringBoard {
   #bokehCanvas;
   #bokehCtx;
   #bokehOrbs = [];
+  #bokehSprites = null;
+  #bokehWorld = '';
   #bokehFrame = 0;
   #lastBokehTs = 0;
   #pointerNorm = { x: 0, y: 0 };
+  #bleedQueue = [];
+  #bleedIdleId = 0;
 
   constructor({ ultra }) {
     this.#ultra = ultra;
@@ -211,6 +215,7 @@ class AstravaSpringBoard {
 
   #decorateCards() {
     const cards = document.querySelectorAll('#board .card[data-uid]');
+    this.#bleedQueue.length = 0;
     for (const card of cards) {
       if (!card.querySelector('.anext-card-3d-quick')) {
         const btn = document.createElement('button');
@@ -222,12 +227,32 @@ class AstravaSpringBoard {
         btn.textContent = '◈ 3D';
         card.appendChild(btn);
       }
-      const img = card.querySelector('img');
-      if (img?.complete && img.naturalWidth > 0) {
-        this.#ensureCardBleed(card);
-      } else if (img) {
-        img.addEventListener('load', () => this.#ensureCardBleed(card), { once: true });
+      if (card.dataset.bleedReady !== '1') this.#bleedQueue.push(card);
+    }
+    this.#scheduleBleedBatch();
+  }
+
+  #scheduleBleedBatch() {
+    if (this.#bleedIdleId || !this.#bleedQueue.length) return;
+    const run = deadline => {
+      this.#bleedIdleId = 0;
+      let count = 0;
+      while (this.#bleedQueue.length && count < 6) {
+        if (deadline && typeof deadline.timeRemaining === 'function' && deadline.timeRemaining() < 4) break;
+        const card = this.#bleedQueue.shift();
+        if (card?.isConnected && card.dataset.bleedReady !== '1') {
+          const img = card.querySelector('img');
+          if (img?.complete && img.naturalWidth > 0) this.#ensureCardBleed(card);
+          else if (img) img.addEventListener('load', () => this.#ensureCardBleed(card), { once: true });
+        }
+        count++;
       }
+      if (this.#bleedQueue.length) this.#scheduleBleedBatch();
+    };
+    if (typeof requestIdleCallback === 'function') {
+      this.#bleedIdleId = requestIdleCallback(run, { timeout: 350 });
+    } else {
+      this.#bleedIdleId = setTimeout(() => run(null), 40);
     }
   }
 
@@ -378,6 +403,28 @@ class AstravaSpringBoard {
     }
   }
 
+  #ensureBokehSprites() {
+    const world = window.AstralStudio?.effective?.().atmosphere || 'midnight';
+    if (this.#bokehSprites && this.#bokehWorld === world) return this.#bokehSprites;
+    this.#bokehWorld = world;
+    const [c1, c2] = this.#worldPalette();
+    const makeSprite = ([r, g, b]) => {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      const gctx = c.getContext('2d');
+      const grad = gctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.95)`);
+      grad.addColorStop(0.42, `rgba(${r}, ${g}, ${b}, 0.36)`);
+      grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+      gctx.fillStyle = grad;
+      gctx.fillRect(0, 0, 64, 64);
+      return c;
+    };
+    this.#bokehSprites = [makeSprite(c1), makeSprite(c2)];
+    return this.#bokehSprites;
+  }
+
   #tickBokeh = now => {
     this.#bokehFrame = 0;
     if (!this.#canBokeh()) {
@@ -394,9 +441,9 @@ class AstravaSpringBoard {
     const ctx = this.#bokehCtx;
     ctx.clearRect(0, 0, w, h);
 
-    const [c1, c2] = this.#worldPalette();
+    const [sp1, sp2] = this.#ensureBokehSprites();
     const bands = window.AstravaNext?.audio?.getBands?.() || { bass: 0, high: 0 };
-    const audioBoost = 1 + bands.bass * 0.45 + bands.high * 0.35;
+    const audioBoost = 1 + bands.bass * 0.42 + bands.high * 0.32;
     const t = now * 0.001;
 
     for (const orb of this.#bokehOrbs) {
@@ -408,19 +455,11 @@ class AstravaSpringBoard {
 
       const px = orb.x * w - this.#pointerNorm.x * 16 * orb.z;
       const py = orb.y * h - this.#pointerNorm.y * 12 * orb.z;
-      const radius = orb.r * (0.65 + orb.z * 0.65) * audioBoost;
-      const alpha = (0.055 + 0.085 * (0.5 + 0.5 * Math.sin(t * 1.4 + orb.phase))) * orb.z;
-      const [r, g, b] = orb.hueAlt ? c2 : c1;
-
-      const grad = ctx.createRadialGradient(px, py, 0, px, py, radius * 2.2);
-      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(alpha * 1.8).toFixed(3)})`);
-      grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.65).toFixed(3)})`);
-      grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(px, py, radius * 2.2, 0, Math.PI * 2);
-      ctx.fill();
+      const radius = orb.r * (0.65 + orb.z * 0.65) * audioBoost * 2.2;
+      ctx.globalAlpha = (0.1 + 0.16 * (0.5 + 0.5 * Math.sin(t * 1.4 + orb.phase))) * orb.z;
+      ctx.drawImage(orb.hueAlt ? sp2 : sp1, px - radius, py - radius, radius * 2, radius * 2);
     }
+    ctx.globalAlpha = 1;
 
     this.#bokehFrame = requestAnimationFrame(this.#tickBokeh);
   };
