@@ -12668,7 +12668,9 @@ SOFTWARE.
   return n;
  }
  const saved=read(KEY),legacy=read(FX_KEY)||{};
- let cfg=normalize(saved?.settings||{...DEFAULT,atm:legacy.atm||SCENES[bg.scene]||'midnight',particles:typeof legacy['fx-particles']==='boolean'?legacy['fx-particles']:true});
+ const savedSettings=saved?.settings?{...saved.settings}:null;
+ if(savedSettings&&(saved?.schema||1)<2&&savedSettings.sigil==='elements')savedSettings.sigil='sovereign3d';
+ let cfg=normalize(savedSettings||{...DEFAULT,atm:legacy.atm||SCENES[bg.scene]||'midnight',particles:typeof legacy['fx-particles']==='boolean'?legacy['fx-particles']:true});
  if(new URL(location.href).searchParams.get('overview')==='1')cfg.focus=false;
  let personal=saved?.personal?normalize(saved.personal):null,storageOK=true,syncingParticles=false,activeTier=0,lastScene=bg.scene,effective='',skin='',captureDepth=0;
  let drawFrame=0,clockTimer=0,scrollFrame=0,lastPaint=0,particles=[],width=1,height=1,phase=0,serial=0;
@@ -12680,7 +12682,7 @@ SOFTWARE.
  function mirrorLegacy() {
   const fx=read(FX_KEY)||{};fx.atm=cfg.atm;storageOK=put(FX_KEY,fx)&&storageOK;
  }
- function persist() {storageOK=put(KEY,{schema:1,settings:cfg,personal});mirrorLegacy();}
+ function persist() {storageOK=put(KEY,{schema:2,settings:cfg,personal});mirrorLegacy();}
  const overlay=el('div');overlay.id='asAtmosphere';overlay.setAttribute('aria-hidden','true');body.prepend(overlay);
  const canvas=el('canvas');canvas.id='asWeather';canvas.setAttribute('aria-hidden','true');overlay.after(canvas);
  const ctx=canvas.getContext('2d',{alpha:true});
@@ -15462,11 +15464,28 @@ body[data-letter-style="classic"] .anext-tier-crest {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 158px;
-  height: 158px;
+  width: 184px;
+  height: 184px;
   transform: translate(-50%, -50%) translateZ(-8px);
   pointer-events: none;
   z-index: 1;
+}
+.anext-sculpt-btn {
+  border-color: rgba(233, 198, 125, 0.46) !important;
+  background: linear-gradient(135deg, rgba(233, 198, 125, 0.15), rgba(114, 152, 242, 0.14)) !important;
+  color: #fff3d1 !important;
+}
+body[data-as-skin="pearl"] .anext-sculpt-btn {
+  color: #213742 !important;
+  border-color: rgba(84, 102, 116, 0.45) !important;
+}
+/* Fix settings tab pill vertical alignment */
+.anext-set-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
+  padding: 8px 14px;
 }
 .anext-sculpt-3d.is-demo {
   inset: 0;
@@ -15576,6 +15595,26 @@ body.as-enabled:is(.as-lite, .performance-lite, .exporting) .anext-sculpt-3d {
   height: 100%;
   border: 0;
   display: block;
+}
+.anext-yt-dock.is-inline {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  z-index: 2;
+  width: 100%;
+  margin-top: 10px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58), 0 0 24px -8px rgba(233, 198, 125, 0.34);
+}
+.anext-yt-note {
+  padding: 7px 11px;
+  font: 500 11px/1.35 var(--sans, system-ui);
+  color: #a9bad8;
+  background: rgba(8, 12, 24, 0.88);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.anext-yt-note a {
+  color: #ffe29a;
+  text-decoration: underline;
 }
 .anext-yt-dock.is-mini .anext-yt-frame {
   height: 0;
@@ -20170,14 +20209,16 @@ class AstravaTierSculptures3D {
           tilt: ((k % 3) - 1) * 0.65,
           size: 1.5 + (k % 3) * 0.7
         }));
+        const r = canvas.getBoundingClientRect();
+        const inView = isDemo || (r.bottom >= -40 && r.top <= innerHeight + 40);
         const inst = {
           canvas, ctx, tierIdx, isDemo,
-          visible: isDemo,
+          visible: inView,
           mx: 0, my: 0, targetMx: 0, targetMy: 0,
           phase: tierIdx * 1.45,
           sparks,
-          ring1: makeRingMesh(0.92, 2.2, 32),
-          ring2: makeRingMesh(0.76, 1.5, 28)
+          ring1: makeRingMesh(0.98, 2.5, 36),
+          ring2: makeRingMesh(0.82, 1.8, 32)
         };
         this.#instances.set(canvas, inst);
         if (!isDemo) this.#observer?.observe(canvas);
@@ -20245,7 +20286,7 @@ class AstravaTierSculptures3D {
 
     const cx = cssW * 0.5;
     const cy = cssH * 0.5;
-    const scale = Math.min(cssW, cssH) * (isDemo ? 0.37 : 0.40) * (1 + audio * 0.06);
+    const scale = Math.min(cssW, cssH) * (isDemo ? 0.40 : 0.44) * (1 + audio * 0.07);
     const pal = TIER_3D_PALETTES[tierIdx] || TIER_3D_PALETTES[0];
     const mode = this.#mode;
     const pearl = document.body.dataset.asSkin === 'pearl';
@@ -20298,10 +20339,8 @@ class AstravaTierSculptures3D {
 
     const ringTiltA = 1.08 + Math.sin(t * 0.5) * 0.16 + inst.my * 0.35;
     const ringSpinA = t * 0.58 + inst.mx * 0.45;
-    addRing(inst.ring1, ringTiltA, ringSpinA, 0.32, pal.rim, pearl ? 0.62 : 0.78, isDemo ? 1.3 : 1.9);
-    if (tierIdx === 0 || mode === 'astral3d') {
-      addRing(inst.ring2, -ringTiltA * 0.78, -ringSpinA * 1.15, -0.55, pal.hi, pearl ? 0.48 : 0.62, isDemo ? 1.0 : 1.35);
-    }
+    addRing(inst.ring1, ringTiltA, ringSpinA, 0.32, pal.rim, pearl ? 0.72 : 0.90, isDemo ? 1.5 : 2.3);
+    addRing(inst.ring2, -ringTiltA * 0.76, -ringSpinA * 1.15, -0.55, pal.hi, pearl ? 0.52 : 0.72, isDemo ? 1.1 : 1.6);
 
     // 2. Main 3D Faceted Sculpture Mesh (Blinn-Phong + Fresnel + Optional Optical Dispersion)
     const mesh = TIER_MESHES[tierIdx] || TIER_MESHES[0];
@@ -20505,6 +20544,8 @@ function initLuxuryUI({ audio, helix, importer, ultra, booster, tierCrests }) {
   injectAlbum3DButton(ultra);
   // 8. "✦ 3D-Бустер" entry points (sidebar, Studio header, keepsake deck)
   if (booster) injectBoosterEntryPoints(booster);
+  // 9. Quick 3D Sculpture switcher pill right in the main collection toolbar
+  injectToolbarSculptureSwitcher();
   const view = document.createElement('button');
   view.type = 'button';
   view.id = 'previewNextCard';
@@ -20532,54 +20573,83 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
   ];
   let ytDock = null;
   let ytActiveIdx = -1;
+  let ytPinned = false;
+
+  function ensureYtDock() {
+    if (ytDock) return ytDock;
+    ytDock = document.createElement('aside');
+    ytDock.className = 'anext-yt-dock';
+    ytDock.setAttribute('data-html2canvas-ignore', '');
+    ytDock.setAttribute('aria-label', 'Официальный плеер OP / ED');
+    ytDock.innerHTML = `
+      <div class="anext-yt-head">
+        <div class="anext-yt-meta"><b data-yt-title></b><span data-yt-sub></span></div>
+        <div class="anext-yt-btns">
+          <button type="button" data-yt-prev aria-label="Предыдущий OP/ED">⏮</button>
+          <button type="button" data-yt-next aria-label="Следующий OP/ED">⏭</button>
+          <button type="button" data-yt-pin title="Закрепить плеер на главной и закрыть настройки">📌</button>
+          <button type="button" data-yt-min aria-label="Свернуть видео">▾</button>
+          <a data-yt-ext target="_blank" rel="noopener noreferrer" title="Открыть на YouTube">↗</a>
+          <button type="button" data-yt-close aria-label="Закрыть плеер">×</button>
+        </div>
+      </div>
+      <div class="anext-yt-frame" data-yt-frame></div>
+      <div class="anext-yt-note">
+        <span>Если видео не грузится (нужен VPN для YouTube), открой <a data-yt-ext2 target="_blank" rel="noopener noreferrer">на YouTube ↗</a> или загрузи MP3 ниже.</span>
+      </div>
+    `;
+    ytDock.querySelector('[data-yt-prev]').onclick = () => openOfficialTrack((ytActiveIdx - 1 + OFFICIAL_OP_ED.length) % OFFICIAL_OP_ED.length);
+    ytDock.querySelector('[data-yt-next]').onclick = () => openOfficialTrack((ytActiveIdx + 1) % OFFICIAL_OP_ED.length);
+    ytDock.querySelector('[data-yt-pin]').onclick = () => {
+      ytPinned = true;
+      ytDock.classList.remove('is-inline');
+      document.body.appendChild(ytDock);
+      if (dlg?.open) dlg.close();
+    };
+    ytDock.querySelector('[data-yt-min]').onclick = () => {
+      const mini = ytDock.classList.toggle('is-mini');
+      ytDock.querySelector('[data-yt-min]').textContent = mini ? '▴' : '▾';
+    };
+    ytDock.querySelector('[data-yt-close]').onclick = () => {
+      ytDock.querySelector('[data-yt-frame]').replaceChildren();
+      ytDock.hidden = true;
+      ytActiveIdx = -1;
+      ytPinned = false;
+      syncAll();
+    };
+    return ytDock;
+  }
 
   function openOfficialTrack(idx) {
     const item = OFFICIAL_OP_ED[idx];
     if (!item) return;
     ytActiveIdx = idx;
     if (audio.enabled) audio.toggle(false, false);
-    if (!ytDock) {
-      ytDock = document.createElement('aside');
-      ytDock.className = 'anext-yt-dock';
-      ytDock.setAttribute('data-html2canvas-ignore', '');
-      ytDock.setAttribute('aria-label', 'Официальный плеер OP / ED');
-      ytDock.innerHTML = `
-        <div class="anext-yt-head">
-          <div class="anext-yt-meta"><b data-yt-title></b><span data-yt-sub></span></div>
-          <div class="anext-yt-btns">
-            <button type="button" data-yt-prev aria-label="Предыдущий OP/ED">⏮</button>
-            <button type="button" data-yt-next aria-label="Следующий OP/ED">⏭</button>
-            <button type="button" data-yt-min aria-label="Свернуть видео">▾</button>
-            <a data-yt-ext target="_blank" rel="noopener noreferrer" title="Открыть на YouTube">↗</a>
-            <button type="button" data-yt-close aria-label="Закрыть плеер">×</button>
-          </div>
-        </div>
-        <div class="anext-yt-frame" data-yt-frame></div>
-      `;
-      document.body.appendChild(ytDock);
-      ytDock.querySelector('[data-yt-prev]').onclick = () => openOfficialTrack((ytActiveIdx - 1 + OFFICIAL_OP_ED.length) % OFFICIAL_OP_ED.length);
-      ytDock.querySelector('[data-yt-next]').onclick = () => openOfficialTrack((ytActiveIdx + 1) % OFFICIAL_OP_ED.length);
-      ytDock.querySelector('[data-yt-min]').onclick = () => {
-        const mini = ytDock.classList.toggle('is-mini');
-        ytDock.querySelector('[data-yt-min]').textContent = mini ? '▴' : '▾';
-      };
-      ytDock.querySelector('[data-yt-close]').onclick = () => {
-        ytDock.querySelector('[data-yt-frame]').replaceChildren();
-        ytDock.hidden = true;
-        ytActiveIdx = -1;
-        syncAll();
-      };
+    const dock = ensureYtDock();
+    const inlineSlot = dlg?.open ? dlg.querySelector('[data-yt-inline-slot]') : null;
+    if (inlineSlot && !ytPinned) {
+      dock.classList.add('is-inline');
+      if (dock.parentElement !== inlineSlot) inlineSlot.replaceChildren(dock);
+    } else {
+      dock.classList.remove('is-inline');
+      if (dock.parentElement !== document.body) document.body.appendChild(dock);
     }
-    ytDock.hidden = false;
-    ytDock.querySelector('[data-yt-title]').textContent = `${item.tag} · ${item.title}`;
-    ytDock.querySelector('[data-yt-sub]').textContent = item.sub;
-    ytDock.querySelector('[data-yt-ext]').href = `https://www.youtube.com/watch?v=${item.id}`;
+    dock.hidden = false;
+    dock.classList.remove('is-mini');
+    dock.querySelector('[data-yt-min]').textContent = '▾';
+    dock.querySelector('[data-yt-title]').textContent = `${item.tag} · ${item.title}`;
+    dock.querySelector('[data-yt-sub]').textContent = item.sub;
+    const watchUrl = `https://www.youtube.com/watch?v=${item.id}`;
+    dock.querySelector('[data-yt-ext]').href = watchUrl;
+    dock.querySelector('[data-yt-ext2]').href = watchUrl;
     const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&rel=0`;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.src = `https://www.youtube.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0`;
     iframe.title = item.title;
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     iframe.allowFullscreen = true;
-    ytDock.querySelector('[data-yt-frame]').replaceChildren(iframe);
+    dock.querySelector('[data-yt-frame]').replaceChildren(iframe);
+    if (inlineSlot && !ytPinned) dock.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     syncAll();
   }
 
@@ -20694,6 +20764,7 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
                   </button>
                 `).join('')}
               </div>
+              <div class="anext-yt-inline-slot" data-yt-inline-slot></div>
             </div>
             <div class="anext-set-card wide anext-custom-audio" data-custom-dropzone>
               <div class="anext-set-row">
@@ -21385,6 +21456,38 @@ function injectIntoStudio({ audio, helix, importer, ultra, palette, settingsHub 
   section.querySelector('[data-anext-helix]').addEventListener('click', () => { closeStudio(); helix.open(); });
   section.querySelector('[data-anext-import]').addEventListener('click', () => { closeStudio(); importer.open(); });
   section.querySelector('[data-anext-cmd]').addEventListener('click', () => { closeStudio(); palette.open(); });
+}
+
+function injectToolbarSculptureSwitcher() {
+  const bar = document.querySelector('.toolbar');
+  if (!bar || bar.querySelector('[data-toolbar-sculpt]')) return;
+  const MODES = [
+    ['sovereign3d', '✦ 3D: Суверен'],
+    ['prism3d', '◈ 3D: Призма'],
+    ['astral3d', '✧ 3D: Астрал'],
+    ['elements', 'Стихии']
+  ];
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn anext-sculpt-btn';
+  btn.setAttribute('data-toolbar-sculpt', '');
+  btn.setAttribute('data-html2canvas-ignore', '');
+  btn.title = 'Переключить 3D-скульптуры тиров S / A / B / C';
+  const syncLabel = () => {
+    const cur = window.AstralStudio?.settings?.().sigil || document.body.dataset.asSigil || 'sovereign3d';
+    const found = MODES.find(([id]) => id === cur);
+    btn.textContent = found ? found[1] : '✦ 3D-Скульптуры';
+  };
+  btn.addEventListener('click', () => {
+    const cur = window.AstralStudio?.settings?.().sigil || 'sovereign3d';
+    const idx = MODES.findIndex(([id]) => id === cur);
+    const [nextId] = MODES[(idx + 1) % MODES.length];
+    window.AstralStudio?.set?.({ sigil: nextId });
+    syncLabel();
+  });
+  new MutationObserver(syncLabel).observe(document.body, { attributes: true, attributeFilter: ['data-as-sigil'] });
+  syncLabel();
+  bar.appendChild(btn);
 }
 
 function injectBoosterEntryPoints(booster) {

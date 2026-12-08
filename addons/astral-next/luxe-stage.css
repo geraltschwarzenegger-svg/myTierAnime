@@ -1116,11 +1116,28 @@ body[data-letter-style="classic"] .anext-tier-crest {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 158px;
-  height: 158px;
+  width: 184px;
+  height: 184px;
   transform: translate(-50%, -50%) translateZ(-8px);
   pointer-events: none;
   z-index: 1;
+}
+.anext-sculpt-btn {
+  border-color: rgba(233, 198, 125, 0.46) !important;
+  background: linear-gradient(135deg, rgba(233, 198, 125, 0.15), rgba(114, 152, 242, 0.14)) !important;
+  color: #fff3d1 !important;
+}
+body[data-as-skin="pearl"] .anext-sculpt-btn {
+  color: #213742 !important;
+  border-color: rgba(84, 102, 116, 0.45) !important;
+}
+/* Fix settings tab pill vertical alignment */
+.anext-set-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
+  padding: 8px 14px;
 }
 .anext-sculpt-3d.is-demo {
   inset: 0;
@@ -1230,6 +1247,26 @@ body.as-enabled:is(.as-lite, .performance-lite, .exporting) .anext-sculpt-3d {
   height: 100%;
   border: 0;
   display: block;
+}
+.anext-yt-dock.is-inline {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  z-index: 2;
+  width: 100%;
+  margin-top: 10px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58), 0 0 24px -8px rgba(233, 198, 125, 0.34);
+}
+.anext-yt-note {
+  padding: 7px 11px;
+  font: 500 11px/1.35 var(--sans, system-ui);
+  color: #a9bad8;
+  background: rgba(8, 12, 24, 0.88);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.anext-yt-note a {
+  color: #ffe29a;
+  text-decoration: underline;
 }
 .anext-yt-dock.is-mini .anext-yt-frame {
   height: 0;

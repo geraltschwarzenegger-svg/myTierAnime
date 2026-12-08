@@ -90,6 +90,8 @@ function initLuxuryUI({ audio, helix, importer, ultra, booster, tierCrests }) {
   injectAlbum3DButton(ultra);
   // 8. "✦ 3D-Бустер" entry points (sidebar, Studio header, keepsake deck)
   if (booster) injectBoosterEntryPoints(booster);
+  // 9. Quick 3D Sculpture switcher pill right in the main collection toolbar
+  injectToolbarSculptureSwitcher();
   const view = document.createElement('button');
   view.type = 'button';
   view.id = 'previewNextCard';
@@ -117,54 +119,83 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
   ];
   let ytDock = null;
   let ytActiveIdx = -1;
+  let ytPinned = false;
+
+  function ensureYtDock() {
+    if (ytDock) return ytDock;
+    ytDock = document.createElement('aside');
+    ytDock.className = 'anext-yt-dock';
+    ytDock.setAttribute('data-html2canvas-ignore', '');
+    ytDock.setAttribute('aria-label', 'Официальный плеер OP / ED');
+    ytDock.innerHTML = `
+      <div class="anext-yt-head">
+        <div class="anext-yt-meta"><b data-yt-title></b><span data-yt-sub></span></div>
+        <div class="anext-yt-btns">
+          <button type="button" data-yt-prev aria-label="Предыдущий OP/ED">⏮</button>
+          <button type="button" data-yt-next aria-label="Следующий OP/ED">⏭</button>
+          <button type="button" data-yt-pin title="Закрепить плеер на главной и закрыть настройки">📌</button>
+          <button type="button" data-yt-min aria-label="Свернуть видео">▾</button>
+          <a data-yt-ext target="_blank" rel="noopener noreferrer" title="Открыть на YouTube">↗</a>
+          <button type="button" data-yt-close aria-label="Закрыть плеер">×</button>
+        </div>
+      </div>
+      <div class="anext-yt-frame" data-yt-frame></div>
+      <div class="anext-yt-note">
+        <span>Если видео не грузится (нужен VPN для YouTube), открой <a data-yt-ext2 target="_blank" rel="noopener noreferrer">на YouTube ↗</a> или загрузи MP3 ниже.</span>
+      </div>
+    `;
+    ytDock.querySelector('[data-yt-prev]').onclick = () => openOfficialTrack((ytActiveIdx - 1 + OFFICIAL_OP_ED.length) % OFFICIAL_OP_ED.length);
+    ytDock.querySelector('[data-yt-next]').onclick = () => openOfficialTrack((ytActiveIdx + 1) % OFFICIAL_OP_ED.length);
+    ytDock.querySelector('[data-yt-pin]').onclick = () => {
+      ytPinned = true;
+      ytDock.classList.remove('is-inline');
+      document.body.appendChild(ytDock);
+      if (dlg?.open) dlg.close();
+    };
+    ytDock.querySelector('[data-yt-min]').onclick = () => {
+      const mini = ytDock.classList.toggle('is-mini');
+      ytDock.querySelector('[data-yt-min]').textContent = mini ? '▴' : '▾';
+    };
+    ytDock.querySelector('[data-yt-close]').onclick = () => {
+      ytDock.querySelector('[data-yt-frame]').replaceChildren();
+      ytDock.hidden = true;
+      ytActiveIdx = -1;
+      ytPinned = false;
+      syncAll();
+    };
+    return ytDock;
+  }
 
   function openOfficialTrack(idx) {
     const item = OFFICIAL_OP_ED[idx];
     if (!item) return;
     ytActiveIdx = idx;
     if (audio.enabled) audio.toggle(false, false);
-    if (!ytDock) {
-      ytDock = document.createElement('aside');
-      ytDock.className = 'anext-yt-dock';
-      ytDock.setAttribute('data-html2canvas-ignore', '');
-      ytDock.setAttribute('aria-label', 'Официальный плеер OP / ED');
-      ytDock.innerHTML = `
-        <div class="anext-yt-head">
-          <div class="anext-yt-meta"><b data-yt-title></b><span data-yt-sub></span></div>
-          <div class="anext-yt-btns">
-            <button type="button" data-yt-prev aria-label="Предыдущий OP/ED">⏮</button>
-            <button type="button" data-yt-next aria-label="Следующий OP/ED">⏭</button>
-            <button type="button" data-yt-min aria-label="Свернуть видео">▾</button>
-            <a data-yt-ext target="_blank" rel="noopener noreferrer" title="Открыть на YouTube">↗</a>
-            <button type="button" data-yt-close aria-label="Закрыть плеер">×</button>
-          </div>
-        </div>
-        <div class="anext-yt-frame" data-yt-frame></div>
-      `;
-      document.body.appendChild(ytDock);
-      ytDock.querySelector('[data-yt-prev]').onclick = () => openOfficialTrack((ytActiveIdx - 1 + OFFICIAL_OP_ED.length) % OFFICIAL_OP_ED.length);
-      ytDock.querySelector('[data-yt-next]').onclick = () => openOfficialTrack((ytActiveIdx + 1) % OFFICIAL_OP_ED.length);
-      ytDock.querySelector('[data-yt-min]').onclick = () => {
-        const mini = ytDock.classList.toggle('is-mini');
-        ytDock.querySelector('[data-yt-min]').textContent = mini ? '▴' : '▾';
-      };
-      ytDock.querySelector('[data-yt-close]').onclick = () => {
-        ytDock.querySelector('[data-yt-frame]').replaceChildren();
-        ytDock.hidden = true;
-        ytActiveIdx = -1;
-        syncAll();
-      };
+    const dock = ensureYtDock();
+    const inlineSlot = dlg?.open ? dlg.querySelector('[data-yt-inline-slot]') : null;
+    if (inlineSlot && !ytPinned) {
+      dock.classList.add('is-inline');
+      if (dock.parentElement !== inlineSlot) inlineSlot.replaceChildren(dock);
+    } else {
+      dock.classList.remove('is-inline');
+      if (dock.parentElement !== document.body) document.body.appendChild(dock);
     }
-    ytDock.hidden = false;
-    ytDock.querySelector('[data-yt-title]').textContent = `${item.tag} · ${item.title}`;
-    ytDock.querySelector('[data-yt-sub]').textContent = item.sub;
-    ytDock.querySelector('[data-yt-ext]').href = `https://www.youtube.com/watch?v=${item.id}`;
+    dock.hidden = false;
+    dock.classList.remove('is-mini');
+    dock.querySelector('[data-yt-min]').textContent = '▾';
+    dock.querySelector('[data-yt-title]').textContent = `${item.tag} · ${item.title}`;
+    dock.querySelector('[data-yt-sub]').textContent = item.sub;
+    const watchUrl = `https://www.youtube.com/watch?v=${item.id}`;
+    dock.querySelector('[data-yt-ext]').href = watchUrl;
+    dock.querySelector('[data-yt-ext2]').href = watchUrl;
     const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&rel=0`;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.src = `https://www.youtube.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0`;
     iframe.title = item.title;
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     iframe.allowFullscreen = true;
-    ytDock.querySelector('[data-yt-frame]').replaceChildren(iframe);
+    dock.querySelector('[data-yt-frame]').replaceChildren(iframe);
+    if (inlineSlot && !ytPinned) dock.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     syncAll();
   }
 
@@ -279,6 +310,7 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
                   </button>
                 `).join('')}
               </div>
+              <div class="anext-yt-inline-slot" data-yt-inline-slot></div>
             </div>
             <div class="anext-set-card wide anext-custom-audio" data-custom-dropzone>
               <div class="anext-set-row">
@@ -970,6 +1002,38 @@ function injectIntoStudio({ audio, helix, importer, ultra, palette, settingsHub 
   section.querySelector('[data-anext-helix]').addEventListener('click', () => { closeStudio(); helix.open(); });
   section.querySelector('[data-anext-import]').addEventListener('click', () => { closeStudio(); importer.open(); });
   section.querySelector('[data-anext-cmd]').addEventListener('click', () => { closeStudio(); palette.open(); });
+}
+
+function injectToolbarSculptureSwitcher() {
+  const bar = document.querySelector('.toolbar');
+  if (!bar || bar.querySelector('[data-toolbar-sculpt]')) return;
+  const MODES = [
+    ['sovereign3d', '✦ 3D: Суверен'],
+    ['prism3d', '◈ 3D: Призма'],
+    ['astral3d', '✧ 3D: Астрал'],
+    ['elements', 'Стихии']
+  ];
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn anext-sculpt-btn';
+  btn.setAttribute('data-toolbar-sculpt', '');
+  btn.setAttribute('data-html2canvas-ignore', '');
+  btn.title = 'Переключить 3D-скульптуры тиров S / A / B / C';
+  const syncLabel = () => {
+    const cur = window.AstralStudio?.settings?.().sigil || document.body.dataset.asSigil || 'sovereign3d';
+    const found = MODES.find(([id]) => id === cur);
+    btn.textContent = found ? found[1] : '✦ 3D-Скульптуры';
+  };
+  btn.addEventListener('click', () => {
+    const cur = window.AstralStudio?.settings?.().sigil || 'sovereign3d';
+    const idx = MODES.findIndex(([id]) => id === cur);
+    const [nextId] = MODES[(idx + 1) % MODES.length];
+    window.AstralStudio?.set?.({ sigil: nextId });
+    syncLabel();
+  });
+  new MutationObserver(syncLabel).observe(document.body, { attributes: true, attributeFilter: ['data-as-sigil'] });
+  syncLabel();
+  bar.appendChild(btn);
 }
 
 function injectBoosterEntryPoints(booster) {

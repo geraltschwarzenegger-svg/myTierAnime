@@ -62,7 +62,9 @@ SOFTWARE.
   return n;
  }
  const saved=read(KEY),legacy=read(FX_KEY)||{};
- let cfg=normalize(saved?.settings||{...DEFAULT,atm:legacy.atm||SCENES[bg.scene]||'midnight',particles:typeof legacy['fx-particles']==='boolean'?legacy['fx-particles']:true});
+ const savedSettings=saved?.settings?{...saved.settings}:null;
+ if(savedSettings&&(saved?.schema||1)<2&&savedSettings.sigil==='elements')savedSettings.sigil='sovereign3d';
+ let cfg=normalize(savedSettings||{...DEFAULT,atm:legacy.atm||SCENES[bg.scene]||'midnight',particles:typeof legacy['fx-particles']==='boolean'?legacy['fx-particles']:true});
  if(new URL(location.href).searchParams.get('overview')==='1')cfg.focus=false;
  let personal=saved?.personal?normalize(saved.personal):null,storageOK=true,syncingParticles=false,activeTier=0,lastScene=bg.scene,effective='',skin='',captureDepth=0;
  let drawFrame=0,clockTimer=0,scrollFrame=0,lastPaint=0,particles=[],width=1,height=1,phase=0,serial=0;
@@ -74,7 +76,7 @@ SOFTWARE.
  function mirrorLegacy() {
   const fx=read(FX_KEY)||{};fx.atm=cfg.atm;storageOK=put(FX_KEY,fx)&&storageOK;
  }
- function persist() {storageOK=put(KEY,{schema:1,settings:cfg,personal});mirrorLegacy();}
+ function persist() {storageOK=put(KEY,{schema:2,settings:cfg,personal});mirrorLegacy();}
  const overlay=el('div');overlay.id='asAtmosphere';overlay.setAttribute('aria-hidden','true');body.prepend(overlay);
  const canvas=el('canvas');canvas.id='asWeather';canvas.setAttribute('aria-hidden','true');overlay.after(canvas);
  const ctx=canvas.getContext('2d',{alpha:true});

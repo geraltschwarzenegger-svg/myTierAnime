@@ -264,14 +264,16 @@ class AstravaTierSculptures3D {
           tilt: ((k % 3) - 1) * 0.65,
           size: 1.5 + (k % 3) * 0.7
         }));
+        const r = canvas.getBoundingClientRect();
+        const inView = isDemo || (r.bottom >= -40 && r.top <= innerHeight + 40);
         const inst = {
           canvas, ctx, tierIdx, isDemo,
-          visible: isDemo,
+          visible: inView,
           mx: 0, my: 0, targetMx: 0, targetMy: 0,
           phase: tierIdx * 1.45,
           sparks,
-          ring1: makeRingMesh(0.92, 2.2, 32),
-          ring2: makeRingMesh(0.76, 1.5, 28)
+          ring1: makeRingMesh(0.98, 2.5, 36),
+          ring2: makeRingMesh(0.82, 1.8, 32)
         };
         this.#instances.set(canvas, inst);
         if (!isDemo) this.#observer?.observe(canvas);
@@ -339,7 +341,7 @@ class AstravaTierSculptures3D {
 
     const cx = cssW * 0.5;
     const cy = cssH * 0.5;
-    const scale = Math.min(cssW, cssH) * (isDemo ? 0.37 : 0.40) * (1 + audio * 0.06);
+    const scale = Math.min(cssW, cssH) * (isDemo ? 0.40 : 0.44) * (1 + audio * 0.07);
     const pal = TIER_3D_PALETTES[tierIdx] || TIER_3D_PALETTES[0];
     const mode = this.#mode;
     const pearl = document.body.dataset.asSkin === 'pearl';
@@ -392,10 +394,8 @@ class AstravaTierSculptures3D {
 
     const ringTiltA = 1.08 + Math.sin(t * 0.5) * 0.16 + inst.my * 0.35;
     const ringSpinA = t * 0.58 + inst.mx * 0.45;
-    addRing(inst.ring1, ringTiltA, ringSpinA, 0.32, pal.rim, pearl ? 0.62 : 0.78, isDemo ? 1.3 : 1.9);
-    if (tierIdx === 0 || mode === 'astral3d') {
-      addRing(inst.ring2, -ringTiltA * 0.78, -ringSpinA * 1.15, -0.55, pal.hi, pearl ? 0.48 : 0.62, isDemo ? 1.0 : 1.35);
-    }
+    addRing(inst.ring1, ringTiltA, ringSpinA, 0.32, pal.rim, pearl ? 0.72 : 0.90, isDemo ? 1.5 : 2.3);
+    addRing(inst.ring2, -ringTiltA * 0.76, -ringSpinA * 1.15, -0.55, pal.hi, pearl ? 0.52 : 0.72, isDemo ? 1.1 : 1.6);
 
     // 2. Main 3D Faceted Sculpture Mesh (Blinn-Phong + Fresnel + Optional Optical Dispersion)
     const mesh = TIER_MESHES[tierIdx] || TIER_MESHES[0];
