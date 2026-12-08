@@ -5758,7 +5758,7 @@ body.exporting #memoryHelixOpen,body.exporting #memoryHelix { display:none!impor
         <div class="hero-actions"><a class="hero-cta" href="#collection">Открыть коллекцию <span aria-hidden="true">→</span></a><button type="button" id="heroCalendar">Мой календарь <span aria-hidden="true">→</span></button></div>
         <div class="deck" id="deck"><span class="deck-line" id="deckLine"></span></div>
       </div>
-      <div class="hero-art"><span class="hero-edition">THE ASTRAL CHAPTER · V5.3.86.09</span><div class="hero-lumen" aria-hidden="true"><span></span><span></span></div>
+      <div class="hero-art"><span class="hero-edition">THE ASTRAL CHAPTER · V5.3.134.71</span><div class="hero-lumen" aria-hidden="true"><span></span><span></span></div>
         <div class="hero-art-photo"><img id="heroAlbumImage" alt="Девять героев на террасе ночной обсерватории: Вайолет, Зеро Ту, Лена, Шин и Марин за альбомом; Дэвид с Люси и Роман с Талией на переднем плане" width="1774" height="887" decoding="async" fetchpriority="high"></div>
         <div class="hero-art-label"><span>Истории соединяют миры</span><b>Под одним небом — любимые миры.</b></div>
         <button type="button" class="hero-scene-open" id="heroSceneOpen" aria-haspopup="dialog" aria-controls="heroSceneDialog"><span aria-hidden="true">⤢</span> Смотреть весь кадр</button>
@@ -5967,7 +5967,7 @@ body.exporting #memoryHelixOpen,body.exporting #memoryHelix { display:none!impor
         <span class="foot-dot d-s"></span><span class="foot-dot d-a"></span><span class="foot-dot d-b"></span><span class="foot-dot d-c"></span>
       </div>
       <div class="foot-meta"><span>персональный канон</span><span class="foot-sep">·</span><span id="stamp"></span></div>
-      <div class="release-version"><span>THE ASTRAL CHAPTER · 02.12.2026</span> <b>V5.3.86.09</b></div>
+      <div class="release-version"><span>THE ASTRAL CHAPTER · 08.12.2026</span> <b>V5.3.134.71</b></div>
     </footer>
   </main>
 </div>
@@ -11893,6 +11893,9 @@ body.as-enabled {
 body.as-enabled[data-as-skin="velvet"] {--as-page:#1c1222;--as-surface:#2c2034;--as-raised:#3a2b42;--as-ink:#fff1df;--as-muted:#d3bacb;--as-line:#f0ce9f38;--as-brand:#edc98f;--as-button:#f0d1a0;}
 body.as-enabled[data-as-skin="jade"] {--as-page:#091c1b;--as-surface:#112c2a;--as-raised:#1b3b36;--as-ink:#e9f6eb;--as-muted:#a8c8be;--as-line:#a1dbba30;--as-brand:#8ee5bd;--as-button:#b9e8c8;}
 body.as-enabled[data-as-skin="pearl"] {--as-page:#f5f1e8;--as-surface:#fffdf6;--as-raised:#eae7db;--as-ink:#192d36;--as-muted:#526573;--as-line:#5466743b;--as-brand:#3c587a;--as-button:#244f53;--as-on-button:#fffbed;--as-glow:#6d869018;color-scheme:light;}
+body.as-enabled[data-as-skin="obsidian"] {--as-page:#09080c;--as-surface:#141118;--as-raised:#1f1a26;--as-ink:#f9f4e8;--as-muted:#c4b79e;--as-line:#e9c67d38;--as-brand:#f2cf7e;--as-button:#f0cb75;--as-on-button:#181209;--as-world:#e6b85c;--as-glow:#e6b85c28;}
+body.as-enabled[data-as-skin="sapphire"] {--as-page:#071124;--as-surface:#0e1d3b;--as-raised:#162b54;--as-ink:#eef5ff;--as-muted:#9eb7dc;--as-line:#7eb4ff38;--as-brand:#84c5ff;--as-button:#a8d5ff;--as-on-button:#0a1830;--as-world:#589eff;--as-glow:#589eff2e;}
+body.as-enabled[data-as-skin="crimson"] {--as-page:#180811;--as-surface:#270f1c;--as-raised:#381628;--as-ink:#fff1f3;--as-muted:#d9aeb8;--as-line:#f0a3b838;--as-brand:#f5b786;--as-button:#f2c9a0;--as-on-button:#260c16;--as-world:#e26b8c;--as-glow:#e26b8c2b;}
 .as-enabled .site-nav {background:color-mix(in srgb,var(--as-page) 94%,transparent);border-bottom:1px solid var(--as-line);backdrop-filter:blur(12px);}
 .as-enabled .bg-base {background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--as-world) 16%,var(--as-page)),var(--as-page) 75%);}
 .as-enabled .site-nav nav :is(a,button),.as-enabled .site-logo {color:var(--as-ink);}
@@ -12002,6 +12005,11 @@ body[data-as-world="snow"] {--as-world:#d2eaf8;--as-glow:#aacbed29;--base-top:#1
 @keyframes as-tide {0%,100%{transform:rotateX(14deg) rotateY(-18deg) translateY(3px)}50%{transform:rotateX(-10deg) rotateY(22deg) translateY(-3px)}}
 @keyframes as-ink {0%,100%{transform:rotateY(-22deg) rotateZ(-9deg) scale(.96)}50%{transform:rotateY(16deg) rotateZ(9deg) scale(1.04)}}
 @keyframes as-grove {0%,100%{transform:rotateY(-14deg) rotateZ(-4deg)}50%{transform:rotateY(20deg) rotateZ(6deg)}}
+.as-enabled[data-as-sigil="aurora"] .as-emblem-plane:not(.back) {animation:as-aurora 8.5s ease-in-out infinite;}
+.as-enabled[data-as-sigil="divine"] .as-emblem-plane:not(.back) {animation:as-divine 14s linear infinite;}
+.as-enabled[data-as-sigil="imperial"] .as-emblem svg {filter:drop-shadow(0 4px 2px #0009) drop-shadow(0 0 12px var(--tg));}
+@keyframes as-aurora {0%,100%{transform:rotateY(-22deg) rotateX(12deg) rotateZ(-8deg) scale(.97)}50%{transform:rotateY(22deg) rotateX(-12deg) rotateZ(8deg) scale(1.05)}}
+@keyframes as-divine {0%{transform:rotateZ(0deg) rotateY(-12deg)}50%{transform:rotateZ(180deg) rotateY(14deg)}100%{transform:rotateZ(360deg) rotateY(-12deg)}}
 @keyframes as-letter {0%,100%{transform:rotateY(-13deg) rotateX(5deg) translateY(2px)}50%{transform:rotateY(13deg) rotateX(-4deg) translateY(-3px)}}
 
 /* Inlaid frame collection. Decorative layers never intercept the card hit target. */
@@ -12634,13 +12642,19 @@ SOFTWARE.
   shibuya:['Дождь','Сибуя · световые нити','#5888a8'],midori:['Мидори','Чайный сад · светлячки','#74a97b'],
   hinode:['Хинодэ','Рассвет · золотая пыль','#d9a46b'],storm:['Гроза','Аметист · мягкие зарницы','#8e78bb'],snow:['Снег','Полярная ночь · снежинки','#adcede']
  };
- const SKINS={midnight:['Полночь','#142238'],velvet:['Вельвет','#4b2e47'],jade:['Нефрит','#1c5146'],pearl:['Жемчуг','#eee8dc']};
- const SIGILS={elements:'Новые стихии',crystal:'Гранёный кристалл',halo:'Рунное гало',rune:'Знак ранга',off:'Без сигила'};
+ const SKINS={
+  midnight:['Полночь','#142238'],velvet:['Вельвет','#4b2e47'],jade:['Нефрит','#1c5146'],pearl:['Жемчуг','#eee8dc'],
+  obsidian:['Обсидиан 24K','#17131a'],sapphire:['Сапфир','#0f2247'],crimson:['Рубин','#331021']
+ };
+ const SIGILS={
+  imperial:'Императорский 3D',aurora:'Призма Авроры',divine:'Небесная печать',
+  elements:'Новые стихии',crystal:'Гранёный кристалл',halo:'Рунное гало',rune:'Знак ранга',off:'Без сигила'
+ };
  const FRAMES={auto:'Коллекция · разные рамки',palace:'Палатиум · золото и лавр',gem:'Сокровищница · самоцветы',botanic:'Флорес · цветы и лоза',kintsugi:'Кинцуги · золотые швы',foil:'Аврора · голографическая фольга',sumi:'Суми-э · тушь и печать',tech:'Контур · световые схемы',constellation:'Астеризм · созвездия',none:'Без новых рамок'};
  const FRAME_KEYS=['palace','gem','botanic','kintsugi','foil','sumi','tech','constellation'];
  const SCENES={ember:'ember',abyss:'abyss',sakura:'sakura'};
  const FORMS=['sun','tide','eclipse','grove'],NAMES=['Солнечный престол','Кристаллический прилив','Чернильное затмение','Живая крона'];
- const DEFAULT={atm:'midnight',skin:'midnight',sigil:'elements',frame:'auto',layer:'blend',intensity:.72,followTier:false,daylight:false,focus:false,particles:true};
+ const DEFAULT={atm:'midnight',skin:'midnight',sigil:'imperial',frame:'auto',layer:'blend',intensity:.72,followTier:false,daylight:false,focus:false,particles:true};
  const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
  const read=(key)=>{try{const v=JSON.parse(localStorage.getItem(key));return plain(v)?v:null;}catch{return null;}};
  const own=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
@@ -12672,7 +12686,7 @@ SOFTWARE.
  body.classList.add('as-enabled');
  const heroTitle=document.getElementById('heroTitle');if(heroTitle)heroTitle.innerHTML='Истории,<br><em>достойные вечности.</em>';
  const heroEyebrow=document.querySelector('.masthead .jp');if(heroEyebrow)heroEyebrow.textContent='ЛИЧНЫЙ АРХИВ · ASTRAL STUDIO';
- const edition=document.querySelector('.hero-edition');if(edition)edition.textContent='THE ASTRAL CHAPTER · V5.3.86.09';
+ const edition=document.querySelector('.hero-edition');if(edition)edition.textContent='THE ASTRAL CHAPTER · V5.3.134.71';
  const signature=document.querySelector('.sig');if(signature)signature.textContent='Каждая история — часть твоей вселенной.';
  const logoMark=document.querySelector('.site-logo-mark');
  if(logoMark)logoMark.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M20 3 36 35l-12-7-4 5-4-5-12 7Z" fill="#213646"/><path d="m20 3 4 25 12 7Z" fill="#f9ead0"/><path d="m20 13 5 9-5 7-5-7Z" fill="#a5e5df"/></svg>';
@@ -12695,7 +12709,7 @@ SOFTWARE.
  function toggle(parent,label,note,key) {const row=el('label','as-toggle'),input=el('input');input.type='checkbox';input.dataset.asKey=key;const text=el('span','',label);text.append(el('small','',note));row.append(input,text);parent.append(row);on(input,'change',()=>set({[key]:input.checked}));}
  const worldSection=section('Атмосфера · девять миров','Фон и погода выбираются независимо. Смена картинки не сбрасывает мир.',true),worldGrid=el('div','as-worlds');worldSection.append(worldGrid);
  for(const [key,[name,note,color]] of Object.entries(WORLDS)){const b=button('',()=>set({atm:key,followTier:false}),'as-world');b.dataset.world=key;b.style.setProperty('--world-swatch',color+'42');b.append(el('b','',name),el('small','',note));worldGrid.append(b);}
- const skinSection=section('Оформление','Четыре палитры интерфейса. Цвета тиров остаются своими.'),skinGrid=el('div','as-skins');skinSection.append(skinGrid);
+ const skinSection=section('Оформление','Семь палитр интерфейса (4 классические + 3 люкс). Цвета тиров остаются своими.'),skinGrid=el('div','as-skins');skinSection.append(skinGrid);
  for(const [key,[name,color]] of Object.entries(SKINS)){const b=button(name,()=>set({skin:key,daylight:false}),'as-skin');b.dataset.skin=key;b.style.setProperty('--skin-swatch',color);skinGrid.append(b);}
  toggle(skinSection,'Свет по времени суток','С 07:00 до 18:59 — «Жемчуг», вечером — выбранная тёмная тема. Часы твоего устройства.','daylight');
  const sculptureSection=section('Скульптуры тиров · 3D','Четыре отдельных силуэта вместо повторяющихся пластин.');
@@ -12815,6 +12829,14 @@ SOFTWARE.
  function flower(x,y,r=8,color='currentColor'){let p='';for(let i=0;i<5;i++){const a=i*72;p+=`<ellipse cx="${x}" cy="${y-r*.65}" rx="${r*.47}" ry="${r*.73}" fill="${color}" fill-opacity=".8" stroke="currentColor" stroke-width=".8" transform="rotate(${a} ${x} ${y})"/>`;}return p+`<circle cx="${x}" cy="${y}" r="${r*.25}" fill="#f9dea0"/>`;}
  function sculpture(index,mode){
   if(mode==='rune')return `<span class="as-emblem-rune">${['優','秀','佳','良'][index%4]}</span>`;
+  if(mode==='aurora')return svg('<g fill="none" stroke="currentColor"><circle cx="90" cy="90" r="76" stroke-width="1.2" stroke-dasharray="10 5 2 5"/><circle cx="90" cy="90" r="60" stroke-width=".9" stroke-opacity=".5"/><polygon points="90,8 106,68 172,90 106,112 90,172 74,112 8,90 74,68" fill="currentColor" fill-opacity=".18" stroke-width="1.5"/><polygon points="90,26 102,74 154,90 102,106 90,154 78,106 26,90 78,74" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".55" stroke-width="1"/></g>'+gem(90,18,7)+gem(90,162,7)+gem(18,90,6)+gem(162,90,6));
+  if(mode==='divine')return svg('<g fill="none" stroke="currentColor"><circle cx="90" cy="90" r="78" stroke-width="1.5" stroke-opacity=".8"/><circle cx="90" cy="90" r="68" stroke-width="1" stroke-dasharray="3 5"/><polygon points="90,16 154,128 26,128" fill="currentColor" fill-opacity=".12" stroke-width="1.3"/><polygon points="90,164 154,52 26,52" fill="currentColor" fill-opacity=".12" stroke-width="1.3"/></g>'+gem(90,16,6)+gem(90,164,6)+gem(26,52,5)+gem(154,52,5)+gem(26,128,5)+gem(154,128,5));
+  if(mode==='imperial'){
+   if(index%4===0)return svg('<g fill="none" stroke="currentColor"><circle cx="90" cy="90" r="77" stroke-width="1.5" stroke-dasharray="8 4 2 4"/><circle cx="90" cy="90" r="64" stroke-width="1.1" stroke-opacity=".55"/><path d="M54 32 68 14 90 28 112 14 126 32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity=".35"/><path d="M90 4 96 20 90 29 84 20Z M90 176 96 160 90 151 84 160Z M4 90 20 96 29 90 20 84Z M176 90 160 96 151 90 160 84Z" fill="currentColor" stroke="none"/></g>'+gem(90,28,8)+gem(90,158,8));
+   if(index%4===1)return svg('<g fill="none" stroke="currentColor"><polygon points="90,10 166,90 90,170 14,90" fill="currentColor" fill-opacity=".12" stroke-width="1.7"/><polygon points="90,26 148,90 90,154 32,90" stroke-width="1.1" stroke-dasharray="7 5" stroke-opacity=".75"/><path d="M90 10 112 90 90 170 68 90Z" fill="#fff" fill-opacity=".1" stroke="#e4ffff" stroke-opacity=".65"/></g>'+gem(90,14,7)+gem(90,166,7)+gem(16,90,6)+gem(164,90,6));
+   if(index%4===2)return svg('<g fill="none" stroke="currentColor"><circle cx="90" cy="90" r="74" stroke-width="1.4" stroke-dasharray="28 8 4 8"/><path d="M128 20A70 70 0 0 0 42 148 58 58 0 0 1 128 20Z" fill="currentColor" fill-opacity=".22" stroke-width="1.5"/><path d="M142 36l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="currentColor" stroke="none"/></g>'+gem(38,136,7));
+   return svg('<g fill="none" stroke="currentColor"><circle cx="90" cy="90" r="72" stroke-width="1.3" stroke-dasharray="16 6"/><path d="M32 132Q18 68 68 28M148 48Q162 112 112 152" stroke-width="2.2" stroke-linecap="round"/></g>'+flower(138,44,11)+flower(42,136,10)+gem(90,18,6));
+  }
   if(mode==='crystal')return svg('<path d="M90 9 146 48v84l-56 39-56-39V48Z" fill="currentColor" fill-opacity=".14" stroke="currentColor"/><path d="m90 9 24 45v72l-24 45-24-45V54Z" fill="currentColor" fill-opacity=".3" stroke="#fff" stroke-opacity=".5"/><path d="m34 48 56 24 56-24M34 132l56-24 56 24M90 72v36" fill="none" stroke="currentColor"/><path d="m90 9 24 45-24 18-24-18Z" fill="#fff" opacity=".25"/>');
   if(mode==='halo')return svg('<g fill="none" stroke="currentColor"><ellipse cx="90" cy="90" rx="76" ry="43" transform="rotate(-32 90 90)"/><ellipse cx="90" cy="90" rx="72" ry="38" transform="rotate(45 90 90)" stroke-dasharray="12 5 2 5"/><path d="m90 14 5 9-5 9-5-9ZM90 148l5 9-5 9-5-9Z"/></g>'+gem(150,59,6));
   if(index%4===0){let rays='';for(let a=0;a<360;a+=30)rays+=`<path d="m90 5 6 33-6 13-6-13Z" transform="rotate(${a} 90 90)" fill="currentColor" fill-opacity=".24" stroke="currentColor" stroke-opacity=".65"/>`;return svg(rays+'<path d="m90 30 43 17 17 43-17 43-43 17-43-17-17-43 17-43Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m58 40-9-22 28 12 13-24 13 24 28-12-9 22Z" fill="currentColor" fill-opacity=".75" stroke="#fff4d1"/>'+gem(90,42,7)+gem(90,155,10));}
@@ -15240,40 +15262,41 @@ body:is(.editing, .exporting, .motion-calm, .as-still) .anext-card-3d-quick {
 }
 
 /* Style 1 (Default): Imperial 3D Sculpted Gold / Aquamarine / Amethyst / Emerald */
-body[data-letter-style="imperial"] .badge .ll {
+body.as-enabled[data-letter-style="imperial"] .badge .lstage .ll {
   font-family: 'Prata', 'Shippori Mincho', Georgia, serif;
-  font-size: clamp(64px, 5.2vw, 82px);
+  font-size: clamp(66px, 5.4vw, 84px);
   letter-spacing: 0.02em;
 }
-body[data-letter-style="imperial"] .badge .ll.back {
+body.as-enabled[data-letter-style="imperial"] .badge .lstage .ll.back {
   color: color-mix(in srgb, var(--t) 48%, #070914);
 }
-body[data-letter-style="imperial"] .badge .ll.face {
+body.as-enabled[data-letter-style="imperial"] .badge .lstage .ll.face {
   background-size: 260% 260%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  transform: translateZ(5px);
+  transform: translateZ(6px);
   animation: anextImperialSheen 4.8s ease-in-out infinite;
 }
-body[data-letter-style="imperial"] .tier[data-rank="1"] .badge .ll.face {
+body.as-enabled[data-letter-style="imperial"] .tier[data-rank="1"] .badge .lstage .ll.face {
   background-image: linear-gradient(135deg, #fff9e6 0%, #ffd978 26%, #ffae42 48%, #fff4cf 64%, #e8893c 82%, #ffe39b 100%);
-  filter: drop-shadow(0 1px 0 rgba(255, 252, 232, 0.72)) drop-shadow(0 0 14px rgba(255, 198, 92, 0.68));
+  filter: drop-shadow(0 1px 0 rgba(255, 252, 232, 0.78)) drop-shadow(0 0 18px rgba(255, 198, 92, 0.76));
 }
-body[data-letter-style="imperial"] .tier[data-rank="2"] .badge .ll.face {
+body.as-enabled[data-letter-style="imperial"] .tier[data-rank="2"] .badge .lstage .ll.face {
   background-image: linear-gradient(135deg, #f2ffff 0%, #8ff6ff 28%, #34c9d8 52%, #e0ffff 68%, #5aaeff 100%);
-  filter: drop-shadow(0 1px 0 rgba(235, 255, 255, 0.68)) drop-shadow(0 0 13px rgba(72, 224, 236, 0.62));
+  filter: drop-shadow(0 1px 0 rgba(235, 255, 255, 0.72)) drop-shadow(0 0 16px rgba(72, 224, 236, 0.68));
 }
-body[data-letter-style="imperial"] .tier[data-rank="3"] .badge .ll.face {
+body.as-enabled[data-letter-style="imperial"] .tier[data-rank="3"] .badge .lstage .ll.face {
   background-image: linear-gradient(135deg, #f8f0ff 0%, #d4b0ff 28%, #986bff 52%, #f0e4ff 68%, #c77dff 100%);
-  filter: drop-shadow(0 1px 0 rgba(246, 236, 255, 0.65)) drop-shadow(0 0 13px rgba(172, 126, 255, 0.6));
+  filter: drop-shadow(0 1px 0 rgba(246, 236, 255, 0.7)) drop-shadow(0 0 16px rgba(172, 126, 255, 0.66));
 }
-body[data-letter-style="imperial"] .tier[data-rank="4"] .badge .ll.face {
+body.as-enabled[data-letter-style="imperial"] .tier[data-rank="4"] .badge .lstage .ll.face {
   background-image: linear-gradient(135deg, #f2fff8 0%, #9ff2c8 28%, #f0c975 52%, #e6fff2 68%, #58c996 100%);
-  filter: drop-shadow(0 1px 0 rgba(238, 255, 245, 0.62)) drop-shadow(0 0 12px rgba(124, 226, 174, 0.54));
+  filter: drop-shadow(0 1px 0 rgba(238, 255, 245, 0.68)) drop-shadow(0 0 15px rgba(124, 226, 174, 0.62));
 }
-body[data-letter-style="imperial"] .badge .ll.halo {
-  filter: blur(11px) saturate(155%);
+body.as-enabled[data-letter-style="imperial"] .badge .lstage .ll.halo {
+  filter: blur(12px) saturate(165%);
+  opacity: calc(0.58 * var(--glow-mult, 1));
   animation: anextHaloBreathe 4.6s ease-in-out infinite;
 }
 
@@ -20058,12 +20081,29 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
                 ${(tierCrests?.getStyles?.() || [['imperial', '✦ Королевский 3D'], ['hologram', '◈ Голограмма'], ['neon', '✧ Неон-хрусталь'], ['classic', 'Оригинал']]).map(([id, label]) => `<button type="button" class="anext-chip-btn" data-set-letterstyle="${id}" aria-pressed="false">${label}</button>`).join('')}
               </div>
             </div>
-            <div class="anext-set-card">
-              <div class="anext-set-row"><div><strong>Эмблемы тиров и темы</strong><small>Полные темы и импорт находятся в Студии.</small></div></div>
+            <div class="anext-set-card wide">
+              <div class="anext-set-row"><div><strong>Темы интерфейса (7 палитр)</strong><small>4 классические + 3 новых люкс-оформления.</small></div></div>
               <div class="anext-chip-row">
-                <button type="button" class="anext-chip-btn" data-set-seg="emblems:elements">Стихии</button>
-                <button type="button" class="anext-chip-btn" data-set-seg="emblems:orbits">Орбиты 3D</button>
-                <button type="button" class="anext-chip-btn" data-set-seg="emblems:classic">Классика</button>
+                <button type="button" class="anext-chip-btn" data-set-skin="midnight" aria-pressed="false">Полночь</button>
+                <button type="button" class="anext-chip-btn" data-set-skin="obsidian" aria-pressed="false">✦ Обсидиан 24K</button>
+                <button type="button" class="anext-chip-btn" data-set-skin="sapphire" aria-pressed="false">✦ Сапфир</button>
+                <button type="button" class="anext-chip-btn" data-set-skin="crimson" aria-pressed="false">✦ Рубин</button>
+                <button type="button" class="anext-chip-btn" data-set-skin="velvet" aria-pressed="false">Вельвет</button>
+                <button type="button" class="anext-chip-btn" data-set-skin="jade" aria-pressed="false">Нефрит</button>
+                <button type="button" class="anext-chip-btn" data-set-skin="pearl" aria-pressed="false">Жемчуг</button>
+              </div>
+            </div>
+            <div class="anext-set-card wide">
+              <div class="anext-set-row"><div><strong>Эмблемы и сигилы тиров S / A / B / C</strong><small>Новые 3D-эмблемы и все старые варианты сохранены.</small></div></div>
+              <div class="anext-chip-row">
+                <button type="button" class="anext-chip-btn" data-set-sigil="imperial" aria-pressed="false">✦ Императорский 3D</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="aurora" aria-pressed="false">◈ Призма Авроры</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="divine" aria-pressed="false">✧ Небесная печать</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="elements" aria-pressed="false">Новые стихии</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="crystal" aria-pressed="false">Кристалл</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="halo" aria-pressed="false">Рунное гало</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="rune" aria-pressed="false">Знак ранга</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="off" aria-pressed="false">Без сигила</button>
               </div>
               <button type="button" class="anext-bento-btn" data-set-open-studio style="align-self:flex-start">Открыть Студию тем ◇</button>
             </div>
@@ -20226,6 +20266,18 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
         syncAll();
       });
     });
+    dlg.querySelectorAll('[data-set-skin]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.AstralStudio?.set?.({ skin: btn.dataset.setSkin });
+        syncAll();
+      });
+    });
+    dlg.querySelectorAll('[data-set-sigil]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.AstralStudio?.set?.({ sigil: btn.dataset.setSigil });
+        syncAll();
+      });
+    });
 
     dlg.querySelector('[data-set-open-studio]').addEventListener('click', () => {
       dlg.close();
@@ -20369,6 +20421,11 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
 
     const curLetter = tierCrests?.style || document.body.dataset.letterStyle || 'imperial';
     dlg.querySelectorAll('[data-set-letterstyle]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLetterstyle === curLetter)));
+    const studioCfg = window.AstralStudio?.settings?.() || {};
+    const curSkin = studioCfg.skin || document.body.dataset.asSkin || 'midnight';
+    dlg.querySelectorAll('[data-set-skin]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setSkin === curSkin)));
+    const curSigil = studioCfg.sigil || document.body.dataset.asSigil || 'imperial';
+    dlg.querySelectorAll('[data-set-sigil]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setSigil === curSigil)));
 
     const legacySize = document.getElementById('cardSize');
     if (legacySize) {

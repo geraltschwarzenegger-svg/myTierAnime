@@ -918,40 +918,41 @@ body:is(.editing, .exporting, .motion-calm, .as-still) .anext-card-3d-quick {
 }
 
 /* Style 1 (Default): Imperial 3D Sculpted Gold / Aquamarine / Amethyst / Emerald */
-body[data-letter-style="imperial"] .badge .ll {
+body.as-enabled[data-letter-style="imperial"] .badge .lstage .ll {
   font-family: 'Prata', 'Shippori Mincho', Georgia, serif;
-  font-size: clamp(64px, 5.2vw, 82px);
+  font-size: clamp(66px, 5.4vw, 84px);
   letter-spacing: 0.02em;
 }
-body[data-letter-style="imperial"] .badge .ll.back {
+body.as-enabled[data-letter-style="imperial"] .badge .lstage .ll.back {
   color: color-mix(in srgb, var(--t) 48%, #070914);
 }
-body[data-letter-style="imperial"] .badge .ll.face {
+body.as-enabled[data-letter-style="imperial"] .badge .lstage .ll.face {
   background-size: 260% 260%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  transform: translateZ(5px);
+  transform: translateZ(6px);
   animation: anextImperialSheen 4.8s ease-in-out infinite;
 }
-body[data-letter-style="imperial"] .tier[data-rank="1"] .badge .ll.face {
+body.as-enabled[data-letter-style="imperial"] .tier[data-rank="1"] .badge .lstage .ll.face {
   background-image: linear-gradient(135deg, #fff9e6 0%, #ffd978 26%, #ffae42 48%, #fff4cf 64%, #e8893c 82%, #ffe39b 100%);
-  filter: drop-shadow(0 1px 0 rgba(255, 252, 232, 0.72)) drop-shadow(0 0 14px rgba(255, 198, 92, 0.68));
+  filter: drop-shadow(0 1px 0 rgba(255, 252, 232, 0.78)) drop-shadow(0 0 18px rgba(255, 198, 92, 0.76));
 }
-body[data-letter-style="imperial"] .tier[data-rank="2"] .badge .ll.face {
+body.as-enabled[data-letter-style="imperial"] .tier[data-rank="2"] .badge .lstage .ll.face {
   background-image: linear-gradient(135deg, #f2ffff 0%, #8ff6ff 28%, #34c9d8 52%, #e0ffff 68%, #5aaeff 100%);
-  filter: drop-shadow(0 1px 0 rgba(235, 255, 255, 0.68)) drop-shadow(0 0 13px rgba(72, 224, 236, 0.62));
+  filter: drop-shadow(0 1px 0 rgba(235, 255, 255, 0.72)) drop-shadow(0 0 16px rgba(72, 224, 236, 0.68));
 }
-body[data-letter-style="imperial"] .tier[data-rank="3"] .badge .ll.face {
+body.as-enabled[data-letter-style="imperial"] .tier[data-rank="3"] .badge .lstage .ll.face {
   background-image: linear-gradient(135deg, #f8f0ff 0%, #d4b0ff 28%, #986bff 52%, #f0e4ff 68%, #c77dff 100%);
-  filter: drop-shadow(0 1px 0 rgba(246, 236, 255, 0.65)) drop-shadow(0 0 13px rgba(172, 126, 255, 0.6));
+  filter: drop-shadow(0 1px 0 rgba(246, 236, 255, 0.7)) drop-shadow(0 0 16px rgba(172, 126, 255, 0.66));
 }
-body[data-letter-style="imperial"] .tier[data-rank="4"] .badge .ll.face {
+body.as-enabled[data-letter-style="imperial"] .tier[data-rank="4"] .badge .lstage .ll.face {
   background-image: linear-gradient(135deg, #f2fff8 0%, #9ff2c8 28%, #f0c975 52%, #e6fff2 68%, #58c996 100%);
-  filter: drop-shadow(0 1px 0 rgba(238, 255, 245, 0.62)) drop-shadow(0 0 12px rgba(124, 226, 174, 0.54));
+  filter: drop-shadow(0 1px 0 rgba(238, 255, 245, 0.68)) drop-shadow(0 0 15px rgba(124, 226, 174, 0.62));
 }
-body[data-letter-style="imperial"] .badge .ll.halo {
-  filter: blur(11px) saturate(155%);
+body.as-enabled[data-letter-style="imperial"] .badge .lstage .ll.halo {
+  filter: blur(12px) saturate(165%);
+  opacity: calc(0.58 * var(--glow-mult, 1));
   animation: anextHaloBreathe 4.6s ease-in-out infinite;
 }
 

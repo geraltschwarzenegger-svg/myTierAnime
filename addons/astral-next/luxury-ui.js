@@ -303,12 +303,29 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
                 ${(tierCrests?.getStyles?.() || [['imperial', '✦ Королевский 3D'], ['hologram', '◈ Голограмма'], ['neon', '✧ Неон-хрусталь'], ['classic', 'Оригинал']]).map(([id, label]) => `<button type="button" class="anext-chip-btn" data-set-letterstyle="${id}" aria-pressed="false">${label}</button>`).join('')}
               </div>
             </div>
-            <div class="anext-set-card">
-              <div class="anext-set-row"><div><strong>Эмблемы тиров и темы</strong><small>Полные темы и импорт находятся в Студии.</small></div></div>
+            <div class="anext-set-card wide">
+              <div class="anext-set-row"><div><strong>Темы интерфейса (7 палитр)</strong><small>4 классические + 3 новых люкс-оформления.</small></div></div>
               <div class="anext-chip-row">
-                <button type="button" class="anext-chip-btn" data-set-seg="emblems:elements">Стихии</button>
-                <button type="button" class="anext-chip-btn" data-set-seg="emblems:orbits">Орбиты 3D</button>
-                <button type="button" class="anext-chip-btn" data-set-seg="emblems:classic">Классика</button>
+                <button type="button" class="anext-chip-btn" data-set-skin="midnight" aria-pressed="false">Полночь</button>
+                <button type="button" class="anext-chip-btn" data-set-skin="obsidian" aria-pressed="false">✦ Обсидиан 24K</button>
+                <button type="button" class="anext-chip-btn" data-set-skin="sapphire" aria-pressed="false">✦ Сапфир</button>
+                <button type="button" class="anext-chip-btn" data-set-skin="crimson" aria-pressed="false">✦ Рубин</button>
+                <button type="button" class="anext-chip-btn" data-set-skin="velvet" aria-pressed="false">Вельвет</button>
+                <button type="button" class="anext-chip-btn" data-set-skin="jade" aria-pressed="false">Нефрит</button>
+                <button type="button" class="anext-chip-btn" data-set-skin="pearl" aria-pressed="false">Жемчуг</button>
+              </div>
+            </div>
+            <div class="anext-set-card wide">
+              <div class="anext-set-row"><div><strong>Эмблемы и сигилы тиров S / A / B / C</strong><small>Новые 3D-эмблемы и все старые варианты сохранены.</small></div></div>
+              <div class="anext-chip-row">
+                <button type="button" class="anext-chip-btn" data-set-sigil="imperial" aria-pressed="false">✦ Императорский 3D</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="aurora" aria-pressed="false">◈ Призма Авроры</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="divine" aria-pressed="false">✧ Небесная печать</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="elements" aria-pressed="false">Новые стихии</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="crystal" aria-pressed="false">Кристалл</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="halo" aria-pressed="false">Рунное гало</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="rune" aria-pressed="false">Знак ранга</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="off" aria-pressed="false">Без сигила</button>
               </div>
               <button type="button" class="anext-bento-btn" data-set-open-studio style="align-self:flex-start">Открыть Студию тем ◇</button>
             </div>
@@ -471,6 +488,18 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
         syncAll();
       });
     });
+    dlg.querySelectorAll('[data-set-skin]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.AstralStudio?.set?.({ skin: btn.dataset.setSkin });
+        syncAll();
+      });
+    });
+    dlg.querySelectorAll('[data-set-sigil]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.AstralStudio?.set?.({ sigil: btn.dataset.setSigil });
+        syncAll();
+      });
+    });
 
     dlg.querySelector('[data-set-open-studio]').addEventListener('click', () => {
       dlg.close();
@@ -614,6 +643,11 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
 
     const curLetter = tierCrests?.style || document.body.dataset.letterStyle || 'imperial';
     dlg.querySelectorAll('[data-set-letterstyle]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLetterstyle === curLetter)));
+    const studioCfg = window.AstralStudio?.settings?.() || {};
+    const curSkin = studioCfg.skin || document.body.dataset.asSkin || 'midnight';
+    dlg.querySelectorAll('[data-set-skin]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setSkin === curSkin)));
+    const curSigil = studioCfg.sigil || document.body.dataset.asSigil || 'imperial';
+    dlg.querySelectorAll('[data-set-sigil]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setSigil === curSigil)));
 
     const legacySize = document.getElementById('cardSize');
     if (legacySize) {

@@ -8,6 +8,9 @@ body.as-enabled {
 body.as-enabled[data-as-skin="velvet"] {--as-page:#1c1222;--as-surface:#2c2034;--as-raised:#3a2b42;--as-ink:#fff1df;--as-muted:#d3bacb;--as-line:#f0ce9f38;--as-brand:#edc98f;--as-button:#f0d1a0;}
 body.as-enabled[data-as-skin="jade"] {--as-page:#091c1b;--as-surface:#112c2a;--as-raised:#1b3b36;--as-ink:#e9f6eb;--as-muted:#a8c8be;--as-line:#a1dbba30;--as-brand:#8ee5bd;--as-button:#b9e8c8;}
 body.as-enabled[data-as-skin="pearl"] {--as-page:#f5f1e8;--as-surface:#fffdf6;--as-raised:#eae7db;--as-ink:#192d36;--as-muted:#526573;--as-line:#5466743b;--as-brand:#3c587a;--as-button:#244f53;--as-on-button:#fffbed;--as-glow:#6d869018;color-scheme:light;}
+body.as-enabled[data-as-skin="obsidian"] {--as-page:#09080c;--as-surface:#141118;--as-raised:#1f1a26;--as-ink:#f9f4e8;--as-muted:#c4b79e;--as-line:#e9c67d38;--as-brand:#f2cf7e;--as-button:#f0cb75;--as-on-button:#181209;--as-world:#e6b85c;--as-glow:#e6b85c28;}
+body.as-enabled[data-as-skin="sapphire"] {--as-page:#071124;--as-surface:#0e1d3b;--as-raised:#162b54;--as-ink:#eef5ff;--as-muted:#9eb7dc;--as-line:#7eb4ff38;--as-brand:#84c5ff;--as-button:#a8d5ff;--as-on-button:#0a1830;--as-world:#589eff;--as-glow:#589eff2e;}
+body.as-enabled[data-as-skin="crimson"] {--as-page:#180811;--as-surface:#270f1c;--as-raised:#381628;--as-ink:#fff1f3;--as-muted:#d9aeb8;--as-line:#f0a3b838;--as-brand:#f5b786;--as-button:#f2c9a0;--as-on-button:#260c16;--as-world:#e26b8c;--as-glow:#e26b8c2b;}
 .as-enabled .site-nav {background:color-mix(in srgb,var(--as-page) 94%,transparent);border-bottom:1px solid var(--as-line);backdrop-filter:blur(12px);}
 .as-enabled .bg-base {background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--as-world) 16%,var(--as-page)),var(--as-page) 75%);}
 .as-enabled .site-nav nav :is(a,button),.as-enabled .site-logo {color:var(--as-ink);}
@@ -117,6 +120,11 @@ body[data-as-world="snow"] {--as-world:#d2eaf8;--as-glow:#aacbed29;--base-top:#1
 @keyframes as-tide {0%,100%{transform:rotateX(14deg) rotateY(-18deg) translateY(3px)}50%{transform:rotateX(-10deg) rotateY(22deg) translateY(-3px)}}
 @keyframes as-ink {0%,100%{transform:rotateY(-22deg) rotateZ(-9deg) scale(.96)}50%{transform:rotateY(16deg) rotateZ(9deg) scale(1.04)}}
 @keyframes as-grove {0%,100%{transform:rotateY(-14deg) rotateZ(-4deg)}50%{transform:rotateY(20deg) rotateZ(6deg)}}
+.as-enabled[data-as-sigil="aurora"] .as-emblem-plane:not(.back) {animation:as-aurora 8.5s ease-in-out infinite;}
+.as-enabled[data-as-sigil="divine"] .as-emblem-plane:not(.back) {animation:as-divine 14s linear infinite;}
+.as-enabled[data-as-sigil="imperial"] .as-emblem svg {filter:drop-shadow(0 4px 2px #0009) drop-shadow(0 0 12px var(--tg));}
+@keyframes as-aurora {0%,100%{transform:rotateY(-22deg) rotateX(12deg) rotateZ(-8deg) scale(.97)}50%{transform:rotateY(22deg) rotateX(-12deg) rotateZ(8deg) scale(1.05)}}
+@keyframes as-divine {0%{transform:rotateZ(0deg) rotateY(-12deg)}50%{transform:rotateZ(180deg) rotateY(14deg)}100%{transform:rotateZ(360deg) rotateY(-12deg)}}
 @keyframes as-letter {0%,100%{transform:rotateY(-13deg) rotateX(5deg) translateY(2px)}50%{transform:rotateY(13deg) rotateX(-4deg) translateY(-3px)}}
 
 /* Inlaid frame collection. Decorative layers never intercept the card hit target. */

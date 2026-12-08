@@ -36,13 +36,19 @@ SOFTWARE.
   shibuya:['Дождь','Сибуя · световые нити','#5888a8'],midori:['Мидори','Чайный сад · светлячки','#74a97b'],
   hinode:['Хинодэ','Рассвет · золотая пыль','#d9a46b'],storm:['Гроза','Аметист · мягкие зарницы','#8e78bb'],snow:['Снег','Полярная ночь · снежинки','#adcede']
  };
- const SKINS={midnight:['Полночь','#142238'],velvet:['Вельвет','#4b2e47'],jade:['Нефрит','#1c5146'],pearl:['Жемчуг','#eee8dc']};
- const SIGILS={elements:'Новые стихии',crystal:'Гранёный кристалл',halo:'Рунное гало',rune:'Знак ранга',off:'Без сигила'};
+ const SKINS={
+  midnight:['Полночь','#142238'],velvet:['Вельвет','#4b2e47'],jade:['Нефрит','#1c5146'],pearl:['Жемчуг','#eee8dc'],
+  obsidian:['Обсидиан 24K','#17131a'],sapphire:['Сапфир','#0f2247'],crimson:['Рубин','#331021']
+ };
+ const SIGILS={
+  imperial:'Императорский 3D',aurora:'Призма Авроры',divine:'Небесная печать',
+  elements:'Новые стихии',crystal:'Гранёный кристалл',halo:'Рунное гало',rune:'Знак ранга',off:'Без сигила'
+ };
  const FRAMES={auto:'Коллекция · разные рамки',palace:'Палатиум · золото и лавр',gem:'Сокровищница · самоцветы',botanic:'Флорес · цветы и лоза',kintsugi:'Кинцуги · золотые швы',foil:'Аврора · голографическая фольга',sumi:'Суми-э · тушь и печать',tech:'Контур · световые схемы',constellation:'Астеризм · созвездия',none:'Без новых рамок'};
  const FRAME_KEYS=['palace','gem','botanic','kintsugi','foil','sumi','tech','constellation'];
  const SCENES={ember:'ember',abyss:'abyss',sakura:'sakura'};
  const FORMS=['sun','tide','eclipse','grove'],NAMES=['Солнечный престол','Кристаллический прилив','Чернильное затмение','Живая крона'];
- const DEFAULT={atm:'midnight',skin:'midnight',sigil:'elements',frame:'auto',layer:'blend',intensity:.72,followTier:false,daylight:false,focus:false,particles:true};
+ const DEFAULT={atm:'midnight',skin:'midnight',sigil:'imperial',frame:'auto',layer:'blend',intensity:.72,followTier:false,daylight:false,focus:false,particles:true};
  const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
  const read=(key)=>{try{const v=JSON.parse(localStorage.getItem(key));return plain(v)?v:null;}catch{return null;}};
  const own=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
@@ -74,7 +80,7 @@ SOFTWARE.
  body.classList.add('as-enabled');
  const heroTitle=document.getElementById('heroTitle');if(heroTitle)heroTitle.innerHTML='Истории,<br><em>достойные вечности.</em>';
  const heroEyebrow=document.querySelector('.masthead .jp');if(heroEyebrow)heroEyebrow.textContent='ЛИЧНЫЙ АРХИВ · ASTRAL STUDIO';
- const edition=document.querySelector('.hero-edition');if(edition)edition.textContent='THE ASTRAL CHAPTER · V5.3.86.09';
+ const edition=document.querySelector('.hero-edition');if(edition)edition.textContent='THE ASTRAL CHAPTER · V5.3.134.71';
  const signature=document.querySelector('.sig');if(signature)signature.textContent='Каждая история — часть твоей вселенной.';
  const logoMark=document.querySelector('.site-logo-mark');
  if(logoMark)logoMark.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M20 3 36 35l-12-7-4 5-4-5-12 7Z" fill="#213646"/><path d="m20 3 4 25 12 7Z" fill="#f9ead0"/><path d="m20 13 5 9-5 7-5-7Z" fill="#a5e5df"/></svg>';
@@ -97,7 +103,7 @@ SOFTWARE.
  function toggle(parent,label,note,key) {const row=el('label','as-toggle'),input=el('input');input.type='checkbox';input.dataset.asKey=key;const text=el('span','',label);text.append(el('small','',note));row.append(input,text);parent.append(row);on(input,'change',()=>set({[key]:input.checked}));}
  const worldSection=section('Атмосфера · девять миров','Фон и погода выбираются независимо. Смена картинки не сбрасывает мир.',true),worldGrid=el('div','as-worlds');worldSection.append(worldGrid);
  for(const [key,[name,note,color]] of Object.entries(WORLDS)){const b=button('',()=>set({atm:key,followTier:false}),'as-world');b.dataset.world=key;b.style.setProperty('--world-swatch',color+'42');b.append(el('b','',name),el('small','',note));worldGrid.append(b);}
- const skinSection=section('Оформление','Четыре палитры интерфейса. Цвета тиров остаются своими.'),skinGrid=el('div','as-skins');skinSection.append(skinGrid);
+ const skinSection=section('Оформление','Семь палитр интерфейса (4 классические + 3 люкс). Цвета тиров остаются своими.'),skinGrid=el('div','as-skins');skinSection.append(skinGrid);
  for(const [key,[name,color]] of Object.entries(SKINS)){const b=button(name,()=>set({skin:key,daylight:false}),'as-skin');b.dataset.skin=key;b.style.setProperty('--skin-swatch',color);skinGrid.append(b);}
  toggle(skinSection,'Свет по времени суток','С 07:00 до 18:59 — «Жемчуг», вечером — выбранная тёмная тема. Часы твоего устройства.','daylight');
  const sculptureSection=section('Скульптуры тиров · 3D','Четыре отдельных силуэта вместо повторяющихся пластин.');
@@ -217,6 +223,14 @@ SOFTWARE.
  function flower(x,y,r=8,color='currentColor'){let p='';for(let i=0;i<5;i++){const a=i*72;p+=`<ellipse cx="${x}" cy="${y-r*.65}" rx="${r*.47}" ry="${r*.73}" fill="${color}" fill-opacity=".8" stroke="currentColor" stroke-width=".8" transform="rotate(${a} ${x} ${y})"/>`;}return p+`<circle cx="${x}" cy="${y}" r="${r*.25}" fill="#f9dea0"/>`;}
  function sculpture(index,mode){
   if(mode==='rune')return `<span class="as-emblem-rune">${['優','秀','佳','良'][index%4]}</span>`;
+  if(mode==='aurora')return svg('<g fill="none" stroke="currentColor"><circle cx="90" cy="90" r="76" stroke-width="1.2" stroke-dasharray="10 5 2 5"/><circle cx="90" cy="90" r="60" stroke-width=".9" stroke-opacity=".5"/><polygon points="90,8 106,68 172,90 106,112 90,172 74,112 8,90 74,68" fill="currentColor" fill-opacity=".18" stroke-width="1.5"/><polygon points="90,26 102,74 154,90 102,106 90,154 78,106 26,90 78,74" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".55" stroke-width="1"/></g>'+gem(90,18,7)+gem(90,162,7)+gem(18,90,6)+gem(162,90,6));
+  if(mode==='divine')return svg('<g fill="none" stroke="currentColor"><circle cx="90" cy="90" r="78" stroke-width="1.5" stroke-opacity=".8"/><circle cx="90" cy="90" r="68" stroke-width="1" stroke-dasharray="3 5"/><polygon points="90,16 154,128 26,128" fill="currentColor" fill-opacity=".12" stroke-width="1.3"/><polygon points="90,164 154,52 26,52" fill="currentColor" fill-opacity=".12" stroke-width="1.3"/></g>'+gem(90,16,6)+gem(90,164,6)+gem(26,52,5)+gem(154,52,5)+gem(26,128,5)+gem(154,128,5));
+  if(mode==='imperial'){
+   if(index%4===0)return svg('<g fill="none" stroke="currentColor"><circle cx="90" cy="90" r="77" stroke-width="1.5" stroke-dasharray="8 4 2 4"/><circle cx="90" cy="90" r="64" stroke-width="1.1" stroke-opacity=".55"/><path d="M54 32 68 14 90 28 112 14 126 32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity=".35"/><path d="M90 4 96 20 90 29 84 20Z M90 176 96 160 90 151 84 160Z M4 90 20 96 29 90 20 84Z M176 90 160 96 151 90 160 84Z" fill="currentColor" stroke="none"/></g>'+gem(90,28,8)+gem(90,158,8));
+   if(index%4===1)return svg('<g fill="none" stroke="currentColor"><polygon points="90,10 166,90 90,170 14,90" fill="currentColor" fill-opacity=".12" stroke-width="1.7"/><polygon points="90,26 148,90 90,154 32,90" stroke-width="1.1" stroke-dasharray="7 5" stroke-opacity=".75"/><path d="M90 10 112 90 90 170 68 90Z" fill="#fff" fill-opacity=".1" stroke="#e4ffff" stroke-opacity=".65"/></g>'+gem(90,14,7)+gem(90,166,7)+gem(16,90,6)+gem(164,90,6));
+   if(index%4===2)return svg('<g fill="none" stroke="currentColor"><circle cx="90" cy="90" r="74" stroke-width="1.4" stroke-dasharray="28 8 4 8"/><path d="M128 20A70 70 0 0 0 42 148 58 58 0 0 1 128 20Z" fill="currentColor" fill-opacity=".22" stroke-width="1.5"/><path d="M142 36l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="currentColor" stroke="none"/></g>'+gem(38,136,7));
+   return svg('<g fill="none" stroke="currentColor"><circle cx="90" cy="90" r="72" stroke-width="1.3" stroke-dasharray="16 6"/><path d="M32 132Q18 68 68 28M148 48Q162 112 112 152" stroke-width="2.2" stroke-linecap="round"/></g>'+flower(138,44,11)+flower(42,136,10)+gem(90,18,6));
+  }
   if(mode==='crystal')return svg('<path d="M90 9 146 48v84l-56 39-56-39V48Z" fill="currentColor" fill-opacity=".14" stroke="currentColor"/><path d="m90 9 24 45v72l-24 45-24-45V54Z" fill="currentColor" fill-opacity=".3" stroke="#fff" stroke-opacity=".5"/><path d="m34 48 56 24 56-24M34 132l56-24 56 24M90 72v36" fill="none" stroke="currentColor"/><path d="m90 9 24 45-24 18-24-18Z" fill="#fff" opacity=".25"/>');
   if(mode==='halo')return svg('<g fill="none" stroke="currentColor"><ellipse cx="90" cy="90" rx="76" ry="43" transform="rotate(-32 90 90)"/><ellipse cx="90" cy="90" rx="72" ry="38" transform="rotate(45 90 90)" stroke-dasharray="12 5 2 5"/><path d="m90 14 5 9-5 9-5-9ZM90 148l5 9-5 9-5-9Z"/></g>'+gem(150,59,6));
   if(index%4===0){let rays='';for(let a=0;a<360;a+=30)rays+=`<path d="m90 5 6 33-6 13-6-13Z" transform="rotate(${a} 90 90)" fill="currentColor" fill-opacity=".24" stroke="currentColor" stroke-opacity=".65"/>`;return svg(rays+'<path d="m90 30 43 17 17 43-17 43-43 17-43-17-17-43 17-43Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m58 40-9-22 28 12 13-24 13 24 28-12-9 22Z" fill="currentColor" fill-opacity=".75" stroke="#fff4d1"/>'+gem(90,42,7)+gem(90,155,10));}
