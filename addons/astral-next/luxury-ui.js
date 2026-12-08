@@ -466,6 +466,21 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
               </div>
               <button type="button" class="anext-bento-btn" data-set-open-studio style="align-self:flex-start">Открыть Студию тем ◇</button>
             </div>
+            <div class="anext-set-card wide">
+              <div class="anext-set-row"><div><strong>Пышные рамки постеров и фотографий</strong><small>4 новые ювелирные рамки + все классические варианты.</small></div></div>
+              <div class="anext-chip-row">
+                <button type="button" class="anext-chip-btn" data-set-frame="auto" aria-pressed="false">✦ Все пышные (Авто)</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="baroque" aria-pressed="false">✦ Барокко</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="celestial" aria-pressed="false">◈ Небесный Алтарь</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="sakura_lace" aria-pressed="false">🌸 Кружево Сакуры</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="cathedral" aria-pressed="false">✧ Витраж Кафедраль</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="palace" aria-pressed="false">Палатиум</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="gem" aria-pressed="false">Сокровищница</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="kintsugi" aria-pressed="false">Кинцуги</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="foil" aria-pressed="false">Аврора</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="none" aria-pressed="false">Без рамок</button>
+              </div>
+            </div>
           </div>
         </section>
       </div>
@@ -651,6 +666,12 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
         syncAll();
       });
     });
+    dlg.querySelectorAll('[data-set-frame]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.AstralStudio?.set?.({ frame: btn.dataset.setFrame });
+        syncAll();
+      });
+    });
 
     dlg.querySelector('[data-set-open-studio]').addEventListener('click', () => {
       dlg.close();
@@ -803,8 +824,10 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
     const studioCfg = window.AstralStudio?.settings?.() || {};
     const curSkin = studioCfg.skin || document.body.dataset.asSkin || 'midnight';
     dlg.querySelectorAll('[data-set-skin]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setSkin === curSkin)));
-    const curSigil = studioCfg.sigil || document.body.dataset.asSigil || 'imperial';
+    const curSigil = studioCfg.sigil || document.body.dataset.asSigil || 'sovereign3d';
     dlg.querySelectorAll('[data-set-sigil]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setSigil === curSigil)));
+    const curFrame = studioCfg.frame || document.body.dataset.asFrame || 'auto';
+    dlg.querySelectorAll('[data-set-frame]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setFrame === curFrame)));
 
     const legacySize = document.getElementById('cardSize');
     if (legacySize) {

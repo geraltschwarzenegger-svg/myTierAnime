@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IeNzPzH352aWX8tojM4FsjowL2hdHCW5bur8IROkOi4=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-p7yof/27/+ml4RAqp59zIqxCE6sFbjD4mp5WWU7g6lg=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-Mo06bU9CtnJEMMlUPYVotxc/4dgk/QRzf1qH0/zzsv0=' 'sha256-CS6ATwt8k2tI3Sm+cuxmrKCtFx3d22mhL9V4/bjcLmM='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IeNzPzH352aWX8tojM4FsjowL2hdHCW5bur8IROkOi4=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-p7yof/27/+ml4RAqp59zIqxCE6sFbjD4mp5WWU7g6lg=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-ptlaJgFrfj1GrhA9iYo58JwCNXRebzW92olQDz66+0A=' 'sha256-6GgrPa8KMavGVqZkJJZaHA28/4ZvHaMjiYfg2inTZ+4='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0c1422">
@@ -9759,10 +9759,12 @@ body[data-as-world="snow"] {--as-world:#d2eaf8;--as-glow:#aacbed29;--base-top:#1
 @keyframes as-letter {0%,100%{transform:rotateY(-13deg) rotateX(5deg) translateY(2px)}50%{transform:rotateY(13deg) rotateX(-4deg) translateY(-3px)}}
 
 /* Inlaid frame collection. Decorative layers never intercept the card hit target. */
-.as-frame {position:absolute;inset:2px;z-index:5;pointer-events:none!important;border-radius:inherit;overflow:hidden;opacity:var(--as-aura);color:var(--t,#d6bb84);filter:drop-shadow(0 0 2px color-mix(in srgb,currentColor 35%,transparent));}
+.as-frame {position:absolute;inset:2px;z-index:5;pointer-events:none!important;border-radius:inherit;overflow:hidden;opacity:min(1,calc(var(--as-aura) + .16));color:var(--t,#e5c47c);filter:drop-shadow(0 1px 2px #0008) drop-shadow(0 0 5px color-mix(in srgb,currentColor 44%,transparent));}
 .as-frame svg {width:100%;height:100%;display:block;overflow:visible;}
-.as-frame-wide {inset:5px;border:1px solid currentColor;border-radius:12px;}
-.as-frame-wide svg {position:absolute;width:clamp(29px,13%,54px);height:auto;aspect-ratio:1;overflow:hidden;}
+.as-frame:is([data-frame="baroque"],[data-frame="celestial"],[data-frame="cathedral"]) {filter:drop-shadow(0 1px 2px #000a) drop-shadow(0 0 8px color-mix(in srgb,currentColor 58%,transparent));}
+.as-frame[data-frame="sakura_lace"] {color:#f4c5d8;filter:drop-shadow(0 1px 2px #0008) drop-shadow(0 0 7px rgba(247,184,208,.48));}
+.as-frame-wide {inset:5px;border:1.5px solid currentColor;border-radius:12px;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 32%,transparent);}
+.as-frame-wide svg {position:absolute;width:clamp(32px,14%,56px);height:auto;aspect-ratio:1;overflow:hidden;}
 .as-frame-wide svg:nth-child(1) {top:0;left:0;}
 .as-frame-wide svg:nth-child(2) {top:0;right:0;}
 .as-frame-wide svg:nth-child(3) {bottom:0;left:0;}
@@ -10397,8 +10399,23 @@ SOFTWARE.
   imperial:'Императорский 3D (SVG)',aurora:'Призма Авроры',divine:'Небесная печать',
   elements:'Новые стихии',crystal:'Гранёный кристалл',halo:'Рунное гало',rune:'Знак ранга',off:'Без сигила'
  };
- const FRAMES={auto:'Коллекция · разные рамки',palace:'Палатиум · золото и лавр',gem:'Сокровищница · самоцветы',botanic:'Флорес · цветы и лоза',kintsugi:'Кинцуги · золотые швы',foil:'Аврора · голографическая фольга',sumi:'Суми-э · тушь и печать',tech:'Контур · световые схемы',constellation:'Астеризм · созвездия',none:'Без новых рамок'};
- const FRAME_KEYS=['palace','gem','botanic','kintsugi','foil','sumi','tech','constellation'];
+ const FRAMES={
+  auto:'Коллекция · все пышные рамки',
+  baroque:'✦ Барокко · королевская филигрань',
+  celestial:'◈ Небесный Алтарь · луна и звёзды',
+  sakura_lace:'🌸 Кружево Сакуры · пышный сад',
+  cathedral:'✧ Витраж Кафедраль · самоцветы',
+  palace:'Палатиум · золото и лавр',
+  gem:'Сокровищница · самоцветы',
+  botanic:'Флорес · цветы и лоза',
+  kintsugi:'Кинцуги · золотые швы',
+  foil:'Аврора · голографическая фольга',
+  sumi:'Суми-э · тушь и печать',
+  tech:'Контур · световые схемы',
+  constellation:'Астеризм · созвездия',
+  none:'Без новых рамок'
+ };
+ const FRAME_KEYS=['baroque','celestial','sakura_lace','cathedral','palace','gem','botanic','kintsugi','foil','sumi','tech','constellation'];
  const SCENES={ember:'ember',abyss:'abyss',sakura:'sakura'};
  const FORMS=['sun','tide','eclipse','grove'],NAMES=['Солнечный престол','Кристаллический прилив','Чернильное затмение','Живая крона'];
  const DEFAULT={atm:'midnight',skin:'midnight',sigil:'sovereign3d',frame:'auto',layer:'blend',intensity:.72,followTier:false,daylight:false,focus:false,particles:true};
@@ -10573,7 +10590,7 @@ SOFTWARE.
  on(window,'scroll',()=>{if(!cfg.followTier||document.hidden||scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;updateActiveTier();});},{passive:true});
 
  /* SVG sculptures use fixed paths and bounded numeric geometry, with no external assets. */
- function svg(content,viewBox='0 0 180 180') {return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" aria-hidden="true" focusable="false">${content}</svg>`;}
+ function svg(content,viewBox='0 0 180 180',stretch=false) {return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"${stretch?' preserveAspectRatio="none"':''} aria-hidden="true" focusable="false">${content}</svg>`;}
  function gem(x,y,size=9){return `<path d="M${x} ${y-size}l${size*.65} ${size}L${x} ${y+size}l${-size*.65} ${-size}Z" fill="currentColor" stroke="#fff1c0" stroke-opacity=".7"/><path d="M${x} ${y-size}v${size*2}l${-size*.65} ${-size}Z" fill="#fff" opacity=".3"/>`;}
  function flower(x,y,r=8,color='currentColor'){let p='';for(let i=0;i<5;i++){const a=i*72;p+=`<ellipse cx="${x}" cy="${y-r*.65}" rx="${r*.47}" ry="${r*.73}" fill="${color}" fill-opacity=".8" stroke="currentColor" stroke-width=".8" transform="rotate(${a} ${x} ${y})"/>`;}return p+`<circle cx="${x}" cy="${y}" r="${r*.25}" fill="#f9dea0"/>`;}
  function sculpture(index,mode){
@@ -10597,30 +10614,66 @@ SOFTWARE.
  }
  function buildEmblem(index){const mark=el('div','as-emblem');mark.dataset.form=FORMS[index%4];mark.setAttribute('aria-hidden','true');for(const back of [true,false]){const plane=el('span','as-emblem-plane'+(back?' back':''));plane.innerHTML=sculpture(index,cfg.sigil);mark.append(plane);}return mark;}
  function frameArt(model,includeEdge=true){
-  const edge=includeEdge?'<rect x="4" y="4" width="192" height="292" rx="13" fill="none" stroke="currentColor" stroke-width="1.25"/>':'';
-  if(model==='palace'){let leaves='';for(const x of [10,190])for(let y=43;y<116;y+=15)leaves+=`<ellipse cx="${x}" cy="${y}" rx="3.5" ry="9" fill="currentColor" transform="rotate(${x===10?28:-28} ${x} ${y})"/>`;return edge+leaves+'<path d="M13 27Q45 4 88 14M112 14q43-10 75 13M13 280q40 9 66-5M121 275q26 14 66 5" fill="none" stroke="currentColor" stroke-width="2"/>'+gem(100,15,10)+gem(100,288,7);}
-  if(model==='gem')return edge+[gem(14,20,12),gem(186,20,12),gem(14,279,10),gem(186,279,10)].join('')+'<path d="M28 12h35M137 12h35M11 42v24M189 42v24" stroke="currentColor" fill="none" stroke-width="2"/>';
-  if(model==='botanic')return edge+'<path d="M8 106C36 57-8 27 47 8M192 194c-27 50 11 77-39 99" stroke="currentColor" fill="none" stroke-width="1.8"/>'+flower(18,27,13,'#e6b6c7')+flower(38,13,8,'#efdfbc')+flower(182,274,13,'#d7bef0')+flower(161,290,8,'#e4d5bc')+'<path d="M10 77q24-19 15-30-20 2-15 30M190 226q-24 19-15 30 20-2 15-30Z" fill="#8eae92" fill-opacity=".7"/>';
-  if(model==='kintsugi')return edge+'<path d="m13 4 12 22-14 16 15 14-16 32M4 207l18 13-7 18 17 18-4 40M196 42l-17 21 9 12-15 24 17 19M196 248l-17 9 7 19-21 20M25 26l19-8M179 63l-17-4M22 220l18-7" fill="none" stroke="#e8c779" stroke-width="2.5" stroke-linejoin="round"/>';
+  const edge=includeEdge?'<rect x="4" y="4" width="192" height="292" rx="13" fill="none" stroke="currentColor" stroke-width="1.35"/><rect x="8.5" y="8.5" width="183" height="283" rx="9.5" fill="none" stroke="currentColor" stroke-width=".65" stroke-opacity=".55"/>':'';
+  const star=(x,y,r=5)=>`<path d="M${x} ${y-r}L${x+r*.32} ${y-r*.32}L${x+r} ${y}L${x+r*.32} ${y+r*.32}L${x} ${y+r}L${x-r*.32} ${y+r*.32}L${x-r} ${y}L${x-r*.32} ${y-r*.32}Z" fill="#fff6dc"/>`;
+  if(model==='baroque'){
+   // Lush Royal Baroque filigree with double-scroll corners, top/bottom crown medallions & pearl beading
+   const corner=(tx,ty,sx,sy)=>`<g transform="translate(${tx} ${ty}) scale(${sx} ${sy})"><path d="M5 42C5 16 16 5 42 5M9 52C10 24 22 10 52 9M12 24C18 14 28 11 38 14C29 19 20 26 15 36C12 31 11 27 12 24Z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M16 16C25 14 31 20 28 28C22 30 16 25 16 16Z" fill="currentColor" fill-opacity=".42" stroke="#fff4d2" stroke-width=".9"/><circle cx="8" cy="48" r="2.2" fill="#fff3ce"/><circle cx="48" cy="8" r="2.2" fill="#fff3ce"/></g>`;
+   const crownTop='<path d="M70 11Q84 2 100 13Q116 2 130 11M78 15Q90 7 100 18Q110 7 122 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'+gem(100,13,10)+star(83,10,4)+star(117,10,4);
+   const crownBot='<path d="M74 289Q90 296 100 285Q110 296 126 289" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'+gem(100,287,8);
+   let beads='';for(let y=74;y<=226;y+=24)beads+=`<circle cx="6.5" cy="${y}" r="1.7" fill="currentColor" opacity=".8"/><circle cx="193.5" cy="${y}" r="1.7" fill="currentColor" opacity=".8"/>`;
+   return edge+corner(0,0,1,1)+corner(200,0,-1,1)+corner(0,300,1,-1)+corner(200,300,-1,-1)+crownTop+crownBot+beads;
+  }
+  if(model==='celestial'){
+   // Celestial Observatory arches, crescent moons, starlight rays & astrolabe crest
+   const moon=(tx,ty,sx,sy)=>`<g transform="translate(${tx} ${ty}) scale(${sx} ${sy})"><path d="M11 36A26 26 0 0 1 37 10M8 25A18 18 0 0 1 26 8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M22 13A11 11 0 1 0 34 26A9 9 0 1 1 22 13Z" fill="currentColor" fill-opacity=".8" stroke="#fff3d1" stroke-width=".7"/>${star(15,15,4.5)}${star(38,14,3)}${star(14,38,3)}</g>`;
+   const topArc='<path d="M56 10Q100 28 144 10M74 6Q100 20 126 6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-opacity=".85"/>'+star(100,17,7.5)+gem(100,17,5);
+   const botArc='<path d="M62 290Q100 274 138 290" fill="none" stroke="currentColor" stroke-width="1.3" stroke-opacity=".8"/>'+star(100,283,6);
+   return edge+moon(0,0,1,1)+moon(200,0,-1,1)+moon(0,300,1,-1)+moon(200,300,-1,-1)+topArc+botArc;
+  }
+  if(model==='sakura_lace'){
+   // Lush blooming sakura boughs, layered pastel blossoms & delicate golden lace trim
+   const lace='<rect x="6" y="6" width="188" height="288" rx="12" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" stroke-opacity=".75"/>';
+   const boughTop='<path d="M6 92C22 52 10 24 58 9M194 84C178 48 184 22 142 9M10 62Q32 42 48 22M190 58Q168 38 152 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>';
+   const boughBot='<path d="M6 216C24 256 16 278 62 292M194 208C174 252 186 276 140 292" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>';
+   const blossoms=flower(20,24,13,'#f7b8d0')+flower(44,13,9,'#ffe3c8')+flower(14,48,8,'#f2a0c0')
+    +flower(180,24,13,'#f7b8d0')+flower(156,13,9,'#ffe3c8')+flower(186,48,8,'#e5b8f4')
+    +flower(20,276,12,'#e5b8f4')+flower(46,287,8.5,'#ffe3c8')
+    +flower(180,276,13,'#f7b8d0')+flower(154,287,9,'#ffe3c8');
+   const petals='<ellipse cx="100" cy="12" rx="5" ry="2.4" fill="#f7b8d0" transform="rotate(-18 100 12)"/><ellipse cx="100" cy="288" rx="5" ry="2.4" fill="#ffe3c8" transform="rotate(18 100 288)"/>';
+   return edge+lace+boughTop+boughBot+blossoms+petals;
+  }
+  if(model==='cathedral'){
+   // Gothic stained-glass lancet corner arches, diamond bevels & royal jewel studs
+   const arch=(tx,ty,sx,sy)=>`<g transform="translate(${tx} ${ty}) scale(${sx} ${sy})"><path d="M5 56L5 14Q5 5 14 5L56 5M11 46Q12 16 46 11M14 34L34 14M6 26L26 6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 10L28 10L10 28Z" fill="currentColor" fill-opacity=".28"/>${gem(16,16,8.5)}</g>`;
+   const mid='<path d="M72 6L100 20L128 6M76 294L100 280L124 294M6 122L16 150L6 178M194 122L184 150L194 178" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.4"/>'+gem(100,13,8)+gem(100,287,8)+star(12,150,4)+star(188,150,4);
+   return edge+arch(0,0,1,1)+arch(200,0,-1,1)+arch(0,300,1,-1)+arch(200,300,-1,-1)+mid;
+  }
+  if(model==='palace'){let leaves='';for(const x of [10,190])for(let y=38;y<128;y+=14)leaves+=`<ellipse cx="${x}" cy="${y}" rx="4" ry="9.5" fill="currentColor" fill-opacity=".85" stroke="#fff2c8" stroke-width=".4" transform="rotate(${x===10?28:-28} ${x} ${y})"/>`;return edge+leaves+'<path d="M12 28Q46 2 88 15M112 15q42-13 76 13M12 278q40 12 68-6M120 272q28 18 68 6" fill="none" stroke="currentColor" stroke-width="2.1"/>'+gem(100,14,11)+gem(100,287,8)+star(22,22,4.5)+star(178,22,4.5);}
+  if(model==='gem')return edge+[gem(16,20,13),gem(184,20,13),gem(16,279,11),gem(184,279,11)].join('')+'<path d="M30 12h42M128 12h42M11 40v34M189 40v34M30 288h42M128 288h42M11 226v34M189 226v34" stroke="currentColor" fill="none" stroke-width="2"/>'+star(100,12,5)+star(100,288,5);
+  if(model==='botanic')return edge+'<path d="M8 116C38 58-8 26 52 8M192 184c-30 58 14 86-44 108M192 92C168 48 186 24 146 8" stroke="currentColor" fill="none" stroke-width="1.9"/>'+flower(18,27,13,'#e6b6c7')+flower(40,13,9,'#efdfbc')+flower(182,274,13,'#d7bef0')+flower(160,290,9,'#e4d5bc')+flower(180,22,9,'#f4d0dc')+'<path d="M10 77q24-19 15-30-20 2-15 30M190 226q-24 19-15 30 20-2 15-30Z" fill="#8eae92" fill-opacity=".75"/>';
+  if(model==='kintsugi')return edge+'<path d="m13 4 12 22-14 16 15 14-16 32M4 207l18 13-7 18 17 18-4 40M196 42l-17 21 9 12-15 24 17 19M196 248l-17 9 7 19-21 20M25 26l19-8M179 63l-17-4M22 220l18-7" fill="none" stroke="#f0cd7a" stroke-width="2.7" stroke-linejoin="round"/>'+star(25,26,4)+star(179,63,4)+star(22,220,3.5);
   if(model==='sumi')return '<path d="M8 44 4 15 23 6 76 9M125 6l56 2 14 17-5 58M195 224l-3 58-15 13-57-5M69 294l-55-6-9-28 4-39" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><rect x="168" y="265" width="19" height="23" rx="1" fill="#9d3445"/><path d="m173 270 9 10m-9-4h9m-5-6v13" stroke="#ffe5ca" stroke-width="1.5"/>';
   if(model==='tech')return edge+'<path d="m8 72 6-7V24h27l7-8h29M192 228l-6 7v41h-27l-7 8h-29M8 174v-41m184-7v41" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="77" cy="16" r="3"/><circle cx="123" cy="284" r="3"/><rect x="5" y="146" width="6" height="15"/><rect x="189" y="139" width="6" height="15"/></g>';
-  if(model==='constellation')return edge+'<path d="m15 74 11-33 25-16 31-10m36 270 31-10 25-16 11-33" fill="none" stroke="currentColor" stroke-opacity=".7"/>'+[[15,74],[26,41],[51,25],[82,15],[118,285],[149,275],[174,259],[185,226]].map(([x,y])=>gem(x,y,3)).join('');
+  if(model==='constellation')return edge+'<path d="m15 74 11-33 25-16 31-10m36 270 31-10 25-16 11-33M185 74l-11-33-25-16" fill="none" stroke="currentColor" stroke-opacity=".75"/>'+[[15,74],[26,41],[51,25],[82,15],[118,285],[149,275],[174,259],[185,226],[185,74],[174,41],[149,25]].map(([x,y])=>gem(x,y,3.5)).join('');
   return '';
  }
- function attachFrame(node,uid,landscape=false){
+ function attachFrame(node,uid,landscape=false,stretchPortrait=false){
   let frame=node.querySelector(':scope > .as-frame');
   const key=cfg.frame==='auto'?FRAME_KEYS[Math.abs(Number(uid)||0)%FRAME_KEYS.length]:cfg.frame;
   const hasArt=key!=='foil'&&key!=='none';
   const wide=landscape&&hasArt;
-  if(frame&&frame.dataset.frame===key&&frame.classList.contains('as-frame-wide')===wide)return;
+  if(frame&&frame.dataset.frame===key&&frame.classList.contains('as-frame-wide')===wide&&frame.dataset.stretch===String(stretchPortrait))return;
   if(frame)frame.remove();
   frame=el('span',wide?'as-frame as-frame-wide':'as-frame');
   frame.dataset.frame=key;
+  frame.dataset.stretch=String(stretchPortrait);
   frame.setAttribute('aria-hidden','true');
   if(hasArt){
    const art=frameArt(key,!wide);
-   // Reuse the selected ornament at the corners without stretching portrait geometry.
-   frame.innerHTML=wide?['0 0 60 60','140 0 60 60','0 240 60 60','140 240 60 60'].map(box=>svg(art,box)).join(''):svg(art,'0 0 200 300');
+   // Reuse the selected ornament at the corners without stretching portrait geometry on wide covers;
+   // stretch portrait frames cleanly edge-to-edge in non-2:3 preview windows so they never sit narrow in the middle.
+   frame.innerHTML=wide?['0 0 60 60','140 0 60 60','0 240 60 60','140 240 60 60'].map(box=>svg(art,box)).join(''):svg(art,'0 0 200 300',stretchPortrait);
   }
   node.append(frame);
  }
@@ -10630,7 +10683,7 @@ SOFTWARE.
   demos.replaceChildren();['S','A','B','C'].forEach((name,i)=>{const demo=el('div','as-demo');demo.style.setProperty('--t',['#e9c67d','#75d6d8','#c09bef','#94d8b5'][i]);demo.style.setProperty('--tg',['#e9c67d55','#75d6d855','#c09bef55','#94d8b555'][i]);demo.append(buildEmblem(i),el('span','as-demo-letter',name));demos.append(demo);});
   decoratePreview();
  }
- function decoratePreview(){const n=document.querySelector('#preview .preview-imgwrap');if(!n)return;const selected=document.querySelector('.card[aria-expanded="true"],.chip[aria-expanded="true"]');attachFrame(n,selected?.dataset.uid||0,!!n.closest('.wide-cover'));}
+ function decoratePreview(){const n=document.querySelector('#preview .preview-imgwrap');if(!n)return;const selected=document.querySelector('.card[aria-expanded="true"],.chip[aria-expanded="true"]');const isWide=!!n.closest('.wide-cover');attachFrame(n,selected?.dataset.uid||0,isWide,!isWide);}
  on(window,'collection-rendered',()=>{decorate();updateActiveTier();apply();});
  const preview=document.getElementById('preview'),previewObserver=new MutationObserver(decoratePreview);
  if(preview)previewObserver.observe(preview,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
@@ -13390,6 +13443,286 @@ body.as-enabled:is(.as-lite, .performance-lite, .exporting) .anext-sculpt-3d {
 @media (max-width: 520px) {
   .anext-music-next {
     display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   15. EDITORIAL CINEMA OVERVIEW RECONSTRUCTION (Обсерватория + Bento KPI + Dashboard)
+   ═══════════════════════════════════════════════════════════════════════════ */
+body.scene-layout-ready.as-enabled .hero-art-label {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--as-surface) 92%, transparent), color-mix(in srgb, var(--as-page) 96%, transparent));
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+body.scene-layout-ready.as-enabled #heroSceneOpen {
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(233, 198, 125, 0.34);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+body.scene-layout-ready.as-enabled #heroSceneOpen:hover {
+  transform: translateY(-2px);
+  border-color: rgba(233, 198, 125, 0.72);
+  background: rgba(233, 198, 125, 0.14);
+  box-shadow: 0 10px 26px -10px rgba(233, 198, 125, 0.45);
+}
+body.scene-layout-ready.as-enabled .hero-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 28%, rgba(255, 255, 255, 0.45) 50%, transparent 72%);
+  transform: translateX(-130%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+body.scene-layout-ready.as-enabled .hero-cta:hover::after {
+  transform: translateX(130%);
+}
+body.scene-layout-ready.as-enabled #heroCalendar {
+  border-radius: 12px;
+  padding: 11px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--as-ink);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease;
+}
+body.scene-layout-ready.as-enabled #heroCalendar:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--as-brand, #e9c67d) 55%, transparent);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* 4 Luxury KPI Tiles with individual top accent spectrum */
+.as-enabled .as-overview-stats .stat::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  opacity: 0.75;
+  background: linear-gradient(90deg, transparent, var(--kpi-accent, #e9c67d), transparent);
+}
+.as-enabled .as-overview-stats .stat:nth-child(1) { --kpi-accent: #f2cf7e; }
+.as-enabled .as-overview-stats .stat:nth-child(2) { --kpi-accent: #5fe6ea; }
+.as-enabled .as-overview-stats .stat:nth-child(3) { --kpi-accent: #c59cff; }
+.as-enabled .as-overview-stats .stat:nth-child(4) { --kpi-accent: #82e5b4; }
+.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite) .as-overview-stats .stat {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite) .as-overview-stats .stat:hover {
+  transform: translateY(-4px);
+}
+
+/* Editorial Cinema Watchtime + Recent Bento Dashboard */
+.as-enabled .as-dashboard .watchtime-summary,
+.as-enabled .as-dashboard .recent-section,
+.as-enabled .visit-journal,
+.as-enabled .impressions {
+  position: relative;
+  border-radius: 22px;
+  box-shadow: 0 22px 54px -28px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+.as-enabled:not([data-as-skin="pearl"]) .as-dashboard .watchtime-summary {
+  background:
+    radial-gradient(ellipse 90% 80% at 12% 0%, rgba(233, 198, 125, 0.11), transparent 60%),
+    radial-gradient(ellipse 70% 70% at 95% 100%, rgba(78, 224, 236, 0.08), transparent 60%),
+    color-mix(in srgb, var(--as-surface) 96%, transparent);
+}
+.as-enabled:not([data-as-skin="pearl"]) #watchTimeTotal {
+  background: linear-gradient(125deg, #fff5dc 10%, #f2cf7e 52%, #86ecf0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.as-enabled .watchtime-summary #watchTimeOpen {
+  border-radius: 999px;
+  padding: 10px 16px;
+  border-color: rgba(233, 198, 125, 0.36);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease;
+}
+.as-enabled .watchtime-summary #watchTimeOpen:hover {
+  transform: translateY(-2px);
+  border-color: rgba(233, 198, 125, 0.75);
+  background: rgba(233, 198, 125, 0.14);
+}
+.as-enabled .as-dashboard .recent-card {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+.as-enabled:not(.motion-calm, .as-still) .as-dashboard .recent-card:hover {
+  transform: translateX(4px);
+  border-color: color-mix(in srgb, var(--as-brand, #e9c67d) 46%, transparent);
+  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.7);
+}
+.as-enabled .impression-chip {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.as-enabled:not(.motion-calm, .as-still) .impression-chip:hover {
+  transform: translateY(-2px);
+}
+
+/* Smooth Editorial Scroll-Reveal Choreography */
+.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .anext-reveal-ready {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  transition:
+    opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    border-color 0.26s ease,
+    box-shadow 0.26s ease;
+}
+.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .anext-reveal-ready.anext-inview {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anext-reveal-ready {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   16. CINEMATIC CARD PREVIEW (#preview) — Smooth Spring Reveal, Ambient Glow & Luxe Frame Fit
+   ═══════════════════════════════════════════════════════════════════════════ */
+#preview.show .preview-card {
+  border-radius: 24px;
+  border: 1px solid rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.34);
+  background:
+    radial-gradient(ellipse 95% 42% at 50% 0%, rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.16), transparent 68%),
+    linear-gradient(172deg, rgba(16, 20, 36, 0.97), rgba(8, 11, 22, 0.99));
+  box-shadow:
+    0 34px 96px -18px rgba(0, 0, 0, 0.92),
+    0 0 64px -18px rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  animation: none;
+}
+body[data-as-skin="pearl"] #preview.show .preview-card {
+  background: var(--as-surface) !important;
+  border-color: var(--as-line);
+  box-shadow: 0 28px 72px -20px rgba(25, 45, 54, 0.28);
+}
+
+/* Smooth cinematic spring-reveal + internal staggered cascade (strictly motion-safe) */
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-card {
+    animation: anextPvCardIn 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-header-block {
+    animation: anextPvStagger 0.42s 0.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-utilities {
+    animation: anextPvStagger 0.42s 0.10s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-reaction-bar {
+    animation: anextPvStagger 0.42s 0.14s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-watch-total {
+    animation: anextPvStagger 0.42s 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-meta .wlist {
+    animation: anextPvStagger 0.42s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes anextPvCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.945);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes anextPvStagger {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Portrait preview cover: taller editorial stage + subtle pointer parallax; wide-cover untouched for tests */
+#preview:not(.wide-cover) .preview-imgwrap {
+  height: clamp(208px, calc(var(--preview-vh, 100dvh) * 0.32), 304px);
+}
+#preview:not(.wide-cover) .preview-imgwrap img {
+  transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(var(--pv-px, 0px), var(--pv-py, 0px), 0) scale(1.03);
+}
+body:is(.motion-calm, .as-still, .performance-lite, .as-lite) #preview:not(.wide-cover) .preview-imgwrap img {
+  transform: none !important;
+}
+#preview .preview-imgwrap::after {
+  background:
+    linear-gradient(180deg, rgba(6, 9, 18, 0.32) 0%, transparent 26%, transparent 58%, rgba(10, 13, 25, 0.96) 100%);
+}
+/* Refined jewel-sized ELITE badge so it never overwhelms the poster */
+#preview .pv-elite {
+  bottom: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 245, 210, 0.65);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 18px -4px rgba(255, 206, 96, 0.6);
+}
+#preview .pv-elite svg,
+#preview .pv-elite img {
+  width: 13px !important;
+  height: 13px !important;
+}
+/* Flagship golden 3D-card button in preview */
+#preview #previewNextCard {
+  position: relative;
+  overflow: hidden;
+  padding: 11px 16px;
+  border-radius: 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff8e6;
+  border: 1px solid rgba(246, 212, 134, 0.65);
+  background: linear-gradient(125deg, rgba(233, 192, 102, 0.36) 0%, rgba(168, 124, 245, 0.28) 55%, rgba(78, 224, 236, 0.22) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 10px 28px -10px rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.65);
+}
+#preview #previewNextCard:hover {
+  border-color: #ffe6a6;
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 14px 32px -8px rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.8);
+}
+/* Watch total & scrollable timeline polish (strictly preserving preview.browser.cjs scroll bounds!) */
+#preview .preview-watch-total {
+  border-radius: 15px;
+  padding: 13px 15px;
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.14), transparent 62%),
+    rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(var(--pv-bleed-rgb, 158, 217, 200), 0.28);
+}
+#preview .preview-watch-total .watch-time {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: #fff3d4;
+}
+#preview .preview-meta .wlist {
+  max-height: min(210px, calc(var(--preview-vh, 100dvh) * 0.26));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+@media (max-height: 560px) {
+  #preview:not(.wide-cover) .preview-imgwrap {
+    height: 112px;
+    min-height: 92px;
+  }
+  #preview .preview-meta .wlist {
+    max-height: 92px;
   }
 }
 </style>
@@ -18278,6 +18611,113 @@ class AstravaTierSculptures3D {
 }
 
 /**
+ * ASTRAVA · Editorial Overview Choreography & Cinematic Card Preview Motion
+ * - Smooth, silky spring-stagger reveal when clicking any anime card (#preview)
+ * - Dynamic ambient color-bleed glow transferred from the clicked poster to #preview
+ * - Subtle pointer parallax on the preview cover artwork
+ * - Staggered scroll-reveal choreography for Overview bento sections (strictly motion-safe)
+ */
+class AstravaPreviewCinema {
+  #lastTitle = '';
+  #lastShow = false;
+  #imgFrame = 0;
+
+  init() {
+    this.#initPreviewChoreography();
+    this.#initOverviewReveal();
+  }
+
+  #initPreviewChoreography() {
+    const preview = document.getElementById('preview');
+    if (!preview) return;
+    const card = preview.querySelector('.preview-card');
+    const titleEl = document.getElementById('previewTitle');
+    const imgWrap = preview.querySelector('.preview-imgwrap');
+
+    const syncPreview = () => {
+      const showing = preview.classList.contains('show');
+      const title = titleEl?.textContent || '';
+      if (!showing) {
+        this.#lastShow = false;
+        this.#lastTitle = '';
+        preview.classList.remove('anext-pv-animate');
+        return;
+      }
+      const changed = !this.#lastShow || title !== this.#lastTitle;
+      this.#lastShow = true;
+      this.#lastTitle = title;
+      if (!changed) return;
+
+      // Sync clicked poster's dominant RGB glow into #preview
+      const active = document.querySelector('#board .card[aria-expanded="true"]');
+      const rgb = active?.style.getPropertyValue('--card-bleed-rgb')?.trim();
+      if (rgb) preview.style.setProperty('--pv-bleed-rgb', rgb);
+      else preview.style.removeProperty('--pv-bleed-rgb');
+
+      if (!reducedEffects() && card) {
+        preview.classList.remove('anext-pv-animate');
+        void card.offsetWidth;
+        preview.classList.add('anext-pv-animate');
+      } else {
+        preview.classList.remove('anext-pv-animate');
+      }
+    };
+
+    const obs = new MutationObserver(syncPreview);
+    obs.observe(preview, { attributes: true, attributeFilter: ['class'] });
+    if (titleEl) obs.observe(titleEl, { childList: true, characterData: true, subtree: true });
+
+    // Subtle luxury 3D parallax on the preview poster while hovering
+    if (imgWrap) {
+      imgWrap.addEventListener('pointermove', e => {
+        if (e.pointerType === 'touch' || reducedEffects() || preview.classList.contains('wide-cover')) return;
+        const r = imgWrap.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+        const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+        if (this.#imgFrame) return;
+        this.#imgFrame = requestAnimationFrame(() => {
+          this.#imgFrame = 0;
+          imgWrap.style.setProperty('--pv-px', (nx * -7).toFixed(2) + 'px');
+          imgWrap.style.setProperty('--pv-py', (ny * -6).toFixed(2) + 'px');
+        });
+      }, { passive: true });
+      imgWrap.addEventListener('pointerleave', () => {
+        imgWrap.style.setProperty('--pv-px', '0px');
+        imgWrap.style.setProperty('--pv-py', '0px');
+      }, { passive: true });
+    }
+  }
+
+  #initOverviewReveal() {
+    const targets = document.querySelectorAll(
+      '.as-overview-stats .stat, .as-dashboard .watchtime-summary, .as-dashboard .recent-section, .visit-journal, .impressions'
+    );
+    if (!targets.length) return;
+    if (reducedEffects() || !('IntersectionObserver' in window)) {
+      targets.forEach(el => el.classList.add('anext-inview'));
+      return;
+    }
+    const io = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('anext-inview');
+          io.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+    targets.forEach((el, idx) => {
+      el.classList.add('anext-reveal-ready');
+      el.style.setProperty('--reveal-delay', `${Math.min(idx * 55, 220)}ms`);
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight * 0.96) el.classList.add('anext-inview');
+      else io.observe(el);
+    });
+  }
+}
+
+/**
  * ASTRAVA · Luxury UI Layer:
  * - Film grain overlay
  * - Cursor-tracking Spotlight Borders on Bento cards & stat tiles
@@ -18745,6 +19185,21 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
               </div>
               <button type="button" class="anext-bento-btn" data-set-open-studio style="align-self:flex-start">Открыть Студию тем ◇</button>
             </div>
+            <div class="anext-set-card wide">
+              <div class="anext-set-row"><div><strong>Пышные рамки постеров и фотографий</strong><small>4 новые ювелирные рамки + все классические варианты.</small></div></div>
+              <div class="anext-chip-row">
+                <button type="button" class="anext-chip-btn" data-set-frame="auto" aria-pressed="false">✦ Все пышные (Авто)</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="baroque" aria-pressed="false">✦ Барокко</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="celestial" aria-pressed="false">◈ Небесный Алтарь</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="sakura_lace" aria-pressed="false">🌸 Кружево Сакуры</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="cathedral" aria-pressed="false">✧ Витраж Кафедраль</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="palace" aria-pressed="false">Палатиум</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="gem" aria-pressed="false">Сокровищница</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="kintsugi" aria-pressed="false">Кинцуги</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="foil" aria-pressed="false">Аврора</button>
+                <button type="button" class="anext-chip-btn" data-set-frame="none" aria-pressed="false">Без рамок</button>
+              </div>
+            </div>
           </div>
         </section>
       </div>
@@ -18930,6 +19385,12 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
         syncAll();
       });
     });
+    dlg.querySelectorAll('[data-set-frame]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.AstralStudio?.set?.({ frame: btn.dataset.setFrame });
+        syncAll();
+      });
+    });
 
     dlg.querySelector('[data-set-open-studio]').addEventListener('click', () => {
       dlg.close();
@@ -19082,8 +19543,10 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
     const studioCfg = window.AstralStudio?.settings?.() || {};
     const curSkin = studioCfg.skin || document.body.dataset.asSkin || 'midnight';
     dlg.querySelectorAll('[data-set-skin]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setSkin === curSkin)));
-    const curSigil = studioCfg.sigil || document.body.dataset.asSigil || 'imperial';
+    const curSigil = studioCfg.sigil || document.body.dataset.asSigil || 'sovereign3d';
     dlg.querySelectorAll('[data-set-sigil]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setSigil === curSigil)));
+    const curFrame = studioCfg.frame || document.body.dataset.asFrame || 'auto';
+    dlg.querySelectorAll('[data-set-frame]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setFrame === curFrame)));
 
     const legacySize = document.getElementById('cardSize');
     if (legacySize) {
@@ -19569,17 +20032,19 @@ function bootNext() {
   const springBoard = new AstravaSpringBoard({ultra});
   const tierCrests = new AstravaTierCrests();
   const sculptures3d = new AstravaTierSculptures3D();
+  const previewCinema = new AstravaPreviewCinema();
   try { observatory.init(); } catch {}
   try { springBoard.init(); } catch {}
   try { tierCrests.init(); } catch {}
   try { sculptures3d.init(); } catch {}
+  try { previewCinema.init(); } catch {}
   initLuxuryUI({audio, helix, importer, ultra, booster, tierCrests});
   initViewTransitions();
   registerPWA();
 
   audio.setWorld(window.AstralStudio?.effective().atmosphere);
   addEventListener('astral-atmosphere-change', event => audio.setWorld(event.detail.atmosphere));
-  window.AstravaNext = Object.freeze({audio, helix, importer, ultra, booster, observatory, springBoard, tierCrests, sculptures3d});
+  window.AstravaNext = Object.freeze({audio, helix, importer, ultra, booster, observatory, springBoard, tierCrests, sculptures3d, previewCinema});
 }
 bootNext();
 })();

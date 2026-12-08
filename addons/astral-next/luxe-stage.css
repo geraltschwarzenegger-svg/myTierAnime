@@ -1298,3 +1298,283 @@ body.as-enabled:is(.as-lite, .performance-lite, .exporting) .anext-sculpt-3d {
     display: none;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   15. EDITORIAL CINEMA OVERVIEW RECONSTRUCTION (Обсерватория + Bento KPI + Dashboard)
+   ═══════════════════════════════════════════════════════════════════════════ */
+body.scene-layout-ready.as-enabled .hero-art-label {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--as-surface) 92%, transparent), color-mix(in srgb, var(--as-page) 96%, transparent));
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+body.scene-layout-ready.as-enabled #heroSceneOpen {
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(233, 198, 125, 0.34);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+body.scene-layout-ready.as-enabled #heroSceneOpen:hover {
+  transform: translateY(-2px);
+  border-color: rgba(233, 198, 125, 0.72);
+  background: rgba(233, 198, 125, 0.14);
+  box-shadow: 0 10px 26px -10px rgba(233, 198, 125, 0.45);
+}
+body.scene-layout-ready.as-enabled .hero-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 28%, rgba(255, 255, 255, 0.45) 50%, transparent 72%);
+  transform: translateX(-130%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+body.scene-layout-ready.as-enabled .hero-cta:hover::after {
+  transform: translateX(130%);
+}
+body.scene-layout-ready.as-enabled #heroCalendar {
+  border-radius: 12px;
+  padding: 11px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--as-ink);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease;
+}
+body.scene-layout-ready.as-enabled #heroCalendar:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--as-brand, #e9c67d) 55%, transparent);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* 4 Luxury KPI Tiles with individual top accent spectrum */
+.as-enabled .as-overview-stats .stat::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  opacity: 0.75;
+  background: linear-gradient(90deg, transparent, var(--kpi-accent, #e9c67d), transparent);
+}
+.as-enabled .as-overview-stats .stat:nth-child(1) { --kpi-accent: #f2cf7e; }
+.as-enabled .as-overview-stats .stat:nth-child(2) { --kpi-accent: #5fe6ea; }
+.as-enabled .as-overview-stats .stat:nth-child(3) { --kpi-accent: #c59cff; }
+.as-enabled .as-overview-stats .stat:nth-child(4) { --kpi-accent: #82e5b4; }
+.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite) .as-overview-stats .stat {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite) .as-overview-stats .stat:hover {
+  transform: translateY(-4px);
+}
+
+/* Editorial Cinema Watchtime + Recent Bento Dashboard */
+.as-enabled .as-dashboard .watchtime-summary,
+.as-enabled .as-dashboard .recent-section,
+.as-enabled .visit-journal,
+.as-enabled .impressions {
+  position: relative;
+  border-radius: 22px;
+  box-shadow: 0 22px 54px -28px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+.as-enabled:not([data-as-skin="pearl"]) .as-dashboard .watchtime-summary {
+  background:
+    radial-gradient(ellipse 90% 80% at 12% 0%, rgba(233, 198, 125, 0.11), transparent 60%),
+    radial-gradient(ellipse 70% 70% at 95% 100%, rgba(78, 224, 236, 0.08), transparent 60%),
+    color-mix(in srgb, var(--as-surface) 96%, transparent);
+}
+.as-enabled:not([data-as-skin="pearl"]) #watchTimeTotal {
+  background: linear-gradient(125deg, #fff5dc 10%, #f2cf7e 52%, #86ecf0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.as-enabled .watchtime-summary #watchTimeOpen {
+  border-radius: 999px;
+  padding: 10px 16px;
+  border-color: rgba(233, 198, 125, 0.36);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease;
+}
+.as-enabled .watchtime-summary #watchTimeOpen:hover {
+  transform: translateY(-2px);
+  border-color: rgba(233, 198, 125, 0.75);
+  background: rgba(233, 198, 125, 0.14);
+}
+.as-enabled .as-dashboard .recent-card {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+.as-enabled:not(.motion-calm, .as-still) .as-dashboard .recent-card:hover {
+  transform: translateX(4px);
+  border-color: color-mix(in srgb, var(--as-brand, #e9c67d) 46%, transparent);
+  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.7);
+}
+.as-enabled .impression-chip {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.as-enabled:not(.motion-calm, .as-still) .impression-chip:hover {
+  transform: translateY(-2px);
+}
+
+/* Smooth Editorial Scroll-Reveal Choreography */
+.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .anext-reveal-ready {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  transition:
+    opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    border-color 0.26s ease,
+    box-shadow 0.26s ease;
+}
+.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .anext-reveal-ready.anext-inview {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anext-reveal-ready {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   16. CINEMATIC CARD PREVIEW (#preview) — Smooth Spring Reveal, Ambient Glow & Luxe Frame Fit
+   ═══════════════════════════════════════════════════════════════════════════ */
+#preview.show .preview-card {
+  border-radius: 24px;
+  border: 1px solid rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.34);
+  background:
+    radial-gradient(ellipse 95% 42% at 50% 0%, rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.16), transparent 68%),
+    linear-gradient(172deg, rgba(16, 20, 36, 0.97), rgba(8, 11, 22, 0.99));
+  box-shadow:
+    0 34px 96px -18px rgba(0, 0, 0, 0.92),
+    0 0 64px -18px rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  animation: none;
+}
+body[data-as-skin="pearl"] #preview.show .preview-card {
+  background: var(--as-surface) !important;
+  border-color: var(--as-line);
+  box-shadow: 0 28px 72px -20px rgba(25, 45, 54, 0.28);
+}
+
+/* Smooth cinematic spring-reveal + internal staggered cascade (strictly motion-safe) */
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-card {
+    animation: anextPvCardIn 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-header-block {
+    animation: anextPvStagger 0.42s 0.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-utilities {
+    animation: anextPvStagger 0.42s 0.10s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-reaction-bar {
+    animation: anextPvStagger 0.42s 0.14s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-watch-total {
+    animation: anextPvStagger 0.42s 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-meta .wlist {
+    animation: anextPvStagger 0.42s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes anextPvCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.945);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes anextPvStagger {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Portrait preview cover: taller editorial stage + subtle pointer parallax; wide-cover untouched for tests */
+#preview:not(.wide-cover) .preview-imgwrap {
+  height: clamp(208px, calc(var(--preview-vh, 100dvh) * 0.32), 304px);
+}
+#preview:not(.wide-cover) .preview-imgwrap img {
+  transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(var(--pv-px, 0px), var(--pv-py, 0px), 0) scale(1.03);
+}
+body:is(.motion-calm, .as-still, .performance-lite, .as-lite) #preview:not(.wide-cover) .preview-imgwrap img {
+  transform: none !important;
+}
+#preview .preview-imgwrap::after {
+  background:
+    linear-gradient(180deg, rgba(6, 9, 18, 0.32) 0%, transparent 26%, transparent 58%, rgba(10, 13, 25, 0.96) 100%);
+}
+/* Refined jewel-sized ELITE badge so it never overwhelms the poster */
+#preview .pv-elite {
+  bottom: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 245, 210, 0.65);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 18px -4px rgba(255, 206, 96, 0.6);
+}
+#preview .pv-elite svg,
+#preview .pv-elite img {
+  width: 13px !important;
+  height: 13px !important;
+}
+/* Flagship golden 3D-card button in preview */
+#preview #previewNextCard {
+  position: relative;
+  overflow: hidden;
+  padding: 11px 16px;
+  border-radius: 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff8e6;
+  border: 1px solid rgba(246, 212, 134, 0.65);
+  background: linear-gradient(125deg, rgba(233, 192, 102, 0.36) 0%, rgba(168, 124, 245, 0.28) 55%, rgba(78, 224, 236, 0.22) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 10px 28px -10px rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.65);
+}
+#preview #previewNextCard:hover {
+  border-color: #ffe6a6;
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 14px 32px -8px rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.8);
+}
+/* Watch total & scrollable timeline polish (strictly preserving preview.browser.cjs scroll bounds!) */
+#preview .preview-watch-total {
+  border-radius: 15px;
+  padding: 13px 15px;
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.14), transparent 62%),
+    rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(var(--pv-bleed-rgb, 158, 217, 200), 0.28);
+}
+#preview .preview-watch-total .watch-time {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: #fff3d4;
+}
+#preview .preview-meta .wlist {
+  max-height: min(210px, calc(var(--preview-vh, 100dvh) * 0.26));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+@media (max-height: 560px) {
+  #preview:not(.wide-cover) .preview-imgwrap {
+    height: 112px;
+    min-height: 92px;
+  }
+  #preview .preview-meta .wlist {
+    max-height: 92px;
+  }
+}

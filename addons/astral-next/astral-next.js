@@ -48,16 +48,18 @@ function bootNext() {
   const springBoard = new AstravaSpringBoard({ultra});
   const tierCrests = new AstravaTierCrests();
   const sculptures3d = new AstravaTierSculptures3D();
+  const previewCinema = new AstravaPreviewCinema();
   try { observatory.init(); } catch {}
   try { springBoard.init(); } catch {}
   try { tierCrests.init(); } catch {}
   try { sculptures3d.init(); } catch {}
+  try { previewCinema.init(); } catch {}
   initLuxuryUI({audio, helix, importer, ultra, booster, tierCrests});
   initViewTransitions();
   registerPWA();
 
   audio.setWorld(window.AstralStudio?.effective().atmosphere);
   addEventListener('astral-atmosphere-change', event => audio.setWorld(event.detail.atmosphere));
-  window.AstravaNext = Object.freeze({audio, helix, importer, ultra, booster, observatory, springBoard, tierCrests, sculptures3d});
+  window.AstravaNext = Object.freeze({audio, helix, importer, ultra, booster, observatory, springBoard, tierCrests, sculptures3d, previewCinema});
 }
 bootNext();

@@ -11,7 +11,7 @@ end = '<!-- ASTRAL NEXT END -->'
 styles = ('astral-next.css', 'luxury-ui.css', 'fx-ultra.css', 'luxe-stage.css')
 scripts = (
     'ambient-audio.js', 'catalog-import.js', 'helix-canvas.js', 'card-motion.js', 'fx-ultra.js',
-    'observatory-3d.js', 'booster-3d.js', 'spring-board.js', 'tier-crests.js', 'tier-sculptures-3d.js',
+    'observatory-3d.js', 'booster-3d.js', 'spring-board.js', 'tier-crests.js', 'tier-sculptures-3d.js', 'preview-cinema.js',
     'luxury-ui.js', 'view-transitions.js', 'astral-next.js',
 )
 

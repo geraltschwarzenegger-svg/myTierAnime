@@ -45,8 +45,23 @@ SOFTWARE.
   imperial:'Императорский 3D (SVG)',aurora:'Призма Авроры',divine:'Небесная печать',
   elements:'Новые стихии',crystal:'Гранёный кристалл',halo:'Рунное гало',rune:'Знак ранга',off:'Без сигила'
  };
- const FRAMES={auto:'Коллекция · разные рамки',palace:'Палатиум · золото и лавр',gem:'Сокровищница · самоцветы',botanic:'Флорес · цветы и лоза',kintsugi:'Кинцуги · золотые швы',foil:'Аврора · голографическая фольга',sumi:'Суми-э · тушь и печать',tech:'Контур · световые схемы',constellation:'Астеризм · созвездия',none:'Без новых рамок'};
- const FRAME_KEYS=['palace','gem','botanic','kintsugi','foil','sumi','tech','constellation'];
+ const FRAMES={
+  auto:'Коллекция · все пышные рамки',
+  baroque:'✦ Барокко · королевская филигрань',
+  celestial:'◈ Небесный Алтарь · луна и звёзды',
+  sakura_lace:'🌸 Кружево Сакуры · пышный сад',
+  cathedral:'✧ Витраж Кафедраль · самоцветы',
+  palace:'Палатиум · золото и лавр',
+  gem:'Сокровищница · самоцветы',
+  botanic:'Флорес · цветы и лоза',
+  kintsugi:'Кинцуги · золотые швы',
+  foil:'Аврора · голографическая фольга',
+  sumi:'Суми-э · тушь и печать',
+  tech:'Контур · световые схемы',
+  constellation:'Астеризм · созвездия',
+  none:'Без новых рамок'
+ };
+ const FRAME_KEYS=['baroque','celestial','sakura_lace','cathedral','palace','gem','botanic','kintsugi','foil','sumi','tech','constellation'];
  const SCENES={ember:'ember',abyss:'abyss',sakura:'sakura'};
  const FORMS=['sun','tide','eclipse','grove'],NAMES=['Солнечный престол','Кристаллический прилив','Чернильное затмение','Живая крона'];
  const DEFAULT={atm:'midnight',skin:'midnight',sigil:'sovereign3d',frame:'auto',layer:'blend',intensity:.72,followTier:false,daylight:false,focus:false,particles:true};
@@ -221,7 +236,7 @@ SOFTWARE.
  on(window,'scroll',()=>{if(!cfg.followTier||document.hidden||scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;updateActiveTier();});},{passive:true});
 
  /* SVG sculptures use fixed paths and bounded numeric geometry, with no external assets. */
- function svg(content,viewBox='0 0 180 180') {return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" aria-hidden="true" focusable="false">${content}</svg>`;}
+ function svg(content,viewBox='0 0 180 180',stretch=false) {return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"${stretch?' preserveAspectRatio="none"':''} aria-hidden="true" focusable="false">${content}</svg>`;}
  function gem(x,y,size=9){return `<path d="M${x} ${y-size}l${size*.65} ${size}L${x} ${y+size}l${-size*.65} ${-size}Z" fill="currentColor" stroke="#fff1c0" stroke-opacity=".7"/><path d="M${x} ${y-size}v${size*2}l${-size*.65} ${-size}Z" fill="#fff" opacity=".3"/>`;}
  function flower(x,y,r=8,color='currentColor'){let p='';for(let i=0;i<5;i++){const a=i*72;p+=`<ellipse cx="${x}" cy="${y-r*.65}" rx="${r*.47}" ry="${r*.73}" fill="${color}" fill-opacity=".8" stroke="currentColor" stroke-width=".8" transform="rotate(${a} ${x} ${y})"/>`;}return p+`<circle cx="${x}" cy="${y}" r="${r*.25}" fill="#f9dea0"/>`;}
  function sculpture(index,mode){
@@ -245,30 +260,66 @@ SOFTWARE.
  }
  function buildEmblem(index){const mark=el('div','as-emblem');mark.dataset.form=FORMS[index%4];mark.setAttribute('aria-hidden','true');for(const back of [true,false]){const plane=el('span','as-emblem-plane'+(back?' back':''));plane.innerHTML=sculpture(index,cfg.sigil);mark.append(plane);}return mark;}
  function frameArt(model,includeEdge=true){
-  const edge=includeEdge?'<rect x="4" y="4" width="192" height="292" rx="13" fill="none" stroke="currentColor" stroke-width="1.25"/>':'';
-  if(model==='palace'){let leaves='';for(const x of [10,190])for(let y=43;y<116;y+=15)leaves+=`<ellipse cx="${x}" cy="${y}" rx="3.5" ry="9" fill="currentColor" transform="rotate(${x===10?28:-28} ${x} ${y})"/>`;return edge+leaves+'<path d="M13 27Q45 4 88 14M112 14q43-10 75 13M13 280q40 9 66-5M121 275q26 14 66 5" fill="none" stroke="currentColor" stroke-width="2"/>'+gem(100,15,10)+gem(100,288,7);}
-  if(model==='gem')return edge+[gem(14,20,12),gem(186,20,12),gem(14,279,10),gem(186,279,10)].join('')+'<path d="M28 12h35M137 12h35M11 42v24M189 42v24" stroke="currentColor" fill="none" stroke-width="2"/>';
-  if(model==='botanic')return edge+'<path d="M8 106C36 57-8 27 47 8M192 194c-27 50 11 77-39 99" stroke="currentColor" fill="none" stroke-width="1.8"/>'+flower(18,27,13,'#e6b6c7')+flower(38,13,8,'#efdfbc')+flower(182,274,13,'#d7bef0')+flower(161,290,8,'#e4d5bc')+'<path d="M10 77q24-19 15-30-20 2-15 30M190 226q-24 19-15 30 20-2 15-30Z" fill="#8eae92" fill-opacity=".7"/>';
-  if(model==='kintsugi')return edge+'<path d="m13 4 12 22-14 16 15 14-16 32M4 207l18 13-7 18 17 18-4 40M196 42l-17 21 9 12-15 24 17 19M196 248l-17 9 7 19-21 20M25 26l19-8M179 63l-17-4M22 220l18-7" fill="none" stroke="#e8c779" stroke-width="2.5" stroke-linejoin="round"/>';
+  const edge=includeEdge?'<rect x="4" y="4" width="192" height="292" rx="13" fill="none" stroke="currentColor" stroke-width="1.35"/><rect x="8.5" y="8.5" width="183" height="283" rx="9.5" fill="none" stroke="currentColor" stroke-width=".65" stroke-opacity=".55"/>':'';
+  const star=(x,y,r=5)=>`<path d="M${x} ${y-r}L${x+r*.32} ${y-r*.32}L${x+r} ${y}L${x+r*.32} ${y+r*.32}L${x} ${y+r}L${x-r*.32} ${y+r*.32}L${x-r} ${y}L${x-r*.32} ${y-r*.32}Z" fill="#fff6dc"/>`;
+  if(model==='baroque'){
+   // Lush Royal Baroque filigree with double-scroll corners, top/bottom crown medallions & pearl beading
+   const corner=(tx,ty,sx,sy)=>`<g transform="translate(${tx} ${ty}) scale(${sx} ${sy})"><path d="M5 42C5 16 16 5 42 5M9 52C10 24 22 10 52 9M12 24C18 14 28 11 38 14C29 19 20 26 15 36C12 31 11 27 12 24Z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M16 16C25 14 31 20 28 28C22 30 16 25 16 16Z" fill="currentColor" fill-opacity=".42" stroke="#fff4d2" stroke-width=".9"/><circle cx="8" cy="48" r="2.2" fill="#fff3ce"/><circle cx="48" cy="8" r="2.2" fill="#fff3ce"/></g>`;
+   const crownTop='<path d="M70 11Q84 2 100 13Q116 2 130 11M78 15Q90 7 100 18Q110 7 122 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'+gem(100,13,10)+star(83,10,4)+star(117,10,4);
+   const crownBot='<path d="M74 289Q90 296 100 285Q110 296 126 289" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'+gem(100,287,8);
+   let beads='';for(let y=74;y<=226;y+=24)beads+=`<circle cx="6.5" cy="${y}" r="1.7" fill="currentColor" opacity=".8"/><circle cx="193.5" cy="${y}" r="1.7" fill="currentColor" opacity=".8"/>`;
+   return edge+corner(0,0,1,1)+corner(200,0,-1,1)+corner(0,300,1,-1)+corner(200,300,-1,-1)+crownTop+crownBot+beads;
+  }
+  if(model==='celestial'){
+   // Celestial Observatory arches, crescent moons, starlight rays & astrolabe crest
+   const moon=(tx,ty,sx,sy)=>`<g transform="translate(${tx} ${ty}) scale(${sx} ${sy})"><path d="M11 36A26 26 0 0 1 37 10M8 25A18 18 0 0 1 26 8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M22 13A11 11 0 1 0 34 26A9 9 0 1 1 22 13Z" fill="currentColor" fill-opacity=".8" stroke="#fff3d1" stroke-width=".7"/>${star(15,15,4.5)}${star(38,14,3)}${star(14,38,3)}</g>`;
+   const topArc='<path d="M56 10Q100 28 144 10M74 6Q100 20 126 6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-opacity=".85"/>'+star(100,17,7.5)+gem(100,17,5);
+   const botArc='<path d="M62 290Q100 274 138 290" fill="none" stroke="currentColor" stroke-width="1.3" stroke-opacity=".8"/>'+star(100,283,6);
+   return edge+moon(0,0,1,1)+moon(200,0,-1,1)+moon(0,300,1,-1)+moon(200,300,-1,-1)+topArc+botArc;
+  }
+  if(model==='sakura_lace'){
+   // Lush blooming sakura boughs, layered pastel blossoms & delicate golden lace trim
+   const lace='<rect x="6" y="6" width="188" height="288" rx="12" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" stroke-opacity=".75"/>';
+   const boughTop='<path d="M6 92C22 52 10 24 58 9M194 84C178 48 184 22 142 9M10 62Q32 42 48 22M190 58Q168 38 152 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>';
+   const boughBot='<path d="M6 216C24 256 16 278 62 292M194 208C174 252 186 276 140 292" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>';
+   const blossoms=flower(20,24,13,'#f7b8d0')+flower(44,13,9,'#ffe3c8')+flower(14,48,8,'#f2a0c0')
+    +flower(180,24,13,'#f7b8d0')+flower(156,13,9,'#ffe3c8')+flower(186,48,8,'#e5b8f4')
+    +flower(20,276,12,'#e5b8f4')+flower(46,287,8.5,'#ffe3c8')
+    +flower(180,276,13,'#f7b8d0')+flower(154,287,9,'#ffe3c8');
+   const petals='<ellipse cx="100" cy="12" rx="5" ry="2.4" fill="#f7b8d0" transform="rotate(-18 100 12)"/><ellipse cx="100" cy="288" rx="5" ry="2.4" fill="#ffe3c8" transform="rotate(18 100 288)"/>';
+   return edge+lace+boughTop+boughBot+blossoms+petals;
+  }
+  if(model==='cathedral'){
+   // Gothic stained-glass lancet corner arches, diamond bevels & royal jewel studs
+   const arch=(tx,ty,sx,sy)=>`<g transform="translate(${tx} ${ty}) scale(${sx} ${sy})"><path d="M5 56L5 14Q5 5 14 5L56 5M11 46Q12 16 46 11M14 34L34 14M6 26L26 6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 10L28 10L10 28Z" fill="currentColor" fill-opacity=".28"/>${gem(16,16,8.5)}</g>`;
+   const mid='<path d="M72 6L100 20L128 6M76 294L100 280L124 294M6 122L16 150L6 178M194 122L184 150L194 178" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.4"/>'+gem(100,13,8)+gem(100,287,8)+star(12,150,4)+star(188,150,4);
+   return edge+arch(0,0,1,1)+arch(200,0,-1,1)+arch(0,300,1,-1)+arch(200,300,-1,-1)+mid;
+  }
+  if(model==='palace'){let leaves='';for(const x of [10,190])for(let y=38;y<128;y+=14)leaves+=`<ellipse cx="${x}" cy="${y}" rx="4" ry="9.5" fill="currentColor" fill-opacity=".85" stroke="#fff2c8" stroke-width=".4" transform="rotate(${x===10?28:-28} ${x} ${y})"/>`;return edge+leaves+'<path d="M12 28Q46 2 88 15M112 15q42-13 76 13M12 278q40 12 68-6M120 272q28 18 68 6" fill="none" stroke="currentColor" stroke-width="2.1"/>'+gem(100,14,11)+gem(100,287,8)+star(22,22,4.5)+star(178,22,4.5);}
+  if(model==='gem')return edge+[gem(16,20,13),gem(184,20,13),gem(16,279,11),gem(184,279,11)].join('')+'<path d="M30 12h42M128 12h42M11 40v34M189 40v34M30 288h42M128 288h42M11 226v34M189 226v34" stroke="currentColor" fill="none" stroke-width="2"/>'+star(100,12,5)+star(100,288,5);
+  if(model==='botanic')return edge+'<path d="M8 116C38 58-8 26 52 8M192 184c-30 58 14 86-44 108M192 92C168 48 186 24 146 8" stroke="currentColor" fill="none" stroke-width="1.9"/>'+flower(18,27,13,'#e6b6c7')+flower(40,13,9,'#efdfbc')+flower(182,274,13,'#d7bef0')+flower(160,290,9,'#e4d5bc')+flower(180,22,9,'#f4d0dc')+'<path d="M10 77q24-19 15-30-20 2-15 30M190 226q-24 19-15 30 20-2 15-30Z" fill="#8eae92" fill-opacity=".75"/>';
+  if(model==='kintsugi')return edge+'<path d="m13 4 12 22-14 16 15 14-16 32M4 207l18 13-7 18 17 18-4 40M196 42l-17 21 9 12-15 24 17 19M196 248l-17 9 7 19-21 20M25 26l19-8M179 63l-17-4M22 220l18-7" fill="none" stroke="#f0cd7a" stroke-width="2.7" stroke-linejoin="round"/>'+star(25,26,4)+star(179,63,4)+star(22,220,3.5);
   if(model==='sumi')return '<path d="M8 44 4 15 23 6 76 9M125 6l56 2 14 17-5 58M195 224l-3 58-15 13-57-5M69 294l-55-6-9-28 4-39" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><rect x="168" y="265" width="19" height="23" rx="1" fill="#9d3445"/><path d="m173 270 9 10m-9-4h9m-5-6v13" stroke="#ffe5ca" stroke-width="1.5"/>';
   if(model==='tech')return edge+'<path d="m8 72 6-7V24h27l7-8h29M192 228l-6 7v41h-27l-7 8h-29M8 174v-41m184-7v41" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="77" cy="16" r="3"/><circle cx="123" cy="284" r="3"/><rect x="5" y="146" width="6" height="15"/><rect x="189" y="139" width="6" height="15"/></g>';
-  if(model==='constellation')return edge+'<path d="m15 74 11-33 25-16 31-10m36 270 31-10 25-16 11-33" fill="none" stroke="currentColor" stroke-opacity=".7"/>'+[[15,74],[26,41],[51,25],[82,15],[118,285],[149,275],[174,259],[185,226]].map(([x,y])=>gem(x,y,3)).join('');
+  if(model==='constellation')return edge+'<path d="m15 74 11-33 25-16 31-10m36 270 31-10 25-16 11-33M185 74l-11-33-25-16" fill="none" stroke="currentColor" stroke-opacity=".75"/>'+[[15,74],[26,41],[51,25],[82,15],[118,285],[149,275],[174,259],[185,226],[185,74],[174,41],[149,25]].map(([x,y])=>gem(x,y,3.5)).join('');
   return '';
  }
- function attachFrame(node,uid,landscape=false){
+ function attachFrame(node,uid,landscape=false,stretchPortrait=false){
   let frame=node.querySelector(':scope > .as-frame');
   const key=cfg.frame==='auto'?FRAME_KEYS[Math.abs(Number(uid)||0)%FRAME_KEYS.length]:cfg.frame;
   const hasArt=key!=='foil'&&key!=='none';
   const wide=landscape&&hasArt;
-  if(frame&&frame.dataset.frame===key&&frame.classList.contains('as-frame-wide')===wide)return;
+  if(frame&&frame.dataset.frame===key&&frame.classList.contains('as-frame-wide')===wide&&frame.dataset.stretch===String(stretchPortrait))return;
   if(frame)frame.remove();
   frame=el('span',wide?'as-frame as-frame-wide':'as-frame');
   frame.dataset.frame=key;
+  frame.dataset.stretch=String(stretchPortrait);
   frame.setAttribute('aria-hidden','true');
   if(hasArt){
    const art=frameArt(key,!wide);
-   // Reuse the selected ornament at the corners without stretching portrait geometry.
-   frame.innerHTML=wide?['0 0 60 60','140 0 60 60','0 240 60 60','140 240 60 60'].map(box=>svg(art,box)).join(''):svg(art,'0 0 200 300');
+   // Reuse the selected ornament at the corners without stretching portrait geometry on wide covers;
+   // stretch portrait frames cleanly edge-to-edge in non-2:3 preview windows so they never sit narrow in the middle.
+   frame.innerHTML=wide?['0 0 60 60','140 0 60 60','0 240 60 60','140 240 60 60'].map(box=>svg(art,box)).join(''):svg(art,'0 0 200 300',stretchPortrait);
   }
   node.append(frame);
  }
@@ -278,7 +329,7 @@ SOFTWARE.
   demos.replaceChildren();['S','A','B','C'].forEach((name,i)=>{const demo=el('div','as-demo');demo.style.setProperty('--t',['#e9c67d','#75d6d8','#c09bef','#94d8b5'][i]);demo.style.setProperty('--tg',['#e9c67d55','#75d6d855','#c09bef55','#94d8b555'][i]);demo.append(buildEmblem(i),el('span','as-demo-letter',name));demos.append(demo);});
   decoratePreview();
  }
- function decoratePreview(){const n=document.querySelector('#preview .preview-imgwrap');if(!n)return;const selected=document.querySelector('.card[aria-expanded="true"],.chip[aria-expanded="true"]');attachFrame(n,selected?.dataset.uid||0,!!n.closest('.wide-cover'));}
+ function decoratePreview(){const n=document.querySelector('#preview .preview-imgwrap');if(!n)return;const selected=document.querySelector('.card[aria-expanded="true"],.chip[aria-expanded="true"]');const isWide=!!n.closest('.wide-cover');attachFrame(n,selected?.dataset.uid||0,isWide,!isWide);}
  on(window,'collection-rendered',()=>{decorate();updateActiveTier();apply();});
  const preview=document.getElementById('preview'),previewObserver=new MutationObserver(decoratePreview);
  if(preview)previewObserver.observe(preview,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
