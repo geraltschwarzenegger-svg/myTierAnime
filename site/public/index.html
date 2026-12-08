@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IeNzPzH352aWX8tojM4FsjowL2hdHCW5bur8IROkOi4=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-p7yof/27/+ml4RAqp59zIqxCE6sFbjD4mp5WWU7g6lg=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-YA1JprFBigHsKO7mb+GtmQQedKb5iMBSJeODltScPo4=' 'sha256-OAeG9P0V3LWHtWAFywbVu2CTCYLpmaqXmnL8YWKMJho='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IeNzPzH352aWX8tojM4FsjowL2hdHCW5bur8IROkOi4=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-p7yof/27/+ml4RAqp59zIqxCE6sFbjD4mp5WWU7g6lg=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-aWG+Z7g0gkWf5bvHqZKKzMebgW+6vjvgP0Vu52hQwa0=' 'sha256-bRrgvGbHV7eezJg8WmVCXC8oA+DgwQId78Oaa1qY6ho='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0c1422">
@@ -10434,7 +10434,7 @@ SOFTWARE.
  }
  const saved=read(KEY),legacy=read(FX_KEY)||{};
  const savedSettings=saved?.settings?{...saved.settings}:null;
- if(savedSettings&&(saved?.schema||1)<3&&['elements','imperial'].includes(savedSettings.sigil))savedSettings.sigil='sovereign3d';
+ if(savedSettings&&(saved?.schema||1)<4&&['elements','imperial','halo'].includes(savedSettings.sigil))savedSettings.sigil='sovereign3d';
  let cfg=normalize(savedSettings||{...DEFAULT,atm:legacy.atm||SCENES[bg.scene]||'midnight',particles:typeof legacy['fx-particles']==='boolean'?legacy['fx-particles']:true});
  if(new URL(location.href).searchParams.get('overview')==='1')cfg.focus=false;
  let personal=saved?.personal?normalize(saved.personal):null,storageOK=true,syncingParticles=false,activeTier=0,lastScene=bg.scene,effective='',skin='',captureDepth=0;
@@ -10447,7 +10447,7 @@ SOFTWARE.
  function mirrorLegacy() {
   const fx=read(FX_KEY)||{};fx.atm=cfg.atm;storageOK=put(FX_KEY,fx)&&storageOK;
  }
- function persist() {storageOK=put(KEY,{schema:3,settings:cfg,personal});mirrorLegacy();}
+ function persist() {storageOK=put(KEY,{schema:4,settings:cfg,personal});mirrorLegacy();}
  const overlay=el('div');overlay.id='asAtmosphere';overlay.setAttribute('aria-hidden','true');body.prepend(overlay);
  const canvas=el('canvas');canvas.id='asWeather';canvas.setAttribute('aria-hidden','true');overlay.after(canvas);
  const ctx=canvas.getContext('2d',{alpha:true});
@@ -13777,9 +13777,9 @@ body[data-as-skin="pearl"] .anext-lp-ico { background: rgba(255, 255, 255, 0.72)
   box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--t, var(--as-brand)) 72%, transparent);
 }
 
-/* ── COMPLETE ARCHITECTURAL REBUILD OF THE TIER-LIST: FULL-WIDTH PANORAMIC CHAPTERS ── */
+/* ── COMPLETE ARCHITECTURAL REBUILD OF THE TIER-LIST: TRANSLUCENT OBSIDIAN CRYSTAL + TOP-3 PODIUM ── */
 .as-enabled .board {
-  gap: 30px;
+  gap: 34px;
 }
 .as-enabled .board .items {
   contain: layout style;
@@ -13790,34 +13790,39 @@ body[data-as-skin="pearl"] .anext-lp-ico { background: rgba(255, 255, 255, 0.72)
   gap: 0 !important;
   padding: 0 !important;
   position: relative;
-  border-radius: 28px;
+  border-radius: 30px;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--t) 38%, rgba(255, 255, 255, 0.12));
+  border: 1px solid color-mix(in srgb, var(--t) 36%, rgba(255, 255, 255, 0.14));
   box-shadow:
-    0 28px 68px -28px rgba(0, 0, 0, 0.84),
-    0 0 48px -24px color-mix(in srgb, var(--t) 28%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--t) 42%, rgba(255, 255, 255, 0.16));
+    0 30px 76px -28px rgba(0, 0, 0, 0.86),
+    0 0 54px -26px color-mix(in srgb, var(--t) 30%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--t) 44%, rgba(255, 255, 255, 0.2));
 }
+/* Airy translucent obsidian crystal canvas — NO muddy opaque brown/grey box! */
 .as-enabled:not([data-as-skin="pearl"]) .tier {
   background:
-    radial-gradient(ellipse 55% 40% at 95% 100%, color-mix(in srgb, var(--t) 11%, transparent), transparent 72%),
-    linear-gradient(175deg, color-mix(in srgb, var(--as-surface) 97%, #121932), color-mix(in srgb, var(--as-page) 98%, #070a16));
+    radial-gradient(ellipse 60% 34% at 92% 100%, color-mix(in srgb, var(--t) 10%, transparent), transparent 72%),
+    linear-gradient(180deg, rgba(11, 15, 30, 0.72) 0%, rgba(7, 10, 22, 0.58) 100%);
 }
 .as-enabled:not([data-as-skin="pearl"]) .tier::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 3px;
+  height: 2px;
   z-index: 4;
   pointer-events: none;
-  background: linear-gradient(90deg, var(--t) 0%, color-mix(in srgb, var(--t2, #fff) 88%, #fff) 36%, color-mix(in srgb, var(--t) 42%, transparent) 74%, transparent 100%);
+  background: linear-gradient(90deg, var(--t) 0%, color-mix(in srgb, var(--t2, #fff) 92%, #fff) 34%, color-mix(in srgb, var(--t) 38%, transparent) 72%, transparent 100%);
 }
 .as-enabled:not([data-as-skin="pearl"]) .tier[data-tier="S"] {
-  border-color: rgba(248, 206, 114, 0.62);
+  border-color: rgba(248, 206, 114, 0.56);
+  background:
+    radial-gradient(ellipse 52% 28% at 14% 0%, rgba(255, 198, 86, 0.16), transparent 68%),
+    radial-gradient(ellipse 55% 32% at 92% 100%, rgba(168, 120, 255, 0.12), transparent 72%),
+    linear-gradient(180deg, rgba(14, 15, 28, 0.72) 0%, rgba(7, 9, 20, 0.56) 100%);
   box-shadow:
-    0 34px 80px -26px rgba(0, 0, 0, 0.9),
-    0 0 68px -24px rgba(248, 198, 92, 0.42),
-    inset 0 1px 0 rgba(255, 236, 184, 0.5);
+    0 36px 84px -26px rgba(0, 0, 0, 0.9),
+    0 0 72px -26px rgba(248, 198, 92, 0.42),
+    inset 0 1px 0 rgba(255, 236, 184, 0.52);
 }
 .as-enabled[data-as-skin="pearl"] .tier {
   background: var(--as-surface);
@@ -13992,11 +13997,11 @@ body[data-as-skin="pearl"] .anext-lp-ico { background: rgba(255, 255, 255, 0.72)
   transform: translateY(-4px) scale(1.12) rotate(0deg) !important;
 }
 
-/* Full-Width Editorial Panel & Larger Breathing Cards */
+/* Full-Width Editorial Panel & Fixed Architectural Columns (NEVER 10 tiny crammed cards!) */
 .as-enabled .tier .panel {
   border-left: 0 !important;
   border-top: 0 !important;
-  padding: 20px 26px 26px !important;
+  padding: 16px 26px 28px !important;
   width: 100%;
   box-sizing: border-box;
 }
@@ -14005,10 +14010,10 @@ body[data-as-skin="pearl"] .anext-lp-ico { background: rgba(255, 255, 255, 0.72)
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px 16px;
-  border-bottom: 1px solid color-mix(in srgb, var(--t) 22%, rgba(255, 255, 255, 0.09));
-  padding-bottom: 15px;
-  margin-bottom: 22px;
+  gap: 10px 16px;
+  border-bottom: 0;
+  padding-bottom: 8px;
+  margin-bottom: 18px;
 }
 .as-enabled .tier .panel-head .label {
   font-family: var(--serif);
@@ -14067,19 +14072,46 @@ body[data-as-skin="pearl"] .anext-lp-ico { background: rgba(255, 255, 255, 0.72)
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
-/* Bigger, Lusher Full-Width Poster Grid (6–7 breathing cards per row on desktop instead of 9 cramped) */
-@media (min-width: 1200px) {
+/* Editorial Fixed-Column Grid (5–6 big lush posters per row max even on 1920px / Focus mode!) */
+@media (min-width: 1100px) {
   .as-enabled .board .items.grid {
-    grid-template-columns: repeat(auto-fill, minmax(max(var(--card-min, 168px), 166px), 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 20px;
   }
   body.as-enabled.rhythm-cozy .board .items.grid {
-    grid-template-columns: repeat(auto-fill, minmax(var(--card-min, 118px), 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 14px;
   }
   body.as-enabled.rhythm-grand .board .items.grid {
-    grid-template-columns: repeat(auto-fill, minmax(max(var(--card-min, 202px), 196px), 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 24px;
+  }
+}
+@media (min-width: 1380px) {
+  .as-enabled .board .items.grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 20px;
+  }
+  /* S-TIER GRAND TOP-3 HALL OF FAME PODIUM (#1 Violet Evergarden, #2 AoT, #3 COTE = 2× Cinema Showcase!) */
+  .as-enabled:not(.rhythm-cozy) .tier[data-tier="S"] .items.grid:not(.showcase) .card:nth-child(-n+3) {
+    grid-column: span 2;
+    aspect-ratio: 16 / 13.5;
+    border-radius: 22px;
+    border-color: rgba(255, 214, 122, 0.48);
+    box-shadow:
+      0 22px 48px -16px rgba(0, 0, 0, 0.88),
+      0 0 36px -14px rgba(var(--card-bleed-rgb, 248, 206, 114), 0.45),
+      inset 0 1px 0 rgba(255, 244, 210, 0.32);
+  }
+  .as-enabled:not(.rhythm-cozy) .tier[data-tier="S"] .items.grid:not(.showcase) .card:nth-child(-n+3) img {
+    object-position: center 20%;
+  }
+  .as-enabled:not(.rhythm-cozy) .tier[data-tier="S"] .items.grid:not(.showcase) .card:nth-child(-n+3) .nm {
+    padding: 28px 16px 14px;
+  }
+  .as-enabled:not(.rhythm-cozy) .tier[data-tier="S"] .items.grid:not(.showcase) .card:nth-child(-n+3) .nm b,
+  .as-enabled:not(.rhythm-cozy) .tier[data-tier="S"] .items.grid:not(.showcase) .card:nth-child(-n+3) .nm {
+    font-size: 16px;
   }
 }
 
@@ -14137,9 +14169,20 @@ body[data-as-skin="pearl"] .anext-lp-ico { background: rgba(255, 255, 255, 0.72)
   color: #ff8fb8;
   text-shadow: 0 0 10px rgba(255, 118, 174, 0.85), 0 2px 4px rgba(0, 0, 0, 0.7);
 }
+/* Art-First Full-Bleed Cards: lighten heavy 60% .scrim + feather-light bottom mist revealing 80%+ of vibrant anime artwork! */
+.as-enabled .board .card .scrim {
+  background: linear-gradient(to top, rgba(6, 9, 20, 0.74) 0%, rgba(6, 9, 20, 0.16) 24%, transparent 44%) !important;
+}
+.as-enabled .board .card img {
+  object-fit: cover;
+  object-position: center 20%;
+}
 .as-enabled .board .card .nm {
-  background: linear-gradient(180deg, transparent 0%, rgba(10, 14, 30, 0.78) 26%, rgba(8, 11, 24, 0.95) 100%);
-  padding: 26px 11px 10px;
+  background: linear-gradient(180deg, transparent 0%, rgba(6, 9, 20, 0.44) 40%, rgba(6, 9, 20, 0.86) 100%) !important;
+  padding: 18px 11px 9px !important;
+  font-size: 12.5px;
+  line-height: 1.24;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
 }
 /* AniList signature craft: tint hovered anime title subtly toward its own poster's dominant RGB */
 .as-enabled .board .card:hover .nm b,
@@ -14241,29 +14284,44 @@ body[data-as-skin="pearl"] .anext-lp-ico { background: rgba(255, 255, 255, 0.72)
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   16. COLORFUL COLLECTOR'S PREVIEW FOLIO (#preview) — Zero-Reflow Floating Glass Drawer
+   16. LIVING APPLE-GLASS PREVIEW FOLIO (#preview) — Real Blurred Artwork Backdrop + Zero Reflow
    ═══════════════════════════════════════════════════════════════════════════ */
 #preview.show {
   z-index: 210;
 }
 #preview.show .preview-card {
-  border-radius: 26px;
-  border: 1px solid rgba(var(--pv-bleed-rgb, 248, 206, 114), 0.52);
-  background:
-    radial-gradient(ellipse 105% 48% at 50% 0%, rgba(var(--pv-bleed-rgb, 248, 206, 114), 0.34), transparent 68%),
-    radial-gradient(ellipse 80% 52% at 100% 62%, color-mix(in srgb, var(--t, #e9c67d) 19%, transparent), transparent 72%),
-    radial-gradient(ellipse 85% 45% at 0% 100%, color-mix(in srgb, var(--t2, #76e6f4) 15%, transparent), transparent 72%),
-    linear-gradient(172deg, rgba(16, 21, 42, 0.985), rgba(8, 11, 24, 0.995));
+  position: relative;
+  isolation: isolate;
+  border-radius: 28px;
+  border: 1px solid rgba(var(--pv-bleed-rgb, 248, 206, 114), 0.56);
+  background: linear-gradient(172deg, rgba(13, 17, 34, 0.92), rgba(7, 10, 22, 0.96));
   box-shadow:
-    0 38px 104px -14px rgba(0, 0, 0, 0.95),
-    0 0 74px -14px rgba(var(--pv-bleed-rgb, 248, 206, 114), 0.54),
-    0 0 0 1px rgba(255, 255, 255, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 40px 110px -14px rgba(0, 0, 0, 0.95),
+    0 0 80px -12px rgba(var(--pv-bleed-rgb, 248, 206, 114), 0.58),
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
   animation: none;
+}
+/* Real blurred poster artwork breathing behind frosted obsidian glass (Apple TV+ / VisionOS style) */
+#preview.show .preview-card::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--pv-art-url, none);
+  background-size: cover;
+  background-position: center;
+  filter: blur(42px) saturate(1.9) brightness(0.42);
+  opacity: 0.76;
 }
 #preview.show .preview-card::after {
   height: 3px;
-  background: linear-gradient(90deg, transparent, rgba(var(--pv-bleed-rgb, 255, 210, 114), 0.95), var(--t2, #fff5d8), transparent);
+  background: linear-gradient(90deg, transparent, rgba(var(--pv-bleed-rgb, 255, 210, 114), 0.98), var(--t2, #fff5d8), transparent);
+}
+body[data-as-skin="pearl"] #preview.show .preview-card::before {
+  opacity: 0.14;
+  filter: blur(44px) saturate(1.4) brightness(1.1);
 }
 body[data-as-skin="pearl"] #preview.show .preview-card {
   background:
@@ -14271,6 +14329,353 @@ body[data-as-skin="pearl"] #preview.show .preview-card {
     var(--as-surface) !important;
   border-color: color-mix(in srgb, var(--t, #d4a652) 45%, var(--as-line));
   box-shadow: 0 28px 72px -18px rgba(25, 45, 54, 0.3), 0 0 0 1px rgba(25, 45, 54, 0.08);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   17. INTERACTIVE 3D COVERFLOW STAGE (#anextStage3D · Hall of Fame Carousel)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.anext-cf-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 30px;
+  margin: 0 0 32px;
+  padding: 24px 26px 22px;
+  border: 1px solid rgba(var(--cf-rgb, 248, 206, 114), 0.36);
+  background: rgba(8, 11, 24, 0.86);
+  box-shadow:
+    0 34px 86px -28px rgba(0, 0, 0, 0.9),
+    0 0 70px -24px rgba(var(--cf-rgb, 248, 206, 114), 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.anext-cf-stage[data-cf-tier="S"] { --cf-rgb: 248, 206, 114; }
+.anext-cf-stage[data-cf-tier="A"] { --cf-rgb: 74, 224, 242; }
+.anext-cf-stage[data-cf-tier="B"] { --cf-rgb: 186, 126, 255; }
+.anext-cf-stage[data-cf-tier="C"] { --cf-rgb: 92, 232, 168; }
+.anext-cf-backdrop {
+  position: absolute;
+  inset: -36px;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+  filter: blur(48px) saturate(1.9) brightness(0.36);
+  opacity: 0.78;
+  transition: background-image 0.5s ease;
+  pointer-events: none;
+}
+/* Lusion Atlas Motion System subtle architectural hairline blueprint grid */
+.anext-cf-gridline {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 35%, transparent 100%);
+}
+.anext-cf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.anext-cf-kicker {
+  display: block;
+  font: 700 10px/1.3 var(--sans, system-ui);
+  letter-spacing: 0.2em;
+  color: rgba(var(--cf-rgb, 248, 206, 114), 0.96);
+  text-transform: uppercase;
+}
+.anext-cf-heading {
+  margin: 4px 0 0;
+  font: 400 clamp(24px, 2.4vw, 34px)/1.12 var(--serif, Georgia, serif);
+  color: #fff9ec;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+}
+.anext-cf-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(7, 10, 22, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.anext-cf-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #b7c4e0;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font: 600 11.5px/1 var(--sans, system-ui);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.anext-cf-tab:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.anext-cf-tab[aria-pressed="true"] {
+  color: #fff9ea;
+  background: linear-gradient(135deg, rgba(var(--cf-rgb, 248, 206, 114), 0.36), rgba(255, 255, 255, 0.14));
+  border-color: rgba(var(--cf-rgb, 248, 206, 114), 0.72);
+  box-shadow: 0 6px 20px -6px rgba(var(--cf-rgb, 248, 206, 114), 0.65);
+}
+
+/* 3D Perspective Coverflow Viewport */
+.anext-cf-viewport {
+  position: relative;
+  height: clamp(320px, 36vw, 430px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  overflow: hidden;
+  user-select: none;
+}
+.anext-cf-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.anext-cf-card {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: clamp(172px, 18vw, 232px);
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  outline: 1px solid transparent;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, filter 0.42s ease;
+}
+.anext-cf-card[data-offset="0"] {
+  z-index: 5;
+  opacity: 1;
+  transform: translate3d(-50%, -50%, 90px) scale(1.04);
+}
+.anext-cf-card[data-offset="-1"] {
+  z-index: 4;
+  opacity: 0.82;
+  filter: brightness(0.76) saturate(0.92);
+  transform: translate3d(calc(-50% - clamp(175px, 19vw, 255px)), -48%, -30px) rotateY(32deg) scale(0.86);
+}
+.anext-cf-card[data-offset="1"] {
+  z-index: 4;
+  opacity: 0.82;
+  filter: brightness(0.76) saturate(0.92);
+  transform: translate3d(calc(-50% + clamp(175px, 19vw, 255px)), -48%, -30px) rotateY(-32deg) scale(0.86);
+}
+.anext-cf-card[data-offset="-2"] {
+  z-index: 2;
+  opacity: 0.46;
+  filter: brightness(0.55) saturate(0.8);
+  transform: translate3d(calc(-50% - clamp(315px, 34vw, 455px)), -46%, -150px) rotateY(46deg) scale(0.72);
+}
+.anext-cf-card[data-offset="2"] {
+  z-index: 2;
+  opacity: 0.46;
+  filter: brightness(0.55) saturate(0.8);
+  transform: translate3d(calc(-50% + clamp(315px, 34vw, 455px)), -46%, -150px) rotateY(-46deg) scale(0.72);
+}
+.anext-cf-card:not([data-offset="0"]):hover {
+  opacity: 0.96;
+  filter: brightness(0.95) saturate(1.06);
+}
+.anext-cf-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: #0c1122;
+  box-shadow: 0 24px 54px -14px rgba(0, 0, 0, 0.88);
+}
+.anext-cf-card.is-center .anext-cf-media {
+  border-color: rgba(var(--cf-rgb, 255, 214, 122), 0.92);
+  box-shadow:
+    0 0 2px -1px #fff,
+    0 0 6px 1px rgba(var(--cf-rgb, 255, 214, 122), 0.72),
+    0 28px 66px -12px rgba(0, 0, 0, 0.94),
+    0 0 56px -14px rgba(var(--cf-rgb, 255, 214, 122), 0.72);
+}
+.anext-cf-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+.anext-cf-holo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(122deg, transparent 22%, rgba(255, 232, 168, 0.24) 44%, rgba(122, 240, 255, 0.22) 52%, transparent 70%);
+  mix-blend-mode: color-dodge;
+  opacity: 0.4;
+}
+.anext-cf-card.is-center .anext-cf-holo {
+  opacity: 0.85;
+}
+.anext-cf-rank {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: 800 11px/1 var(--sans, system-ui);
+  color: #161108;
+  background: linear-gradient(135deg, #fff6d2, #f8c65c);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+}
+.anext-cf-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 24px 12px 10px;
+  background: linear-gradient(180deg, transparent 0%, rgba(7, 10, 22, 0.9) 100%);
+  color: #fff;
+  font: 600 12.5px/1.2 var(--sans, system-ui);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Glossy Obsidian Mirror Floor Reflection below each 3D Card */
+.anext-cf-reflect {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 6%;
+  width: 88%;
+  height: 26%;
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center bottom;
+  transform: scaleY(-1);
+  filter: blur(8px) saturate(1.4) brightness(0.65);
+  opacity: 0.34;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent 86%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent 86%);
+}
+.anext-cf-arrow {
+  position: absolute;
+  top: 46%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(10, 14, 28, 0.74);
+  color: #fff7e0;
+  font-size: 26px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.anext-cf-arrow.is-prev { left: 8px; }
+.anext-cf-arrow.is-next { right: 8px; }
+.anext-cf-arrow:hover {
+  transform: translateY(-50%) scale(1.08);
+  border-color: rgba(var(--cf-rgb, 248, 206, 114), 0.85);
+  background: rgba(var(--cf-rgb, 248, 206, 114), 0.28);
+}
+
+.anext-cf-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+.anext-cf-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font: 600 12px/1 var(--sans, system-ui);
+  color: #cfd9f2;
+}
+.anext-cf-badge {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(var(--cf-rgb, 248, 206, 114), 0.22);
+  border: 1px solid rgba(var(--cf-rgb, 248, 206, 114), 0.62);
+  color: #fff6dc;
+  letter-spacing: 0.08em;
+}
+.anext-cf-counter {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+.anext-cf-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.anext-cf-cta {
+  appearance: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: 600 12px/1 var(--sans, system-ui);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.anext-cf-cta.is-primary {
+  border-color: rgba(255, 224, 146, 0.78);
+  background: linear-gradient(120deg, rgba(248, 196, 82, 0.56), rgba(236, 116, 178, 0.38) 52%, rgba(72, 222, 244, 0.44));
+  box-shadow: 0 10px 26px -8px rgba(var(--cf-rgb, 248, 206, 114), 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.anext-cf-cta:hover {
+  transform: translateY(-2px);
+  border-color: #fff2c6;
+}
+body[data-as-skin="pearl"] .anext-cf-stage {
+  background: var(--as-surface);
+  border-color: var(--as-line);
+  box-shadow: 0 20px 52px -24px rgba(25, 45, 54, 0.2);
+}
+body[data-as-skin="pearl"] .anext-cf-stage[data-cf-tier="S"] { --cf-rgb: 248, 206, 114; }
+.anext-cf-stage[data-cf-tier="A"] { --cf-rgb: 74, 224, 242; }
+.anext-cf-stage[data-cf-tier="B"] { --cf-rgb: 186, 126, 255; }
+.anext-cf-stage[data-cf-tier="C"] { --cf-rgb: 92, 232, 168; }
+.anext-cf-backdrop { opacity: 0.14; }
+body[data-as-skin="pearl"] .anext-cf-heading { color: #192d36; text-shadow: none; }
+body[data-as-skin="pearl"] .anext-cf-tabs { background: rgba(25, 45, 54, 0.06); border-color: var(--as-line); }
+body[data-as-skin="pearl"] .anext-cf-tab { color: #3f5863; }
+body[data-as-skin="pearl"] .anext-cf-tab[aria-pressed="true"] { color: #192d36; }
+body[data-as-skin="pearl"] .anext-cf-meta { color: #364e59; }
+body[data-as-skin="pearl"] .anext-cf-badge { color: #192d36; }
+body[data-as-skin="pearl"] .anext-cf-cta { color: #192d36; border-color: var(--as-line); background: rgba(25, 45, 54, 0.06); }
+body.exporting .anext-cf-stage { display: none !important; }
+@media (max-width: 720px) {
+  .anext-cf-stage { padding: 16px 14px; border-radius: 22px; margin-bottom: 22px; }
+  .anext-cf-viewport { height: 290px; }
+  .anext-cf-card { width: 152px; }
+  .anext-cf-card[data-offset="-2"], .anext-cf-card[data-offset="2"] { opacity: 0; pointer-events: none; }
+  .anext-cf-card[data-offset="-1"] { transform: translate3d(calc(-50% - 122px), -48%, -40px) rotateY(30deg) scale(0.82); }
+  .anext-cf-card[data-offset="1"] { transform: translate3d(calc(-50% + 122px), -48%, -40px) rotateY(-30deg) scale(0.82); }
+  .anext-cf-arrow { width: 34px; height: 34px; font-size: 20px; }
 }
 
 /* Pure GPU transform+opacity spring glide — zero reflow, zero blur lag, strictly motion-safe */
@@ -19513,11 +19918,17 @@ class AstravaPreviewCinema {
   #lastClosedAt = 0;
   #imgFrame = 0;
   #animFrame = 0;
+  #stageEl = null;
+  #stageTier = 'S';
+  #stageIndex = 0;
+  #stageItems = [];
 
   init() {
     this.#initPreviewChoreography();
     this.#initOverviewReveal();
     this.#initSpecularSurfaces();
+    this.#initCoverflowStage();
+    addEventListener('collection-rendered', () => this.#refreshCoverflowItems());
   }
 
   #initPreviewChoreography() {
@@ -19547,11 +19958,17 @@ class AstravaPreviewCinema {
       this.#lastTitle = title;
       if (!changed) return;
 
-      // Sync clicked poster's dominant RGB glow into #preview
+      // Sync clicked poster's dominant RGB glow + live blurred Apple-glass artwork backdrop into #preview
       const active = document.querySelector('#board .card[aria-expanded="true"]');
       const rgb = active?.style.getPropertyValue('--card-bleed-rgb')?.trim();
       if (rgb) preview.style.setProperty('--pv-bleed-rgb', rgb);
       else preview.style.removeProperty('--pv-bleed-rgb');
+      const activeImg = active?.querySelector('img')?.currentSrc || preview.querySelector('.preview-imgwrap img')?.currentSrc || '';
+      if (activeImg && !activeImg.startsWith('javascript:')) {
+        preview.style.setProperty('--pv-art-url', `url("${activeImg.replace(/"/g, '%22')}")`);
+      } else {
+        preview.style.removeProperty('--pv-art-url');
+      }
 
       // Use data-pv-anim on .preview-card (not #preview class) + rAF so zero sync reflow & zero MutationObserver loops
       if (!reducedEffects() && card) {
@@ -19573,7 +19990,7 @@ class AstravaPreviewCinema {
     obs.observe(preview, { attributes: true, attributeFilter: ['class'] });
     if (titleEl) obs.observe(titleEl, { childList: true });
 
-    // Subtle luxury 3D parallax on the preview poster while hovering
+    // Subtle luxury 3D parallax + live specular glare on the preview poster while hovering
     if (imgWrap) {
       imgWrap.addEventListener('pointermove', e => {
         if (e.pointerType === 'touch' || reducedEffects() || preview.classList.contains('wide-cover')) return;
@@ -19596,6 +20013,197 @@ class AstravaPreviewCinema {
         imgWrap.style.setProperty('--pv-py', '0px');
         imgWrap.classList.remove('is-pv-lit');
       }, { passive: true });
+    }
+  }
+
+  /* ── Interactive 3D Coverflow Stage ("✦ 3D-Витрина шедевров", Codrops/Apple/Awwwards style) ── */
+  #initCoverflowStage() {
+    const board = document.getElementById('board');
+    if (!board || document.getElementById('anextStage3D')) return;
+
+    const section = document.createElement('section');
+    section.id = 'anextStage3D';
+    section.className = 'anext-cf-stage';
+    section.setAttribute('data-html2canvas-ignore', '');
+    section.setAttribute('aria-label', '3D-Витрина коллекции');
+    section.innerHTML = `
+      <div class="anext-cf-backdrop" data-cf-bg aria-hidden="true"></div>
+      <div class="anext-cf-gridline" aria-hidden="true"></div>
+      <header class="anext-cf-head">
+        <div class="anext-cf-brand">
+          <span class="anext-cf-kicker">✦ 3D-ВИТРИНА КОЛЛЕКЦИИ · HALL OF FAME</span>
+          <h3 class="anext-cf-heading" data-cf-title>Загрузка витрины…</h3>
+        </div>
+        <div class="anext-cf-tabs" role="tablist" aria-label="Выбор тира на 3D-сцене">
+          <button type="button" class="anext-cf-tab" data-cf-tier="S" aria-pressed="true">S · Шедевры</button>
+          <button type="button" class="anext-cf-tab" data-cf-tier="A" aria-pressed="false">A · Идеал</button>
+          <button type="button" class="anext-cf-tab" data-cf-tier="B" aria-pressed="false">B · Основа</button>
+          <button type="button" class="anext-cf-tab" data-cf-tier="C" aria-pressed="false">C · Достойные</button>
+        </div>
+      </header>
+      <div class="anext-cf-viewport" data-cf-viewport>
+        <button type="button" class="anext-cf-arrow is-prev" data-cf-prev aria-label="Предыдущее аниме">‹</button>
+        <div class="anext-cf-track" data-cf-track></div>
+        <button type="button" class="anext-cf-arrow is-next" data-cf-next aria-label="Следующее аниме">›</button>
+      </div>
+      <footer class="anext-cf-foot">
+        <div class="anext-cf-meta">
+          <span class="anext-cf-badge" data-cf-badge>S-TIER · #1</span>
+          <span class="anext-cf-date" data-cf-date></span>
+          <span class="anext-cf-counter" data-cf-counter>1 / 18</span>
+        </div>
+        <div class="anext-cf-actions">
+          <button type="button" class="anext-cf-cta is-primary" data-cf-open3d>◈ Крутить в 3D</button>
+          <button type="button" class="anext-cf-cta" data-cf-openpreview>Подробнее ↗</button>
+        </div>
+      </footer>
+    `;
+
+    board.parentNode.insertBefore(section, board);
+    this.#stageEl = section;
+
+    section.querySelectorAll('[data-cf-tier]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.#stageTier = btn.dataset.cfTier || 'S';
+        this.#stageIndex = 0;
+        this.#refreshCoverflowItems();
+      });
+    });
+    section.querySelector('[data-cf-prev]').addEventListener('click', () => this.#stepCoverflow(-1));
+    section.querySelector('[data-cf-next]').addEventListener('click', () => this.#stepCoverflow(1));
+    section.querySelector('[data-cf-open3d]').addEventListener('click', () => {
+      const item = this.#stageItems[this.#stageIndex];
+      if (!item) return;
+      window.AstravaNext?.ultra?.openGachaShowcase?.('collection', Number(item.uid));
+    });
+    section.querySelector('[data-cf-openpreview]').addEventListener('click', () => {
+      const item = this.#stageItems[this.#stageIndex];
+      if (!item) return;
+      const card = document.querySelector(`#board .card[data-uid="${item.uid}"]`);
+      card?.click();
+    });
+
+    // Touch swipe & horizontal wheel glide inside 3D viewport
+    let swipeX = 0;
+    const vp = section.querySelector('[data-cf-viewport]');
+    vp.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch') swipeX = e.clientX;
+    }, { passive: true });
+    vp.addEventListener('pointerup', e => {
+      if (e.pointerType !== 'touch' || !swipeX) return;
+      const dx = e.clientX - swipeX;
+      swipeX = 0;
+      if (Math.abs(dx) > 36) this.#stepCoverflow(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    this.#refreshCoverflowItems();
+  }
+
+  #stepCoverflow(delta) {
+    if (!this.#stageItems.length) return;
+    this.#stageIndex = (this.#stageIndex + delta + this.#stageItems.length) % this.#stageItems.length;
+    this.#renderCoverflow();
+  }
+
+  #refreshCoverflowItems() {
+    if (!this.#stageEl) return;
+    const tierEl = document.querySelector(`#board .tier[data-tier="${this.#stageTier}"]`);
+    const cards = [...(tierEl ? tierEl.querySelectorAll('.card[data-uid]') : document.querySelectorAll('#board .card[data-uid]'))];
+    this.#stageItems = cards.map((card, i) => {
+      const img = card.querySelector('img');
+      return {
+        uid: card.dataset.uid,
+        rank: i + 1,
+        tier: card.closest('.tier')?.dataset.tier || this.#stageTier,
+        title: card.querySelector('.nm b, .nm')?.childNodes?.[0]?.textContent?.trim() || card.getAttribute('aria-label') || 'Аниме',
+        date: card.querySelector('.nm .date')?.textContent?.trim() || '',
+        src: img?.currentSrc || img?.getAttribute('src') || '',
+        rgb: card.style.getPropertyValue('--card-bleed-rgb')?.trim() || ''
+      };
+    });
+    if (this.#stageIndex >= this.#stageItems.length) this.#stageIndex = 0;
+    this.#stageEl.querySelectorAll('[data-cf-tier]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.cfTier === this.#stageTier));
+    });
+    this.#stageEl.dataset.cfTier = this.#stageTier;
+    this.#renderCoverflow();
+  }
+
+  #renderCoverflow() {
+    if (!this.#stageEl) return;
+    const track = this.#stageEl.querySelector('[data-cf-track]');
+    const total = this.#stageItems.length;
+    if (!total) {
+      this.#stageEl.hidden = true;
+      return;
+    }
+    this.#stageEl.hidden = false;
+    const active = this.#stageItems[this.#stageIndex];
+
+    // Update ambient blurred backdrop & metadata bar
+    const bgEl = this.#stageEl.querySelector('[data-cf-bg]');
+    if (active.src && !active.src.startsWith('javascript:')) {
+      bgEl.style.backgroundImage = `url("${active.src.replace(/"/g, '%22')}")`;
+    }
+    if (active.rgb) this.#stageEl.style.setProperty('--cf-rgb', active.rgb);
+    else this.#stageEl.style.removeProperty('--cf-rgb');
+
+    this.#stageEl.querySelector('[data-cf-title]').textContent = active.title;
+    this.#stageEl.querySelector('[data-cf-badge]').textContent = `${active.tier}-TIER · № ${active.rank}`;
+    this.#stageEl.querySelector('[data-cf-date]').textContent = active.date || 'В коллекции';
+    this.#stageEl.querySelector('[data-cf-counter]').textContent = `${this.#stageIndex + 1} / ${total}`;
+
+    // Render 5 visible 3D slots (-2, -1, 0, +1, +2) with smooth wrap-around
+    const slots = [];
+    const span = Math.min(2, Math.floor((total - 1) / 2));
+    for (let offset = -span; offset <= span; offset++) {
+      const idx = (this.#stageIndex + offset + total) % total;
+      slots.push({ offset, idx, item: this.#stageItems[idx] });
+    }
+
+    track.replaceChildren();
+    for (const { offset, idx, item } of slots) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'anext-cf-card' + (offset === 0 ? ' is-center' : '');
+      btn.dataset.offset = String(offset);
+      btn.setAttribute('aria-label', `${item.title} (${item.tier}-тир, место ${item.rank})`);
+
+      const media = document.createElement('div');
+      media.className = 'anext-cf-media';
+      const img = document.createElement('img');
+      if (item.src && !item.src.startsWith('javascript:')) img.src = item.src;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      const holo = document.createElement('span');
+      holo.className = 'anext-cf-holo';
+      holo.setAttribute('aria-hidden', 'true');
+      const rank = document.createElement('span');
+      rank.className = 'anext-cf-rank';
+      rank.textContent = `#${item.rank}`;
+      const cap = document.createElement('span');
+      cap.className = 'anext-cf-cap';
+      cap.textContent = item.title;
+      media.append(img, holo, rank, cap);
+
+      const reflect = document.createElement('span');
+      reflect.className = 'anext-cf-reflect';
+      reflect.setAttribute('aria-hidden', 'true');
+      if (item.src && !item.src.startsWith('javascript:')) {
+        reflect.style.backgroundImage = `url("${item.src.replace(/"/g, '%22')}")`;
+      }
+      btn.append(media, reflect);
+
+      btn.addEventListener('click', () => {
+        if (offset === 0) {
+          document.querySelector(`#board .card[data-uid="${item.uid}"]`)?.click();
+        } else {
+          this.#stageIndex = idx;
+          this.#renderCoverflow();
+        }
+      });
+      track.appendChild(btn);
     }
   }
 

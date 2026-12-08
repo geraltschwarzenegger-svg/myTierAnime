@@ -78,7 +78,7 @@ SOFTWARE.
  }
  const saved=read(KEY),legacy=read(FX_KEY)||{};
  const savedSettings=saved?.settings?{...saved.settings}:null;
- if(savedSettings&&(saved?.schema||1)<3&&['elements','imperial'].includes(savedSettings.sigil))savedSettings.sigil='sovereign3d';
+ if(savedSettings&&(saved?.schema||1)<4&&['elements','imperial','halo'].includes(savedSettings.sigil))savedSettings.sigil='sovereign3d';
  let cfg=normalize(savedSettings||{...DEFAULT,atm:legacy.atm||SCENES[bg.scene]||'midnight',particles:typeof legacy['fx-particles']==='boolean'?legacy['fx-particles']:true});
  if(new URL(location.href).searchParams.get('overview')==='1')cfg.focus=false;
  let personal=saved?.personal?normalize(saved.personal):null,storageOK=true,syncingParticles=false,activeTier=0,lastScene=bg.scene,effective='',skin='',captureDepth=0;
@@ -91,7 +91,7 @@ SOFTWARE.
  function mirrorLegacy() {
   const fx=read(FX_KEY)||{};fx.atm=cfg.atm;storageOK=put(FX_KEY,fx)&&storageOK;
  }
- function persist() {storageOK=put(KEY,{schema:3,settings:cfg,personal});mirrorLegacy();}
+ function persist() {storageOK=put(KEY,{schema:4,settings:cfg,personal});mirrorLegacy();}
  const overlay=el('div');overlay.id='asAtmosphere';overlay.setAttribute('aria-hidden','true');body.prepend(overlay);
  const canvas=el('canvas');canvas.id='asWeather';canvas.setAttribute('aria-hidden','true');overlay.after(canvas);
  const ctx=canvas.getContext('2d',{alpha:true});
