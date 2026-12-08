@@ -1,12 +1,12 @@
 # GitHub Linguist language classification
 # Exclude generated/packed monolithic HTML bundles and vendored assets so Languages
-# reflects actual source code cleanly (JavaScript, CSS, Python, HTML) with no "Other".
-NEWAnime*.html linguist-generated=true
-Anime*.html linguist-generated=true
-index.html linguist-generated=true
-site/public/index.html linguist-generated=true
-docs/architecture/index.html linguist-generated=true
-src/app.html linguist-generated=true
-assets/vendor/** linguist-vendored=true
-site/schema.sql linguist-generated=true
-*.svg linguist-vendored=true
+# reflects actual source code cleanly (JavaScript, CSS, Python, HTML) with ZERO "Other".
+NEWAnime*.html linguist-generated=true linguist-detectable=false
+Anime*.html linguist-generated=true linguist-detectable=false
+index.html linguist-generated=true linguist-detectable=false
+site/public/index.html linguist-generated=true linguist-detectable=false
+docs/architecture/index.html linguist-generated=true linguist-detectable=false
+src/app.html linguist-generated=true linguist-detectable=false
+assets/vendor/** linguist-vendored=true linguist-detectable=false
+site/schema.sql linguist-generated=true linguist-detectable=false
+*.svg linguist-vendored=true linguist-detectable=false
