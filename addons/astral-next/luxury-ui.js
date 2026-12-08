@@ -190,12 +190,25 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
     dock.querySelector('[data-yt-ext2]').href = watchUrl;
     const iframe = document.createElement('iframe');
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    iframe.src = `https://www.youtube.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0`;
+    const queue = [
+      ...OFFICIAL_OP_ED.slice(idx + 1),
+      ...OFFICIAL_OP_ED.slice(0, idx + 1)
+    ].map(x => x.id).join(',');
+    iframe.src = `https://www.youtube.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0&loop=1&playlist=${queue}`;
     iframe.title = item.title;
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     iframe.allowFullscreen = true;
     dock.querySelector('[data-yt-frame]').replaceChildren(iframe);
     if (inlineSlot && !ytPinned) dock.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    syncAll();
+  }
+
+  function stopOfficialTrack() {
+    if (!ytDock) return;
+    ytDock.querySelector('[data-yt-frame]').replaceChildren();
+    ytDock.hidden = true;
+    ytActiveIdx = -1;
+    ytPinned = false;
     syncAll();
   }
 
@@ -279,9 +292,16 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
               <div class="anext-set-row">
                 <div>
                   <strong>Фоновая музыка ASTRAVA</strong>
-                  <small>Включена по умолчанию и плавно запускается при первом клике на странице.</small>
+                  <small>Если добавлены твои MP3-опенинги — фоново играют они и сами переключаются. Иначе играет мягкий встроенный фон.</small>
                 </div>
                 <button type="button" role="switch" class="anext-toggle-pill" data-set-audio-toggle aria-checked="${audio.enabled}" aria-label="Фоновая музыка"></button>
+              </div>
+              <div class="anext-set-row" style="margin-top:4px">
+                <div>
+                  <strong style="font-size:12.5px">Авто-переключение треков на фоне</strong>
+                  <small>Музыка сама сменяет композиции по кругу без повтора одной мелодии.</small>
+                </div>
+                <button type="button" role="switch" class="anext-toggle-pill" data-set-autorotate aria-checked="${audio.autoRotateBuiltin}" aria-label="Авто-переключение треков"></button>
               </div>
               <div class="anext-viz" data-set-viz aria-hidden="true">${'<i></i>'.repeat(16)}</div>
               <div class="anext-range-row">
@@ -295,11 +315,39 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
                 <input id="setAmbRange" type="range" min="0" max="1" step="0.02" value="${audio.ambientLevel}" data-set-amb style="grid-column:1/-1">
               </div>
             </div>
+            <div class="anext-set-card wide anext-custom-audio" data-custom-dropzone>
+              <div class="anext-set-row">
+                <div>
+                  <strong>🎧 Фоновый плейлист опенингов (MP3 / OGG / WAV / M4A · без VPN)</strong>
+                  <small>Загрузи опенинги Violet Evergarden / 86 с ПК — они заменят пианино, сохранятся в браузере, будут сами переключаться на фоне, а все 3D-скульптуры и 3D-карта будут пульсировать в такт!</small>
+                </div>
+                <label class="anext-bento-btn anext-upload-btn">
+                  <span>+ Добавить опенинги</span>
+                  <input type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a,.flac,.webm" multiple hidden data-custom-file>
+                </label>
+              </div>
+              <div class="anext-player-bar" data-custom-player hidden>
+                <div class="anext-player-controls">
+                  <button type="button" class="anext-chip-btn" data-custom-prev aria-label="Предыдущий трек">⏮</button>
+                  <button type="button" class="anext-chip-btn" data-custom-play aria-label="Пауза или воспроизведение">▶</button>
+                  <button type="button" class="anext-chip-btn" data-custom-next aria-label="Следующий трек">⏭</button>
+                  <button type="button" class="anext-chip-btn" data-custom-shuffle aria-pressed="false" title="Случайный порядок">🔀</button>
+                  <button type="button" class="anext-chip-btn" data-custom-repeat aria-pressed="false" title="Повтор одного трека">🔁</button>
+                  <span class="anext-player-time" data-custom-time>0:00 / 0:00</span>
+                </div>
+                <input type="range" class="anext-player-seek" data-custom-seek min="0" max="1000" step="1" value="0" aria-label="Перемотка трека">
+              </div>
+              <div class="anext-custom-list" data-custom-list></div>
+            </div>
             <div class="anext-set-card wide">
               <div class="anext-set-row">
                 <div>
-                  <strong>🎬 Официальные OP / ED · Violet Evergarden и 86</strong>
-                  <small>Оригинальные опенинги и эндинги с официальных каналов (Lantis, Hiroyuki Sawano, amazarashi). Плеер продолжает играть в углу экрана даже после закрытия настроек.</small>
+                  <strong>🎬 Авто-плейлист OP / ED · Violet Evergarden и 86 (YouTube · нужен VPN в РФ)</strong>
+                  <small>Все 6 официальных опенингов и эндингов играют по кругу и сами переключаются. Нажми 📌 в плеере, чтобы свернуть на фон, или «Отключить».</small>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button type="button" class="anext-chip-btn" data-yt-playall>▶ Фон OP/ED</button>
+                  <button type="button" class="anext-chip-btn" data-yt-stopall hidden>⏹ Отключить</button>
                 </div>
               </div>
               <div class="anext-tracks-grid">
@@ -311,29 +359,6 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
                 `).join('')}
               </div>
               <div class="anext-yt-inline-slot" data-yt-inline-slot></div>
-            </div>
-            <div class="anext-set-card wide anext-custom-audio" data-custom-dropzone>
-              <div class="anext-set-row">
-                <div>
-                  <strong>🎧 Мои треки и опенинги (MP3 / OGG / WAV / M4A)</strong>
-                  <small>Загрузи любимые опенинги с ПК — они сохранятся в браузере, а 3D-эффекты будут пульсировать в такт!</small>
-                </div>
-                <label class="anext-bento-btn anext-upload-btn">
-                  <span>+ Добавить треки</span>
-                  <input type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a,.flac,.webm" multiple hidden data-custom-file>
-                </label>
-              </div>
-              <div class="anext-player-bar" data-custom-player hidden>
-                <div class="anext-player-controls">
-                  <button type="button" class="anext-chip-btn" data-custom-prev aria-label="Предыдущий трек">⏮</button>
-                  <button type="button" class="anext-chip-btn" data-custom-play aria-label="Пауза или воспроизведение">▶</button>
-                  <button type="button" class="anext-chip-btn" data-custom-next aria-label="Следующий трек">⏭</button>
-                  <button type="button" class="anext-chip-btn" data-custom-repeat aria-pressed="false" title="Повтор одного трека">🔁</button>
-                  <span class="anext-player-time" data-custom-time>0:00 / 0:00</span>
-                </div>
-                <input type="range" class="anext-player-seek" data-custom-seek min="0" max="1000" step="1" value="0" aria-label="Перемотка трека">
-              </div>
-              <div class="anext-custom-list" data-custom-list></div>
             </div>
             <div class="anext-set-card wide">
               <div class="anext-set-row"><div><strong>Встроенные мелодии (11 тем · Вайолет, 86, Фрирен и др.)</strong><small>Выбор трека сразу включает или переключает звучание.</small></div></div>
@@ -477,6 +502,12 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
       audio.setAmbientLevel(ambRange.value);
       dlg.querySelector('[data-set-amb-out]').textContent = `${Math.round(Number(ambRange.value) * 100)}%`;
     });
+    dlg.querySelector('[data-set-autorotate]')?.addEventListener('click', () => {
+      audio.toggleAutoRotate();
+      syncAll();
+    });
+    dlg.querySelector('[data-yt-playall]')?.addEventListener('click', () => openOfficialTrack(0));
+    dlg.querySelector('[data-yt-stopall]')?.addEventListener('click', () => stopOfficialTrack());
     dlg.querySelectorAll('[data-yt-pick]').forEach(btn => {
       btn.addEventListener('click', () => openOfficialTrack(Number(btn.dataset.ytPick)));
     });
@@ -514,6 +545,10 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
     dlg.querySelector('[data-custom-play]')?.addEventListener('click', async () => {
       if (!audio.customActiveId && audio.customTracks.length) await audio.playCustomTrack(audio.customTracks[0].id);
       else await audio.toggle();
+      syncAll();
+    });
+    dlg.querySelector('[data-custom-shuffle]')?.addEventListener('click', () => {
+      audio.toggleShuffle();
       syncAll();
     });
     dlg.querySelector('[data-custom-repeat]')?.addEventListener('click', () => {
@@ -672,6 +707,8 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
     bar.hidden = !tracks.length;
     const playBtn = dlg.querySelector('[data-custom-play]');
     if (playBtn) playBtn.textContent = audio.enabled && audio.customActiveId ? '⏸' : '▶';
+    const shufBtn = dlg.querySelector('[data-custom-shuffle]');
+    if (shufBtn) shufBtn.setAttribute('aria-pressed', String(audio.customShuffle));
     const repBtn = dlg.querySelector('[data-custom-repeat]');
     if (repBtn) {
       repBtn.setAttribute('aria-pressed', String(audio.customRepeatOne));
@@ -723,6 +760,9 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
     const rarity = ultra.getRarity();
 
     dlg.querySelector('[data-set-audio-toggle]').setAttribute('aria-checked', String(audio.enabled));
+    dlg.querySelector('[data-set-autorotate]')?.setAttribute('aria-checked', String(audio.autoRotateBuiltin));
+    const stopYt = dlg.querySelector('[data-yt-stopall]');
+    if (stopYt) stopYt.hidden = ytActiveIdx < 0;
     dlg.querySelectorAll('[data-set-track]').forEach(b => b.setAttribute('aria-pressed', String(!audio.customActiveId && audio.track === b.dataset.setTrack)));
     dlg.querySelectorAll('[data-yt-pick]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.ytPick) === ytActiveIdx)));
     renderCustomTracks();
@@ -836,9 +876,21 @@ function injectSidebarCardNav(ultra, settingsHub, audio) {
     mp.title = 'Нажми для музыки или открой Настройки -> Музыка';
     mp.innerHTML = `<span class="anext-mp-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="anext-mp-label">♫ ${audio.getTrack().title}</span>`;
     mp.addEventListener('click', () => audio.toggle());
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.id = 'navMusicNext';
+    nextBtn.className = 'anext-music-next';
+    nextBtn.title = 'Следующий трек';
+    nextBtn.setAttribute('aria-label', 'Следующий трек');
+    nextBtn.textContent = '⏭';
+    nextBtn.addEventListener('click', () => audio.stepNext(1));
     const findBtn = appbar.querySelector('#asFind');
-    if (findBtn) appbar.insertBefore(mp, findBtn);
-    else appbar.appendChild(mp);
+    if (findBtn) {
+      appbar.insertBefore(mp, findBtn);
+      appbar.insertBefore(nextBtn, findBtn);
+    } else {
+      appbar.append(mp, nextBtn);
+    }
     const syncPill = () => {
       mp.setAttribute('aria-pressed', String(audio.enabled));
       mp.querySelector('.anext-mp-label').textContent = `${audio.enabled ? '♫' : '♪'} ${audio.getActiveDisplayTitle()}`;

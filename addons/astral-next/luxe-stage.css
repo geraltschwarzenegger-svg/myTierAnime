@@ -1273,3 +1273,28 @@ body.as-enabled:is(.as-lite, .performance-lite, .exporting) .anext-sculpt-3d {
   aspect-ratio: auto;
   overflow: hidden;
 }
+.anext-music-next {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--as-ink, #edf2f8);
+  display: inline-grid;
+  place-items: center;
+  font-size: 12px;
+  cursor: pointer;
+  flex: none;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease;
+}
+.anext-music-next:hover {
+  border-color: rgba(233, 198, 125, 0.55);
+  background: rgba(233, 198, 125, 0.16);
+  transform: translateY(-1px);
+}
+@media (max-width: 520px) {
+  .anext-music-next {
+    display: none;
+  }
+}

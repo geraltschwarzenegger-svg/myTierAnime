@@ -242,6 +242,9 @@ class AmbientAudioEngine {
     this.customTracks = [];
     this.customActiveId = null;
     this.customRepeatOne = false;
+    this.customShuffle = false;
+    this.autoRotateBuiltin = true;
+    this.autoRotateSteps = 0;
     this.mediaEl = null;
     this.mediaSource = null;
     this.mediaGain = null;
@@ -273,6 +276,8 @@ class AmbientAudioEngine {
       if (typeof saved.autoPlay === 'boolean') this.autoPlay = saved.autoPlay;
       if (typeof saved.customActiveId === 'string') this.customActiveId = saved.customActiveId;
       if (typeof saved.customRepeatOne === 'boolean') this.customRepeatOne = saved.customRepeatOne;
+      if (typeof saved.customShuffle === 'boolean') this.customShuffle = saved.customShuffle;
+      if (typeof saved.autoRotateBuiltin === 'boolean') this.autoRotateBuiltin = saved.autoRotateBuiltin;
     } catch { /* ignore */ }
   }
 
@@ -284,7 +289,9 @@ class AmbientAudioEngine {
         track: this.track,
         autoPlay: this.autoPlay,
         customActiveId: this.customActiveId,
-        customRepeatOne: this.customRepeatOne
+        customRepeatOne: this.customRepeatOne,
+        customShuffle: this.customShuffle,
+        autoRotateBuiltin: this.autoRotateBuiltin
       }));
     } catch { /* ignore */ }
   }
@@ -475,12 +482,12 @@ class AmbientAudioEngine {
     hGain.gain.value = track.bell ? 0.34 : track.pluck ? 0.24 : 0.14;
 
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(track.cutoff || 1500, now);
-    if (track.pluck) filter.frequency.exponentialRampToValueAtTime(420, now + Math.min(0.9, durationSec));
+    filter.frequency.setValueAtTime(Math.min(1350, (track.cutoff || 1500) * 0.72), now);
+    if (track.pluck) filter.frequency.exponentialRampToValueAtTime(380, now + Math.min(0.95, durationSec));
 
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(gainLevel, now + (track.pluck ? 0.012 : 0.035));
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+    gain.gain.linearRampToValueAtTime(gainLevel * 0.78, now + (track.pluck ? 0.028 : 0.095));
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec * 1.15);
 
     osc.connect(filter);
     harmonic.connect(hGain);
@@ -537,7 +544,10 @@ class AmbientAudioEngine {
     this.layerGain = bedGain;
     this.lfo = lfo;
 
-    // If a custom MP3/OGG track is selected & loaded, play it through Web Audio analyser
+    // Auto-prioritize user's MP3/OGG openings as primary background playlist when present
+    if (!this.customActiveId && this.customTracks.length && !this.#explicitBuiltin) {
+      this.customActiveId = this.customTracks[0].id;
+    }
     const custom = this.customActiveId ? this.customTracks.find(t => t.id === this.customActiveId) : null;
     if (custom) {
       this.#playMediaTrack(custom);
@@ -546,27 +556,31 @@ class AmbientAudioEngine {
       this.mediaEl.pause();
     }
 
-    // Musical step sequencer (plays warm chord pads + lyrical lead melody)
-    const stepMs = Math.round((60 / track.bpm) * 500); // eighth/quarter-feel groove
+    // Musical step sequencer (warm ambient pads, soft bass & auto-rotating playlist)
+    const stepMs = Math.round((60 / track.bpm) * 500);
+    this.autoRotateSteps = 0;
     const triggerStep = () => {
       if (!this.enabled || document.hidden || this.ctx?.state !== 'running') return;
       const step = this.stepIndex++;
+      this.autoRotateSteps++;
       const activeChord = track.chords[Math.floor(step / 4) % track.chords.length];
       if (step % 4 === 0) {
-        this.#playPadChord(activeChord, (stepMs * 4) / 1000, track);
-        // Gentle root bass note on downbeat
-        this.#playVoiceNote(activeChord[0] * 0.5, (stepMs * 2.2) / 1000, track, 0.065, -0.1);
+        this.#playPadChord(activeChord, (stepMs * 4.4) / 1000, track);
+        this.#playVoiceNote(activeChord[0] * 0.5, (stepMs * 3.0) / 1000, track, 0.085, -0.08);
         this.chordIndex++;
-      } else if (track.arp && activeChord) {
-        // Delicate harp/piano arpeggio weaving beneath the lead voice
-        const arpNote = activeChord[step % activeChord.length] * 2;
-        this.#playVoiceNote(arpNote, (stepMs * 1.45) / 1000, track, 0.036, (step % 2 ? -0.35 : 0.35));
+      } else if (track.arp && activeChord && step % 2 === 1) {
+        const arpNote = activeChord[step % activeChord.length];
+        this.#playVoiceNote(arpNote, (stepMs * 1.9) / 1000, track, 0.032, (step % 2 ? -0.32 : 0.32));
       }
-      // Subtle expressive rest probability so melody breathes organically
-      if (step % 4 === 0 || Math.random() > 0.22) {
-        const note = track.melody[step % track.melody.length];
-        const pan = Math.sin(step * 0.7) * 0.42;
-        this.#playVoiceNote(note, (stepMs * 2.4) / 1000, track, 0.092, pan);
+      if (step % 4 === 0 || Math.random() > 0.34) {
+        const note = track.melody[step % track.melody.length] * (track.cutoff > 2100 ? 0.5 : 1);
+        const pan = Math.sin(step * 0.7) * 0.4;
+        this.#playVoiceNote(note, (stepMs * 2.8) / 1000, track, 0.068, pan);
+      }
+      // Smoothly auto-advance to next soundtrack every 64 steps (~30-40s) when auto-rotate is enabled
+      if (this.autoRotateBuiltin && this.autoRotateSteps >= 64) {
+        this.autoRotateSteps = 0;
+        this.stepNext(1);
       }
     };
     triggerStep();
@@ -718,10 +732,13 @@ class AmbientAudioEngine {
     }
   }
 
+  #explicitBuiltin = false;
+
   async setTrack(trackId) {
     const key = Object.hasOwn(MUSIC_TRACKS, trackId) ? trackId : 'nocturne';
     this.track = key;
     this.customActiveId = null;
+    this.#explicitBuiltin = true;
     if (this.mediaEl && !this.mediaEl.paused) this.mediaEl.pause();
     this.stepIndex = 0;
     this.chordIndex = 0;
@@ -729,6 +746,36 @@ class AmbientAudioEngine {
     if (!this.enabled) await this.toggle(true, true);
     else this.#startLayers();
     dispatchEvent(new Event('astrava-next-audio'));
+  }
+
+  stepNext(delta = 1) {
+    if (this.customTracks.length && (this.customActiveId || !this.#explicitBuiltin)) {
+      this.stepCustomTrack(delta);
+      return;
+    }
+    const keys = Object.keys(MUSIC_TRACKS);
+    const idx = keys.indexOf(this.track);
+    const nextIdx = (idx + delta + keys.length) % keys.length;
+    this.track = keys[nextIdx];
+    this.stepIndex = 0;
+    this.chordIndex = 0;
+    this.#saveState();
+    if (this.enabled) this.#startLayers();
+    dispatchEvent(new Event('astrava-next-audio'));
+  }
+
+  toggleShuffle() {
+    this.customShuffle = !this.customShuffle;
+    this.#saveState();
+    dispatchEvent(new Event('astrava-next-audio'));
+    return this.customShuffle;
+  }
+
+  toggleAutoRotate() {
+    this.autoRotateBuiltin = !this.autoRotateBuiltin;
+    this.#saveState();
+    dispatchEvent(new Event('astrava-next-audio'));
+    return this.autoRotateBuiltin;
   }
 
   /* ── Custom User MP3/OGG/WAV/M4A Player (IndexedDB + assets/audio/playlist.json) ── */
@@ -895,6 +942,7 @@ class AmbientAudioEngine {
   async playCustomTrack(id) {
     const track = this.customTracks.find(t => t.id === id);
     if (!track) return;
+    this.#explicitBuiltin = false;
     this.customActiveId = track.id;
     this.#saveState();
     if (!this.enabled) await this.toggle(true, true);
@@ -904,6 +952,12 @@ class AmbientAudioEngine {
 
   stepCustomTrack(delta = 1) {
     if (!this.customTracks.length) return;
+    if (this.customShuffle && this.customTracks.length > 1) {
+      const others = this.customTracks.filter(t => t.id !== this.customActiveId);
+      const pick = others[Math.floor(Math.random() * others.length)];
+      if (pick) this.playCustomTrack(pick.id);
+      return;
+    }
     const idx = this.customTracks.findIndex(t => t.id === this.customActiveId);
     const nextIdx = idx < 0 ? 0 : (idx + delta + this.customTracks.length) % this.customTracks.length;
     this.playCustomTrack(this.customTracks[nextIdx].id);
