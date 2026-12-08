@@ -15,6 +15,7 @@ class AstravaPreviewCinema {
   init() {
     this.#initPreviewChoreography();
     this.#initOverviewReveal();
+    this.#initSpecularSurfaces();
   }
 
   #initPreviewChoreography() {
@@ -83,11 +84,15 @@ class AstravaPreviewCinema {
           this.#imgFrame = 0;
           imgWrap.style.setProperty('--pv-px', (nx * -7).toFixed(2) + 'px');
           imgWrap.style.setProperty('--pv-py', (ny * -6).toFixed(2) + 'px');
+          imgWrap.style.setProperty('--pv-gx', (((nx + 1) * 50)).toFixed(1) + '%');
+          imgWrap.style.setProperty('--pv-gy', (((ny + 1) * 50)).toFixed(1) + '%');
+          imgWrap.classList.add('is-pv-lit');
         });
       }, { passive: true });
       imgWrap.addEventListener('pointerleave', () => {
         imgWrap.style.setProperty('--pv-px', '0px');
         imgWrap.style.setProperty('--pv-py', '0px');
+        imgWrap.classList.remove('is-pv-lit');
       }, { passive: true });
     }
   }
@@ -117,5 +122,40 @@ class AstravaPreviewCinema {
       if (r.top < innerHeight * 0.96) el.classList.add('anext-inview');
       else io.observe(el);
     });
+  }
+
+  /* Codrops / Linear / Raycast dynamic pointer-tracked specular surface lighting (0% CPU at rest) */
+  #initSpecularSurfaces() {
+    let activeEl = null;
+    let spotFrame = 0;
+    let lastEv = null;
+    const selector = '.as-overview-stats .stat, .as-dashboard .watchtime-summary, .as-dashboard .recent-section, .tier .badge';
+    document.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch' || !finePointer.matches || reducedEffects()) return;
+      const el = e.target.closest?.(selector);
+      if (activeEl && activeEl !== el) {
+        activeEl.classList.remove('is-spot-lit');
+        activeEl = null;
+      }
+      if (!el) return;
+      activeEl = el;
+      lastEv = e;
+      if (spotFrame) return;
+      spotFrame = requestAnimationFrame(() => {
+        spotFrame = 0;
+        if (!activeEl?.isConnected || !lastEv || reducedEffects()) return;
+        const r = activeEl.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        activeEl.style.setProperty('--spot-x', (lastEv.clientX - r.left).toFixed(1) + 'px');
+        activeEl.style.setProperty('--spot-y', (lastEv.clientY - r.top).toFixed(1) + 'px');
+        activeEl.classList.add('is-spot-lit');
+      });
+    }, { passive: true });
+    document.addEventListener('pointerout', e => {
+      if (activeEl && !(e.relatedTarget instanceof Node && activeEl.contains(e.relatedTarget))) {
+        activeEl.classList.remove('is-spot-lit');
+        activeEl = null;
+      }
+    }, { passive: true });
   }
 }

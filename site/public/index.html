@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IeNzPzH352aWX8tojM4FsjowL2hdHCW5bur8IROkOi4=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-p7yof/27/+ml4RAqp59zIqxCE6sFbjD4mp5WWU7g6lg=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-YA1JprFBigHsKO7mb+GtmQQedKb5iMBSJeODltScPo4=' 'sha256-EsgIQJHEmzmg8i+u+kqkPsE5+qPhVwYuYNUS24wUX6g='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IeNzPzH352aWX8tojM4FsjowL2hdHCW5bur8IROkOi4=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-p7yof/27/+ml4RAqp59zIqxCE6sFbjD4mp5WWU7g6lg=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-YA1JprFBigHsKO7mb+GtmQQedKb5iMBSJeODltScPo4=' 'sha256-OAeG9P0V3LWHtWAFywbVu2CTCYLpmaqXmnL8YWKMJho='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0c1422">
@@ -12305,29 +12305,35 @@ body.scene-layout-ready.as-enabled .hero-cta:hover {
 .as-enabled .card {
   border-radius: 15px;
   transform-style: preserve-3d;
+  /* poke-holo.simey.me anti-aliasing trick: eliminates jagged diagonal edges during 3D tilt */
+  outline: 1px solid transparent;
   box-shadow:
     0 12px 28px -14px rgba(0, 0, 0, 0.72),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
-/* Dynamic ambient poster color bleed underneath hovered card */
+/* poke-holo 6-layer Specular Rim + Poster Color-Bleed Atmospheric Bloom on active 3D tilt */
 .as-enabled:not(.as-lite, .performance-lite, .motion-calm, .as-still, .exporting) .card.is-spring-active {
   z-index: 12;
-  transition: box-shadow 0.28s ease, border-color 0.28s ease !important;
-  border-color: rgba(255, 255, 255, 0.34);
+  transition: box-shadow 0.34s ease, border-color 0.28s ease !important;
+  border-color: rgba(var(--card-bleed-rgb, 248, 206, 114), 0.78);
   box-shadow:
-    0 24px 48px -14px rgba(0, 0, 0, 0.88),
-    0 10px 36px -6px rgba(var(--card-bleed-rgb, 233, 198, 125), 0.55),
-    0 0 0 1px rgba(255, 255, 255, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    0 0 2px -1px rgba(255, 255, 255, 0.96),
+    0 0 4px 1px rgba(var(--card-bleed-rgb, 248, 206, 114), 0.72),
+    0 0 14px 2px rgba(var(--card-bleed-rgb, 248, 206, 114), 0.44),
+    0 22px 44px -12px rgba(0, 0, 0, 0.92),
+    0 0 46px -16px rgba(var(--card-bleed-rgb, 248, 206, 114), 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
-/* Iridescent diagonal glass sheen across poster on 3D tilt */
+/* Authentic poke-holo dual-layer holographic prism sheen + pointer-tracked radial specular glare */
 .as-enabled:not(.as-lite, .performance-lite, .motion-calm, .as-still, .exporting) .card.is-spring-active .poster-optics {
   display: block;
-  opacity: 0.78;
-  background:
-    radial-gradient(190px circle at var(--poster-x, 50%) var(--poster-y, 50%), rgba(255, 255, 255, 0.42), transparent 66%),
-    linear-gradient(122deg, transparent 20%, rgba(255, 235, 190, 0.18) 46%, rgba(160, 235, 255, 0.2) 54%, transparent 74%);
-  mix-blend-mode: screen;
+  opacity: calc(0.52 + var(--holo-edge, 0.4) * 0.38);
+  background-image:
+    radial-gradient(farthest-corner circle at var(--poster-x, 50%) var(--poster-y, 50%), rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.24) 24%, transparent 66%),
+    repeating-linear-gradient(124deg, transparent 0%, rgba(255, 214, 128, 0.32) 10%, rgba(112, 242, 255, 0.34) 20%, rgba(255, 142, 224, 0.32) 30%, rgba(132, 248, 186, 0.28) 40%, transparent 52%);
+  background-size: 100% 100%, 220% 220%;
+  background-position: center, var(--holo-bg-x, 50%) var(--holo-bg-y, 50%);
+  mix-blend-mode: color-dodge;
   pointer-events: none;
 }
 
@@ -14134,6 +14140,39 @@ body[data-as-skin="pearl"] .anext-lp-ico { background: rgba(255, 255, 255, 0.72)
 .as-enabled .board .card .nm {
   background: linear-gradient(180deg, transparent 0%, rgba(10, 14, 30, 0.78) 26%, rgba(8, 11, 24, 0.95) 100%);
   padding: 26px 11px 10px;
+}
+/* AniList signature craft: tint hovered anime title subtly toward its own poster's dominant RGB */
+.as-enabled .board .card:hover .nm b,
+.as-enabled .board .card.is-spring-active .nm b {
+  color: color-mix(in srgb, rgb(var(--card-bleed-rgb, 255, 224, 148)) 52%, #ffffff);
+  transition: color 0.22s ease;
+}
+/* Linear / Raycast / Codrops dynamic cursor-tracked specular surface glow (0% cost when idle) */
+.as-enabled:not([data-as-skin="pearl"]) :is(.as-overview-stats .stat, .as-dashboard .watchtime-summary, .as-dashboard .recent-section, .tier .badge).is-spot-lit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 246, 220, 0.14), color-mix(in srgb, var(--t, var(--kpi-accent, #e9c67d)) 11%, transparent) 38%, transparent 72%);
+}
+/* poke-holo live specular beam over the opened #preview artwork while hovering */
+#preview:not(.wide-cover) .preview-imgwrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(240px circle at var(--pv-gx, 50%) var(--pv-gy, 50%), rgba(255, 252, 240, 0.36) 0%, rgba(var(--pv-bleed-rgb, 248, 206, 114), 0.16) 34%, transparent 68%);
+  mix-blend-mode: overlay;
+}
+#preview:not(.wide-cover) .preview-imgwrap.is-pv-lit::before {
+  opacity: 1;
 }
 .as-enabled .board .card .nm .date {
   color: color-mix(in srgb, var(--t2, var(--t)) 72%, #e6eeff);
@@ -18563,9 +18602,17 @@ class AstravaSpringBoard {
 
       const yPx = (-9.5 * s.lift).toFixed(2);
       const scale = (1 + 0.044 * s.lift).toFixed(4);
+      const dxC = (s.px - 50) / 50;
+      const dyC = (s.py - 50) / 50;
+      const fromCenter = Math.min(1, Math.hypot(dxC, dyC));
+      const bgX = (35 + (s.px / 100) * 30).toFixed(1);
+      const bgY = (35 + (s.py / 100) * 30).toFixed(1);
       card.style.transform = `perspective(760px) rotateY(${s.rx.toFixed(2)}deg) rotateX(${s.ry.toFixed(2)}deg) translateY(${yPx}px) scale(${scale})`;
       card.style.setProperty('--poster-x', s.px.toFixed(1) + '%');
       card.style.setProperty('--poster-y', s.py.toFixed(1) + '%');
+      card.style.setProperty('--holo-bg-x', bgX + '%');
+      card.style.setProperty('--holo-bg-y', bgY + '%');
+      card.style.setProperty('--holo-edge', fromCenter.toFixed(2));
       card.style.setProperty('--rf-rx', (s.rx * 0.36).toFixed(2) + 'deg');
       card.style.setProperty('--rf-ry', (s.ry * 0.36).toFixed(2) + 'deg');
     }
@@ -19470,6 +19517,7 @@ class AstravaPreviewCinema {
   init() {
     this.#initPreviewChoreography();
     this.#initOverviewReveal();
+    this.#initSpecularSurfaces();
   }
 
   #initPreviewChoreography() {
@@ -19538,11 +19586,15 @@ class AstravaPreviewCinema {
           this.#imgFrame = 0;
           imgWrap.style.setProperty('--pv-px', (nx * -7).toFixed(2) + 'px');
           imgWrap.style.setProperty('--pv-py', (ny * -6).toFixed(2) + 'px');
+          imgWrap.style.setProperty('--pv-gx', (((nx + 1) * 50)).toFixed(1) + '%');
+          imgWrap.style.setProperty('--pv-gy', (((ny + 1) * 50)).toFixed(1) + '%');
+          imgWrap.classList.add('is-pv-lit');
         });
       }, { passive: true });
       imgWrap.addEventListener('pointerleave', () => {
         imgWrap.style.setProperty('--pv-px', '0px');
         imgWrap.style.setProperty('--pv-py', '0px');
+        imgWrap.classList.remove('is-pv-lit');
       }, { passive: true });
     }
   }
@@ -19572,6 +19624,41 @@ class AstravaPreviewCinema {
       if (r.top < innerHeight * 0.96) el.classList.add('anext-inview');
       else io.observe(el);
     });
+  }
+
+  /* Codrops / Linear / Raycast dynamic pointer-tracked specular surface lighting (0% CPU at rest) */
+  #initSpecularSurfaces() {
+    let activeEl = null;
+    let spotFrame = 0;
+    let lastEv = null;
+    const selector = '.as-overview-stats .stat, .as-dashboard .watchtime-summary, .as-dashboard .recent-section, .tier .badge';
+    document.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch' || !finePointer.matches || reducedEffects()) return;
+      const el = e.target.closest?.(selector);
+      if (activeEl && activeEl !== el) {
+        activeEl.classList.remove('is-spot-lit');
+        activeEl = null;
+      }
+      if (!el) return;
+      activeEl = el;
+      lastEv = e;
+      if (spotFrame) return;
+      spotFrame = requestAnimationFrame(() => {
+        spotFrame = 0;
+        if (!activeEl?.isConnected || !lastEv || reducedEffects()) return;
+        const r = activeEl.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        activeEl.style.setProperty('--spot-x', (lastEv.clientX - r.left).toFixed(1) + 'px');
+        activeEl.style.setProperty('--spot-y', (lastEv.clientY - r.top).toFixed(1) + 'px');
+        activeEl.classList.add('is-spot-lit');
+      });
+    }, { passive: true });
+    document.addEventListener('pointerout', e => {
+      if (activeEl && !(e.relatedTarget instanceof Node && activeEl.contains(e.relatedTarget))) {
+        activeEl.classList.remove('is-spot-lit');
+        activeEl = null;
+      }
+    }, { passive: true });
   }
 }
 

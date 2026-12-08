@@ -210,9 +210,17 @@ class AstravaSpringBoard {
 
       const yPx = (-9.5 * s.lift).toFixed(2);
       const scale = (1 + 0.044 * s.lift).toFixed(4);
+      const dxC = (s.px - 50) / 50;
+      const dyC = (s.py - 50) / 50;
+      const fromCenter = Math.min(1, Math.hypot(dxC, dyC));
+      const bgX = (35 + (s.px / 100) * 30).toFixed(1);
+      const bgY = (35 + (s.py / 100) * 30).toFixed(1);
       card.style.transform = `perspective(760px) rotateY(${s.rx.toFixed(2)}deg) rotateX(${s.ry.toFixed(2)}deg) translateY(${yPx}px) scale(${scale})`;
       card.style.setProperty('--poster-x', s.px.toFixed(1) + '%');
       card.style.setProperty('--poster-y', s.py.toFixed(1) + '%');
+      card.style.setProperty('--holo-bg-x', bgX + '%');
+      card.style.setProperty('--holo-bg-y', bgY + '%');
+      card.style.setProperty('--holo-edge', fromCenter.toFixed(2));
       card.style.setProperty('--rf-rx', (s.rx * 0.36).toFixed(2) + 'deg');
       card.style.setProperty('--rf-ry', (s.ry * 0.36).toFixed(2) + 'deg');
     }
