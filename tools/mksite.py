@@ -96,7 +96,7 @@ def build(app_path: str, out_path: str) -> None:
         "style-src 'self' 'unsafe-inline'", "img-src 'self' https: data: blob:",
         "font-src 'self' data:", "media-src 'self' blob:", "connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io",
         "worker-src 'self'",
-        "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-src 'self'"
+        "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com"
     ])
     meta = '<meta http-equiv="Content-Security-Policy" content="' + policy + '">\n'
     out = out.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n' + meta, 1)

@@ -107,6 +107,67 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
   let activeTab = 'music';
   let vizFrame = 0;
 
+  const OFFICIAL_OP_ED = [
+    { id: 'uwph0dv9E6U', tag: 'Violet · OP', title: 'TRUE — Sincerely', sub: 'Violet Evergarden · Lantis Official' },
+    { id: 'UKU4B05fPck', tag: 'Violet · ED', title: 'Minori Chihara — Michishirube', sub: 'Violet Evergarden · Lantis Official' },
+    { id: '8lgTi7tqX3k', tag: '86 · OP 1', title: 'HITORIE — 3分29秒', sub: '86 — Eighty-Six · Official MV' },
+    { id: '0s93gfmrD9I', tag: '86 · ED 1', title: 'SawanoHiroyuki[nZk]:mizuki — Avid', sub: '86 — Eighty-Six · Official Audio' },
+    { id: 'gB3gUq5A1W0', tag: '86 · OP 2', title: 'amazarashi — 境界線 (Kyoukaisen)', sub: '86 — Eighty-Six · Official MV' },
+    { id: 'C2DFlAT0Nk0', tag: '86 · ED 2', title: 'Regal Lily — アルケミラ (Alchemilla)', sub: '86 — Eighty-Six · Official MV' },
+  ];
+  let ytDock = null;
+  let ytActiveIdx = -1;
+
+  function openOfficialTrack(idx) {
+    const item = OFFICIAL_OP_ED[idx];
+    if (!item) return;
+    ytActiveIdx = idx;
+    if (audio.enabled) audio.toggle(false, false);
+    if (!ytDock) {
+      ytDock = document.createElement('aside');
+      ytDock.className = 'anext-yt-dock';
+      ytDock.setAttribute('data-html2canvas-ignore', '');
+      ytDock.setAttribute('aria-label', 'Официальный плеер OP / ED');
+      ytDock.innerHTML = `
+        <div class="anext-yt-head">
+          <div class="anext-yt-meta"><b data-yt-title></b><span data-yt-sub></span></div>
+          <div class="anext-yt-btns">
+            <button type="button" data-yt-prev aria-label="Предыдущий OP/ED">⏮</button>
+            <button type="button" data-yt-next aria-label="Следующий OP/ED">⏭</button>
+            <button type="button" data-yt-min aria-label="Свернуть видео">▾</button>
+            <a data-yt-ext target="_blank" rel="noopener noreferrer" title="Открыть на YouTube">↗</a>
+            <button type="button" data-yt-close aria-label="Закрыть плеер">×</button>
+          </div>
+        </div>
+        <div class="anext-yt-frame" data-yt-frame></div>
+      `;
+      document.body.appendChild(ytDock);
+      ytDock.querySelector('[data-yt-prev]').onclick = () => openOfficialTrack((ytActiveIdx - 1 + OFFICIAL_OP_ED.length) % OFFICIAL_OP_ED.length);
+      ytDock.querySelector('[data-yt-next]').onclick = () => openOfficialTrack((ytActiveIdx + 1) % OFFICIAL_OP_ED.length);
+      ytDock.querySelector('[data-yt-min]').onclick = () => {
+        const mini = ytDock.classList.toggle('is-mini');
+        ytDock.querySelector('[data-yt-min]').textContent = mini ? '▴' : '▾';
+      };
+      ytDock.querySelector('[data-yt-close]').onclick = () => {
+        ytDock.querySelector('[data-yt-frame]').replaceChildren();
+        ytDock.hidden = true;
+        ytActiveIdx = -1;
+        syncAll();
+      };
+    }
+    ytDock.hidden = false;
+    ytDock.querySelector('[data-yt-title]').textContent = `${item.tag} · ${item.title}`;
+    ytDock.querySelector('[data-yt-sub]').textContent = item.sub;
+    ytDock.querySelector('[data-yt-ext]').href = `https://www.youtube.com/watch?v=${item.id}`;
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&rel=0`;
+    iframe.title = item.title;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    ytDock.querySelector('[data-yt-frame]').replaceChildren(iframe);
+    syncAll();
+  }
+
   const FX_SWITCHES = [
     ['fx-memory', 'Послесвечение карточек', 'Мягкая аура у просмотренных тайтлов'],
     ['fx-tier-motion', 'Живые буквы тиров', 'Анимация символов S / A / B / C'],
@@ -201,6 +262,22 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
                 <label for="setAmbRange">Атмосфера мира (ветер, дождь, очаг)</label>
                 <output data-set-amb-out>${Math.round(audio.ambientLevel * 100)}%</output>
                 <input id="setAmbRange" type="range" min="0" max="1" step="0.02" value="${audio.ambientLevel}" data-set-amb style="grid-column:1/-1">
+              </div>
+            </div>
+            <div class="anext-set-card wide">
+              <div class="anext-set-row">
+                <div>
+                  <strong>🎬 Официальные OP / ED · Violet Evergarden и 86</strong>
+                  <small>Оригинальные опенинги и эндинги с официальных каналов (Lantis, Hiroyuki Sawano, amazarashi). Плеер продолжает играть в углу экрана даже после закрытия настроек.</small>
+                </div>
+              </div>
+              <div class="anext-tracks-grid">
+                ${OFFICIAL_OP_ED.map((t, i) => `
+                  <button type="button" class="anext-track-card anext-yt-card" data-yt-pick="${i}" aria-pressed="false">
+                    <b>▶ ${t.tag} · ${t.title}</b>
+                    <span>${t.sub}</span>
+                  </button>
+                `).join('')}
               </div>
             </div>
             <div class="anext-set-card wide anext-custom-audio" data-custom-dropzone>
@@ -316,11 +393,14 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
               </div>
             </div>
             <div class="anext-set-card wide">
-              <div class="anext-set-row"><div><strong>Эмблемы и сигилы тиров S / A / B / C</strong><small>Новые 3D-эмблемы и все старые варианты сохранены.</small></div></div>
+              <div class="anext-set-row"><div><strong>Скульптуры и эмблемы тиров S / A / B / C · 3D</strong><small>3 новых объёмных 3D-артефакта с PBR-бликами и все старые скульптуры сохранены.</small></div></div>
               <div class="anext-chip-row">
-                <button type="button" class="anext-chip-btn" data-set-sigil="imperial" aria-pressed="false">✦ Императорский 3D</button>
-                <button type="button" class="anext-chip-btn" data-set-sigil="aurora" aria-pressed="false">◈ Призма Авроры</button>
-                <button type="button" class="anext-chip-btn" data-set-sigil="divine" aria-pressed="false">✧ Небесная печать</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="sovereign3d" aria-pressed="false">✦ Суверен 3D</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="prism3d" aria-pressed="false">◈ Призма 3D</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="astral3d" aria-pressed="false">✧ Астрал 3D</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="imperial" aria-pressed="false">Императорский SVG</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="aurora" aria-pressed="false">Призма Авроры</button>
+                <button type="button" class="anext-chip-btn" data-set-sigil="divine" aria-pressed="false">Небесная печать</button>
                 <button type="button" class="anext-chip-btn" data-set-sigil="elements" aria-pressed="false">Новые стихии</button>
                 <button type="button" class="anext-chip-btn" data-set-sigil="crystal" aria-pressed="false">Кристалл</button>
                 <button type="button" class="anext-chip-btn" data-set-sigil="halo" aria-pressed="false">Рунное гало</button>
@@ -365,6 +445,10 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
       audio.setAmbientLevel(ambRange.value);
       dlg.querySelector('[data-set-amb-out]').textContent = `${Math.round(Number(ambRange.value) * 100)}%`;
     });
+    dlg.querySelectorAll('[data-yt-pick]').forEach(btn => {
+      btn.addEventListener('click', () => openOfficialTrack(Number(btn.dataset.ytPick)));
+    });
+
     dlg.querySelectorAll('[data-set-track]').forEach(btn => {
       btn.addEventListener('click', async () => {
         await audio.setTrack(btn.dataset.setTrack);
@@ -608,6 +692,7 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
 
     dlg.querySelector('[data-set-audio-toggle]').setAttribute('aria-checked', String(audio.enabled));
     dlg.querySelectorAll('[data-set-track]').forEach(b => b.setAttribute('aria-pressed', String(!audio.customActiveId && audio.track === b.dataset.setTrack)));
+    dlg.querySelectorAll('[data-yt-pick]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.ytPick) === ytActiveIdx)));
     renderCustomTracks();
     const volRange = dlg.querySelector('[data-set-vol]');
     if (volRange) {

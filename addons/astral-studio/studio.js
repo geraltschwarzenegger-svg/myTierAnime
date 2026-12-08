@@ -41,14 +41,15 @@ SOFTWARE.
   obsidian:['Обсидиан 24K','#17131a'],sapphire:['Сапфир','#0f2247'],crimson:['Рубин','#331021']
  };
  const SIGILS={
-  imperial:'Императорский 3D',aurora:'Призма Авроры',divine:'Небесная печать',
+  sovereign3d:'✦ Суверен 3D · Золото и хрусталь',prism3d:'◈ Призма 3D · Дисперсия',astral3d:'✧ Астральная сфера 3D',
+  imperial:'Императорский 3D (SVG)',aurora:'Призма Авроры',divine:'Небесная печать',
   elements:'Новые стихии',crystal:'Гранёный кристалл',halo:'Рунное гало',rune:'Знак ранга',off:'Без сигила'
  };
  const FRAMES={auto:'Коллекция · разные рамки',palace:'Палатиум · золото и лавр',gem:'Сокровищница · самоцветы',botanic:'Флорес · цветы и лоза',kintsugi:'Кинцуги · золотые швы',foil:'Аврора · голографическая фольга',sumi:'Суми-э · тушь и печать',tech:'Контур · световые схемы',constellation:'Астеризм · созвездия',none:'Без новых рамок'};
  const FRAME_KEYS=['palace','gem','botanic','kintsugi','foil','sumi','tech','constellation'];
  const SCENES={ember:'ember',abyss:'abyss',sakura:'sakura'};
  const FORMS=['sun','tide','eclipse','grove'],NAMES=['Солнечный престол','Кристаллический прилив','Чернильное затмение','Живая крона'];
- const DEFAULT={atm:'midnight',skin:'midnight',sigil:'imperial',frame:'auto',layer:'blend',intensity:.72,followTier:false,daylight:false,focus:false,particles:true};
+ const DEFAULT={atm:'midnight',skin:'midnight',sigil:'sovereign3d',frame:'auto',layer:'blend',intensity:.72,followTier:false,daylight:false,focus:false,particles:true};
  const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
  const read=(key)=>{try{const v=JSON.parse(localStorage.getItem(key));return plain(v)?v:null;}catch{return null;}};
  const own=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
@@ -223,6 +224,7 @@ SOFTWARE.
  function flower(x,y,r=8,color='currentColor'){let p='';for(let i=0;i<5;i++){const a=i*72;p+=`<ellipse cx="${x}" cy="${y-r*.65}" rx="${r*.47}" ry="${r*.73}" fill="${color}" fill-opacity=".8" stroke="currentColor" stroke-width=".8" transform="rotate(${a} ${x} ${y})"/>`;}return p+`<circle cx="${x}" cy="${y}" r="${r*.25}" fill="#f9dea0"/>`;}
  function sculpture(index,mode){
   if(mode==='rune')return `<span class="as-emblem-rune">${['優','秀','佳','良'][index%4]}</span>`;
+  if(mode==='sovereign3d'||mode==='prism3d'||mode==='astral3d')return svg('<circle cx="90" cy="90" r="78" fill="none" stroke="currentColor" stroke-width=".9" stroke-opacity=".24" stroke-dasharray="4 8"/>');
   if(mode==='aurora')return svg('<g fill="none" stroke="currentColor"><circle cx="90" cy="90" r="76" stroke-width="1.2" stroke-dasharray="10 5 2 5"/><circle cx="90" cy="90" r="60" stroke-width=".9" stroke-opacity=".5"/><polygon points="90,8 106,68 172,90 106,112 90,172 74,112 8,90 74,68" fill="currentColor" fill-opacity=".18" stroke-width="1.5"/><polygon points="90,26 102,74 154,90 102,106 90,154 78,106 26,90 78,74" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".55" stroke-width="1"/></g>'+gem(90,18,7)+gem(90,162,7)+gem(18,90,6)+gem(162,90,6));
   if(mode==='divine')return svg('<g fill="none" stroke="currentColor"><circle cx="90" cy="90" r="78" stroke-width="1.5" stroke-opacity=".8"/><circle cx="90" cy="90" r="68" stroke-width="1" stroke-dasharray="3 5"/><polygon points="90,16 154,128 26,128" fill="currentColor" fill-opacity=".12" stroke-width="1.3"/><polygon points="90,164 154,52 26,52" fill="currentColor" fill-opacity=".12" stroke-width="1.3"/></g>'+gem(90,16,6)+gem(90,164,6)+gem(26,52,5)+gem(154,52,5)+gem(26,128,5)+gem(154,128,5));
   if(mode==='imperial'){
