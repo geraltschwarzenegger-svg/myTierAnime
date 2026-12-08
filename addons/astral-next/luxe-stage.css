@@ -224,14 +224,22 @@ body:is(.editing, .exporting, .motion-calm, .as-still) .anext-card-3d-quick {
   }
 }
 
-/* 5. Clean Luxury Toolbar Grouping (preserving every button ID & test hook) */
+/* 5. Clean Luxury Toolbar Grouping (zero backdrop-filter scroll lag, preserving every button ID & test hook) */
 .as-enabled .toolbar {
   flex-wrap: wrap;
   gap: 8px 10px;
-  padding: 12px 16px;
-  border-radius: 18px;
-  border: 1px solid color-mix(in srgb, var(--as-brand, #cfb6fc) 22%, var(--as-line));
-  box-shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  padding: 13px 16px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--as-surface) 95%, #070b18);
+  backdrop-filter: none !important;
+  border: 1px solid color-mix(in srgb, var(--as-brand, #e9c67d) 24%, var(--as-line));
+  box-shadow:
+    0 20px 48px -22px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+body[data-as-skin="pearl"] .toolbar {
+  background: color-mix(in srgb, var(--as-surface) 97%, #ffffff);
+  box-shadow: 0 14px 36px -18px rgba(25, 45, 54, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 .anext-Booster-chip {
   border-color: rgba(233, 198, 125, 0.48) !important;
@@ -1302,22 +1310,61 @@ body.as-enabled:is(.as-lite, .performance-lite, .exporting) .anext-sculpt-3d {
 /* ═══════════════════════════════════════════════════════════════════════════
    15. EDITORIAL CINEMA OVERVIEW RECONSTRUCTION (Обсерватория + Bento KPI + Dashboard)
    ═══════════════════════════════════════════════════════════════════════════ */
+.as-enabled .as-appbar {
+  padding: 10px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: color-mix(in srgb, var(--as-surface) 78%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+body[data-as-skin="pearl"] .as-appbar {
+  border-color: var(--as-line);
+  background: color-mix(in srgb, var(--as-surface) 92%, transparent);
+}
+.as-enabled .as-find {
+  border-radius: 999px;
+  padding: 10px 16px;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.as-enabled .as-find:hover {
+  border-color: color-mix(in srgb, var(--as-brand, #e9c67d) 55%, transparent);
+  box-shadow: 0 8px 22px -12px rgba(233, 198, 125, 0.45);
+}
+body.scene-layout-ready.as-enabled .masthead {
+  position: relative;
+}
+body.scene-layout-ready.as-enabled .masthead::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 8%, rgba(255, 236, 192, 0.48) 50%, transparent 92%);
+}
+body.scene-layout-ready.as-enabled:not([data-as-skin="pearl"]) .masthead h1 em {
+  background: linear-gradient(125deg, #fff6df 8%, #f3cf7c 48%, #9cecf4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 body.scene-layout-ready.as-enabled .hero-art-label {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--as-surface) 92%, transparent), color-mix(in srgb, var(--as-page) 96%, transparent));
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--as-surface) 94%, transparent), color-mix(in srgb, var(--as-page) 97%, transparent));
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: none;
 }
 body.scene-layout-ready.as-enabled #heroSceneOpen {
   border-radius: 999px;
-  padding: 10px 16px;
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(233, 198, 125, 0.34);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+  padding: 10px 17px;
+  background: rgba(255, 255, 255, 0.065);
+  border-color: rgba(233, 198, 125, 0.38);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 body.scene-layout-ready.as-enabled #heroSceneOpen:hover {
   transform: translateY(-2px);
-  border-color: rgba(233, 198, 125, 0.72);
-  background: rgba(233, 198, 125, 0.14);
-  box-shadow: 0 10px 26px -10px rgba(233, 198, 125, 0.45);
+  border-color: rgba(233, 198, 125, 0.78);
+  background: rgba(233, 198, 125, 0.16);
+  box-shadow: 0 10px 26px -10px rgba(233, 198, 125, 0.48);
 }
 body.scene-layout-ready.as-enabled .hero-cta::after {
   content: "";
@@ -1345,24 +1392,46 @@ body.scene-layout-ready.as-enabled #heroCalendar:hover {
   background: rgba(255, 255, 255, 0.09);
 }
 
-/* 4 Luxury KPI Tiles with individual top accent spectrum */
+/* 4 Luxury Architectural KPI Monoliths with chromatic top spectrum */
 .as-enabled .as-overview-stats .stat::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
   height: 2px;
-  opacity: 0.75;
+  opacity: 0.85;
   background: linear-gradient(90deg, transparent, var(--kpi-accent, #e9c67d), transparent);
+}
+.as-enabled .as-overview-stats .stat::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto auto -20%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--kpi-accent, #e9c67d) 14%, transparent), transparent 72%);
 }
 .as-enabled .as-overview-stats .stat:nth-child(1) { --kpi-accent: #f2cf7e; }
 .as-enabled .as-overview-stats .stat:nth-child(2) { --kpi-accent: #5fe6ea; }
 .as-enabled .as-overview-stats .stat:nth-child(3) { --kpi-accent: #c59cff; }
 .as-enabled .as-overview-stats .stat:nth-child(4) { --kpi-accent: #82e5b4; }
+.as-enabled .as-overview-stats .stat b {
+  font-variant-numeric: tabular-nums;
+  position: relative;
+  z-index: 1;
+}
+.as-enabled .as-overview-stats .stat span {
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.03em;
+  opacity: 0.84;
+}
 .as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite) .as-overview-stats .stat {
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
 }
 .as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite) .as-overview-stats .stat:hover {
   transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--kpi-accent, #e9c67d) 48%, var(--as-line));
 }
 
 /* Editorial Cinema Watchtime + Recent Bento Dashboard */
@@ -1376,8 +1445,13 @@ body.scene-layout-ready.as-enabled #heroCalendar:hover {
 }
 .as-enabled:not([data-as-skin="pearl"]) .as-dashboard .watchtime-summary {
   background:
-    radial-gradient(ellipse 90% 80% at 12% 0%, rgba(233, 198, 125, 0.11), transparent 60%),
-    radial-gradient(ellipse 70% 70% at 95% 100%, rgba(78, 224, 236, 0.08), transparent 60%),
+    radial-gradient(ellipse 90% 80% at 12% 0%, rgba(233, 198, 125, 0.12), transparent 60%),
+    radial-gradient(ellipse 70% 70% at 95% 100%, rgba(78, 224, 236, 0.09), transparent 60%),
+    color-mix(in srgb, var(--as-surface) 96%, transparent);
+}
+.as-enabled:not([data-as-skin="pearl"]) .as-dashboard .recent-section {
+  background:
+    radial-gradient(ellipse 80% 60% at 100% 0%, rgba(168, 124, 245, 0.1), transparent 62%),
     color-mix(in srgb, var(--as-surface) 96%, transparent);
 }
 .as-enabled:not([data-as-skin="pearl"]) #watchTimeTotal {
@@ -1398,31 +1472,40 @@ body.scene-layout-ready.as-enabled #heroCalendar:hover {
   background: rgba(233, 198, 125, 0.14);
 }
 .as-enabled .as-dashboard .recent-card {
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 .as-enabled:not(.motion-calm, .as-still) .as-dashboard .recent-card:hover {
   transform: translateX(4px);
-  border-color: color-mix(in srgb, var(--as-brand, #e9c67d) 46%, transparent);
-  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.7);
+  border-color: color-mix(in srgb, var(--as-brand, #e9c67d) 50%, transparent);
+  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.72);
+}
+.as-enabled .visit-journal {
+  background:
+    radial-gradient(ellipse 60% 100% at 0% 50%, color-mix(in srgb, var(--as-brand, #e9c67d) 9%, transparent), transparent 65%),
+    color-mix(in srgb, var(--as-surface) 95%, transparent);
 }
 .as-enabled .impression-chip {
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 999px;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .as-enabled:not(.motion-calm, .as-still) .impression-chip:hover {
   transform: translateY(-2px);
+}
+.as-enabled .impression-chip:active {
+  transform: scale(0.97);
 }
 
 /* Smooth Editorial Scroll-Reveal Choreography */
 .as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .anext-reveal-ready {
   opacity: 0;
-  transform: translateY(20px) scale(0.985);
+  transform: translateY(18px);
   transition:
-    opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    border-color 0.26s ease,
-    box-shadow 0.26s ease;
+    opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.62s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
 }
 .as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .anext-reveal-ready.anext-inview {
   opacity: 1;
@@ -1437,61 +1520,238 @@ body.scene-layout-ready.as-enabled #heroCalendar:hover {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   16. CINEMATIC CARD PREVIEW (#preview) — Smooth Spring Reveal, Ambient Glow & Luxe Frame Fit
+   15B. ARCHITECTURAL LUXURY TIER-LIST GALLERY (S / A / B / C Wings + Tactile Cards)
    ═══════════════════════════════════════════════════════════════════════════ */
+.as-enabled .collection-tools .section-heading {
+  margin-bottom: 16px;
+}
+.as-enabled .tier-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.as-enabled .tier-jumps button,
+.as-enabled .tier-jumps a {
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--t, var(--as-brand)) 34%, var(--as-line));
+  background: color-mix(in srgb, var(--t, var(--as-brand)) 8%, var(--as-surface));
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.as-enabled .tier-jumps :is(button, a):hover,
+.as-enabled .tier-jumps :is(button, a)[aria-current="true"] {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--t, var(--as-brand)) 76%, #fff);
+  background: color-mix(in srgb, var(--t, var(--as-brand)) 20%, var(--as-surface));
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--t, var(--as-brand)) 65%, transparent);
+}
+
+/* Sculpted Gallery Wings per Tier */
+.as-enabled .board {
+  gap: 24px;
+}
+.as-enabled .board .items {
+  contain: layout style;
+}
+.as-enabled:not([data-as-skin="pearl"]) .tier {
+  position: relative;
+  border-radius: 26px;
+  padding: 26px 26px 26px 24px;
+  border: 1px solid color-mix(in srgb, var(--t) 32%, rgba(255, 255, 255, 0.1));
+  background:
+    radial-gradient(ellipse 38% 85% at 0% 22%, color-mix(in srgb, var(--t) 14%, transparent), transparent 72%),
+    radial-gradient(ellipse 60% 45% at 100% 0%, color-mix(in srgb, var(--t) 7%, transparent), transparent 70%),
+    linear-gradient(165deg, color-mix(in srgb, var(--as-surface) 97%, #141c34), color-mix(in srgb, var(--as-page) 96%, #080c18));
+  box-shadow:
+    0 26px 64px -30px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 color-mix(in srgb, var(--t) 36%, rgba(255, 255, 255, 0.12));
+  overflow: hidden;
+}
+.as-enabled:not([data-as-skin="pearl"]) .tier::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--t) 85%, #fff) 0%, color-mix(in srgb, var(--t) 42%, transparent) 38%, transparent 86%);
+  opacity: 0.78;
+}
+.as-enabled:not([data-as-skin="pearl"]) .tier[data-tier="S"] {
+  border-color: rgba(242, 204, 122, 0.56);
+  background:
+    radial-gradient(ellipse 46% 90% at 0% 18%, rgba(242, 198, 102, 0.2), transparent 72%),
+    radial-gradient(ellipse 58% 46% at 96% 0%, rgba(232, 148, 86, 0.11), transparent 68%),
+    linear-gradient(162deg, color-mix(in srgb, var(--as-surface) 96%, #241d14), color-mix(in srgb, var(--as-page) 97%, #0c0a14));
+  box-shadow:
+    0 32px 76px -28px rgba(0, 0, 0, 0.88),
+    0 0 56px -28px rgba(242, 198, 102, 0.35),
+    inset 0 1px 0 rgba(255, 232, 174, 0.44);
+}
+.as-enabled[data-as-skin="pearl"] .tier {
+  border-radius: 24px;
+  box-shadow: 0 16px 40px -24px rgba(25, 45, 54, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Tier Left Pedestal & Architectural Panel Header */
+.as-enabled .tier .panel {
+  border-left: 1px solid color-mix(in srgb, var(--t) 22%, var(--as-line));
+}
+.as-enabled .tier .panel-head {
+  position: relative;
+  border-bottom: 1px solid color-mix(in srgb, var(--t) 20%, rgba(255, 255, 255, 0.08));
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+.as-enabled .tier .panel-head .label {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(23px, 2.2vw, 31px);
+  letter-spacing: -0.02em;
+}
+.as-enabled:not([data-as-skin="pearl"]) .tier[data-tier="S"] .panel-head .label {
+  background: linear-gradient(120deg, #fff6df 10%, #f5cf7b 62%, #ffad66 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.as-enabled .tier .panel-head .pillct {
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border: 1px solid color-mix(in srgb, var(--t) 36%, var(--as-line));
+  background: color-mix(in srgb, var(--t) 11%, transparent);
+}
+.as-enabled .tier .badge .seal-index {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--t) 34%, transparent);
+  background: color-mix(in srgb, var(--t) 10%, transparent);
+  letter-spacing: 0.14em;
+}
+.as-enabled .tier .badge .tier-share {
+  border-radius: 999px;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.as-enabled .tier .badge .tier-share:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--t) 70%, #fff);
+  background: color-mix(in srgb, var(--t) 16%, transparent);
+}
+
+/* Tactile, Ultra-Responsive Poster Cards (Zero Lag Hover & Instant Press Feel) */
+.as-enabled .board .card {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.as-enabled .board .card img {
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite) .board .card:hover img {
+    transform: scale(1.035);
+  }
+}
+.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite) .board .card:active {
+  transform: scale(0.974) !important;
+  transition-duration: 90ms !important;
+}
+.as-enabled .board .card[aria-expanded="true"] {
+  border-color: rgba(var(--card-bleed-rgb, 242, 204, 122), 0.92);
+  box-shadow:
+    0 0 0 2px rgba(var(--card-bleed-rgb, 242, 204, 122), 0.65),
+    0 18px 40px -12px rgba(var(--card-bleed-rgb, 242, 204, 122), 0.55);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   16. CINEMATIC CARD PREVIEW (#preview) — Zero-Reflow Floating Glass Drawer
+   ═══════════════════════════════════════════════════════════════════════════ */
+#preview.show {
+  z-index: 210;
+}
 #preview.show .preview-card {
   border-radius: 24px;
-  border: 1px solid rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.34);
+  border: 1px solid rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.38);
   background:
-    radial-gradient(ellipse 95% 42% at 50% 0%, rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.16), transparent 68%),
-    linear-gradient(172deg, rgba(16, 20, 36, 0.97), rgba(8, 11, 22, 0.99));
+    radial-gradient(ellipse 95% 42% at 50% 0%, rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.18), transparent 68%),
+    linear-gradient(172deg, rgba(14, 18, 34, 0.985), rgba(7, 10, 20, 0.995));
   box-shadow:
-    0 34px 96px -18px rgba(0, 0, 0, 0.92),
-    0 0 64px -18px rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    0 36px 96px -14px rgba(0, 0, 0, 0.94),
+    0 0 68px -16px rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.44),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
   animation: none;
 }
 body[data-as-skin="pearl"] #preview.show .preview-card {
   background: var(--as-surface) !important;
   border-color: var(--as-line);
-  box-shadow: 0 28px 72px -20px rgba(25, 45, 54, 0.28);
+  box-shadow: 0 28px 72px -18px rgba(25, 45, 54, 0.32), 0 0 0 1px rgba(25, 45, 54, 0.08);
 }
 
-/* Smooth cinematic spring-reveal + internal staggered cascade (strictly motion-safe) */
+/* Pure GPU transform+opacity spring glide — zero reflow, zero blur lag, strictly motion-safe */
 @media (prefers-reduced-motion: no-preference) {
-  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-card {
-    animation: anextPvCardIn 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show .preview-card[data-pv-anim="open"] {
+    animation: anextPvDrawerIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-header-block {
-    animation: anextPvStagger 0.42s 0.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show .preview-card[data-pv-anim="switch"] {
+    animation: anextPvSwitchIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-utilities {
-    animation: anextPvStagger 0.42s 0.10s cubic-bezier(0.16, 1, 0.3, 1) both;
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show .preview-card[data-pv-anim] .preview-header-block {
+    animation: anextPvStagger 0.32s 0.04s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-reaction-bar {
-    animation: anextPvStagger 0.42s 0.14s cubic-bezier(0.16, 1, 0.3, 1) both;
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show .preview-card[data-pv-anim] .preview-utilities {
+    animation: anextPvStagger 0.32s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-watch-total {
-    animation: anextPvStagger 0.42s 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show .preview-card[data-pv-anim] .preview-reaction-bar {
+    animation: anextPvStagger 0.32s 0.11s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-meta .wlist {
-    animation: anextPvStagger 0.42s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show .preview-card[data-pv-anim] .preview-watch-total {
+    animation: anextPvStagger 0.32s 0.14s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show .preview-card[data-pv-anim] .preview-meta .wlist {
+    animation: anextPvStagger 0.32s 0.17s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
-@keyframes anextPvCardIn {
+@keyframes anextPvDrawerIn {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0) scale(0.945);
+    transform: translate3d(26px, 0, 0) scale(0.972);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
+@keyframes anextPvSwitchIn {
+  from {
+    opacity: 0.72;
+    transform: translate3d(0, 7px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes anextPvSheetIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1279px) and (prefers-reduced-motion: no-preference) {
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show .preview-card[data-pv-anim="open"] {
+    animation-name: anextPvSheetIn;
+  }
+}
 @keyframes anextPvStagger {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 8px, 0);
   }
   to {
     opacity: 1;

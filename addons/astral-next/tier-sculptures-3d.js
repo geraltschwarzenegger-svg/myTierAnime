@@ -189,11 +189,21 @@ class AstravaTierSculptures3D {
       if (inst) { inst.targetMx = 0; inst.targetMy = 0; }
     }, { passive: true });
 
-    const bodyObs = new MutationObserver(() => {
+    const bodyObs = new MutationObserver(records => {
+      const sigilChanged = records.some(r => r.attributeName === 'data-as-sigil');
+      const prevMode = this.#mode;
       this.#syncModeFromStudio();
-      queueMicrotask(() => this.#mountAll());
+      if (sigilChanged || prevMode !== this.#mode) {
+        queueMicrotask(() => this.#mountAll());
+      } else {
+        this.#syncLoop();
+      }
     });
     bodyObs.observe(document.body, { attributes: true, attributeFilter: ['data-as-sigil', 'class', 'data-quality', 'data-as-skin'] });
+    const previewEl = document.getElementById('preview');
+    if (previewEl) {
+      new MutationObserver(() => this.#syncLoop()).observe(previewEl, { attributes: true, attributeFilter: ['class'] });
+    }
 
     // Watch Studio dialog opening & preview row redraws so all 4 S/A/B/C preview sculptures stay live
     const studioDlg = document.getElementById('asStudio');
@@ -272,8 +282,8 @@ class AstravaTierSculptures3D {
           mx: 0, my: 0, targetMx: 0, targetMy: 0,
           phase: tierIdx * 1.45,
           sparks,
-          ring1: makeRingMesh(0.98, 2.5, 36),
-          ring2: makeRingMesh(0.82, 1.8, 32)
+          ring1: makeRingMesh(0.98, 2.5, 24),
+          ring2: makeRingMesh(0.82, 1.8, 20)
         };
         this.#instances.set(canvas, inst);
         if (!isDemo) this.#observer?.observe(canvas);
@@ -285,7 +295,7 @@ class AstravaTierSculptures3D {
 
   #canAnimate() {
     if (!this.#mode || reducedEffects() || !document.body.classList.contains('fx-tier-motion')) return false;
-    const openDlg = document.querySelector('dialog[open], .overlay.show');
+    const openDlg = document.querySelector('dialog[open], .overlay.show, #preview.show');
     if (openDlg && openDlg.id !== 'asStudio') return false;
     for (const inst of this.#instances.values()) {
       if (inst.isDemo && openDlg?.id === 'asStudio') return true;
@@ -309,9 +319,12 @@ class AstravaTierSculptures3D {
   #tick = now => {
     this.#frame = 0;
     if (!this.#canAnimate()) return;
-    const dt = Math.min(0.05, Math.max(0.001, (now - this.#lastTs) * 0.001));
+    this.#frame = requestAnimationFrame(this.#tick);
+    // Cap at silky ~40 FPS (25ms) for smooth orbital rotation with half the Canvas2D budget
+    if (this.#lastTs && now - this.#lastTs < 25) return;
+    const dt = Math.min(0.06, Math.max(0.001, (now - this.#lastTs) * 0.001));
     this.#lastTs = now;
-    const openDlg = document.querySelector('dialog[open], .overlay.show');
+    const openDlg = document.querySelector('dialog[open], .overlay.show, #preview.show');
     const studioOpen = openDlg?.id === 'asStudio';
     const bands = window.AstravaNext?.audio?.getBands?.() || { bass: 0, high: 0 };
     const audioEnergy = bands.bass * 0.75 + bands.high * 0.35;
@@ -323,14 +336,13 @@ class AstravaTierSculptures3D {
       inst.my += (inst.targetMy - inst.my) * Math.min(1, dt * 8);
       this.#drawInstance(inst, inst.phase, audioEnergy);
     }
-    this.#frame = requestAnimationFrame(this.#tick);
   };
 
   #drawInstance(inst, t, audio) {
     const { canvas, ctx, tierIdx, isDemo } = inst;
     const cssW = Math.max(64, Math.round(canvas.clientWidth || (isDemo ? 84 : 156)));
     const cssH = Math.max(64, Math.round(canvas.clientHeight || (isDemo ? 84 : 156)));
-    const dpr = Math.min(devicePixelRatio || 1, 1.75);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     const rw = Math.round(cssW * dpr), rh = Math.round(cssH * dpr);
     if (canvas.width !== rw || canvas.height !== rh) {
       canvas.width = rw;
@@ -368,7 +380,7 @@ class AstravaTierSculptures3D {
       return [cx + x * scale * k, cy + y * scale * k, z, k];
     };
 
-    // Build draw list sorted back-to-front by Z
+    // Build flat draw list sorted back-to-front by Z (zero per-frame closures = zero GC jank)
     const drawables = [];
 
     // 1. 3D Gyroscopic Armillary Rings (sliced into front & back segments for true 3D occlusion!)
@@ -379,15 +391,10 @@ class AstravaTierSculptures3D {
         const zAvg = (a[2] + b[2]) * 0.5;
         const depthFade = Math.max(0.22, Math.min(1, 0.72 - zAvg * 0.45));
         drawables.push({
-          z: zAvg,
-          draw: () => {
-            ctx.beginPath();
-            ctx.moveTo(a[0], a[1]);
-            ctx.lineTo(b[0], b[1]);
-            ctx.lineWidth = width * ((a[3] + b[3]) * 0.5);
-            ctx.strokeStyle = `rgba(${colorRgb[0]}, ${colorRgb[1]}, ${colorRgb[2]}, ${(alphaBase * depthFade).toFixed(3)})`;
-            ctx.stroke();
-          }
+          k: 0, z: zAvg,
+          x0: a[0], y0: a[1], x1: b[0], y1: b[1],
+          lw: width * ((a[3] + b[3]) * 0.5),
+          stroke: `rgba(${colorRgb[0]},${colorRgb[1]},${colorRgb[2]},${(alphaBase * depthFade).toFixed(2)})`
         });
       }
     };
@@ -401,14 +408,12 @@ class AstravaTierSculptures3D {
     const mesh = TIER_MESHES[tierIdx] || TIER_MESHES[0];
     const tVerts = mesh.verts.map(v => rotPoint(v, rx, ry, rz));
     const pVerts = tVerts.map(project);
-    // Two studio light sources: warm key light (top-left-front) + cool fill rim (bottom-right)
     const L1 = [-0.48, -0.62, -0.62];
     const L2 = [0.65, 0.45, -0.60];
 
     for (let fi = 0; fi < mesh.faces.length; fi++) {
       const [i0, i1, i2] = mesh.faces[fi];
       const v0 = tVerts[i0], v1 = tVerts[i1], v2 = tVerts[i2];
-      // Face normal via cross product
       const ux = v1[0] - v0[0], uy = v1[1] - v0[1], uz = v1[2] - v0[2];
       const vx = v2[0] - v0[0], vy = v2[1] - v0[1], vz = v2[2] - v0[2];
       let nx = uy * vz - uz * vy;
@@ -417,64 +422,44 @@ class AstravaTierSculptures3D {
       const nl = Math.hypot(nx, ny, nz) || 1;
       nx /= nl; ny /= nl; nz /= nl;
 
-      const facing = -nz; // camera looks along +Z toward origin
+      const facing = -nz;
       if (mode !== 'astral3d' && mode !== 'prism3d' && facing < -0.15) continue;
 
       const p0 = pVerts[i0], p1 = pVerts[i1], p2 = pVerts[i2];
       const zAvg = (v0[2] + v1[2] + v2[2]) / 3;
-
       const diff1 = Math.max(0, nx * L1[0] + ny * L1[1] + nz * L1[2]);
       const diff2 = Math.max(0, nx * L2[0] + ny * L2[1] + nz * L2[2]);
-      // Specular half-vector toward camera (0, 0, -1)
       const hx = L1[0], hy = L1[1], hz = L1[2] - 1;
       const hl = Math.hypot(hx, hy, hz) || 1;
       const spec = Math.pow(Math.max(0, (nx * hx + ny * hy + nz * hz) / hl), 18);
       const fresnel = Math.pow(1 - Math.abs(Math.max(-1, Math.min(1, facing))), 2.2);
 
-      drawables.push({
-        z: zAvg,
-        draw: () => {
-          ctx.beginPath();
-          ctx.moveTo(p0[0], p0[1]);
-          ctx.lineTo(p1[0], p1[1]);
-          ctx.lineTo(p2[0], p2[1]);
-          ctx.closePath();
-
-          if (mode === 'prism3d') {
-            // Optical glass chromatic dispersion (hue shifts by face normal & rotation)
-            const hue = (pal.hue + nx * 72 + ny * 54 + t * 28 + 360) % 360;
-            const light = Math.min(92, 42 + diff1 * 34 + spec * 45 + fresnel * 22);
-            const alpha = (0.16 + fresnel * 0.36 + spec * 0.35) * (facing >= 0 ? 1 : 0.45);
-            ctx.fillStyle = `hsla(${hue.toFixed(0)}, 88%, ${light.toFixed(0)}%, ${alpha.toFixed(3)})`;
-            ctx.fill();
-            ctx.lineWidth = isDemo ? 0.75 : 1.05;
-            ctx.strokeStyle = `hsla(${((hue + 35) % 360).toFixed(0)}, 95%, 86%, ${(0.32 + fresnel * 0.55).toFixed(3)})`;
-            ctx.stroke();
-          } else if (mode === 'astral3d') {
-            // Celestial luxury filigree wireframe + subtle translucent facets
-            ctx.fillStyle = `rgba(${pal.base[0]}, ${pal.base[1]}, ${pal.base[2]}, ${(0.06 + diff1 * 0.12).toFixed(3)})`;
-            ctx.fill();
-            ctx.lineWidth = isDemo ? 0.85 : 1.15;
-            ctx.strokeStyle = `rgba(${pal.hi[0]}, ${pal.hi[1]}, ${pal.hi[2]}, ${(0.36 + fresnel * 0.48 + spec * 0.3).toFixed(3)})`;
-            ctx.stroke();
-          } else {
-            // Sovereign 3D: Sculpted metallic gold / sapphire crystal / amethyst / emerald
-            const mix = Math.min(1, 0.25 + diff1 * 0.65 + diff2 * 0.25);
-            const r = Math.min(255, Math.round(pal.deep[0] * (1 - mix) + pal.base[0] * mix + pal.hi[0] * (spec * 0.85 + fresnel * 0.35)));
-            const g = Math.min(255, Math.round(pal.deep[1] * (1 - mix) + pal.base[1] * mix + pal.hi[1] * (spec * 0.85 + fresnel * 0.35)));
-            const b = Math.min(255, Math.round(pal.deep[2] * (1 - mix) + pal.base[2] * mix + pal.hi[2] * (spec * 0.85 + fresnel * 0.35)));
-            const alpha = tierIdx === 1 ? 0.48 + fresnel * 0.34 : 0.62 + fresnel * 0.25;
-            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${Math.min(0.92, alpha).toFixed(3)})`;
-            ctx.fill();
-            ctx.lineWidth = isDemo ? 0.65 : 0.95;
-            ctx.strokeStyle = `rgba(${pal.hi[0]}, ${pal.hi[1]}, ${pal.hi[2]}, ${(0.22 + fresnel * 0.52 + spec * 0.38).toFixed(3)})`;
-            ctx.stroke();
-          }
-        }
-      });
+      let fill, stroke, lw;
+      if (mode === 'prism3d') {
+        const hue = (pal.hue + nx * 72 + ny * 54 + t * 28 + 360) % 360;
+        const light = Math.min(92, 42 + diff1 * 34 + spec * 45 + fresnel * 22);
+        const alpha = (0.16 + fresnel * 0.36 + spec * 0.35) * (facing >= 0 ? 1 : 0.45);
+        fill = `hsla(${hue.toFixed(0)},88%,${light.toFixed(0)}%,${alpha.toFixed(2)})`;
+        lw = isDemo ? 0.75 : 1.05;
+        stroke = `hsla(${((hue + 35) % 360).toFixed(0)},95%,86%,${(0.32 + fresnel * 0.55).toFixed(2)})`;
+      } else if (mode === 'astral3d') {
+        fill = `rgba(${pal.base[0]},${pal.base[1]},${pal.base[2]},${(0.06 + diff1 * 0.12).toFixed(2)})`;
+        lw = isDemo ? 0.85 : 1.15;
+        stroke = `rgba(${pal.hi[0]},${pal.hi[1]},${pal.hi[2]},${(0.36 + fresnel * 0.48 + spec * 0.3).toFixed(2)})`;
+      } else {
+        const mix = Math.min(1, 0.25 + diff1 * 0.65 + diff2 * 0.25);
+        const r = Math.min(255, Math.round(pal.deep[0] * (1 - mix) + pal.base[0] * mix + pal.hi[0] * (spec * 0.85 + fresnel * 0.35)));
+        const g = Math.min(255, Math.round(pal.deep[1] * (1 - mix) + pal.base[1] * mix + pal.hi[1] * (spec * 0.85 + fresnel * 0.35)));
+        const b = Math.min(255, Math.round(pal.deep[2] * (1 - mix) + pal.base[2] * mix + pal.hi[2] * (spec * 0.85 + fresnel * 0.35)));
+        const alpha = tierIdx === 1 ? 0.48 + fresnel * 0.34 : 0.62 + fresnel * 0.25;
+        fill = `rgba(${r},${g},${b},${Math.min(0.92, alpha).toFixed(2)})`;
+        lw = isDemo ? 0.65 : 0.95;
+        stroke = `rgba(${pal.hi[0]},${pal.hi[1]},${pal.hi[2]},${(0.22 + fresnel * 0.52 + spec * 0.38).toFixed(2)})`;
+      }
+      drawables.push({ k: 1, z: zAvg, p0, p1, p2, fill, stroke, lw });
     }
 
-    // 3. 3D Orbital Starlight Sparks (revolve both behind and in front of the sculpture!)
+    // 3. 3D Orbital Starlight Sparks
     for (const sp of inst.sparks) {
       const a = sp.angle + t * sp.speed;
       const p3 = rotPoint([Math.cos(a) * sp.radius, Math.sin(a) * sp.radius * 0.42, Math.sin(a) * sp.radius * 0.85], sp.tilt, ry * 0.5, 0);
@@ -482,27 +467,48 @@ class AstravaTierSculptures3D {
       const rad = sp.size * sk * (1 + audio * 0.4);
       const alpha = Math.max(0.25, Math.min(1, 0.78 - sz * 0.45));
       drawables.push({
-        z: sz,
-        draw: () => {
-          ctx.fillStyle = `rgba(${pal.hi[0]}, ${pal.hi[1]}, ${pal.hi[2]}, ${alpha.toFixed(3)})`;
-          ctx.beginPath();
-          // 4-point diamond star sparkle
-          ctx.moveTo(sx, sy - rad * 1.9);
-          ctx.lineTo(sx + rad * 0.65, sy - rad * 0.65);
-          ctx.lineTo(sx + rad * 1.9, sy);
-          ctx.lineTo(sx + rad * 0.65, sy + rad * 0.65);
-          ctx.lineTo(sx, sy + rad * 1.9);
-          ctx.lineTo(sx - rad * 0.65, sy + rad * 0.65);
-          ctx.lineTo(sx - rad * 1.9, sy);
-          ctx.lineTo(sx - rad * 0.65, sy - rad * 0.65);
-          ctx.closePath();
-          ctx.fill();
-        }
+        k: 2, z: sz, sx, sy, rad,
+        fill: `rgba(${pal.hi[0]},${pal.hi[1]},${pal.hi[2]},${alpha.toFixed(2)})`
       });
     }
 
     // Painter's algorithm: farthest Z first, closest Z last
     drawables.sort((a, b) => b.z - a.z);
-    for (let i = 0; i < drawables.length; i++) drawables[i].draw();
+    for (let i = 0; i < drawables.length; i++) {
+      const d = drawables[i];
+      if (d.k === 0) {
+        ctx.beginPath();
+        ctx.moveTo(d.x0, d.y0);
+        ctx.lineTo(d.x1, d.y1);
+        ctx.lineWidth = d.lw;
+        ctx.strokeStyle = d.stroke;
+        ctx.stroke();
+      } else if (d.k === 1) {
+        ctx.beginPath();
+        ctx.moveTo(d.p0[0], d.p0[1]);
+        ctx.lineTo(d.p1[0], d.p1[1]);
+        ctx.lineTo(d.p2[0], d.p2[1]);
+        ctx.closePath();
+        ctx.fillStyle = d.fill;
+        ctx.fill();
+        ctx.lineWidth = d.lw;
+        ctx.strokeStyle = d.stroke;
+        ctx.stroke();
+      } else {
+        const { sx, sy, rad } = d;
+        ctx.fillStyle = d.fill;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - rad * 1.9);
+        ctx.lineTo(sx + rad * 0.65, sy - rad * 0.65);
+        ctx.lineTo(sx + rad * 1.9, sy);
+        ctx.lineTo(sx + rad * 0.65, sy + rad * 0.65);
+        ctx.lineTo(sx, sy + rad * 1.9);
+        ctx.lineTo(sx - rad * 0.65, sy + rad * 0.65);
+        ctx.lineTo(sx - rad * 1.9, sy);
+        ctx.lineTo(sx - rad * 0.65, sy - rad * 0.65);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
   }
 }

@@ -27,7 +27,7 @@
 .anext-ultra .neko-halo > .cat-sticker,
 .anext-ultra .postcard-sticker > .cat-sticker {
   position: relative;
-  filter: url(#anext-sticker-diecut) url(#anext-crisp-unsharp);
+  filter: drop-shadow(0 3px 6px rgba(5,10,22,.56));
 }
 .anext-ultra .neko-halo::after {
   content: "";
@@ -718,8 +718,6 @@ body:has(#preview.show) #fxGear {
 }
 @media(min-width:1280px) {
  .as-enabled #preview.show { width: 372px !important; max-height: calc(100dvh - 48px); }
- body.as-enabled:has(#preview.show) #capture { margin-right: 396px; }
- body.as-enabled:has(#preview.show.wide-cover) #capture { margin-right: calc(var(--preview-wide-max) + 28px); }
 }
 @media(max-height:520px) {
  #preview .preview-imgwrap { height: 120px; min-height: 100px; }

@@ -12012,11 +12012,14 @@ body[data-as-world="snow"] {--as-world:#d2eaf8;--as-glow:#aacbed29;--base-top:#1
 @keyframes as-divine {0%{transform:rotateZ(0deg) rotateY(-12deg)}50%{transform:rotateZ(180deg) rotateY(14deg)}100%{transform:rotateZ(360deg) rotateY(-12deg)}}
 @keyframes as-letter {0%,100%{transform:rotateY(-13deg) rotateX(5deg) translateY(2px)}50%{transform:rotateY(13deg) rotateX(-4deg) translateY(-3px)}}
 
-/* Inlaid frame collection. Decorative layers never intercept the card hit target. */
-.as-frame {position:absolute;inset:2px;z-index:5;pointer-events:none!important;border-radius:inherit;overflow:hidden;opacity:min(1,calc(var(--as-aura) + .16));color:var(--t,#e5c47c);filter:drop-shadow(0 1px 2px #0008) drop-shadow(0 0 5px color-mix(in srgb,currentColor 44%,transparent));}
+/* Inlaid frame collection. Decorative layers never intercept the card hit target.
+   Zero rest-state GPU filter cost across 77 cards; crisp drop-shadow glow activates on hover & in #preview. */
+.as-frame {position:absolute;inset:2px;z-index:5;pointer-events:none!important;border-radius:inherit;overflow:hidden;opacity:min(1,calc(var(--as-aura) + .16));color:var(--t,#e5c47c);}
 .as-frame svg {width:100%;height:100%;display:block;overflow:visible;}
-.as-frame:is([data-frame="baroque"],[data-frame="celestial"],[data-frame="cathedral"]) {filter:drop-shadow(0 1px 2px #000a) drop-shadow(0 0 8px color-mix(in srgb,currentColor 58%,transparent));}
-.as-frame[data-frame="sakura_lace"] {color:#f4c5d8;filter:drop-shadow(0 1px 2px #0008) drop-shadow(0 0 7px rgba(247,184,208,.48));}
+.as-frame[data-frame="sakura_lace"] {color:#f4c5d8;}
+:is(.card:hover,.card.is-spring-active,#preview) .as-frame {filter:drop-shadow(0 1px 2px #0008) drop-shadow(0 0 6px color-mix(in srgb,currentColor 48%,transparent));}
+:is(.card:hover,.card.is-spring-active,#preview) .as-frame:is([data-frame="baroque"],[data-frame="celestial"],[data-frame="cathedral"]) {filter:drop-shadow(0 1px 2px #000a) drop-shadow(0 0 9px color-mix(in srgb,currentColor 62%,transparent));}
+:is(.card:hover,.card.is-spring-active,#preview) .as-frame[data-frame="sakura_lace"] {filter:drop-shadow(0 1px 2px #0008) drop-shadow(0 0 8px rgba(247,184,208,.52));}
 .as-frame-wide {inset:5px;border:1.5px solid currentColor;border-radius:12px;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 32%,transparent);}
 .as-frame-wide svg {position:absolute;width:clamp(32px,14%,56px);height:auto;aspect-ratio:1;overflow:hidden;}
 .as-frame-wide svg:nth-child(1) {top:0;left:0;}
@@ -12291,8 +12294,7 @@ body[data-as-world="snow"] {--as-world:#d2eaf8;--as-glow:#aacbed29;--base-top:#1
 .as-enabled .tier[data-tier="S"] .badge .crown {top:-6px;left:calc(50% - 9px);width:53px;height:43px;transform:translateX(-50%);}
 .as-enabled .tier[data-tier="S"] .badge .seal-index {margin-top:29px;}
 @media(min-width:1280px) {
- body.as-enabled:has(#preview.show) #capture {margin-right:374px;}
- body.as-enabled:has(#preview.show.wide-cover) #capture {margin-right:calc(var(--preview-wide-max) + 24px);}
+ /* Floating right-docked preview — zero full-page #capture reflow when clicking cards. */
  body.as-enabled:has(#preview.show.wide-cover) #fxGear {right:calc(var(--preview-wide-max) + 32px);}
 }
 @media(max-width:720px) {
@@ -12939,8 +12941,9 @@ SOFTWARE.
  }
  function decoratePreview(){const n=document.querySelector('#preview .preview-imgwrap');if(!n)return;const selected=document.querySelector('.card[aria-expanded="true"],.chip[aria-expanded="true"]');const isWide=!!n.closest('.wide-cover');attachFrame(n,selected?.dataset.uid||0,isWide,!isWide);}
  on(window,'collection-rendered',()=>{decorate();updateActiveTier();apply();});
- const preview=document.getElementById('preview'),previewObserver=new MutationObserver(decoratePreview);
- if(preview)previewObserver.observe(preview,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ const preview=document.getElementById('preview'),previewTitle=document.getElementById('previewTitle'),previewObserver=new MutationObserver(decoratePreview);
+ if(preview)previewObserver.observe(preview,{attributes:true,attributeFilter:['class']});
+ if(previewTitle)previewObserver.observe(previewTitle,{childList:true});
  const effectDemo=document.getElementById('fxDemo'),demoObserver=new MutationObserver(()=>{
   effectDemo.querySelectorAll('.fx-demo-seal').forEach((n,i)=>{const stage=n.querySelector('.lstage');if(stage&&!stage.querySelector('.as-emblem'))stage.prepend(buildEmblem(i));});
  });
@@ -13573,7 +13576,7 @@ body:is(.as-lite,.performance-lite,.exporting) .anext-grain {display:none;}
 .anext-ultra .neko-halo > .cat-sticker,
 .anext-ultra .postcard-sticker > .cat-sticker {
   position: relative;
-  filter: url(#anext-sticker-diecut) url(#anext-crisp-unsharp);
+  filter: drop-shadow(0 3px 6px rgba(5,10,22,.56));
 }
 .anext-ultra .neko-halo::after {
   content: "";
@@ -14264,8 +14267,6 @@ body:has(#preview.show) #fxGear {
 }
 @media(min-width:1280px) {
  .as-enabled #preview.show { width: 372px !important; max-height: calc(100dvh - 48px); }
- body.as-enabled:has(#preview.show) #capture { margin-right: 396px; }
- body.as-enabled:has(#preview.show.wide-cover) #capture { margin-right: calc(var(--preview-wide-max) + 28px); }
 }
 @media(max-height:520px) {
  #preview .preview-imgwrap { height: 120px; min-height: 100px; }
@@ -14625,14 +14626,22 @@ body:is(.editing, .exporting, .motion-calm, .as-still) .anext-card-3d-quick {
   }
 }
 
-/* 5. Clean Luxury Toolbar Grouping (preserving every button ID & test hook) */
+/* 5. Clean Luxury Toolbar Grouping (zero backdrop-filter scroll lag, preserving every button ID & test hook) */
 .as-enabled .toolbar {
   flex-wrap: wrap;
   gap: 8px 10px;
-  padding: 12px 16px;
-  border-radius: 18px;
-  border: 1px solid color-mix(in srgb, var(--as-brand, #cfb6fc) 22%, var(--as-line));
-  box-shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  padding: 13px 16px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--as-surface) 95%, #070b18);
+  backdrop-filter: none !important;
+  border: 1px solid color-mix(in srgb, var(--as-brand, #e9c67d) 24%, var(--as-line));
+  box-shadow:
+    0 20px 48px -22px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+body[data-as-skin="pearl"] .toolbar {
+  background: color-mix(in srgb, var(--as-surface) 97%, #ffffff);
+  box-shadow: 0 14px 36px -18px rgba(25, 45, 54, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 .anext-Booster-chip {
   border-color: rgba(233, 198, 125, 0.48) !important;
@@ -15703,22 +15712,61 @@ body.as-enabled:is(.as-lite, .performance-lite, .exporting) .anext-sculpt-3d {
 /* ═══════════════════════════════════════════════════════════════════════════
    15. EDITORIAL CINEMA OVERVIEW RECONSTRUCTION (Обсерватория + Bento KPI + Dashboard)
    ═══════════════════════════════════════════════════════════════════════════ */
+.as-enabled .as-appbar {
+  padding: 10px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: color-mix(in srgb, var(--as-surface) 78%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+body[data-as-skin="pearl"] .as-appbar {
+  border-color: var(--as-line);
+  background: color-mix(in srgb, var(--as-surface) 92%, transparent);
+}
+.as-enabled .as-find {
+  border-radius: 999px;
+  padding: 10px 16px;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.as-enabled .as-find:hover {
+  border-color: color-mix(in srgb, var(--as-brand, #e9c67d) 55%, transparent);
+  box-shadow: 0 8px 22px -12px rgba(233, 198, 125, 0.45);
+}
+body.scene-layout-ready.as-enabled .masthead {
+  position: relative;
+}
+body.scene-layout-ready.as-enabled .masthead::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 8%, rgba(255, 236, 192, 0.48) 50%, transparent 92%);
+}
+body.scene-layout-ready.as-enabled:not([data-as-skin="pearl"]) .masthead h1 em {
+  background: linear-gradient(125deg, #fff6df 8%, #f3cf7c 48%, #9cecf4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 body.scene-layout-ready.as-enabled .hero-art-label {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--as-surface) 92%, transparent), color-mix(in srgb, var(--as-page) 96%, transparent));
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--as-surface) 94%, transparent), color-mix(in srgb, var(--as-page) 97%, transparent));
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: none;
 }
 body.scene-layout-ready.as-enabled #heroSceneOpen {
   border-radius: 999px;
-  padding: 10px 16px;
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(233, 198, 125, 0.34);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+  padding: 10px 17px;
+  background: rgba(255, 255, 255, 0.065);
+  border-color: rgba(233, 198, 125, 0.38);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 body.scene-layout-ready.as-enabled #heroSceneOpen:hover {
   transform: translateY(-2px);
-  border-color: rgba(233, 198, 125, 0.72);
-  background: rgba(233, 198, 125, 0.14);
-  box-shadow: 0 10px 26px -10px rgba(233, 198, 125, 0.45);
+  border-color: rgba(233, 198, 125, 0.78);
+  background: rgba(233, 198, 125, 0.16);
+  box-shadow: 0 10px 26px -10px rgba(233, 198, 125, 0.48);
 }
 body.scene-layout-ready.as-enabled .hero-cta::after {
   content: "";
@@ -15746,24 +15794,46 @@ body.scene-layout-ready.as-enabled #heroCalendar:hover {
   background: rgba(255, 255, 255, 0.09);
 }
 
-/* 4 Luxury KPI Tiles with individual top accent spectrum */
+/* 4 Luxury Architectural KPI Monoliths with chromatic top spectrum */
 .as-enabled .as-overview-stats .stat::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
   height: 2px;
-  opacity: 0.75;
+  opacity: 0.85;
   background: linear-gradient(90deg, transparent, var(--kpi-accent, #e9c67d), transparent);
+}
+.as-enabled .as-overview-stats .stat::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto auto -20%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--kpi-accent, #e9c67d) 14%, transparent), transparent 72%);
 }
 .as-enabled .as-overview-stats .stat:nth-child(1) { --kpi-accent: #f2cf7e; }
 .as-enabled .as-overview-stats .stat:nth-child(2) { --kpi-accent: #5fe6ea; }
 .as-enabled .as-overview-stats .stat:nth-child(3) { --kpi-accent: #c59cff; }
 .as-enabled .as-overview-stats .stat:nth-child(4) { --kpi-accent: #82e5b4; }
+.as-enabled .as-overview-stats .stat b {
+  font-variant-numeric: tabular-nums;
+  position: relative;
+  z-index: 1;
+}
+.as-enabled .as-overview-stats .stat span {
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.03em;
+  opacity: 0.84;
+}
 .as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite) .as-overview-stats .stat {
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
 }
 .as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite) .as-overview-stats .stat:hover {
   transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--kpi-accent, #e9c67d) 48%, var(--as-line));
 }
 
 /* Editorial Cinema Watchtime + Recent Bento Dashboard */
@@ -15777,8 +15847,13 @@ body.scene-layout-ready.as-enabled #heroCalendar:hover {
 }
 .as-enabled:not([data-as-skin="pearl"]) .as-dashboard .watchtime-summary {
   background:
-    radial-gradient(ellipse 90% 80% at 12% 0%, rgba(233, 198, 125, 0.11), transparent 60%),
-    radial-gradient(ellipse 70% 70% at 95% 100%, rgba(78, 224, 236, 0.08), transparent 60%),
+    radial-gradient(ellipse 90% 80% at 12% 0%, rgba(233, 198, 125, 0.12), transparent 60%),
+    radial-gradient(ellipse 70% 70% at 95% 100%, rgba(78, 224, 236, 0.09), transparent 60%),
+    color-mix(in srgb, var(--as-surface) 96%, transparent);
+}
+.as-enabled:not([data-as-skin="pearl"]) .as-dashboard .recent-section {
+  background:
+    radial-gradient(ellipse 80% 60% at 100% 0%, rgba(168, 124, 245, 0.1), transparent 62%),
     color-mix(in srgb, var(--as-surface) 96%, transparent);
 }
 .as-enabled:not([data-as-skin="pearl"]) #watchTimeTotal {
@@ -15799,31 +15874,40 @@ body.scene-layout-ready.as-enabled #heroCalendar:hover {
   background: rgba(233, 198, 125, 0.14);
 }
 .as-enabled .as-dashboard .recent-card {
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 .as-enabled:not(.motion-calm, .as-still) .as-dashboard .recent-card:hover {
   transform: translateX(4px);
-  border-color: color-mix(in srgb, var(--as-brand, #e9c67d) 46%, transparent);
-  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.7);
+  border-color: color-mix(in srgb, var(--as-brand, #e9c67d) 50%, transparent);
+  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.72);
+}
+.as-enabled .visit-journal {
+  background:
+    radial-gradient(ellipse 60% 100% at 0% 50%, color-mix(in srgb, var(--as-brand, #e9c67d) 9%, transparent), transparent 65%),
+    color-mix(in srgb, var(--as-surface) 95%, transparent);
 }
 .as-enabled .impression-chip {
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 999px;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .as-enabled:not(.motion-calm, .as-still) .impression-chip:hover {
   transform: translateY(-2px);
+}
+.as-enabled .impression-chip:active {
+  transform: scale(0.97);
 }
 
 /* Smooth Editorial Scroll-Reveal Choreography */
 .as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .anext-reveal-ready {
   opacity: 0;
-  transform: translateY(20px) scale(0.985);
+  transform: translateY(18px);
   transition:
-    opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    border-color 0.26s ease,
-    box-shadow 0.26s ease;
+    opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.62s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
 }
 .as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) .anext-reveal-ready.anext-inview {
   opacity: 1;
@@ -15838,61 +15922,238 @@ body.scene-layout-ready.as-enabled #heroCalendar:hover {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   16. CINEMATIC CARD PREVIEW (#preview) — Smooth Spring Reveal, Ambient Glow & Luxe Frame Fit
+   15B. ARCHITECTURAL LUXURY TIER-LIST GALLERY (S / A / B / C Wings + Tactile Cards)
    ═══════════════════════════════════════════════════════════════════════════ */
+.as-enabled .collection-tools .section-heading {
+  margin-bottom: 16px;
+}
+.as-enabled .tier-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.as-enabled .tier-jumps button,
+.as-enabled .tier-jumps a {
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--t, var(--as-brand)) 34%, var(--as-line));
+  background: color-mix(in srgb, var(--t, var(--as-brand)) 8%, var(--as-surface));
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.as-enabled .tier-jumps :is(button, a):hover,
+.as-enabled .tier-jumps :is(button, a)[aria-current="true"] {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--t, var(--as-brand)) 76%, #fff);
+  background: color-mix(in srgb, var(--t, var(--as-brand)) 20%, var(--as-surface));
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--t, var(--as-brand)) 65%, transparent);
+}
+
+/* Sculpted Gallery Wings per Tier */
+.as-enabled .board {
+  gap: 24px;
+}
+.as-enabled .board .items {
+  contain: layout style;
+}
+.as-enabled:not([data-as-skin="pearl"]) .tier {
+  position: relative;
+  border-radius: 26px;
+  padding: 26px 26px 26px 24px;
+  border: 1px solid color-mix(in srgb, var(--t) 32%, rgba(255, 255, 255, 0.1));
+  background:
+    radial-gradient(ellipse 38% 85% at 0% 22%, color-mix(in srgb, var(--t) 14%, transparent), transparent 72%),
+    radial-gradient(ellipse 60% 45% at 100% 0%, color-mix(in srgb, var(--t) 7%, transparent), transparent 70%),
+    linear-gradient(165deg, color-mix(in srgb, var(--as-surface) 97%, #141c34), color-mix(in srgb, var(--as-page) 96%, #080c18));
+  box-shadow:
+    0 26px 64px -30px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 color-mix(in srgb, var(--t) 36%, rgba(255, 255, 255, 0.12));
+  overflow: hidden;
+}
+.as-enabled:not([data-as-skin="pearl"]) .tier::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--t) 85%, #fff) 0%, color-mix(in srgb, var(--t) 42%, transparent) 38%, transparent 86%);
+  opacity: 0.78;
+}
+.as-enabled:not([data-as-skin="pearl"]) .tier[data-tier="S"] {
+  border-color: rgba(242, 204, 122, 0.56);
+  background:
+    radial-gradient(ellipse 46% 90% at 0% 18%, rgba(242, 198, 102, 0.2), transparent 72%),
+    radial-gradient(ellipse 58% 46% at 96% 0%, rgba(232, 148, 86, 0.11), transparent 68%),
+    linear-gradient(162deg, color-mix(in srgb, var(--as-surface) 96%, #241d14), color-mix(in srgb, var(--as-page) 97%, #0c0a14));
+  box-shadow:
+    0 32px 76px -28px rgba(0, 0, 0, 0.88),
+    0 0 56px -28px rgba(242, 198, 102, 0.35),
+    inset 0 1px 0 rgba(255, 232, 174, 0.44);
+}
+.as-enabled[data-as-skin="pearl"] .tier {
+  border-radius: 24px;
+  box-shadow: 0 16px 40px -24px rgba(25, 45, 54, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Tier Left Pedestal & Architectural Panel Header */
+.as-enabled .tier .panel {
+  border-left: 1px solid color-mix(in srgb, var(--t) 22%, var(--as-line));
+}
+.as-enabled .tier .panel-head {
+  position: relative;
+  border-bottom: 1px solid color-mix(in srgb, var(--t) 20%, rgba(255, 255, 255, 0.08));
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+.as-enabled .tier .panel-head .label {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(23px, 2.2vw, 31px);
+  letter-spacing: -0.02em;
+}
+.as-enabled:not([data-as-skin="pearl"]) .tier[data-tier="S"] .panel-head .label {
+  background: linear-gradient(120deg, #fff6df 10%, #f5cf7b 62%, #ffad66 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.as-enabled .tier .panel-head .pillct {
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border: 1px solid color-mix(in srgb, var(--t) 36%, var(--as-line));
+  background: color-mix(in srgb, var(--t) 11%, transparent);
+}
+.as-enabled .tier .badge .seal-index {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--t) 34%, transparent);
+  background: color-mix(in srgb, var(--t) 10%, transparent);
+  letter-spacing: 0.14em;
+}
+.as-enabled .tier .badge .tier-share {
+  border-radius: 999px;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.as-enabled .tier .badge .tier-share:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--t) 70%, #fff);
+  background: color-mix(in srgb, var(--t) 16%, transparent);
+}
+
+/* Tactile, Ultra-Responsive Poster Cards (Zero Lag Hover & Instant Press Feel) */
+.as-enabled .board .card {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.as-enabled .board .card img {
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite) .board .card:hover img {
+    transform: scale(1.035);
+  }
+}
+.as-enabled:not(.motion-calm, .as-still, .performance-lite, .as-lite) .board .card:active {
+  transform: scale(0.974) !important;
+  transition-duration: 90ms !important;
+}
+.as-enabled .board .card[aria-expanded="true"] {
+  border-color: rgba(var(--card-bleed-rgb, 242, 204, 122), 0.92);
+  box-shadow:
+    0 0 0 2px rgba(var(--card-bleed-rgb, 242, 204, 122), 0.65),
+    0 18px 40px -12px rgba(var(--card-bleed-rgb, 242, 204, 122), 0.55);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   16. CINEMATIC CARD PREVIEW (#preview) — Zero-Reflow Floating Glass Drawer
+   ═══════════════════════════════════════════════════════════════════════════ */
+#preview.show {
+  z-index: 210;
+}
 #preview.show .preview-card {
   border-radius: 24px;
-  border: 1px solid rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.34);
+  border: 1px solid rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.38);
   background:
-    radial-gradient(ellipse 95% 42% at 50% 0%, rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.16), transparent 68%),
-    linear-gradient(172deg, rgba(16, 20, 36, 0.97), rgba(8, 11, 22, 0.99));
+    radial-gradient(ellipse 95% 42% at 50% 0%, rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.18), transparent 68%),
+    linear-gradient(172deg, rgba(14, 18, 34, 0.985), rgba(7, 10, 20, 0.995));
   box-shadow:
-    0 34px 96px -18px rgba(0, 0, 0, 0.92),
-    0 0 64px -18px rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    0 36px 96px -14px rgba(0, 0, 0, 0.94),
+    0 0 68px -16px rgba(var(--pv-bleed-rgb, 233, 198, 125), 0.44),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
   animation: none;
 }
 body[data-as-skin="pearl"] #preview.show .preview-card {
   background: var(--as-surface) !important;
   border-color: var(--as-line);
-  box-shadow: 0 28px 72px -20px rgba(25, 45, 54, 0.28);
+  box-shadow: 0 28px 72px -18px rgba(25, 45, 54, 0.32), 0 0 0 1px rgba(25, 45, 54, 0.08);
 }
 
-/* Smooth cinematic spring-reveal + internal staggered cascade (strictly motion-safe) */
+/* Pure GPU transform+opacity spring glide — zero reflow, zero blur lag, strictly motion-safe */
 @media (prefers-reduced-motion: no-preference) {
-  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-card {
-    animation: anextPvCardIn 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show .preview-card[data-pv-anim="open"] {
+    animation: anextPvDrawerIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-header-block {
-    animation: anextPvStagger 0.42s 0.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show .preview-card[data-pv-anim="switch"] {
+    animation: anextPvSwitchIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-utilities {
-    animation: anextPvStagger 0.42s 0.10s cubic-bezier(0.16, 1, 0.3, 1) both;
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show .preview-card[data-pv-anim] .preview-header-block {
+    animation: anextPvStagger 0.32s 0.04s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-reaction-bar {
-    animation: anextPvStagger 0.42s 0.14s cubic-bezier(0.16, 1, 0.3, 1) both;
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show .preview-card[data-pv-anim] .preview-utilities {
+    animation: anextPvStagger 0.32s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-watch-total {
-    animation: anextPvStagger 0.42s 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show .preview-card[data-pv-anim] .preview-reaction-bar {
+    animation: anextPvStagger 0.32s 0.11s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show.anext-pv-animate .preview-meta .wlist {
-    animation: anextPvStagger 0.42s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show .preview-card[data-pv-anim] .preview-watch-total {
+    animation: anextPvStagger 0.32s 0.14s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show .preview-card[data-pv-anim] .preview-meta .wlist {
+    animation: anextPvStagger 0.32s 0.17s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
-@keyframes anextPvCardIn {
+@keyframes anextPvDrawerIn {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0) scale(0.945);
+    transform: translate3d(26px, 0, 0) scale(0.972);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
+@keyframes anextPvSwitchIn {
+  from {
+    opacity: 0.72;
+    transform: translate3d(0, 7px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes anextPvSheetIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1279px) and (prefers-reduced-motion: no-preference) {
+  body:not(.motion-calm, .as-still, .performance-lite, .as-lite, .exporting) #preview.show .preview-card[data-pv-anim="open"] {
+    animation-name: anextPvSheetIn;
+  }
+}
 @keyframes anextPvStagger {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 8px, 0);
   }
   to {
     opacity: 1;
@@ -19091,6 +19352,8 @@ class ObservatoryDiorama3D {
   #visible = false;
   #frame = 0;
   #startTime = 0;
+  #lastDraw = 0;
+  #hovering = false;
   #target = { x: 0, y: 0 };
   #current = { x: 0, y: 0 };
   #cachedWorld = '';
@@ -19127,12 +19390,14 @@ class ObservatoryDiorama3D {
     const hero = document.querySelector('.masthead') || this.#host;
     hero.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch' || reducedEffects()) return;
+      this.#hovering = true;
       const r = this.#host.getBoundingClientRect();
       if (!r.width || !r.height) return;
       this.#target.x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
       this.#target.y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
     }, { passive: true });
     hero.addEventListener('pointerleave', () => {
+      this.#hovering = false;
       this.#target.x = 0;
       this.#target.y = 0;
     }, { passive: true });
@@ -19158,6 +19423,10 @@ class ObservatoryDiorama3D {
     }
     const dialogObserver = new MutationObserver(() => this.#sync());
     dialogObserver.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-quality'] });
+    const previewEl = document.getElementById('preview');
+    if (previewEl) {
+      new MutationObserver(() => this.#sync()).observe(previewEl, { attributes: true, attributeFilter: ['class'] });
+    }
   }
 
   #compile() {
@@ -19368,7 +19637,7 @@ class ObservatoryDiorama3D {
     if (!this.#canvas || !this.#host) return;
     const w = this.#host.clientWidth, h = this.#host.clientHeight;
     if (!w || !h) return;
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(devicePixelRatio || 1, 1.25);
     const rw = Math.round(w * dpr), rh = Math.round(h * dpr);
     if (this.#canvas.width !== rw || this.#canvas.height !== rh) {
       this.#canvas.width = rw;
@@ -19397,7 +19666,7 @@ class ObservatoryDiorama3D {
 
   #canAnimate() {
     return this.#ready && this.#visible && !reducedEffects() &&
-      !document.querySelector('dialog[open], .overlay.show');
+      !document.querySelector('dialog[open], .overlay.show, #preview.show');
   }
 
   #sync() {
@@ -19413,12 +19682,18 @@ class ObservatoryDiorama3D {
   #tick = now => {
     this.#frame = 0;
     if (!this.#canAnimate()) return;
+    this.#frame = requestAnimationFrame(this.#tick);
+    // 60 FPS while hovering the Observatory, 30 FPS during ambient idle drift to preserve GPU headroom
+    const minInterval = this.#hovering ? 16 : 33;
+    if (this.#lastDraw && now - this.#lastDraw < minInterval) return;
+    this.#lastDraw = now;
+
     const gl = this.#gl;
     if (!this.#canvas.width || !this.#canvas.height) this.#resize();
     if (!this.#canvas.width || !this.#canvas.height) return;
 
-    this.#current.x += (this.#target.x - this.#current.x) * 0.045;
-    this.#current.y += (this.#target.y - this.#current.y) * 0.045;
+    this.#current.x += (this.#target.x - this.#current.x) * (this.#hovering ? 0.08 : 0.06);
+    this.#current.y += (this.#target.y - this.#current.y) * (this.#hovering ? 0.08 : 0.06);
 
     const t = (now - this.#startTime) * 0.001;
     const bands = window.AstravaNext?.audio?.getBands?.() || { bass: 0, mid: 0 };
@@ -19440,8 +19715,6 @@ class ObservatoryDiorama3D {
     gl.uniform1f(this.#loc.uAudio, audio);
     gl.uniform3f(this.#loc.uWorldTint, wr, wg, wb);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-
-    this.#frame = requestAnimationFrame(this.#tick);
   };
 }
 
@@ -19820,6 +20093,11 @@ class AstravaSpringBoard {
 
     const board = document.getElementById('board');
     if (board) {
+      board.addEventListener('pointerdown', e => {
+        if (e.target.closest?.('.card[data-uid]') && this.#springs.size) {
+          this.#clearAllSprings();
+        }
+      }, { passive: true, capture: true });
       board.addEventListener('click', e => {
         const quick = e.target.closest?.('.anext-card-3d-quick');
         if (!quick) return;
@@ -19914,6 +20192,10 @@ class AstravaSpringBoard {
     motionPreference.addEventListener('change', syncAll);
     const bodyObs = new MutationObserver(syncAll);
     bodyObs.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-quality', 'data-as-skin'] });
+    const previewEl = document.getElementById('preview');
+    if (previewEl) {
+      new MutationObserver(() => this.#syncBokeh()).observe(previewEl, { attributes: true, attributeFilter: ['class'] });
+    }
   }
 
   #canSpring() {
@@ -20144,11 +20426,13 @@ class AstravaSpringBoard {
   }
 
   #canBokeh() {
+    // Avoid stacking a second full-screen 120Hz particle canvas on top of AstralStudio's #asWeather
+    if (window.AstralStudio?.effective?.().running) return false;
     return Boolean(this.#bokehCtx) &&
       !reducedEffects() &&
       document.body.classList.contains('fx-particles') &&
       document.body.dataset.asSkin !== 'pearl' &&
-      !document.querySelector('dialog[open], .overlay.show');
+      !document.querySelector('dialog[open], .overlay.show, #preview.show');
   }
 
   #worldPalette() {
@@ -20212,7 +20496,9 @@ class AstravaSpringBoard {
       this.#bokehCanvas.hidden = true;
       return;
     }
-    const dt = Math.min(0.05, Math.max(0.001, (now - this.#lastBokehTs) * 0.001));
+    this.#bokehFrame = requestAnimationFrame(this.#tickBokeh);
+    if (this.#lastBokehTs && now - this.#lastBokehTs < 33) return;
+    const dt = Math.min(0.06, Math.max(0.001, (now - this.#lastBokehTs) * 0.001));
     this.#lastBokehTs = now;
 
     const w = this.#bokehCanvas.clientWidth || innerWidth;
@@ -20241,8 +20527,6 @@ class AstravaSpringBoard {
       ctx.drawImage(orb.hueAlt ? sp2 : sp1, px - radius, py - radius, radius * 2, radius * 2);
     }
     ctx.globalAlpha = 1;
-
-    this.#bokehFrame = requestAnimationFrame(this.#tickBokeh);
   };
 }
 
@@ -20546,11 +20830,21 @@ class AstravaTierSculptures3D {
       if (inst) { inst.targetMx = 0; inst.targetMy = 0; }
     }, { passive: true });
 
-    const bodyObs = new MutationObserver(() => {
+    const bodyObs = new MutationObserver(records => {
+      const sigilChanged = records.some(r => r.attributeName === 'data-as-sigil');
+      const prevMode = this.#mode;
       this.#syncModeFromStudio();
-      queueMicrotask(() => this.#mountAll());
+      if (sigilChanged || prevMode !== this.#mode) {
+        queueMicrotask(() => this.#mountAll());
+      } else {
+        this.#syncLoop();
+      }
     });
     bodyObs.observe(document.body, { attributes: true, attributeFilter: ['data-as-sigil', 'class', 'data-quality', 'data-as-skin'] });
+    const previewEl = document.getElementById('preview');
+    if (previewEl) {
+      new MutationObserver(() => this.#syncLoop()).observe(previewEl, { attributes: true, attributeFilter: ['class'] });
+    }
 
     // Watch Studio dialog opening & preview row redraws so all 4 S/A/B/C preview sculptures stay live
     const studioDlg = document.getElementById('asStudio');
@@ -20629,8 +20923,8 @@ class AstravaTierSculptures3D {
           mx: 0, my: 0, targetMx: 0, targetMy: 0,
           phase: tierIdx * 1.45,
           sparks,
-          ring1: makeRingMesh(0.98, 2.5, 36),
-          ring2: makeRingMesh(0.82, 1.8, 32)
+          ring1: makeRingMesh(0.98, 2.5, 24),
+          ring2: makeRingMesh(0.82, 1.8, 20)
         };
         this.#instances.set(canvas, inst);
         if (!isDemo) this.#observer?.observe(canvas);
@@ -20642,7 +20936,7 @@ class AstravaTierSculptures3D {
 
   #canAnimate() {
     if (!this.#mode || reducedEffects() || !document.body.classList.contains('fx-tier-motion')) return false;
-    const openDlg = document.querySelector('dialog[open], .overlay.show');
+    const openDlg = document.querySelector('dialog[open], .overlay.show, #preview.show');
     if (openDlg && openDlg.id !== 'asStudio') return false;
     for (const inst of this.#instances.values()) {
       if (inst.isDemo && openDlg?.id === 'asStudio') return true;
@@ -20666,9 +20960,12 @@ class AstravaTierSculptures3D {
   #tick = now => {
     this.#frame = 0;
     if (!this.#canAnimate()) return;
-    const dt = Math.min(0.05, Math.max(0.001, (now - this.#lastTs) * 0.001));
+    this.#frame = requestAnimationFrame(this.#tick);
+    // Cap at silky ~40 FPS (25ms) for smooth orbital rotation with half the Canvas2D budget
+    if (this.#lastTs && now - this.#lastTs < 25) return;
+    const dt = Math.min(0.06, Math.max(0.001, (now - this.#lastTs) * 0.001));
     this.#lastTs = now;
-    const openDlg = document.querySelector('dialog[open], .overlay.show');
+    const openDlg = document.querySelector('dialog[open], .overlay.show, #preview.show');
     const studioOpen = openDlg?.id === 'asStudio';
     const bands = window.AstravaNext?.audio?.getBands?.() || { bass: 0, high: 0 };
     const audioEnergy = bands.bass * 0.75 + bands.high * 0.35;
@@ -20680,14 +20977,13 @@ class AstravaTierSculptures3D {
       inst.my += (inst.targetMy - inst.my) * Math.min(1, dt * 8);
       this.#drawInstance(inst, inst.phase, audioEnergy);
     }
-    this.#frame = requestAnimationFrame(this.#tick);
   };
 
   #drawInstance(inst, t, audio) {
     const { canvas, ctx, tierIdx, isDemo } = inst;
     const cssW = Math.max(64, Math.round(canvas.clientWidth || (isDemo ? 84 : 156)));
     const cssH = Math.max(64, Math.round(canvas.clientHeight || (isDemo ? 84 : 156)));
-    const dpr = Math.min(devicePixelRatio || 1, 1.75);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     const rw = Math.round(cssW * dpr), rh = Math.round(cssH * dpr);
     if (canvas.width !== rw || canvas.height !== rh) {
       canvas.width = rw;
@@ -20725,7 +21021,7 @@ class AstravaTierSculptures3D {
       return [cx + x * scale * k, cy + y * scale * k, z, k];
     };
 
-    // Build draw list sorted back-to-front by Z
+    // Build flat draw list sorted back-to-front by Z (zero per-frame closures = zero GC jank)
     const drawables = [];
 
     // 1. 3D Gyroscopic Armillary Rings (sliced into front & back segments for true 3D occlusion!)
@@ -20736,15 +21032,10 @@ class AstravaTierSculptures3D {
         const zAvg = (a[2] + b[2]) * 0.5;
         const depthFade = Math.max(0.22, Math.min(1, 0.72 - zAvg * 0.45));
         drawables.push({
-          z: zAvg,
-          draw: () => {
-            ctx.beginPath();
-            ctx.moveTo(a[0], a[1]);
-            ctx.lineTo(b[0], b[1]);
-            ctx.lineWidth = width * ((a[3] + b[3]) * 0.5);
-            ctx.strokeStyle = `rgba(${colorRgb[0]}, ${colorRgb[1]}, ${colorRgb[2]}, ${(alphaBase * depthFade).toFixed(3)})`;
-            ctx.stroke();
-          }
+          k: 0, z: zAvg,
+          x0: a[0], y0: a[1], x1: b[0], y1: b[1],
+          lw: width * ((a[3] + b[3]) * 0.5),
+          stroke: `rgba(${colorRgb[0]},${colorRgb[1]},${colorRgb[2]},${(alphaBase * depthFade).toFixed(2)})`
         });
       }
     };
@@ -20758,14 +21049,12 @@ class AstravaTierSculptures3D {
     const mesh = TIER_MESHES[tierIdx] || TIER_MESHES[0];
     const tVerts = mesh.verts.map(v => rotPoint(v, rx, ry, rz));
     const pVerts = tVerts.map(project);
-    // Two studio light sources: warm key light (top-left-front) + cool fill rim (bottom-right)
     const L1 = [-0.48, -0.62, -0.62];
     const L2 = [0.65, 0.45, -0.60];
 
     for (let fi = 0; fi < mesh.faces.length; fi++) {
       const [i0, i1, i2] = mesh.faces[fi];
       const v0 = tVerts[i0], v1 = tVerts[i1], v2 = tVerts[i2];
-      // Face normal via cross product
       const ux = v1[0] - v0[0], uy = v1[1] - v0[1], uz = v1[2] - v0[2];
       const vx = v2[0] - v0[0], vy = v2[1] - v0[1], vz = v2[2] - v0[2];
       let nx = uy * vz - uz * vy;
@@ -20774,64 +21063,44 @@ class AstravaTierSculptures3D {
       const nl = Math.hypot(nx, ny, nz) || 1;
       nx /= nl; ny /= nl; nz /= nl;
 
-      const facing = -nz; // camera looks along +Z toward origin
+      const facing = -nz;
       if (mode !== 'astral3d' && mode !== 'prism3d' && facing < -0.15) continue;
 
       const p0 = pVerts[i0], p1 = pVerts[i1], p2 = pVerts[i2];
       const zAvg = (v0[2] + v1[2] + v2[2]) / 3;
-
       const diff1 = Math.max(0, nx * L1[0] + ny * L1[1] + nz * L1[2]);
       const diff2 = Math.max(0, nx * L2[0] + ny * L2[1] + nz * L2[2]);
-      // Specular half-vector toward camera (0, 0, -1)
       const hx = L1[0], hy = L1[1], hz = L1[2] - 1;
       const hl = Math.hypot(hx, hy, hz) || 1;
       const spec = Math.pow(Math.max(0, (nx * hx + ny * hy + nz * hz) / hl), 18);
       const fresnel = Math.pow(1 - Math.abs(Math.max(-1, Math.min(1, facing))), 2.2);
 
-      drawables.push({
-        z: zAvg,
-        draw: () => {
-          ctx.beginPath();
-          ctx.moveTo(p0[0], p0[1]);
-          ctx.lineTo(p1[0], p1[1]);
-          ctx.lineTo(p2[0], p2[1]);
-          ctx.closePath();
-
-          if (mode === 'prism3d') {
-            // Optical glass chromatic dispersion (hue shifts by face normal & rotation)
-            const hue = (pal.hue + nx * 72 + ny * 54 + t * 28 + 360) % 360;
-            const light = Math.min(92, 42 + diff1 * 34 + spec * 45 + fresnel * 22);
-            const alpha = (0.16 + fresnel * 0.36 + spec * 0.35) * (facing >= 0 ? 1 : 0.45);
-            ctx.fillStyle = `hsla(${hue.toFixed(0)}, 88%, ${light.toFixed(0)}%, ${alpha.toFixed(3)})`;
-            ctx.fill();
-            ctx.lineWidth = isDemo ? 0.75 : 1.05;
-            ctx.strokeStyle = `hsla(${((hue + 35) % 360).toFixed(0)}, 95%, 86%, ${(0.32 + fresnel * 0.55).toFixed(3)})`;
-            ctx.stroke();
-          } else if (mode === 'astral3d') {
-            // Celestial luxury filigree wireframe + subtle translucent facets
-            ctx.fillStyle = `rgba(${pal.base[0]}, ${pal.base[1]}, ${pal.base[2]}, ${(0.06 + diff1 * 0.12).toFixed(3)})`;
-            ctx.fill();
-            ctx.lineWidth = isDemo ? 0.85 : 1.15;
-            ctx.strokeStyle = `rgba(${pal.hi[0]}, ${pal.hi[1]}, ${pal.hi[2]}, ${(0.36 + fresnel * 0.48 + spec * 0.3).toFixed(3)})`;
-            ctx.stroke();
-          } else {
-            // Sovereign 3D: Sculpted metallic gold / sapphire crystal / amethyst / emerald
-            const mix = Math.min(1, 0.25 + diff1 * 0.65 + diff2 * 0.25);
-            const r = Math.min(255, Math.round(pal.deep[0] * (1 - mix) + pal.base[0] * mix + pal.hi[0] * (spec * 0.85 + fresnel * 0.35)));
-            const g = Math.min(255, Math.round(pal.deep[1] * (1 - mix) + pal.base[1] * mix + pal.hi[1] * (spec * 0.85 + fresnel * 0.35)));
-            const b = Math.min(255, Math.round(pal.deep[2] * (1 - mix) + pal.base[2] * mix + pal.hi[2] * (spec * 0.85 + fresnel * 0.35)));
-            const alpha = tierIdx === 1 ? 0.48 + fresnel * 0.34 : 0.62 + fresnel * 0.25;
-            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${Math.min(0.92, alpha).toFixed(3)})`;
-            ctx.fill();
-            ctx.lineWidth = isDemo ? 0.65 : 0.95;
-            ctx.strokeStyle = `rgba(${pal.hi[0]}, ${pal.hi[1]}, ${pal.hi[2]}, ${(0.22 + fresnel * 0.52 + spec * 0.38).toFixed(3)})`;
-            ctx.stroke();
-          }
-        }
-      });
+      let fill, stroke, lw;
+      if (mode === 'prism3d') {
+        const hue = (pal.hue + nx * 72 + ny * 54 + t * 28 + 360) % 360;
+        const light = Math.min(92, 42 + diff1 * 34 + spec * 45 + fresnel * 22);
+        const alpha = (0.16 + fresnel * 0.36 + spec * 0.35) * (facing >= 0 ? 1 : 0.45);
+        fill = `hsla(${hue.toFixed(0)},88%,${light.toFixed(0)}%,${alpha.toFixed(2)})`;
+        lw = isDemo ? 0.75 : 1.05;
+        stroke = `hsla(${((hue + 35) % 360).toFixed(0)},95%,86%,${(0.32 + fresnel * 0.55).toFixed(2)})`;
+      } else if (mode === 'astral3d') {
+        fill = `rgba(${pal.base[0]},${pal.base[1]},${pal.base[2]},${(0.06 + diff1 * 0.12).toFixed(2)})`;
+        lw = isDemo ? 0.85 : 1.15;
+        stroke = `rgba(${pal.hi[0]},${pal.hi[1]},${pal.hi[2]},${(0.36 + fresnel * 0.48 + spec * 0.3).toFixed(2)})`;
+      } else {
+        const mix = Math.min(1, 0.25 + diff1 * 0.65 + diff2 * 0.25);
+        const r = Math.min(255, Math.round(pal.deep[0] * (1 - mix) + pal.base[0] * mix + pal.hi[0] * (spec * 0.85 + fresnel * 0.35)));
+        const g = Math.min(255, Math.round(pal.deep[1] * (1 - mix) + pal.base[1] * mix + pal.hi[1] * (spec * 0.85 + fresnel * 0.35)));
+        const b = Math.min(255, Math.round(pal.deep[2] * (1 - mix) + pal.base[2] * mix + pal.hi[2] * (spec * 0.85 + fresnel * 0.35)));
+        const alpha = tierIdx === 1 ? 0.48 + fresnel * 0.34 : 0.62 + fresnel * 0.25;
+        fill = `rgba(${r},${g},${b},${Math.min(0.92, alpha).toFixed(2)})`;
+        lw = isDemo ? 0.65 : 0.95;
+        stroke = `rgba(${pal.hi[0]},${pal.hi[1]},${pal.hi[2]},${(0.22 + fresnel * 0.52 + spec * 0.38).toFixed(2)})`;
+      }
+      drawables.push({ k: 1, z: zAvg, p0, p1, p2, fill, stroke, lw });
     }
 
-    // 3. 3D Orbital Starlight Sparks (revolve both behind and in front of the sculpture!)
+    // 3. 3D Orbital Starlight Sparks
     for (const sp of inst.sparks) {
       const a = sp.angle + t * sp.speed;
       const p3 = rotPoint([Math.cos(a) * sp.radius, Math.sin(a) * sp.radius * 0.42, Math.sin(a) * sp.radius * 0.85], sp.tilt, ry * 0.5, 0);
@@ -20839,28 +21108,49 @@ class AstravaTierSculptures3D {
       const rad = sp.size * sk * (1 + audio * 0.4);
       const alpha = Math.max(0.25, Math.min(1, 0.78 - sz * 0.45));
       drawables.push({
-        z: sz,
-        draw: () => {
-          ctx.fillStyle = `rgba(${pal.hi[0]}, ${pal.hi[1]}, ${pal.hi[2]}, ${alpha.toFixed(3)})`;
-          ctx.beginPath();
-          // 4-point diamond star sparkle
-          ctx.moveTo(sx, sy - rad * 1.9);
-          ctx.lineTo(sx + rad * 0.65, sy - rad * 0.65);
-          ctx.lineTo(sx + rad * 1.9, sy);
-          ctx.lineTo(sx + rad * 0.65, sy + rad * 0.65);
-          ctx.lineTo(sx, sy + rad * 1.9);
-          ctx.lineTo(sx - rad * 0.65, sy + rad * 0.65);
-          ctx.lineTo(sx - rad * 1.9, sy);
-          ctx.lineTo(sx - rad * 0.65, sy - rad * 0.65);
-          ctx.closePath();
-          ctx.fill();
-        }
+        k: 2, z: sz, sx, sy, rad,
+        fill: `rgba(${pal.hi[0]},${pal.hi[1]},${pal.hi[2]},${alpha.toFixed(2)})`
       });
     }
 
     // Painter's algorithm: farthest Z first, closest Z last
     drawables.sort((a, b) => b.z - a.z);
-    for (let i = 0; i < drawables.length; i++) drawables[i].draw();
+    for (let i = 0; i < drawables.length; i++) {
+      const d = drawables[i];
+      if (d.k === 0) {
+        ctx.beginPath();
+        ctx.moveTo(d.x0, d.y0);
+        ctx.lineTo(d.x1, d.y1);
+        ctx.lineWidth = d.lw;
+        ctx.strokeStyle = d.stroke;
+        ctx.stroke();
+      } else if (d.k === 1) {
+        ctx.beginPath();
+        ctx.moveTo(d.p0[0], d.p0[1]);
+        ctx.lineTo(d.p1[0], d.p1[1]);
+        ctx.lineTo(d.p2[0], d.p2[1]);
+        ctx.closePath();
+        ctx.fillStyle = d.fill;
+        ctx.fill();
+        ctx.lineWidth = d.lw;
+        ctx.strokeStyle = d.stroke;
+        ctx.stroke();
+      } else {
+        const { sx, sy, rad } = d;
+        ctx.fillStyle = d.fill;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - rad * 1.9);
+        ctx.lineTo(sx + rad * 0.65, sy - rad * 0.65);
+        ctx.lineTo(sx + rad * 1.9, sy);
+        ctx.lineTo(sx + rad * 0.65, sy + rad * 0.65);
+        ctx.lineTo(sx, sy + rad * 1.9);
+        ctx.lineTo(sx - rad * 0.65, sy + rad * 0.65);
+        ctx.lineTo(sx - rad * 1.9, sy);
+        ctx.lineTo(sx - rad * 0.65, sy - rad * 0.65);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
   }
 }
 
@@ -20875,6 +21165,7 @@ class AstravaPreviewCinema {
   #lastTitle = '';
   #lastShow = false;
   #imgFrame = 0;
+  #animFrame = 0;
 
   init() {
     this.#initPreviewChoreography();
@@ -20894,10 +21185,15 @@ class AstravaPreviewCinema {
       if (!showing) {
         this.#lastShow = false;
         this.#lastTitle = '';
-        preview.classList.remove('anext-pv-animate');
+        if (this.#animFrame) {
+          cancelAnimationFrame(this.#animFrame);
+          this.#animFrame = 0;
+        }
+        card?.removeAttribute('data-pv-anim');
         return;
       }
-      const changed = !this.#lastShow || title !== this.#lastTitle;
+      const wasOpen = this.#lastShow;
+      const changed = !wasOpen || title !== this.#lastTitle;
       this.#lastShow = true;
       this.#lastTitle = title;
       if (!changed) return;
@@ -20908,18 +21204,25 @@ class AstravaPreviewCinema {
       if (rgb) preview.style.setProperty('--pv-bleed-rgb', rgb);
       else preview.style.removeProperty('--pv-bleed-rgb');
 
+      // Use data-pv-anim on .preview-card (not #preview class) + rAF so zero sync reflow & zero MutationObserver loops
       if (!reducedEffects() && card) {
-        preview.classList.remove('anext-pv-animate');
-        void card.offsetWidth;
-        preview.classList.add('anext-pv-animate');
+        const mode = wasOpen ? 'switch' : 'open';
+        card.removeAttribute('data-pv-anim');
+        if (this.#animFrame) cancelAnimationFrame(this.#animFrame);
+        this.#animFrame = requestAnimationFrame(() => {
+          this.#animFrame = 0;
+          if (preview.classList.contains('show')) {
+            card.setAttribute('data-pv-anim', mode);
+          }
+        });
       } else {
-        preview.classList.remove('anext-pv-animate');
+        card?.removeAttribute('data-pv-anim');
       }
     };
 
     const obs = new MutationObserver(syncPreview);
     obs.observe(preview, { attributes: true, attributeFilter: ['class'] });
-    if (titleEl) obs.observe(titleEl, { childList: true, characterData: true, subtree: true });
+    if (titleEl) obs.observe(titleEl, { childList: true });
 
     // Subtle luxury 3D parallax on the preview poster while hovering
     if (imgWrap) {

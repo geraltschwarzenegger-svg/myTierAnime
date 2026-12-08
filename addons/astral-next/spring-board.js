@@ -39,6 +39,11 @@ class AstravaSpringBoard {
 
     const board = document.getElementById('board');
     if (board) {
+      board.addEventListener('pointerdown', e => {
+        if (e.target.closest?.('.card[data-uid]') && this.#springs.size) {
+          this.#clearAllSprings();
+        }
+      }, { passive: true, capture: true });
       board.addEventListener('click', e => {
         const quick = e.target.closest?.('.anext-card-3d-quick');
         if (!quick) return;
@@ -133,6 +138,10 @@ class AstravaSpringBoard {
     motionPreference.addEventListener('change', syncAll);
     const bodyObs = new MutationObserver(syncAll);
     bodyObs.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-quality', 'data-as-skin'] });
+    const previewEl = document.getElementById('preview');
+    if (previewEl) {
+      new MutationObserver(() => this.#syncBokeh()).observe(previewEl, { attributes: true, attributeFilter: ['class'] });
+    }
   }
 
   #canSpring() {
@@ -363,11 +372,13 @@ class AstravaSpringBoard {
   }
 
   #canBokeh() {
+    // Avoid stacking a second full-screen 120Hz particle canvas on top of AstralStudio's #asWeather
+    if (window.AstralStudio?.effective?.().running) return false;
     return Boolean(this.#bokehCtx) &&
       !reducedEffects() &&
       document.body.classList.contains('fx-particles') &&
       document.body.dataset.asSkin !== 'pearl' &&
-      !document.querySelector('dialog[open], .overlay.show');
+      !document.querySelector('dialog[open], .overlay.show, #preview.show');
   }
 
   #worldPalette() {
@@ -431,7 +442,9 @@ class AstravaSpringBoard {
       this.#bokehCanvas.hidden = true;
       return;
     }
-    const dt = Math.min(0.05, Math.max(0.001, (now - this.#lastBokehTs) * 0.001));
+    this.#bokehFrame = requestAnimationFrame(this.#tickBokeh);
+    if (this.#lastBokehTs && now - this.#lastBokehTs < 33) return;
+    const dt = Math.min(0.06, Math.max(0.001, (now - this.#lastBokehTs) * 0.001));
     this.#lastBokehTs = now;
 
     const w = this.#bokehCanvas.clientWidth || innerWidth;
@@ -460,7 +473,5 @@ class AstravaSpringBoard {
       ctx.drawImage(orb.hueAlt ? sp2 : sp1, px - radius, py - radius, radius * 2, radius * 2);
     }
     ctx.globalAlpha = 1;
-
-    this.#bokehFrame = requestAnimationFrame(this.#tickBokeh);
   };
 }

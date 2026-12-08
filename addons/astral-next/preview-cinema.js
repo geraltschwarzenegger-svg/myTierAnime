@@ -9,6 +9,7 @@ class AstravaPreviewCinema {
   #lastTitle = '';
   #lastShow = false;
   #imgFrame = 0;
+  #animFrame = 0;
 
   init() {
     this.#initPreviewChoreography();
@@ -28,10 +29,15 @@ class AstravaPreviewCinema {
       if (!showing) {
         this.#lastShow = false;
         this.#lastTitle = '';
-        preview.classList.remove('anext-pv-animate');
+        if (this.#animFrame) {
+          cancelAnimationFrame(this.#animFrame);
+          this.#animFrame = 0;
+        }
+        card?.removeAttribute('data-pv-anim');
         return;
       }
-      const changed = !this.#lastShow || title !== this.#lastTitle;
+      const wasOpen = this.#lastShow;
+      const changed = !wasOpen || title !== this.#lastTitle;
       this.#lastShow = true;
       this.#lastTitle = title;
       if (!changed) return;
@@ -42,18 +48,25 @@ class AstravaPreviewCinema {
       if (rgb) preview.style.setProperty('--pv-bleed-rgb', rgb);
       else preview.style.removeProperty('--pv-bleed-rgb');
 
+      // Use data-pv-anim on .preview-card (not #preview class) + rAF so zero sync reflow & zero MutationObserver loops
       if (!reducedEffects() && card) {
-        preview.classList.remove('anext-pv-animate');
-        void card.offsetWidth;
-        preview.classList.add('anext-pv-animate');
+        const mode = wasOpen ? 'switch' : 'open';
+        card.removeAttribute('data-pv-anim');
+        if (this.#animFrame) cancelAnimationFrame(this.#animFrame);
+        this.#animFrame = requestAnimationFrame(() => {
+          this.#animFrame = 0;
+          if (preview.classList.contains('show')) {
+            card.setAttribute('data-pv-anim', mode);
+          }
+        });
       } else {
-        preview.classList.remove('anext-pv-animate');
+        card?.removeAttribute('data-pv-anim');
       }
     };
 
     const obs = new MutationObserver(syncPreview);
     obs.observe(preview, { attributes: true, attributeFilter: ['class'] });
-    if (titleEl) obs.observe(titleEl, { childList: true, characterData: true, subtree: true });
+    if (titleEl) obs.observe(titleEl, { childList: true });
 
     // Subtle luxury 3D parallax on the preview poster while hovering
     if (imgWrap) {

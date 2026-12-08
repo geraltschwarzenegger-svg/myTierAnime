@@ -18,6 +18,8 @@ class ObservatoryDiorama3D {
   #visible = false;
   #frame = 0;
   #startTime = 0;
+  #lastDraw = 0;
+  #hovering = false;
   #target = { x: 0, y: 0 };
   #current = { x: 0, y: 0 };
   #cachedWorld = '';
@@ -54,12 +56,14 @@ class ObservatoryDiorama3D {
     const hero = document.querySelector('.masthead') || this.#host;
     hero.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch' || reducedEffects()) return;
+      this.#hovering = true;
       const r = this.#host.getBoundingClientRect();
       if (!r.width || !r.height) return;
       this.#target.x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
       this.#target.y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
     }, { passive: true });
     hero.addEventListener('pointerleave', () => {
+      this.#hovering = false;
       this.#target.x = 0;
       this.#target.y = 0;
     }, { passive: true });
@@ -85,6 +89,10 @@ class ObservatoryDiorama3D {
     }
     const dialogObserver = new MutationObserver(() => this.#sync());
     dialogObserver.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-quality'] });
+    const previewEl = document.getElementById('preview');
+    if (previewEl) {
+      new MutationObserver(() => this.#sync()).observe(previewEl, { attributes: true, attributeFilter: ['class'] });
+    }
   }
 
   #compile() {
@@ -295,7 +303,7 @@ class ObservatoryDiorama3D {
     if (!this.#canvas || !this.#host) return;
     const w = this.#host.clientWidth, h = this.#host.clientHeight;
     if (!w || !h) return;
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(devicePixelRatio || 1, 1.25);
     const rw = Math.round(w * dpr), rh = Math.round(h * dpr);
     if (this.#canvas.width !== rw || this.#canvas.height !== rh) {
       this.#canvas.width = rw;
@@ -324,7 +332,7 @@ class ObservatoryDiorama3D {
 
   #canAnimate() {
     return this.#ready && this.#visible && !reducedEffects() &&
-      !document.querySelector('dialog[open], .overlay.show');
+      !document.querySelector('dialog[open], .overlay.show, #preview.show');
   }
 
   #sync() {
@@ -340,12 +348,18 @@ class ObservatoryDiorama3D {
   #tick = now => {
     this.#frame = 0;
     if (!this.#canAnimate()) return;
+    this.#frame = requestAnimationFrame(this.#tick);
+    // 60 FPS while hovering the Observatory, 30 FPS during ambient idle drift to preserve GPU headroom
+    const minInterval = this.#hovering ? 16 : 33;
+    if (this.#lastDraw && now - this.#lastDraw < minInterval) return;
+    this.#lastDraw = now;
+
     const gl = this.#gl;
     if (!this.#canvas.width || !this.#canvas.height) this.#resize();
     if (!this.#canvas.width || !this.#canvas.height) return;
 
-    this.#current.x += (this.#target.x - this.#current.x) * 0.045;
-    this.#current.y += (this.#target.y - this.#current.y) * 0.045;
+    this.#current.x += (this.#target.x - this.#current.x) * (this.#hovering ? 0.08 : 0.06);
+    this.#current.y += (this.#target.y - this.#current.y) * (this.#hovering ? 0.08 : 0.06);
 
     const t = (now - this.#startTime) * 0.001;
     const bands = window.AstravaNext?.audio?.getBands?.() || { bass: 0, mid: 0 };
@@ -367,8 +381,6 @@ class ObservatoryDiorama3D {
     gl.uniform1f(this.#loc.uAudio, audio);
     gl.uniform3f(this.#loc.uWorldTint, wr, wg, wb);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-
-    this.#frame = requestAnimationFrame(this.#tick);
   };
 }
 

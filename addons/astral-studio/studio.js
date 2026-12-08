@@ -331,8 +331,9 @@ SOFTWARE.
  }
  function decoratePreview(){const n=document.querySelector('#preview .preview-imgwrap');if(!n)return;const selected=document.querySelector('.card[aria-expanded="true"],.chip[aria-expanded="true"]');const isWide=!!n.closest('.wide-cover');attachFrame(n,selected?.dataset.uid||0,isWide,!isWide);}
  on(window,'collection-rendered',()=>{decorate();updateActiveTier();apply();});
- const preview=document.getElementById('preview'),previewObserver=new MutationObserver(decoratePreview);
- if(preview)previewObserver.observe(preview,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ const preview=document.getElementById('preview'),previewTitle=document.getElementById('previewTitle'),previewObserver=new MutationObserver(decoratePreview);
+ if(preview)previewObserver.observe(preview,{attributes:true,attributeFilter:['class']});
+ if(previewTitle)previewObserver.observe(previewTitle,{childList:true});
  const effectDemo=document.getElementById('fxDemo'),demoObserver=new MutationObserver(()=>{
   effectDemo.querySelectorAll('.fx-demo-seal').forEach((n,i)=>{const stage=n.querySelector('.lstage');if(stage&&!stage.querySelector('.as-emblem'))stage.prepend(buildEmblem(i));});
  });
