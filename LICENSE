@@ -1,5 +1,5 @@
 EXOVANCE PROPRIETARY SOFTWARE AND CONTENT LICENSE
-Version 1.0 — 14 November 2026
+Version 2.0 — 11 December 2026
 
 Copyright © 2026 Geralt Schwarzenegger (Exovance).
 All rights reserved.
@@ -10,92 +10,92 @@ https://github.com/geraltschwarzenegger-svg/myTierAnime
 
 1. DEFINITIONS AND SCOPE
 
-1.1. "Owner" means Geralt Schwarzenegger, publishing original works under the Exovance project/brand designation and the GitHub account geraltschwarzenegger-svg.
+1.1. "Owner" means Geralt Schwarzenegger, publishing original works under the Exovance name and the GitHub account geraltschwarzenegger-svg, but only in respect of rights the Owner actually owns or is authorised to license. A different person may grant rights in their own materials only in a separate valid instrument.
 
-1.2. "Covered Product" means ASTRAVA (myTierAnime), including its repository, source files, application interfaces, original documentation, and distributed versions, solely insofar as the Owner holds the relevant rights. This License may also be used for another Exovance product ONLY if that product expressly includes or references this License. Use of the Exovance name alone does not automatically apply it to other repositories or works.
+1.2. "Covered Product" means ASTRAVA (also known as myTierAnime), at https://github.com/geraltschwarzenegger-svg/myTierAnime, including the repository and official releases, code, original interfaces, documentation and other included materials. Its inclusion in the Covered Product does not make a component an Owner Material or alter a separate licence. This License covers another Exovance product only where that product expressly incorporates this License; a shared name, account or brand is insufficient.
 
-1.3. "Owner Materials" means the original, protectable portions of a Covered Product for which the Owner owns or is authorized to license the relevant exclusive rights. Such portions may include original source code, software architecture as expressed in code, UI artwork and layout, original graphics, text, documentation, and original selections or arrangements of material, where protected by applicable law.
+1.3. "Owner Materials" means only the original, legally protectable expression in the Covered Product for which the Owner holds the rights needed to make the grants in this License. It may include original code, graphics, interface expression, text, documentation and protected selection or arrangement, but excludes Third-Party Materials, independently licensed contributions, ideas, methods, facts, public-domain material and elements not protected by applicable law. No claim is made to a component merely because it appears in the repository.
 
-1.4. "Third-Party Materials" means all components, source code, fonts, icons, photographs, posters, fictional characters, artwork, datasets, and other elements in which another party has rights, including material under an open-source or other third-party license and material not eligible for exclusive copyright protection.
+1.4. "Third-Party Materials" means any element of the Covered Product in which a person other than the Owner holds relevant rights, including third-party software, open-source components, fonts, icons, photographs, posters, characters, artwork, datasets and contributions. Such materials remain subject to their own rights and licences, whether or not an attribution or notice is displayed here. Mere inclusion in the Covered Product creates no licence from the Owner to those materials.
 
 2. EXCLUSIVE RIGHTS RESERVED
 
-2.1. All rights in the Owner Materials are reserved to the Owner, to the extent that such rights exist under applicable law. No transfer of ownership or exclusive rights occurs by publication, public accessibility, download, or receipt of the Covered Product.
+2.1. To the maximum extent of the Owner's legally existing rights, all title and exclusive rights in Owner Materials remain with the Owner. Public access, publication, receipt, inspection, download, repository visibility and distribution of a copy do not transfer title or grant rights beyond the express, limited permissions in Section 3 and any independently applicable rights. Copies must retain all notices to the extent the recipient is permitted to make them.
 
-2.2. This is a proprietary license, NOT an open-source license. Except for the limited permissions below, no license to copy, distribute, publicly host, sublicense, commercially exploit, modify, or prepare derivative works from Owner Materials is granted.
+2.2. This is a proprietary, source-available licence, not an open-source grant. No right to redistribute, publicly host, sublicense, sell, commercially exploit, incorporate in another service, or publish adaptations of Owner Materials is granted by access to this repository. A recipient receives only the permissions expressly set out in Section 3, rights arising under another valid licence, and rights that applicable law does not permit this License to restrict. Any additional grant must be made by a person authorised to grant the relevant right.
 
-2.3. This notice is an assertion of rights, not independent proof of authorship, ownership, trademark registration, or rights in Third-Party Materials. Rights arising from contracts, employment, co-authorship, earlier licenses, and mandatory law remain unaffected.
+2.3. This License applies prospectively to copies made available with it; it does not establish authorship, chain of title, trademark registration, or permission for Third-Party Materials. It does not rescind a valid prior or independent grant, override a contributor's rights, or displace non-waivable law. Where more than one valid grant applies to a component, each grant must be assessed according to its own terms; this License does not purport to narrow a grant made by another rightsholder.
 
 3. LIMITED PERMITTED USE
 
-Subject to applicable law and rights in Third-Party Materials, the Owner permits an individual recipient to:
+Subject to compliance with this License, applicable law, and the rights and licences governing Third-Party Materials, the Owner grants each individual recipient a limited, non-exclusive, non-transferable, non-sublicensable permission, solely as to Owner Materials, to do only the following:
 
-(a) access, display, and use an officially published instance of the Covered Product for personal, non-commercial purposes;
+(a) access, display and use an instance officially made available by the Owner for that recipient's personal, non-commercial purposes, without copying or exposing Owner Materials beyond what is technically incidental to that authorised use;
 
-(b) download and run an official stand-alone/offline distribution made available by the Owner, and retain reasonable private backup copies, solely for personal, non-commercial use and without public redistribution; and
+(b) download and run an official stand-alone or offline distribution expressly offered by the Owner for such use, and make a reasonable number of private backup copies for the same individual, provided that all notices are retained and no copy is made public, transferred or distributed; and
 
-(c) view and fork the public GitHub repository to the extent permitted by the GitHub Terms of Service and functionality, without acquiring broader rights to publish, sublicense, commercialize, or distribute the Owner Materials outside those permissions.
+(c) view the public repository and create a fork solely to the extent the GitHub Terms of Service and platform functionality permit, subject to any applicable third-party licences. A platform-authorised fork is not a separate Owner grant to publicly deploy, sell, sublicense or distribute Owner Materials outside those platform permissions; the recipient is responsible for ensuring that any subsequent use has its own legal basis.
 
-Nothing here restricts conduct expressly permitted by mandatory law or by a separately applicable valid license. A separate written grant from the relevant rightsholder may authorize additional uses.
+The permissions in this Section 3 do not include commercial exploitation or public redistribution except where a separate valid licence or mandatory law independently allows the conduct. No term restricts statutory exceptions, lawful reverse engineering or interoperability rights, or rights supplied by another authorised rightsholder. Permission for additional use must identify the materials and use authorised and come from a person entitled to grant it; silence, a public issue or a pull request is not permission.
 
 4. USES REQUIRING PRIOR WRITTEN PERMISSION
 
-Unless independently permitted by Section 3, mandatory law, or an applicable third-party license, no person may, with respect to Owner Materials:
+Except to the extent expressly authorised by Section 3, a separate valid grant, applicable third-party rights, or a non-excludable legal permission, prior written permission from the Owner is required before exercising any exclusive right controlled by the Owner in Owner Materials for any of the following purposes. This Section 4 creates no restriction on Third-Party Materials that the Owner cannot license:
 
-(a) reproduce, republish, distribute, sell, rent, license, or sublicense the Covered Product or a substantial part of it;
+(a) copying other than as permitted in Section 3, publishing, distributing, offering for download, selling, renting, licensing, sublicensing or otherwise making Owner Materials, or a substantial protected part of them, available to another person;
 
-(b) create, publish, distribute, or commercialize modified, translated, derivative, white-label, or rebranded versions;
+(b) making or distributing a modified, translated, adapted, derivative, white-label or rebranded version of Owner Materials, including by combining them with another application or product, to the extent the act requires the Owner's authorisation;
 
-(c) deploy a mirror, hosted copy, competing service, or commercially used integration incorporating Owner Materials;
+(c) operating or offering a mirror, public deployment, hosted copy, competing service, paid feature, commercial integration or service incorporating Owner Materials, whether access is free or paid, where the use requires a licence from the Owner;
 
-(d) remove or misrepresent copyright, authorship, license, attribution, or provenance notices;
+(d) removing, obscuring or falsifying copyright, authorship, licence, attribution or provenance notices attached to Owner Materials, except where the change is authorised by the relevant rightsholder or applicable law;
 
-(e) represent that a modified or redistributed copy is an official Exovance product, or falsely claim the Owner's endorsement;
+(e) falsely presenting an altered, redistributed or third-party product as an official Exovance or ASTRAVA release, or implying the Owner's sponsorship, approval or endorsement without authority; or
 
-(f) incorporate Owner Materials into a training dataset or use them for model training or fine-tuning where that use requires the Owner's permission under applicable law.
+(f) copying or incorporating Owner Materials into a dataset, or using them to train, fine-tune or evaluate a machine-learning model, where those acts require the Owner's consent under applicable law and no exception or independent licence applies.
 
-No restriction in this section overrides statutory exceptions, limitations, or compulsory permissions. Any prohibition on reverse engineering, interoperability work, or technical analysis applies only to the extent permitted by applicable law.
+Nothing in this License prohibits an act that applicable law permits despite contract terms, including any non-waivable exception, interoperability right or mandatory permission. The Owner may grant additional, use-specific written permissions; a request, attribution, contribution, repository fork or unanswered message does not itself create such a permission.
 
 5. THIRD-PARTY INTELLECTUAL PROPERTY
 
-5.1. This License does NOT claim ownership of anime or manga characters, names, official illustrations, cover art, promotional graphics, trademarks, or other third-party works, including those used in fan artwork, screenshots, sticker packs, or reference imagery.
+5.1. The Owner does not claim ownership of anime or manga characters, names, official illustrations, covers, promotional art, trademarks, fan art or any other Third-Party Materials. Their presence, a credit, a link or this License does not establish clearance for copying, hosting, modification or commercial exploitation. Users must obtain any permission required from the relevant rightsholder; the Owner cannot grant it through this License.
 
-5.2. Third-Party Materials remain governed by their respective owners' rights, notices, agreements, and licenses. In this repository, such material includes, without limitation:
-- anime covers obtained or referenced through third-party sources, documented in assets/covers/README.md and assets/covers/library.json;
-- fan-art depictions and character references described in assets/album/README.md and assets/reactions/README.md;
-- Tabler Icons, under its applicable MIT license;
-- html2canvas, under its MIT license;
-- bundled fonts including Manrope, Prata, and Shippori Mincho under their applicable SIL Open Font Licenses.
+5.2. Each Third-Party Material is governed by its applicable licence, notice and rightsholder permissions. The examples below identify materials that may be present or referenced, but are not an exhaustive inventory or a representation that every asset has been cleared. Anyone distributing a version must identify its included components and comply with all applicable third-party licence and notice requirements:
+- Anime covers obtained or referenced through third-party sources, as described in assets/covers/README.md and assets/covers/library.json; these references do not themselves establish reuse rights.
+- Fan-art depictions and character references described in assets/album/README.md and assets/reactions/README.md; rights in original fan-art expression and underlying characters or artwork may belong to different people.
+- Tabler Icons, subject to its applicable MIT licence and required notices, if and to the extent included in the relevant distribution.
+- html2canvas, subject to its applicable MIT licence and required notices, if and to the extent included in the relevant distribution.
+- Bundled fonts, including Manrope, Prata and Shippori Mincho, subject to the applicable version of the SIL Open Font License and its notice and redistribution terms, if and to the extent included.
 
-5.3. Applicable third-party notices are retained in assets/vendor/ and related distribution directories. Those licenses are not replaced, narrowed, or relicensed by this document.
+5.3. Applicable third-party licence texts and notices should be supplied with each distribution in the locations required by those licences; assets/vendor/ and related distribution directories are intended notice locations, not a guarantee of completeness. Before release, the distributor must check the actual package against its dependency and asset inventory. Nothing in this License replaces, narrows or relicenses a third party's valid terms.
 
-5.4. Source attribution alone is not proof of permission to reproduce a third-party asset. Nothing in this License grants rights that the Owner does not possess. Ownership and protection of AI-assisted or AI-generated material depend on the applicable law and the facts of its creation.
+5.4. Source attribution, technical access and a repository listing are not evidence that a third-party asset is licensed for a proposed use. No representation is made here about clearance of any particular cover, character, fan-art image, dataset or AI-assisted work. The existence and ownership of rights in AI-assisted or AI-generated output depend on its creation and the applicable law; no exclusive right is asserted where none exists.
 
 6. EXOVANCE AND PRODUCT NAMES
 
-"Exovance", "ASTRAVA", and other product names identify the Owner's projects. No permission to impersonate, falsely endorse, or misleadingly present an unofficial product as an official Exovance release is granted. This provision does not assert that any name is a registered trademark, and does not restrict lawful identification, commentary, or other use protected by applicable law.
+"Exovance", "ASTRAVA" and other project names identify the Owner's products. This License grants no right to impersonate the Owner, present an unofficial copy as an official release, use a name or branding in a misleading manner, or imply endorsement without authorisation. It does not claim registration or exclusive rights in a name that the Owner cannot establish, and it does not restrict truthful identification, comparison, criticism or other lawful use.
 
 7. CONTRIBUTIONS AND SEPARATE AGREEMENTS
 
-Third-party contributions do not automatically become the Owner's exclusive property. Acceptance of a contribution does not by itself transfer the contributor's copyright. Any assignment, contributor license, or broader license must be separately agreed in a legally effective form. Existing valid third-party and prior grants are preserved.
+A contribution remains subject to its contributor's rights and any applicable contribution terms; submission, review, merger or public availability alone does not assign copyright or grant the Owner an exclusive licence. A contribution may be incorporated or relicensed only to the extent authorised by a legally effective contributor grant or other valid right. Contributors should identify third-party content and provide any permissions required for their submission. This License does not override prior or independent grants.
 
 8. DISCLAIMER AND LIABILITY
 
-TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE OWNER MATERIALS AND COVERED PRODUCT ARE PROVIDED "AS IS", WITHOUT EXPRESS OR IMPLIED WARRANTIES. THE OWNER DISCLAIMS LIABILITY FOR LOSSES ARISING FROM USE TO THE EXTENT SUCH LIABILITY MAY LAWFULLY BE EXCLUDED. NOTHING IN THIS SECTION EXCLUDES NON-WAIVABLE STATUTORY RIGHTS OR LIABILITY.
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, OWNER MATERIALS AND THE COVERED PRODUCT ARE PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, UNINTERRUPTED OPERATION OR ERROR-FREE PERFORMANCE. TO THE SAME EXTENT, THE OWNER IS NOT LIABLE FOR LOSS ARISING FROM ACCESS TO OR USE OF THE COVERED PRODUCT, INCLUDING LOST DATA, PROFITS OR BUSINESS, OR INDIRECT OR CONSEQUENTIAL LOSS. NOTHING HERE EXCLUDES OR LIMITS LIABILITY OR RIGHTS THAT CANNOT LAWFULLY BE EXCLUDED OR LIMITED, AND THIS DISCLAIMER MAKES NO CLAIM THAT THIRD-PARTY MATERIALS HAVE BEEN CLEARED.
 
 9. TERM, BREACH, AND RESERVATION
 
-Any permission under Section 3 is conditional on compliance with this License and ceases upon a material breach to the extent enforceable by applicable law. Termination does not terminate valid independent rights, mandatory legal permissions, GitHub platform permissions, or licenses granted by third parties. Rights not expressly granted are reserved.
+Permissions granted by the Owner under Section 3 last only while the recipient complies with their conditions. To the extent permitted by applicable law, a material breach of those conditions ends the affected permission without prejudice to accrued remedies; the Owner may give written notice and an opportunity to cure, but is not required to do so unless applicable law requires it. The recipient must then stop the unauthorised use and delete unauthorised copies under their control, subject to law and independent rights. Termination does not extinguish valid third-party licences, prior independent grants, statutory permissions or GitHub platform permissions. Ownership reservations and provisions that by their nature address post-termination conduct survive to the extent enforceable.
 
 10. REQUESTING ADDITIONAL PERMISSION
 
-For commercial licensing, distribution, source-code reuse, collaborations, or requests for written authorization, contact the Owner through the GitHub account:
+For commercial use, redistribution, source-code reuse, hosted deployments, integrations, collaborations or any use outside Section 3, request a separate written permission from the holder of the relevant rights through the Owner's GitHub account:
 https://github.com/geraltschwarzenegger-svg
 
-Permission must be given by a person authorized to license the relevant materials. No response or silence constitutes consent.
+A permission is effective only if issued by a person authorised to grant the specified rights and if its scope, materials and permitted use are sufficiently identified. Silence, an unanswered request, repository visibility, accepting a pull request or providing attribution does not constitute consent. Permission from the Owner does not substitute for any permission required from a third-party rightsholder.
 
 11. INTERPRETATION AND PRIOR RIGHTS
 
-The laws applicable to ownership, infringement, contract, and statutory exceptions are determined by the relevant jurisdiction and applicable conflict-of-laws rules. This License is not intended to retroactively revoke rights granted under a valid prior agreement. If any provision is unenforceable, the remaining provisions continue to apply to the extent legally possible.
+Ownership, infringement, contractual enforceability and statutory exceptions are governed by the law applicable under the relevant jurisdiction's conflict-of-laws rules; this License does not designate an exclusive court or displace mandatory law. No later version retrospectively withdraws rights validly granted under an earlier agreement. If a provision is invalid or unenforceable, it is ineffective only to that extent and the remaining provisions continue where legally possible. A failure or delay to assert a right is not, by itself, a waiver; any waiver or additional Owner permission must be express and issued by an authorised person. Headings are for convenience and do not expand the grant.
 
 Copyright © 2026 Geralt Schwarzenegger (Exovance). All rights reserved.
