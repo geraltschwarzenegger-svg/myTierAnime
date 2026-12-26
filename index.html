@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rmfAxEfdFhfTMvIgQKJ94yksaZ0Yrpy6ZGdYLB/Of/s=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-J/ZnIQvf60UN4tyHj3TZegJd1/cExFlwMMoEBfi1QIM=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-24JfSNs8Ew/SMRgS3eapQFXJSHKh8PnmIr+C0Z1/cpc=' 'sha256-GTGNbvxnl/BdsBYMhzhCh1t18tHafp21tWEZaE2lZxI='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-g+a6Z0XtM3uI/CYw5K5vR/Mq+QxzDAeCrcRRXEwbsqw=' 'sha256-ufYPm+kC759yYVzhS3F3Tq/BqLozasae0CVurIGPaj0=' 'sha256-J/ZnIQvf60UN4tyHj3TZegJd1/cExFlwMMoEBfi1QIM=' 'sha256-Hj6B2t5qNdXXD/Jt75Qk+PnI+BPwEFgu/faFyJMtnOc=' 'sha256-ISJidZHbfc5IMic4FOkKd01sNHorYT0IQdnV0Oeh9RU=' 'sha256-Zh+hDSUXtgz5NBQdUQIWgidXT2Ms4JgMwY5xV/QQKMU=' 'sha256-ZuUYPc7fBhpYdM3LPQd4HjRba8c9CTMYdNZTtyNbNBI=' 'sha256-VDiY4fHETgN2UM1f6L8P0guKD/0XWoJm2qWQpSv+zOc=' 'sha256-dGfi+woXE+/vU6K5GJFDoNrqVwQzCr3jrz5J9fNL3UA=' 'sha256-A2ceT3sczaiv1orsTUnvMP4FebqOLDxA+qJ1NJw10DM='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; media-src 'self' blob: https://v.animethemes.moe; connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'self'">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0c1422">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ASTRAVA · The Astral Chapter · V6.3">
+<meta property="og:title" content="ASTRAVA · The Astral Chapter · V5.4.0">
 <meta property="og:description" content="Твоя вселенная аниме: тиры, календарь, спираль памяти и девять атмосфер.">
 <meta property="og:image" content="https://geraltschwarzenegger-svg.github.io/myTierAnime/docs/images/astrava-observatory-banner.webp">
 <link rel="preload" as="image" href="assets/art/astrava-celestial-terrace.webp" fetchpriority="high">
 <title>ASTRAVA · Твоя вселенная аниме</title>
 <meta name="description" content="Личный архив аниме: тиры, календарь просмотров, 3D-спираль памяти и девять атмосфер. ASTRAVA — The Astral Chapter.">
-<link rel="icon" type="image/svg+xml" href="assets/astrava-mark.svg">
+<link rel="icon" type="image/svg+xml" href="assets/astrava-mark.svg?v=5.4.0">
 <link rel="stylesheet" href="assets/vendor/fonts.css">
 <script src="assets/vendor/html2canvas-1.4.1.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" defer></script>
 <style>
@@ -3190,6 +3190,7 @@ body.exporting .tier { content-visibility:visible !important; contain-intrinsic-
 .wtime-numbers label { flex:1; }
 .wtime-numbers>span { padding-bottom:9px;color:#acc2cc; }
 .wtime-result { grid-column:1/-1;color:#bce9db;font:700 13px var(--sans); }
+.auto-info:empty {display:none;}
 .wtime-result.invalid { color:#ffabba; }
 .wtime-source { grid-column:1/-1;margin:0;color:#a5afbf;font:10px/1.7 var(--sans);overflow-wrap:anywhere; }
 .wtime-total-field { margin-top:18px;padding:14px;border:1px solid #b5d4d929;border-radius:14px;background:#84cdb209; }
@@ -3493,7 +3494,20 @@ body.exporting #memoryHelixOpen,body.exporting #memoryHelix { display:none!impor
 
 <a class="skip-link" href="#collection">Перейти к коллекции</a>
 <header class="site-nav" data-html2canvas-ignore>
-  <a class="site-logo" href="#top" aria-label="ASTRAVA — на главную"><span class="site-logo-mark" aria-hidden="true">✦</span><span>ASTRA<span>VA</span></span></a>
+  <a class="site-logo" href="#top" aria-label="ASTRAVA — на главную"><span class="site-logo-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="nav-night" x2=".8" y2="1">
+      <stop stop-color="#292557"/><stop offset="1" stop-color="#081328"/>
+    </linearGradient>
+    <linearGradient id="nav-light" x2=".2" y2="1">
+      <stop stop-color="#fff5ec"/><stop offset=".48" stop-color="#d8bfff"/><stop offset="1" stop-color="#70e7ed"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="17" fill="url(#nav-night)" stroke="#8589cf" stroke-width="2"/>
+  <path d="M7 53 28 11Q32 4 36 11L57 53 44 49 32 22 20 49Z" fill="url(#nav-light)"/>
+  <path d="M32 29Q33.5 40 44 41 33.5 43 32 55 30.5 43 20 41 30.5 40 32 29Z" fill="#ffda88"/>
+  <path d="M49 8 51 14 57 16 51 18 49 24 47 18 41 16 47 14Z" fill="#fff1ce"/>
+</svg></span><span>ASTRA<span>VA</span></span></a>
   <nav aria-label="Разделы коллекции"><a href="#collection">Коллекция</a><button type="button" id="navHistory" aria-haspopup="dialog">Календарь</button><a href="#sAlbumTitle">Альбом</a></nav>
   <button type="button" class="nav-storage" id="navStorage" aria-label="Хранилище и резервная копия">Хранилище <span aria-hidden="true">→</span></button>
 </header>
@@ -3515,7 +3529,7 @@ body.exporting #memoryHelixOpen,body.exporting #memoryHelix { display:none!impor
         <div class="hero-actions"><a class="hero-cta" href="#collection">Открыть коллекцию <span aria-hidden="true">→</span></a><button type="button" id="heroCalendar">Мой календарь <span aria-hidden="true">→</span></button></div>
         <div class="deck" id="deck"><span class="deck-line" id="deckLine"></span></div>
       </div>
-      <div class="hero-art"><span class="hero-edition">THE ASTRAL CHAPTER · V6.3</span><div class="hero-lumen" aria-hidden="true"><span></span><span></span></div>
+      <div class="hero-art"><span class="hero-edition">THE ASTRAL CHAPTER · V5.4.0</span><div class="hero-lumen" aria-hidden="true"><span></span><span></span></div>
         <div class="hero-art-photo"><img id="heroAlbumImage" alt="Девять героев на террасе ночной обсерватории: Вайолет, Зеро Ту, Лена, Шин и Марин за альбомом; Дэвид с Люси и Роман с Талией на переднем плане" width="1774" height="887" decoding="async" fetchpriority="high"></div>
         <div class="hero-art-label"><span>Истории соединяют миры</span><b>Под одним небом — любимые миры.</b></div>
         <button type="button" class="hero-scene-open" id="heroSceneOpen" aria-haspopup="dialog" aria-controls="heroSceneDialog"><span aria-hidden="true">⤢</span> Смотреть весь кадр</button>
@@ -3728,7 +3742,7 @@ body.exporting #memoryHelixOpen,body.exporting #memoryHelix { display:none!impor
         <span class="foot-dot d-s"></span><span class="foot-dot d-a"></span><span class="foot-dot d-b"></span><span class="foot-dot d-c"></span>
       </div>
       <div class="foot-meta"><span>персональный канон</span><span class="foot-sep">·</span><span id="stamp"></span></div>
-      <div class="release-version"><span>THE ASTRAL CHAPTER · 26.12.2026</span> <b>V6.3</b></div>
+      <div class="release-version"><span>THE ASTRAL CHAPTER · 26.12.2026</span> <b>V5.4.0</b></div>
     </footer>
   </main>
 </div>
@@ -3878,6 +3892,7 @@ body.exporting #memoryHelixOpen,body.exporting #memoryHelix { display:none!impor
         <small class="field-hint">Где взять: открой аниме на <b>anilist.co</b>, <b>myanimelist.net</b> или <b>shikimori.one</b> → ПКМ по постеру → «Копировать адрес картинки» → вставь сюда. Ссылка должна заканчиваться на .jpg / .png / .webp. Если предпросмотр пишет «не открывается» — ссылка сохранится, но сам сайт запрещает показывать картинку со стороны: возьми её с <b>anilist.co</b> или <b>kitsu.app</b>.</small></div>
       <div class="field"><label>Когда посмотрел (можно несколько — по сезонам)</label>
         <div class="wlist-edit" id="fWatchedList"></div>
+        <p class="field-hint">Укажи прогресс, например 7/74 или 2 сезон · 3/13. Время считается по новым сериям между датами. Ручной ввод отключает расчёт для этой даты.</p>
         <button type="button" class="addwatch" id="fWatchedAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>добавить дату / сезон</button>
       </div>
       <div class="wtime-total-field"><label>Итог без пересмотров · необязательно</label><small class="field-hint">Заменяет сумму обычных просмотров. Указанное время пересмотров прибавляется отдельно.</small><div id="fTotalTime"></div></div>
@@ -6218,12 +6233,93 @@ document.getElementById('watchTimeDetails').addEventListener('click',e=>{
   const el=document.querySelector(`.card[data-uid="${uid}"],.chip[data-uid="${uid}"]`);if(el){el.scrollIntoView({block:'center'});showPreview(el,uid);}
 });
 
+// Compute deltas in date order without changing the order of the saved records.
+const PROGRESS_NOTE = 'Автоматически по прогрессу';
+function progressDurations(rows, catalog) {
+  const result = rows.map(()=>({}));
+  const last = new Map();
+  const options = (catalog?.options || []).map(o=>o.duration).filter(d=>d.mode==='episodes');
+  const ordered = rows.map((row,index)=>({...row,index})).sort((a,b)=>a.date-b.date);
+  for (const {label, date, rewatch, index} of ordered) {
+    const match = /^(?:(\d{1,3})\s*сезон\s*[·,:—-]?\s*)?(\d{1,5})\s*\/\s*(\d{1,5})(?:\s*сери(?:я|и|й|ю))?$/i.exec(label.trim());
+    if (!match) continue;
+    const [,season,progress,size] = match;
+    const count = Number(progress), total = Number(size);
+    const candidates = options.filter(d=>d.episodes===total &&
+      (!season || parseInt(d.scopeLabel,10)===Number(season)));
+    const out = result[index];
+    if (count < 1 || count > total) {
+      out.error = 'Прогресс должен быть от 1 до числа серий в сезоне';
+      continue;
+    }
+    if (candidates.length !== 1) {
+      out.hint = candidates.length ? 'Уточни сезон, например «2 сезон · 7/13»' : 'В каталоге нет подходящего сезона. Укажи время вручную.';
+      continue;
+    }
+    if (!date) {out.hint='Добавь дату для автоматического расчёта';continue;}
+    const source = candidates[0];
+    const key = options.indexOf(source) + ':' + rewatch;
+    const before = last.get(key) || 0;
+    const start = rewatch && before===total ? 0 : before;
+    if (count <= start) {
+      out.error = 'Прогресс не вырос. Проверь дату и сезон или отметь пересмотр.';
+      continue;
+    }
+    last.set(key,count);
+    const range = start+1===count ? 'Серия '+count : 'Серии '+(start+1)+'–'+count;
+    out.duration = {...source, episodes:count-start, scopeLabel:range, note:PROGRESS_NOTE};
+  }
+  return result;
+}
+
+function refreshProgress() {
+  const rows = [...fWatchedList.querySelectorAll('.wrow')];
+  const values = rows.map(row=>({
+    label:row.querySelector('.wlabel').value,
+    date:parseRuDate(row.querySelector('.wdate').value),
+    rewatch:row.querySelector('.wrewatch').checked
+  }));
+  const results = progressDurations(values,watchCatalogItem(fName.value));
+  rows.forEach((row,index)=>{
+    const editor = row.querySelector('.wtime-editor');
+    const auto = row.querySelector('.wauto');
+    if (!auto) return;
+    const {duration,hint,error} = results[index];
+    const status = row.querySelector('.auto-info');
+    delete row.dataset.progressError;
+    status.textContent = '';
+    if (!auto.checked) {
+      if (editor._timeMeta.note===PROGRESS_NOTE) {
+        delete editor._timeMeta.note;
+        refreshDurationEditor(editor);
+      }
+      return;
+    }
+    if (duration) setDurationEditor(editor,duration);
+    else if (editor._timeMeta.note===PROGRESS_NOTE) {
+      // Preserve the saved minutes until the user resolves an ambiguous edit.
+      row.dataset.progressError=hint || 'Уточни прогресс или отключи автоматический расчёт для этой даты';
+    }
+    status.textContent = error || hint || row.dataset.progressError || '';
+    status.classList.toggle('invalid',!!error);
+    if (error) row.dataset.progressError=error;
+  });
+}
+
 function watchRow(label, date, duration, rewatch=false) {
   const r = document.createElement("div");
   r.className = "wrow";
   r.innerHTML = `<input class="wlabel" type="text" placeholder="Сезон / часть (необяз.)" autocomplete="off" value="${label ? esc(label) : ""}"><input class="wdate" type="text" placeholder="дд.мм.гггг" inputmode="numeric" maxlength="10" autocomplete="off" value="${date ? esc(date) : ""}"><button type="button" class="wtoday" title="Поставить сегодняшнюю дату">Сегодня</button><button type="button" class="wdel" title="Убрать">✕</button>`;
   r.insertAdjacentHTML('beforeend', `<label class="wrewatch-label"><input type="checkbox" class="wrewatch"${rewatch?' checked':''}> Пересмотр</label>`);
-  r.appendChild(durationEditor(duration));
+  const editor = durationEditor(duration);
+  r.appendChild(editor);
+  r.querySelector('.wlabel').placeholder = 'Прогресс 7/74 или сезон';
+  r.insertAdjacentHTML('beforeend', '<label class="wrewatch-label"><input class="wauto" type="checkbox"> Считать по прогрессу</label><output class="auto-info wtime-result" aria-live="polite"></output>');
+  const auto = r.querySelector('.wauto');
+  auto.checked = (!duration && !date) || duration?.note===PROGRESS_NOTE;
+  const manual = () => { auto.checked=false; r.querySelector('.auto-info').textContent=''; delete r.dataset.progressError; };
+  editor.addEventListener('input',manual);
+  editor.addEventListener('change',manual);
   return r;
 }
 function fmtDateInput(el) {
@@ -6234,11 +6330,15 @@ function fmtDateInput(el) {
   el.value = out;
 }
 fWatchedList.addEventListener("input", e => { if (e.target.classList.contains("wdate")) fmtDateInput(e.target); });
+fWatchedList.addEventListener('input',e=>{
+  if (e.target.matches('.wdate,.wlabel,.wrewatch,.wauto')) refreshProgress();
+});
+fName.addEventListener('input', refreshProgress);
 fWatchedList.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList.contains("wdate")) { e.preventDefault(); document.getElementById("mSave").click(); } });
 fWatchedList.addEventListener("click", e => {
-  const b = e.target.closest(".wdel"); if (b) b.parentElement.remove();
+  const b = e.target.closest(".wdel"); if (b) { b.parentElement.remove(); refreshProgress(); }
   const today = e.target.closest(".wtoday");
-  if (today) today.parentElement.querySelector(".wdate").value = new Date().toLocaleDateString("ru-RU");
+  if (today) { today.parentElement.querySelector(".wdate").value = new Date().toLocaleDateString("ru-RU"); refreshProgress(); }
 });
 document.getElementById("fWatchedAdd").addEventListener("click", () => { const r = watchRow("", ""); fWatchedList.appendChild(r); r.querySelector(".wdate").focus(); });
 
@@ -6380,8 +6480,10 @@ document.getElementById("mSave").addEventListener("click", () => {
   const cover = fCover.value.trim();
   if (cover && !safeImageUrl(cover)) { toast("Для обложки нужна HTTPS-ссылка или растровая картинка"); fCover.focus(); return; }
   const reaction = pickReaction;
+  refreshProgress();
   const watched=[];
   for(const row of fWatchedList.querySelectorAll('.wrow')){
+    if (row.dataset.progressError) {row.querySelector('.wlabel').focus();toast(row.dataset.progressError);return;}
     const time=readDurationEditor(row.querySelector('.wtime-editor'));
     if(time.issue){row.querySelector('.wtime-mode').focus();toast(time.issue);return;}
     const date=row.querySelector('.wdate').value.trim(),label=row.querySelector('.wlabel').value.trim().slice(0,100);
@@ -10432,6 +10534,9 @@ body.celestial-edition #bgScenes .celestial-scene-chip {background-image:var(--g
  .as-enabled .neko-inspect {position:sticky;top:18px;align-self:start;}
 }
 
+.as-enabled .site-logo-mark {background:none;border:0;box-shadow:none;}
+.site-logo-mark svg {display:block;width:100%;height:100%;}
+
 </style>
 <script id="asStudioCode">
 /* Navigation icons: Tabler Icons 3.35.0
@@ -10534,10 +10639,8 @@ SOFTWARE.
  body.classList.add('as-enabled');
  const heroTitle=document.getElementById('heroTitle');if(heroTitle)heroTitle.innerHTML='Истории,<br><em>достойные вечности.</em>';
  const heroEyebrow=document.querySelector('.masthead .jp');if(heroEyebrow)heroEyebrow.textContent='ЛИЧНЫЙ АРХИВ · ASTRAL STUDIO';
- const edition=document.querySelector('.hero-edition');if(edition)edition.textContent='THE ASTRAL CHAPTER · V6.3';
+ const edition=document.querySelector('.hero-edition');if(edition)edition.textContent='THE ASTRAL CHAPTER · V5.4.0';
  const signature=document.querySelector('.sig');if(signature)signature.textContent='Каждая история — часть твоей вселенной.';
- const logoMark=document.querySelector('.site-logo-mark');
- if(logoMark)logoMark.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M20 3 36 35l-12-7-4 5-4-5-12 7Z" fill="#213646"/><path d="m20 3 4 25 12 7Z" fill="#f9ead0"/><path d="m20 13 5 9-5 7-5-7Z" fill="#a5e5df"/></svg>';
  const oldWorldGrid=document.querySelector('[data-seg="atm"]');
  if(oldWorldGrid)for(const key of ['midori','hinode','storm','snow'])if(!oldWorldGrid.querySelector(`[data-v="${key}"]`)){const b=el('button','',WORLDS[key][0]);b.type='button';b.dataset.v=key;oldWorldGrid.append(b);}
 
@@ -13389,117 +13492,6 @@ body.as-enabled:is(.as-lite, .performance-lite, .exporting) .anext-sculpt-3d {
   }
 }
 
-/* 14. Official Violet Evergarden & 86 Floating OP/ED Mini-Player Dock */
-.anext-yt-card[aria-pressed="true"] {
-  border-color: #f0cf82 !important;
-  background: linear-gradient(135deg, rgba(233, 198, 125, 0.2), rgba(98, 134, 214, 0.22)) !important;
-  box-shadow: 0 0 24px -6px rgba(233, 198, 125, 0.45);
-}
-.anext-yt-dock {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 260;
-  width: min(350px, calc(100vw - 24px));
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid rgba(233, 198, 125, 0.44);
-  background: rgba(11, 16, 30, 0.94);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), 0 0 36px -10px rgba(233, 198, 125, 0.34);
-  color: #f4f7ff;
-}
-.anext-yt-dock[hidden] {
-  display: none !important;
-}
-.anext-yt-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 9px 11px;
-  background: linear-gradient(135deg, rgba(28, 38, 66, 0.85), rgba(14, 20, 38, 0.92));
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-.anext-yt-meta {
-  min-width: 0;
-  flex: 1 1 auto;
-}
-.anext-yt-meta b {
-  display: block;
-  font: 700 11.5px/1.25 var(--sans, system-ui);
-  color: #fff3d1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.anext-yt-meta span {
-  display: block;
-  font: 500 10px/1.25 var(--sans, system-ui);
-  color: #a8b9d8;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.anext-yt-btns {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex: none;
-}
-.anext-yt-btns :is(button, a) {
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: #eef3ff;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  text-decoration: none;
-  cursor: pointer;
-}
-.anext-yt-btns :is(button, a):hover {
-  background: rgba(233, 198, 125, 0.24);
-  border-color: rgba(233, 198, 125, 0.65);
-}
-.anext-yt-frame {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #05070e;
-}
-.anext-yt-frame iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-}
-.anext-yt-dock.is-inline {
-  position: relative;
-  right: auto;
-  bottom: auto;
-  z-index: 2;
-  width: 100%;
-  margin-top: 10px;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58), 0 0 24px -8px rgba(233, 198, 125, 0.34);
-}
-.anext-yt-note {
-  padding: 7px 11px;
-  font: 500 11px/1.35 var(--sans, system-ui);
-  color: #a9bad8;
-  background: rgba(8, 12, 24, 0.88);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-.anext-yt-note a {
-  color: #ffe29a;
-  text-decoration: underline;
-}
-.anext-yt-dock.is-mini .anext-yt-frame {
-  height: 0;
-  aspect-ratio: auto;
-  overflow: hidden;
-}
 .anext-music-next {
   appearance: none;
   width: 32px;
@@ -15275,6 +15267,24 @@ const WORLD_PROFILES = {
   snow:     { noiseType: 'pink', filterType: 'highpass', freq: 1800, q: 0.5, chimeInterval: 6800, scale: [523.25, 587.33, 659.25, 783.99, 1046.5], label: 'Снег · Полярная тишина' }
 };
 
+const OPENINGS = [
+  {
+    "key": "VioletEvergarden-OP1",
+    "title": "Вайолет Эвергарден",
+    "artist": "TRUE · Sincerely"
+  },
+  {
+    "key": "86-OP1",
+    "title": "86 — Восемьдесят шесть",
+    "artist": "HITORIE · 3分29秒"
+  },
+  {
+    "key": "OshiNoKo-OP1",
+    "title": "Звёздное дитя",
+    "artist": "YOASOBI · Idol"
+  }
+];
+
 class AmbientAudioEngine {
   #requestId = 0;
 
@@ -15322,7 +15332,7 @@ class AmbientAudioEngine {
     });
 
     this.#armFirstGesture();
-    this.loadCustomTracks();
+    this.libraryReady = this.loadCustomTracks();
   }
 
   #loadState() {
@@ -15332,6 +15342,7 @@ class AmbientAudioEngine {
       if (typeof saved.ambientLevel === 'number') this.ambientLevel = Math.max(0, Math.min(1, saved.ambientLevel));
       if (typeof saved.track === 'string' && Object.hasOwn(MUSIC_TRACKS, saved.track)) this.track = saved.track;
       if (typeof saved.autoPlay === 'boolean') this.autoPlay = saved.autoPlay;
+      if (saved.explicitBuiltin === true) this.#explicitBuiltin = true;
       if (typeof saved.customActiveId === 'string') this.customActiveId = saved.customActiveId;
       if (typeof saved.customRepeatOne === 'boolean') this.customRepeatOne = saved.customRepeatOne;
       if (typeof saved.customShuffle === 'boolean') this.customShuffle = saved.customShuffle;
@@ -15347,6 +15358,7 @@ class AmbientAudioEngine {
         track: this.track,
         autoPlay: this.autoPlay,
         customActiveId: this.customActiveId,
+        explicitBuiltin: this.#explicitBuiltin,
         customRepeatOne: this.customRepeatOne,
         customShuffle: this.customShuffle,
         autoRotateBuiltin: this.autoRotateBuiltin
@@ -15603,7 +15615,7 @@ class AmbientAudioEngine {
     this.lfo = lfo;
 
     // Auto-prioritize user's MP3/OGG openings as primary background playlist when present
-    if (!this.customActiveId && this.customTracks.length && !this.#explicitBuiltin) {
+    if (!this.customActiveId && this.customTracks.length && this.customTracks[0].source !== 'stream' && !this.#explicitBuiltin) {
       this.customActiveId = this.customTracks[0].id;
     }
     const custom = this.customActiveId ? this.customTracks.find(t => t.id === this.customActiveId) : null;
@@ -15764,6 +15776,9 @@ class AmbientAudioEngine {
     }
     if (this.enabled) {
       this.#startLayers();
+      if (this.customActiveId && !this.customTracks.length) {
+        this.libraryReady.then(()=>{if(this.enabled && this.customActiveId) this.#startLayers();});
+      }
       this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.3);
     } else {
       this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.2);
@@ -15776,6 +15791,7 @@ class AmbientAudioEngine {
 
   setVolume(val) {
     this.volume = Math.max(0, Math.min(1, Number(val) || 0));
+    if (this.mediaEl?.dataset.stream) this.mediaEl.volume = this.volume;
     this.#saveState();
     if (this.ctx && this.master && this.enabled && !document.hidden) {
       this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.08);
@@ -15897,12 +15913,39 @@ class AmbientAudioEngine {
       }
     } catch { /* ignore IDB issues */ }
 
-    this.customTracks = [...repoList, ...localList];
+    const openings = OPENINGS.map(({key, title, artist}) => {
+      const id = 'opening:' + key;
+      return localList.find(t => t.id === id) || {
+        id, title, artist, source: 'stream', url: 'https://v.animethemes.moe/' + key + '.webm'
+      };
+    });
+    this.customTracks = [...repoList, ...localList.filter(t=>!t.id.startsWith('opening:')), ...openings];
     if (this.customActiveId && !this.customTracks.some(t => t.id === this.customActiveId)) {
       this.customActiveId = null;
     }
     dispatchEvent(new Event('astrava-next-audio'));
     return this.customTracks;
+  }
+
+  async importOpenings(file) {
+    if (file.size > 24 * 1024 * 1024) throw new Error('Пакет слишком большой');
+    const pack = JSON.parse(await file.text());
+    if (pack.format !== 'astrava-audio-v1') throw new Error('Неизвестный формат');
+    const rows = OPENINGS.map(({key,title,artist}) => {
+      const bytes = Uint8Array.from(atob(pack.tracks[key]), c=>c.charCodeAt(0));
+      if (bytes.length < 1000 || String.fromCharCode(...bytes.slice(0,3)) !== 'ID3') throw new Error('Повреждён MP3');
+      return {id:'opening:'+key, title, artist, blob:new Blob([bytes],{type:'audio/mpeg'}), addedAt:Date.now()};
+    });
+    const db = await this.#openAudioDB();
+    await new Promise((resolve,reject)=>{
+      const tx = db.transaction('tracks','readwrite');
+      tx.oncomplete = resolve;
+      tx.onabort = () => reject(tx.error);
+      for (const row of rows) tx.objectStore('tracks').put(row);
+    });
+    await this.loadCustomTracks();
+    await this.playCustomTrack(rows[0].id);
+    return rows.length;
   }
 
   async addLocalFiles(fileList) {
@@ -15940,7 +15983,8 @@ class AmbientAudioEngine {
     const wasActive = this.customActiveId === id;
     await this.loadCustomTracks();
     if (wasActive) {
-      if (this.customTracks.length) await this.playCustomTrack(this.customTracks[0].id);
+      const next = this.customTracks.find(t => t.id !== id && t.source !== 'stream');
+      if (next) await this.playCustomTrack(next.id);
       else {
         this.customActiveId = null;
         this.#saveState();
@@ -15951,13 +15995,24 @@ class AmbientAudioEngine {
     dispatchEvent(new Event('astrava-next-audio'));
   }
 
-  #ensureMediaElement() {
-    if (this.mediaEl) return;
+  #ensureMediaElement(stream) {
+    if (this.mediaEl && Boolean(this.mediaEl.dataset.stream) === stream) return;
+    if (this.mediaEl) {
+      this.mediaEl.pause();
+      this.mediaEl.removeAttribute('src');
+      this.mediaEl.load();
+      this.mediaSource?.disconnect();
+      this.mediaGain?.disconnect();
+    }
     const el = document.createElement('audio');
     el.preload = 'metadata';
-    el.crossOrigin = 'anonymous';
+    if (stream) {
+      // Cross-origin audio plays directly. Only local audio goes through Web Audio.
+      el.dataset.stream = '1';
+      el.volume = this.volume;
+    } else el.crossOrigin = 'anonymous';
     el.addEventListener('ended', () => {
-      if (!this.enabled || !this.customActiveId) return;
+      if (el !== this.mediaEl || !this.enabled || !this.customActiveId) return;
       if (this.customRepeatOne) {
         el.currentTime = 0;
         el.play().catch(() => {});
@@ -15966,7 +16021,7 @@ class AmbientAudioEngine {
       }
     });
     this.mediaEl = el;
-    if (this.ctx && this.master) {
+    if (!stream && this.ctx && this.master) {
       try {
         this.mediaSource = this.ctx.createMediaElementSource(el);
         this.mediaGain = this.ctx.createGain();
@@ -15978,7 +16033,7 @@ class AmbientAudioEngine {
   }
 
   #playMediaTrack(track) {
-    this.#ensureMediaElement();
+    this.#ensureMediaElement(track.source === 'stream');
     if (!this.mediaEl) return;
     const currentId = this.mediaEl.dataset.trackId;
     if (currentId !== track.id) {
@@ -15994,7 +16049,12 @@ class AmbientAudioEngine {
       }
       this.mediaEl.dataset.trackId = track.id;
     }
-    this.mediaEl.play().catch(() => {});
+    const media = this.mediaEl;
+    media.play().catch(error => {
+      if (error.name === 'AbortError' || this.mediaEl !== media || this.customActiveId !== track.id || !this.enabled) return;
+      this.toggle(false);
+      toast(track.source === 'stream' ? 'Поток недоступен. Добавь пакет опенингов или MP3.' : 'Не удалось воспроизвести трек');
+    });
   }
 
   async playCustomTrack(id) {
@@ -20456,109 +20516,6 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
   let activeTab = 'music';
   let vizFrame = 0;
 
-  const OFFICIAL_OP_ED = [
-    { id: 'uwph0dv9E6U', tag: 'Violet · OP', title: 'TRUE — Sincerely', sub: 'Violet Evergarden · Lantis Official' },
-    { id: 'UKU4B05fPck', tag: 'Violet · ED', title: 'Minori Chihara — Michishirube', sub: 'Violet Evergarden · Lantis Official' },
-    { id: '8lgTi7tqX3k', tag: '86 · OP 1', title: 'HITORIE — 3分29秒', sub: '86 — Eighty-Six · Official MV' },
-    { id: '0s93gfmrD9I', tag: '86 · ED 1', title: 'SawanoHiroyuki[nZk]:mizuki — Avid', sub: '86 — Eighty-Six · Official Audio' },
-    { id: 'gB3gUq5A1W0', tag: '86 · OP 2', title: 'amazarashi — 境界線 (Kyoukaisen)', sub: '86 — Eighty-Six · Official MV' },
-    { id: 'C2DFlAT0Nk0', tag: '86 · ED 2', title: 'Regal Lily — アルケミラ (Alchemilla)', sub: '86 — Eighty-Six · Official MV' },
-  ];
-  let ytDock = null;
-  let ytActiveIdx = -1;
-  let ytPinned = false;
-
-  function ensureYtDock() {
-    if (ytDock) return ytDock;
-    ytDock = document.createElement('aside');
-    ytDock.className = 'anext-yt-dock';
-    ytDock.setAttribute('data-html2canvas-ignore', '');
-    ytDock.setAttribute('aria-label', 'Официальный плеер OP / ED');
-    ytDock.innerHTML = `
-      <div class="anext-yt-head">
-        <div class="anext-yt-meta"><b data-yt-title></b><span data-yt-sub></span></div>
-        <div class="anext-yt-btns">
-          <button type="button" data-yt-prev aria-label="Предыдущий OP/ED">⏮</button>
-          <button type="button" data-yt-next aria-label="Следующий OP/ED">⏭</button>
-          <button type="button" data-yt-pin title="Закрепить плеер на главной и закрыть настройки">📌</button>
-          <button type="button" data-yt-min aria-label="Свернуть видео">▾</button>
-          <a data-yt-ext target="_blank" rel="noopener noreferrer" title="Открыть на YouTube">↗</a>
-          <button type="button" data-yt-close aria-label="Закрыть плеер">×</button>
-        </div>
-      </div>
-      <div class="anext-yt-frame" data-yt-frame></div>
-      <div class="anext-yt-note">
-        <span>Если видео не грузится (нужен VPN для YouTube), открой <a data-yt-ext2 target="_blank" rel="noopener noreferrer">на YouTube ↗</a> или загрузи MP3 ниже.</span>
-      </div>
-    `;
-    ytDock.querySelector('[data-yt-prev]').onclick = () => openOfficialTrack((ytActiveIdx - 1 + OFFICIAL_OP_ED.length) % OFFICIAL_OP_ED.length);
-    ytDock.querySelector('[data-yt-next]').onclick = () => openOfficialTrack((ytActiveIdx + 1) % OFFICIAL_OP_ED.length);
-    ytDock.querySelector('[data-yt-pin]').onclick = () => {
-      ytPinned = true;
-      ytDock.classList.remove('is-inline');
-      document.body.appendChild(ytDock);
-      if (dlg?.open) dlg.close();
-    };
-    ytDock.querySelector('[data-yt-min]').onclick = () => {
-      const mini = ytDock.classList.toggle('is-mini');
-      ytDock.querySelector('[data-yt-min]').textContent = mini ? '▴' : '▾';
-    };
-    ytDock.querySelector('[data-yt-close]').onclick = () => {
-      ytDock.querySelector('[data-yt-frame]').replaceChildren();
-      ytDock.hidden = true;
-      ytActiveIdx = -1;
-      ytPinned = false;
-      syncAll();
-    };
-    return ytDock;
-  }
-
-  function openOfficialTrack(idx) {
-    const item = OFFICIAL_OP_ED[idx];
-    if (!item) return;
-    ytActiveIdx = idx;
-    if (audio.enabled) audio.toggle(false, false);
-    const dock = ensureYtDock();
-    const inlineSlot = dlg?.open ? dlg.querySelector('[data-yt-inline-slot]') : null;
-    if (inlineSlot && !ytPinned) {
-      dock.classList.add('is-inline');
-      if (dock.parentElement !== inlineSlot) inlineSlot.replaceChildren(dock);
-    } else {
-      dock.classList.remove('is-inline');
-      if (dock.parentElement !== document.body) document.body.appendChild(dock);
-    }
-    dock.hidden = false;
-    dock.classList.remove('is-mini');
-    dock.querySelector('[data-yt-min]').textContent = '▾';
-    dock.querySelector('[data-yt-title]').textContent = `${item.tag} · ${item.title}`;
-    dock.querySelector('[data-yt-sub]').textContent = item.sub;
-    const watchUrl = `https://www.youtube.com/watch?v=${item.id}`;
-    dock.querySelector('[data-yt-ext]').href = watchUrl;
-    dock.querySelector('[data-yt-ext2]').href = watchUrl;
-    const iframe = document.createElement('iframe');
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    const queue = [
-      ...OFFICIAL_OP_ED.slice(idx + 1),
-      ...OFFICIAL_OP_ED.slice(0, idx + 1)
-    ].map(x => x.id).join(',');
-    iframe.src = `https://www.youtube.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0&loop=1&playlist=${queue}`;
-    iframe.title = item.title;
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    iframe.allowFullscreen = true;
-    dock.querySelector('[data-yt-frame]').replaceChildren(iframe);
-    if (inlineSlot && !ytPinned) dock.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    syncAll();
-  }
-
-  function stopOfficialTrack() {
-    if (!ytDock) return;
-    ytDock.querySelector('[data-yt-frame]').replaceChildren();
-    ytDock.hidden = true;
-    ytActiveIdx = -1;
-    ytPinned = false;
-    syncAll();
-  }
-
   const FX_SWITCHES = [
     ['fx-memory', 'Послесвечение карточек', 'Мягкая аура у просмотренных тайтлов'],
     ['fx-tier-motion', 'Живые буквы тиров', 'Анимация символов S / A / B / C'],
@@ -20665,12 +20622,12 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
             <div class="anext-set-card wide anext-custom-audio" data-custom-dropzone>
               <div class="anext-set-row">
                 <div>
-                  <strong>🎧 Фоновый плейлист опенингов (MP3 / OGG / WAV / M4A · без VPN)</strong>
-                  <small>Загрузи опенинги Violet Evergarden / 86 с ПК — они заменят пианино, сохранятся в браузере, будут сами переключаться на фоне, а все 3D-скульптуры и 3D-карта будут пульсировать в такт!</small>
+                  <strong>Опенинги · ТВ-версии</strong>
+                  <small>Нажми на трек, чтобы слушать. Для прослушивания без сети добавь пакет .astrava или свои аудиофайлы. Они сохранятся в этом браузере.</small>
                 </div>
                 <label class="anext-bento-btn anext-upload-btn">
-                  <span>+ Добавить опенинги</span>
-                  <input type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a,.flac,.webm" multiple hidden data-custom-file>
+                  <span>+ Пакет или треки</span>
+                  <input type="file" accept=".astrava,audio/*,.mp3,.ogg,.wav,.m4a,.flac,.webm" multiple hidden data-custom-file>
                 </label>
               </div>
               <div class="anext-player-bar" data-custom-player hidden>
@@ -20685,27 +20642,6 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
                 <input type="range" class="anext-player-seek" data-custom-seek min="0" max="1000" step="1" value="0" aria-label="Перемотка трека">
               </div>
               <div class="anext-custom-list" data-custom-list></div>
-            </div>
-            <div class="anext-set-card wide">
-              <div class="anext-set-row">
-                <div>
-                  <strong>🎬 Авто-плейлист OP / ED · Violet Evergarden и 86 (YouTube · нужен VPN в РФ)</strong>
-                  <small>Все 6 официальных опенингов и эндингов играют по кругу и сами переключаются. Нажми 📌 в плеере, чтобы свернуть на фон, или «Отключить».</small>
-                </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap">
-                  <button type="button" class="anext-chip-btn" data-yt-playall>▶ Фон OP/ED</button>
-                  <button type="button" class="anext-chip-btn" data-yt-stopall hidden>⏹ Отключить</button>
-                </div>
-              </div>
-              <div class="anext-tracks-grid">
-                ${OFFICIAL_OP_ED.map((t, i) => `
-                  <button type="button" class="anext-track-card anext-yt-card" data-yt-pick="${i}" aria-pressed="false">
-                    <b>▶ ${t.tag} · ${t.title}</b>
-                    <span>${t.sub}</span>
-                  </button>
-                `).join('')}
-              </div>
-              <div class="anext-yt-inline-slot" data-yt-inline-slot></div>
             </div>
             <div class="anext-set-card wide">
               <div class="anext-set-row"><div><strong>Встроенные мелодии (11 тем · Вайолет, 86, Фрирен и др.)</strong><small>Выбор трека сразу включает или переключает звучание.</small></div></div>
@@ -20868,12 +20804,6 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
       audio.toggleAutoRotate();
       syncAll();
     });
-    dlg.querySelector('[data-yt-playall]')?.addEventListener('click', () => openOfficialTrack(0));
-    dlg.querySelector('[data-yt-stopall]')?.addEventListener('click', () => stopOfficialTrack());
-    dlg.querySelectorAll('[data-yt-pick]').forEach(btn => {
-      btn.addEventListener('click', () => openOfficialTrack(Number(btn.dataset.ytPick)));
-    });
-
     dlg.querySelectorAll('[data-set-track]').forEach(btn => {
       btn.addEventListener('click', async () => {
         await audio.setTrack(btn.dataset.setTrack);
@@ -20884,7 +20814,14 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
     const fileInput = dlg.querySelector('[data-custom-file]');
     const dropzone = dlg.querySelector('[data-custom-dropzone]');
     const handleFiles = async files => {
-      const added = await audio.addLocalFiles(files);
+      let added;
+      try {
+        const pack = [...files].find(f=>f.name.toLowerCase().endsWith('.astrava'));
+        added = pack ? await audio.importOpenings(pack) : await audio.addLocalFiles(files);
+      } catch {
+        toast('Не удалось сохранить музыку. Проверь файл и свободное место.');
+        return;
+      }
       if (added > 0) toast(`Добавлено треков: ${added}`);
       else toast('Выбери аудиофайлы (MP3, OGG, M4A, WAV)');
       syncAll();
@@ -21102,10 +21039,11 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
       const b = document.createElement('b');
       b.textContent = `${active && audio.enabled ? '▶ ' : '♫ '}${track.title}`;
       const sp = document.createElement('span');
-      sp.textContent = track.artist;
+      sp.textContent = track.artist + (track.source === 'stream' ? ' · AnimeThemes' : track.source === 'local' ? ' · На устройстве' : '');
       btn.append(b, sp);
       btn.addEventListener('click', async () => {
-        await audio.playCustomTrack(track.id);
+        if (audio.customActiveId === track.id) await audio.toggle();
+        else await audio.playCustomTrack(track.id);
         syncAll();
       });
       row.appendChild(btn);
@@ -21129,10 +21067,7 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
 
     dlg.querySelector('[data-set-audio-toggle]').setAttribute('aria-checked', String(audio.enabled));
     dlg.querySelector('[data-set-autorotate]')?.setAttribute('aria-checked', String(audio.autoRotateBuiltin));
-    const stopYt = dlg.querySelector('[data-yt-stopall]');
-    if (stopYt) stopYt.hidden = ytActiveIdx < 0;
     dlg.querySelectorAll('[data-set-track]').forEach(b => b.setAttribute('aria-pressed', String(!audio.customActiveId && audio.track === b.dataset.setTrack)));
-    dlg.querySelectorAll('[data-yt-pick]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.ytPick) === ytActiveIdx)));
     renderCustomTracks();
     const volRange = dlg.querySelector('[data-set-vol]');
     if (volRange) {
@@ -21278,7 +21213,7 @@ function injectIntoStudio({ audio, helix, importer, ultra, palette, settingsHub,
       </button>
       <button type="button" class="anext-launch-pill is-settings" data-anext-open-settings>
         <span class="anext-lp-ico" aria-hidden="true">⚙</span>
-        <span class="anext-lp-txt"><b>Настройки и музыка</b><small>OP/ED, треки, FX и вид</small></span>
+        <span class="anext-lp-txt"><b>Настройки и музыка</b><small>Опенинги, треки, FX и вид</small></span>
       </button>
     </div>
     <div class="as-section-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
@@ -21609,7 +21544,7 @@ function registerPWA() {
   if (!['geraltschwarzenegger-svg.github.io','localhost','127.0.0.1'].includes(location.hostname)) return;
   const manifest = document.querySelector('link[rel="manifest"]');
   if (!manifest || !isSecureContext || !('serviceWorker' in navigator)) return;
-  navigator.serviceWorker.register(new URL('sw.js', manifest.href), {updateViaCache:'none'}).catch(() => {});
+  navigator.serviceWorker.register(new URL('sw.js', manifest.href)).catch(() => {});
 }
 
 function nextShowDialog(dialog, focus) {

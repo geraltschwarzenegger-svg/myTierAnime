@@ -34,7 +34,7 @@ EXTRA_HEAD = """<meta name="theme-color" content="#0c1422">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ASTRAVA · The Astral Chapter · V6.3">
+<meta property="og:title" content="ASTRAVA · The Astral Chapter · V5.4.0">
 <meta property="og:description" content="Твоя вселенная аниме: тиры, календарь, спираль памяти и девять атмосфер.">
 <meta property="og:image" content="https://geraltschwarzenegger-svg.github.io/myTierAnime/docs/images/astrava-observatory-banner.webp">
 <link rel="preload" as="image" href="assets/art/astrava-celestial-terrace.webp" fetchpriority="high">
@@ -94,9 +94,9 @@ def build(app_path: str, out_path: str) -> None:
     policy = "; ".join([
         "default-src 'self'", "script-src 'self' " + ' '.join(hashes),
         "style-src 'self' 'unsafe-inline'", "img-src 'self' https: data: blob:",
-        "font-src 'self' data:", "media-src 'self' blob:", "connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io",
+        "font-src 'self' data:", "media-src 'self' blob: https://v.animethemes.moe", "connect-src 'self' https://api.github.com https://graphql.anilist.co https://shikimori.io",
         "worker-src 'self'",
-        "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com"
+        "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-src 'self'"
     ])
     meta = '<meta http-equiv="Content-Security-Policy" content="' + policy + '">\n'
     out = out.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n' + meta, 1)

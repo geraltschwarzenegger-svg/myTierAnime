@@ -125,7 +125,7 @@ test('both published JSON snapshots match, validate and sum once to the document
  assert.equal(catalogData.items.find(i=>i.uid===61).parts.length,6,'Mugen Train TV version must not double-count the film');
 });
 
-test('6.3 counts only the new episodes between progress marks and all four Overlord seasons',()=>{
+test('5.4.0 counts only the new episodes between progress marks and all four Overlord seasons',()=>{
  const state=JSON.parse(read('data.json')).state;
  const monster=state.tiers.find(t=>t.id==='S').items.find(i=>i.name==='Монстр');
  const overlord=state.tiers.find(t=>t.id==='A').items.find(i=>i.name==='Повелитель');
@@ -143,4 +143,25 @@ test('6.3 counts only the new episodes between progress marks and all four Overl
  const parts=JSON.parse(read('assets/catalog/watchtime.json')).items.find(i=>i.uid===overlord.uid).parts;
  assert.deepEqual(parts.map(p=>[p.episodes,p.episodeMinutes]),[[13,24],[13,23],[13,23],[13,23]]);
  assert.equal(itemWatchTime(overlord).minutes,1209);
+});
+
+const progress = vm.runInNewContext(source.slice(source.indexOf('const PROGRESS_NOTE ='),source.indexOf('function refreshProgress()'))+'\nprogressDurations');
+const catalogFor = uid => JSON.parse(read('assets/catalog/watchtime.json')).items.find(t=>t.uid===uid);
+test('cumulative input is chronological, rejects duplicates and starts a separate rewatch',()=>{
+ const rows = [[12,'13/74'],[10,'7/74'],[14,'13/74'],[15,'75/74'],[17,'4/74',true]].map(([date,label,rewatch=false])=>({date,label,rewatch}));
+ const result = progress(rows,catalogFor(80));
+ assert.equal(result[0].duration.episodes,6);
+ assert.equal(watchMinutes(result[0]),144);
+ assert.equal(watchMinutes(result[1]),168);
+ assert.ok(result[2].error && result[3].error);
+ assert.equal(result[4].duration.episodes,4);
+ assert.equal(rows[0].date,12);
+});
+test('catalog seasons have distinct minute rates and ambiguous labels are not guessed',()=>{
+ const result=progress(['1 сезон · 13/13','2 сезон · 7/13','2 сезон · 12/13','10/13','Фильм'].map((label,i)=>({label,date:i+1})),catalogFor(81));
+ assert.equal(watchMinutes(result[0]),312);
+ assert.equal(watchMinutes(result[1]),161);
+ assert.equal(watchMinutes(result[2]),115);
+ assert.ok(result[3].hint && !result[3].duration);
+ assert.equal(result[4].duration,undefined);
 });

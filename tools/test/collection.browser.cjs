@@ -24,7 +24,7 @@ const progress = [[10,7],[12,13],[14,19],[15,24],[16,25],[17,31],[18,37],[19,39]
    const click=selector=>mobile?select(selector).tap():select(selector).click();
    await page.goto(url,{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>window.AstravaNext && document.querySelectorAll('#board .card').length===79);
-   assert.equal(await select('.release-version b').textContent(),'V6.3');
+   assert.equal(await select('.release-version b').textContent(),'V5.4.0');
    assert.equal(await select('#watchTimeTotal').textContent(),'≈ 838 часов 53 минуты');
    assert.equal(await page.evaluate(()=>historyEntries().dated.length),114);
    assert.match(await select('.recent-card').first().getAttribute('aria-label'), /Монстр.*24\.12\.2026/);

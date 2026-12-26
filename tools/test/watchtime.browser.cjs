@@ -29,7 +29,7 @@ const mime={'.html':'text/html; charset=utf-8','.json':'application/json','.js':
   const p=await context.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
   p.setDefaultNavigationTimeout(90000);
   await p.addInitScript(()=>{window.cspProblems=[];document.addEventListener('securitypolicyviolation',e=>window.cspProblems.push(e.effectiveDirective));});
-  await p.goto(base+'?v=6.3',{waitUntil:'domcontentloaded'});
+  await p.goto(base+'?v=5.4.0',{waitUntil:'domcontentloaded'});
   await p.waitForFunction(()=>document.querySelectorAll('.card').length===79);
   assert.equal(await p.locator('#watchTimeTotal').textContent(),'≈ 838 часов 53 минуты');
   assert.equal(await p.evaluate(()=>collectionWatchTime(state).minutes),50333);

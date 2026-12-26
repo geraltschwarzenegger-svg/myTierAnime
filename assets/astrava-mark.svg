@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#d9c2f5"/><stop offset="1" stop-color="#a5e5df"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="#142238"/><path d="M32 7 57 56 38 45l-6 8-6-8L7 56Z" fill="url(#g)"/><path d="m32 21 8 14-8 11-8-11Z" fill="#142238"/><path d="M32 7v14l8 14-8 11v7l6-8 19 11Z" fill="#f5dfb3" fill-opacity=".7"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="night" x2=".8" y2="1">
+      <stop stop-color="#292557"/><stop offset="1" stop-color="#081328"/>
+    </linearGradient>
+    <linearGradient id="light" x2=".2" y2="1">
+      <stop stop-color="#fff5ec"/><stop offset=".48" stop-color="#d8bfff"/><stop offset="1" stop-color="#70e7ed"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="17" fill="url(#night)" stroke="#8589cf" stroke-width="2"/>
+  <path d="M7 53 28 11Q32 4 36 11L57 53 44 49 32 22 20 49Z" fill="url(#light)"/>
+  <path d="M32 29Q33.5 40 44 41 33.5 43 32 55 30.5 43 20 41 30.5 40 32 29Z" fill="#ffda88"/>
+  <path d="M49 8 51 14 57 16 51 18 49 24 47 18 41 16 47 14Z" fill="#fff1ce"/>
+</svg>

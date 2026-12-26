@@ -109,109 +109,6 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
   let activeTab = 'music';
   let vizFrame = 0;
 
-  const OFFICIAL_OP_ED = [
-    { id: 'uwph0dv9E6U', tag: 'Violet · OP', title: 'TRUE — Sincerely', sub: 'Violet Evergarden · Lantis Official' },
-    { id: 'UKU4B05fPck', tag: 'Violet · ED', title: 'Minori Chihara — Michishirube', sub: 'Violet Evergarden · Lantis Official' },
-    { id: '8lgTi7tqX3k', tag: '86 · OP 1', title: 'HITORIE — 3分29秒', sub: '86 — Eighty-Six · Official MV' },
-    { id: '0s93gfmrD9I', tag: '86 · ED 1', title: 'SawanoHiroyuki[nZk]:mizuki — Avid', sub: '86 — Eighty-Six · Official Audio' },
-    { id: 'gB3gUq5A1W0', tag: '86 · OP 2', title: 'amazarashi — 境界線 (Kyoukaisen)', sub: '86 — Eighty-Six · Official MV' },
-    { id: 'C2DFlAT0Nk0', tag: '86 · ED 2', title: 'Regal Lily — アルケミラ (Alchemilla)', sub: '86 — Eighty-Six · Official MV' },
-  ];
-  let ytDock = null;
-  let ytActiveIdx = -1;
-  let ytPinned = false;
-
-  function ensureYtDock() {
-    if (ytDock) return ytDock;
-    ytDock = document.createElement('aside');
-    ytDock.className = 'anext-yt-dock';
-    ytDock.setAttribute('data-html2canvas-ignore', '');
-    ytDock.setAttribute('aria-label', 'Официальный плеер OP / ED');
-    ytDock.innerHTML = `
-      <div class="anext-yt-head">
-        <div class="anext-yt-meta"><b data-yt-title></b><span data-yt-sub></span></div>
-        <div class="anext-yt-btns">
-          <button type="button" data-yt-prev aria-label="Предыдущий OP/ED">⏮</button>
-          <button type="button" data-yt-next aria-label="Следующий OP/ED">⏭</button>
-          <button type="button" data-yt-pin title="Закрепить плеер на главной и закрыть настройки">📌</button>
-          <button type="button" data-yt-min aria-label="Свернуть видео">▾</button>
-          <a data-yt-ext target="_blank" rel="noopener noreferrer" title="Открыть на YouTube">↗</a>
-          <button type="button" data-yt-close aria-label="Закрыть плеер">×</button>
-        </div>
-      </div>
-      <div class="anext-yt-frame" data-yt-frame></div>
-      <div class="anext-yt-note">
-        <span>Если видео не грузится (нужен VPN для YouTube), открой <a data-yt-ext2 target="_blank" rel="noopener noreferrer">на YouTube ↗</a> или загрузи MP3 ниже.</span>
-      </div>
-    `;
-    ytDock.querySelector('[data-yt-prev]').onclick = () => openOfficialTrack((ytActiveIdx - 1 + OFFICIAL_OP_ED.length) % OFFICIAL_OP_ED.length);
-    ytDock.querySelector('[data-yt-next]').onclick = () => openOfficialTrack((ytActiveIdx + 1) % OFFICIAL_OP_ED.length);
-    ytDock.querySelector('[data-yt-pin]').onclick = () => {
-      ytPinned = true;
-      ytDock.classList.remove('is-inline');
-      document.body.appendChild(ytDock);
-      if (dlg?.open) dlg.close();
-    };
-    ytDock.querySelector('[data-yt-min]').onclick = () => {
-      const mini = ytDock.classList.toggle('is-mini');
-      ytDock.querySelector('[data-yt-min]').textContent = mini ? '▴' : '▾';
-    };
-    ytDock.querySelector('[data-yt-close]').onclick = () => {
-      ytDock.querySelector('[data-yt-frame]').replaceChildren();
-      ytDock.hidden = true;
-      ytActiveIdx = -1;
-      ytPinned = false;
-      syncAll();
-    };
-    return ytDock;
-  }
-
-  function openOfficialTrack(idx) {
-    const item = OFFICIAL_OP_ED[idx];
-    if (!item) return;
-    ytActiveIdx = idx;
-    if (audio.enabled) audio.toggle(false, false);
-    const dock = ensureYtDock();
-    const inlineSlot = dlg?.open ? dlg.querySelector('[data-yt-inline-slot]') : null;
-    if (inlineSlot && !ytPinned) {
-      dock.classList.add('is-inline');
-      if (dock.parentElement !== inlineSlot) inlineSlot.replaceChildren(dock);
-    } else {
-      dock.classList.remove('is-inline');
-      if (dock.parentElement !== document.body) document.body.appendChild(dock);
-    }
-    dock.hidden = false;
-    dock.classList.remove('is-mini');
-    dock.querySelector('[data-yt-min]').textContent = '▾';
-    dock.querySelector('[data-yt-title]').textContent = `${item.tag} · ${item.title}`;
-    dock.querySelector('[data-yt-sub]').textContent = item.sub;
-    const watchUrl = `https://www.youtube.com/watch?v=${item.id}`;
-    dock.querySelector('[data-yt-ext]').href = watchUrl;
-    dock.querySelector('[data-yt-ext2]').href = watchUrl;
-    const iframe = document.createElement('iframe');
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    const queue = [
-      ...OFFICIAL_OP_ED.slice(idx + 1),
-      ...OFFICIAL_OP_ED.slice(0, idx + 1)
-    ].map(x => x.id).join(',');
-    iframe.src = `https://www.youtube.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0&loop=1&playlist=${queue}`;
-    iframe.title = item.title;
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    iframe.allowFullscreen = true;
-    dock.querySelector('[data-yt-frame]').replaceChildren(iframe);
-    if (inlineSlot && !ytPinned) dock.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    syncAll();
-  }
-
-  function stopOfficialTrack() {
-    if (!ytDock) return;
-    ytDock.querySelector('[data-yt-frame]').replaceChildren();
-    ytDock.hidden = true;
-    ytActiveIdx = -1;
-    ytPinned = false;
-    syncAll();
-  }
-
   const FX_SWITCHES = [
     ['fx-memory', 'Послесвечение карточек', 'Мягкая аура у просмотренных тайтлов'],
     ['fx-tier-motion', 'Живые буквы тиров', 'Анимация символов S / A / B / C'],
@@ -318,12 +215,12 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
             <div class="anext-set-card wide anext-custom-audio" data-custom-dropzone>
               <div class="anext-set-row">
                 <div>
-                  <strong>🎧 Фоновый плейлист опенингов (MP3 / OGG / WAV / M4A · без VPN)</strong>
-                  <small>Загрузи опенинги Violet Evergarden / 86 с ПК — они заменят пианино, сохранятся в браузере, будут сами переключаться на фоне, а все 3D-скульптуры и 3D-карта будут пульсировать в такт!</small>
+                  <strong>Опенинги · ТВ-версии</strong>
+                  <small>Нажми на трек, чтобы слушать. Для прослушивания без сети добавь пакет .astrava или свои аудиофайлы. Они сохранятся в этом браузере.</small>
                 </div>
                 <label class="anext-bento-btn anext-upload-btn">
-                  <span>+ Добавить опенинги</span>
-                  <input type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a,.flac,.webm" multiple hidden data-custom-file>
+                  <span>+ Пакет или треки</span>
+                  <input type="file" accept=".astrava,audio/*,.mp3,.ogg,.wav,.m4a,.flac,.webm" multiple hidden data-custom-file>
                 </label>
               </div>
               <div class="anext-player-bar" data-custom-player hidden>
@@ -338,27 +235,6 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
                 <input type="range" class="anext-player-seek" data-custom-seek min="0" max="1000" step="1" value="0" aria-label="Перемотка трека">
               </div>
               <div class="anext-custom-list" data-custom-list></div>
-            </div>
-            <div class="anext-set-card wide">
-              <div class="anext-set-row">
-                <div>
-                  <strong>🎬 Авто-плейлист OP / ED · Violet Evergarden и 86 (YouTube · нужен VPN в РФ)</strong>
-                  <small>Все 6 официальных опенингов и эндингов играют по кругу и сами переключаются. Нажми 📌 в плеере, чтобы свернуть на фон, или «Отключить».</small>
-                </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap">
-                  <button type="button" class="anext-chip-btn" data-yt-playall>▶ Фон OP/ED</button>
-                  <button type="button" class="anext-chip-btn" data-yt-stopall hidden>⏹ Отключить</button>
-                </div>
-              </div>
-              <div class="anext-tracks-grid">
-                ${OFFICIAL_OP_ED.map((t, i) => `
-                  <button type="button" class="anext-track-card anext-yt-card" data-yt-pick="${i}" aria-pressed="false">
-                    <b>▶ ${t.tag} · ${t.title}</b>
-                    <span>${t.sub}</span>
-                  </button>
-                `).join('')}
-              </div>
-              <div class="anext-yt-inline-slot" data-yt-inline-slot></div>
             </div>
             <div class="anext-set-card wide">
               <div class="anext-set-row"><div><strong>Встроенные мелодии (11 тем · Вайолет, 86, Фрирен и др.)</strong><small>Выбор трека сразу включает или переключает звучание.</small></div></div>
@@ -521,12 +397,6 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
       audio.toggleAutoRotate();
       syncAll();
     });
-    dlg.querySelector('[data-yt-playall]')?.addEventListener('click', () => openOfficialTrack(0));
-    dlg.querySelector('[data-yt-stopall]')?.addEventListener('click', () => stopOfficialTrack());
-    dlg.querySelectorAll('[data-yt-pick]').forEach(btn => {
-      btn.addEventListener('click', () => openOfficialTrack(Number(btn.dataset.ytPick)));
-    });
-
     dlg.querySelectorAll('[data-set-track]').forEach(btn => {
       btn.addEventListener('click', async () => {
         await audio.setTrack(btn.dataset.setTrack);
@@ -537,7 +407,14 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
     const fileInput = dlg.querySelector('[data-custom-file]');
     const dropzone = dlg.querySelector('[data-custom-dropzone]');
     const handleFiles = async files => {
-      const added = await audio.addLocalFiles(files);
+      let added;
+      try {
+        const pack = [...files].find(f=>f.name.toLowerCase().endsWith('.astrava'));
+        added = pack ? await audio.importOpenings(pack) : await audio.addLocalFiles(files);
+      } catch {
+        toast('Не удалось сохранить музыку. Проверь файл и свободное место.');
+        return;
+      }
       if (added > 0) toast(`Добавлено треков: ${added}`);
       else toast('Выбери аудиофайлы (MP3, OGG, M4A, WAV)');
       syncAll();
@@ -755,10 +632,11 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
       const b = document.createElement('b');
       b.textContent = `${active && audio.enabled ? '▶ ' : '♫ '}${track.title}`;
       const sp = document.createElement('span');
-      sp.textContent = track.artist;
+      sp.textContent = track.artist + (track.source === 'stream' ? ' · AnimeThemes' : track.source === 'local' ? ' · На устройстве' : '');
       btn.append(b, sp);
       btn.addEventListener('click', async () => {
-        await audio.playCustomTrack(track.id);
+        if (audio.customActiveId === track.id) await audio.toggle();
+        else await audio.playCustomTrack(track.id);
         syncAll();
       });
       row.appendChild(btn);
@@ -782,10 +660,7 @@ function createSettingsHub({ audio, ultra, tierCrests }) {
 
     dlg.querySelector('[data-set-audio-toggle]').setAttribute('aria-checked', String(audio.enabled));
     dlg.querySelector('[data-set-autorotate]')?.setAttribute('aria-checked', String(audio.autoRotateBuiltin));
-    const stopYt = dlg.querySelector('[data-yt-stopall]');
-    if (stopYt) stopYt.hidden = ytActiveIdx < 0;
     dlg.querySelectorAll('[data-set-track]').forEach(b => b.setAttribute('aria-pressed', String(!audio.customActiveId && audio.track === b.dataset.setTrack)));
-    dlg.querySelectorAll('[data-yt-pick]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.ytPick) === ytActiveIdx)));
     renderCustomTracks();
     const volRange = dlg.querySelector('[data-set-vol]');
     if (volRange) {
@@ -931,7 +806,7 @@ function injectIntoStudio({ audio, helix, importer, ultra, palette, settingsHub,
       </button>
       <button type="button" class="anext-launch-pill is-settings" data-anext-open-settings>
         <span class="anext-lp-ico" aria-hidden="true">⚙</span>
-        <span class="anext-lp-txt"><b>Настройки и музыка</b><small>OP/ED, треки, FX и вид</small></span>
+        <span class="anext-lp-txt"><b>Настройки и музыка</b><small>Опенинги, треки, FX и вид</small></span>
       </button>
     </div>
     <div class="as-section-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">

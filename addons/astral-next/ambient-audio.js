@@ -217,6 +217,24 @@ const WORLD_PROFILES = {
   snow:     { noiseType: 'pink', filterType: 'highpass', freq: 1800, q: 0.5, chimeInterval: 6800, scale: [523.25, 587.33, 659.25, 783.99, 1046.5], label: 'Снег · Полярная тишина' }
 };
 
+const OPENINGS = [
+  {
+    "key": "VioletEvergarden-OP1",
+    "title": "Вайолет Эвергарден",
+    "artist": "TRUE · Sincerely"
+  },
+  {
+    "key": "86-OP1",
+    "title": "86 — Восемьдесят шесть",
+    "artist": "HITORIE · 3分29秒"
+  },
+  {
+    "key": "OshiNoKo-OP1",
+    "title": "Звёздное дитя",
+    "artist": "YOASOBI · Idol"
+  }
+];
+
 class AmbientAudioEngine {
   #requestId = 0;
 
@@ -264,7 +282,7 @@ class AmbientAudioEngine {
     });
 
     this.#armFirstGesture();
-    this.loadCustomTracks();
+    this.libraryReady = this.loadCustomTracks();
   }
 
   #loadState() {
@@ -274,6 +292,7 @@ class AmbientAudioEngine {
       if (typeof saved.ambientLevel === 'number') this.ambientLevel = Math.max(0, Math.min(1, saved.ambientLevel));
       if (typeof saved.track === 'string' && Object.hasOwn(MUSIC_TRACKS, saved.track)) this.track = saved.track;
       if (typeof saved.autoPlay === 'boolean') this.autoPlay = saved.autoPlay;
+      if (saved.explicitBuiltin === true) this.#explicitBuiltin = true;
       if (typeof saved.customActiveId === 'string') this.customActiveId = saved.customActiveId;
       if (typeof saved.customRepeatOne === 'boolean') this.customRepeatOne = saved.customRepeatOne;
       if (typeof saved.customShuffle === 'boolean') this.customShuffle = saved.customShuffle;
@@ -289,6 +308,7 @@ class AmbientAudioEngine {
         track: this.track,
         autoPlay: this.autoPlay,
         customActiveId: this.customActiveId,
+        explicitBuiltin: this.#explicitBuiltin,
         customRepeatOne: this.customRepeatOne,
         customShuffle: this.customShuffle,
         autoRotateBuiltin: this.autoRotateBuiltin
@@ -545,7 +565,7 @@ class AmbientAudioEngine {
     this.lfo = lfo;
 
     // Auto-prioritize user's MP3/OGG openings as primary background playlist when present
-    if (!this.customActiveId && this.customTracks.length && !this.#explicitBuiltin) {
+    if (!this.customActiveId && this.customTracks.length && this.customTracks[0].source !== 'stream' && !this.#explicitBuiltin) {
       this.customActiveId = this.customTracks[0].id;
     }
     const custom = this.customActiveId ? this.customTracks.find(t => t.id === this.customActiveId) : null;
@@ -706,6 +726,9 @@ class AmbientAudioEngine {
     }
     if (this.enabled) {
       this.#startLayers();
+      if (this.customActiveId && !this.customTracks.length) {
+        this.libraryReady.then(()=>{if(this.enabled && this.customActiveId) this.#startLayers();});
+      }
       this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.3);
     } else {
       this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.2);
@@ -718,6 +741,7 @@ class AmbientAudioEngine {
 
   setVolume(val) {
     this.volume = Math.max(0, Math.min(1, Number(val) || 0));
+    if (this.mediaEl?.dataset.stream) this.mediaEl.volume = this.volume;
     this.#saveState();
     if (this.ctx && this.master && this.enabled && !document.hidden) {
       this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.08);
@@ -839,12 +863,39 @@ class AmbientAudioEngine {
       }
     } catch { /* ignore IDB issues */ }
 
-    this.customTracks = [...repoList, ...localList];
+    const openings = OPENINGS.map(({key, title, artist}) => {
+      const id = 'opening:' + key;
+      return localList.find(t => t.id === id) || {
+        id, title, artist, source: 'stream', url: 'https://v.animethemes.moe/' + key + '.webm'
+      };
+    });
+    this.customTracks = [...repoList, ...localList.filter(t=>!t.id.startsWith('opening:')), ...openings];
     if (this.customActiveId && !this.customTracks.some(t => t.id === this.customActiveId)) {
       this.customActiveId = null;
     }
     dispatchEvent(new Event('astrava-next-audio'));
     return this.customTracks;
+  }
+
+  async importOpenings(file) {
+    if (file.size > 24 * 1024 * 1024) throw new Error('Пакет слишком большой');
+    const pack = JSON.parse(await file.text());
+    if (pack.format !== 'astrava-audio-v1') throw new Error('Неизвестный формат');
+    const rows = OPENINGS.map(({key,title,artist}) => {
+      const bytes = Uint8Array.from(atob(pack.tracks[key]), c=>c.charCodeAt(0));
+      if (bytes.length < 1000 || String.fromCharCode(...bytes.slice(0,3)) !== 'ID3') throw new Error('Повреждён MP3');
+      return {id:'opening:'+key, title, artist, blob:new Blob([bytes],{type:'audio/mpeg'}), addedAt:Date.now()};
+    });
+    const db = await this.#openAudioDB();
+    await new Promise((resolve,reject)=>{
+      const tx = db.transaction('tracks','readwrite');
+      tx.oncomplete = resolve;
+      tx.onabort = () => reject(tx.error);
+      for (const row of rows) tx.objectStore('tracks').put(row);
+    });
+    await this.loadCustomTracks();
+    await this.playCustomTrack(rows[0].id);
+    return rows.length;
   }
 
   async addLocalFiles(fileList) {
@@ -882,7 +933,8 @@ class AmbientAudioEngine {
     const wasActive = this.customActiveId === id;
     await this.loadCustomTracks();
     if (wasActive) {
-      if (this.customTracks.length) await this.playCustomTrack(this.customTracks[0].id);
+      const next = this.customTracks.find(t => t.id !== id && t.source !== 'stream');
+      if (next) await this.playCustomTrack(next.id);
       else {
         this.customActiveId = null;
         this.#saveState();
@@ -893,13 +945,24 @@ class AmbientAudioEngine {
     dispatchEvent(new Event('astrava-next-audio'));
   }
 
-  #ensureMediaElement() {
-    if (this.mediaEl) return;
+  #ensureMediaElement(stream) {
+    if (this.mediaEl && Boolean(this.mediaEl.dataset.stream) === stream) return;
+    if (this.mediaEl) {
+      this.mediaEl.pause();
+      this.mediaEl.removeAttribute('src');
+      this.mediaEl.load();
+      this.mediaSource?.disconnect();
+      this.mediaGain?.disconnect();
+    }
     const el = document.createElement('audio');
     el.preload = 'metadata';
-    el.crossOrigin = 'anonymous';
+    if (stream) {
+      // Cross-origin audio plays directly. Only local audio goes through Web Audio.
+      el.dataset.stream = '1';
+      el.volume = this.volume;
+    } else el.crossOrigin = 'anonymous';
     el.addEventListener('ended', () => {
-      if (!this.enabled || !this.customActiveId) return;
+      if (el !== this.mediaEl || !this.enabled || !this.customActiveId) return;
       if (this.customRepeatOne) {
         el.currentTime = 0;
         el.play().catch(() => {});
@@ -908,7 +971,7 @@ class AmbientAudioEngine {
       }
     });
     this.mediaEl = el;
-    if (this.ctx && this.master) {
+    if (!stream && this.ctx && this.master) {
       try {
         this.mediaSource = this.ctx.createMediaElementSource(el);
         this.mediaGain = this.ctx.createGain();
@@ -920,7 +983,7 @@ class AmbientAudioEngine {
   }
 
   #playMediaTrack(track) {
-    this.#ensureMediaElement();
+    this.#ensureMediaElement(track.source === 'stream');
     if (!this.mediaEl) return;
     const currentId = this.mediaEl.dataset.trackId;
     if (currentId !== track.id) {
@@ -936,7 +999,12 @@ class AmbientAudioEngine {
       }
       this.mediaEl.dataset.trackId = track.id;
     }
-    this.mediaEl.play().catch(() => {});
+    const media = this.mediaEl;
+    media.play().catch(error => {
+      if (error.name === 'AbortError' || this.mediaEl !== media || this.customActiveId !== track.id || !this.enabled) return;
+      this.toggle(false);
+      toast(track.source === 'stream' ? 'Поток недоступен. Добавь пакет опенингов или MP3.' : 'Не удалось воспроизвести трек');
+    });
   }
 
   async playCustomTrack(id) {
