@@ -65,6 +65,9 @@ const mime={'.html':'text/html','.json':'application/json','.svg':'image/svg+xml
  const replacements=JSON.parse(fs.readFileSync(path.join(root,'assets/album/replacements.json'))).items;
  for(const size of [{width:1440,height:1080},{width:390,height:844},{width:320,height:568},{width:844,height:390}]){
   await p.setViewportSize(size);
+  const board = await p.locator("#board").boundingBox();
+  const album = await p.locator(".s-album").boundingBox();
+  assert.ok(Math.abs(board.x - album.x) < 1 && Math.abs(board.width - album.width) < 1, JSON.stringify({size, board, album}));
   for(const entry of replacements){
    await p.locator('.album-open').nth(entry.index).click();
    const image=p.locator('#albumViewerPhoto img');await image.evaluate(n=>n.decode());
