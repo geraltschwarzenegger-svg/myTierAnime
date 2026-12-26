@@ -856,6 +856,28 @@
       "width": 450,
       "height": 635,
       "bytes": 42818
+    },
+    {
+      "uid": 80,
+      "name": "Монстр",
+      "originalUrl": "https://geraltschwarzenegger-svg.github.io/myTierAnime/assets/covers/library/80.webp",
+      "sourceUrl": "https://image.tmdb.org/t/p/original/qbmuTRL5VtToDgRrm5GCUuKYC5i.jpg",
+      "source": "TMDB",
+      "file": "assets/covers/library/80.webp",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 145920
+    },
+    {
+      "uid": 81,
+      "name": "Повелитель",
+      "originalUrl": "https://geraltschwarzenegger-svg.github.io/myTierAnime/assets/covers/library/81.webp",
+      "sourceUrl": "https://image.tmdb.org/t/p/original/xe043rzY6M8iqjaK273DLTeniYm.jpg",
+      "source": "TMDB",
+      "file": "assets/covers/library/81.webp",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 261324
     }
   ]
 }

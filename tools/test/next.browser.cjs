@@ -42,6 +42,7 @@ const fixtures = [{
       const mobile = viewport.width < 600;
       const ctx = await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?2:1,reducedMotion:mobile?'reduce':'no-preference'});
       const page = await ctx.newPage(), errors = [];
+      if (!mobile) await page.addInitScript(()=>localStorage.setItem('anime-tierlist-quality-v1','detail'));
       page.on('pageerror',error=>errors.push(error.message));
       await page.addInitScript(()=>{
         window.violations=[];
@@ -61,9 +62,9 @@ const fixtures = [{
         const anime = {id:52991,name:'Sousou no Frieren',russian:'Фрирен',kind:'tv',episodes:28,aired_on:'2023-09-29'};
         return route.fulfill({headers,json:url.search ? [anime] : {...anime,duration:24}});
       });
-      await page.goto(base+'?release=5.3.134.71',{waitUntil:'domcontentloaded'});
-      await page.waitForFunction(()=>window.AstravaNext && document.querySelectorAll('#board .card').length === 77);
-      assert.match(await page.locator('.release-version').textContent(),/V5\.3\.134\.71/);
+      await page.goto(base+'?release=6.3',{waitUntil:'domcontentloaded'});
+      await page.waitForFunction(()=>window.AstravaNext && document.querySelectorAll('#board .card').length === 79);
+      assert.match(await page.locator('.release-version').textContent(),/V6\.3/);
       const click = locator => mobile ? locator.tap() : locator.click();
       await click(page.locator('#asOpen'));
       assert.equal(await page.locator('#asStudio .anext-bento-card').count(),6);
@@ -83,11 +84,11 @@ const fixtures = [{
       await click(page.locator('[data-anext-gacha]'));
       const deck = page.locator('.anext-gacha-dialog[open]');
       await deck.waitFor();
-      assert.match(await deck.locator('[data-gacha-status]').textContent(),/1 из 77/);
+      assert.match(await deck.locator('[data-gacha-status]').textContent(),/1 из 79/);
       assert.equal(await deck.locator('.anext-gacha-credit').textContent(),'made in Exovance');
       assert.equal(await deck.locator('.anext-gacha-back-made').textContent(),'Made in Exovance');
       assert.equal(await deck.locator('.anext-gacha-back-brand').textContent(),'ASTRAVA');
-      assert.equal(await deck.locator('[data-gacha-serial]').textContent(),'001 / 077');
+      assert.equal(await deck.locator('[data-gacha-serial]').textContent(),'001 / 079');
       assert.equal(await deck.locator('[data-gacha-pips]').textContent(),'✦✦✦✦✦✦✦✦');
       assert.equal(await deck.locator('[data-gacha-footer-rarity]').textContent(),'АБСОЛЮТНАЯ');
       const kanji=deck.locator('[data-gacha-kanji]');
@@ -278,13 +279,20 @@ const fixtures = [{
       else await page.mouse.click(x,y);
       assert.equal(await deck.locator('[data-gacha-flip]').getAttribute('aria-pressed'),'false');
       await click(deck.locator('[data-mode="album"]'));
-      assert.match(await deck.locator('[data-gacha-status]').textContent(),/1 из 18/);
+      assert.match(await deck.locator('[data-gacha-status]').textContent(),/1 из 19/);
       await click(deck.locator('[data-gacha-prev]'));
-      assert.match(await deck.locator('[data-gacha-status]').textContent(),/18 из 18 · Пять невест/);
+      assert.match(await deck.locator('[data-gacha-status]').textContent(),/19 из 19 · Монстр/);
+      assert.equal(await headline.textContent(),'Монстр');
+      assert.equal(await deck.locator('[data-gacha-art] img').evaluate(async image=>{
+        await image.decode();
+        return image.naturalWidth / image.naturalHeight;
+      }), 2);
+      await click(deck.locator('[data-gacha-prev]'));
+      assert.match(await deck.locator('[data-gacha-status]').textContent(),/18 из 19 · Пять невест/);
       assert.equal(await headline.textContent(),'Пять невест');
       assert.equal(await headline.locator('.anext-word').count(),2);
       assert.equal(await deck.locator('[data-gacha-art] img').evaluate(async image=>{await image.decode();return image.naturalWidth>100;}),true);
-      assert.equal(await deck.locator('[data-gacha-serial]').textContent(),'018 / 018');
+      assert.equal(await deck.locator('[data-gacha-serial]').textContent(),'018 / 019');
       if (mobile) {
         await page.emulateMedia({reducedMotion:'no-preference'});
         await page.waitForFunction(()=>document.querySelector('.anext-gacha-dialog[open]').classList.contains('is-living'));
@@ -313,9 +321,9 @@ const fixtures = [{
       await click(page.locator('#asOpen'));
       await click(page.locator('[data-anext-helix]'));
       const helix = page.locator('.anext-helix-dialog[open]');
-      assert.match(await helix.locator('[data-helix-caption]').textContent(),/из 77/);
+      assert.match(await helix.locator('[data-helix-caption]').textContent(),/из 79/);
       await click(helix.locator('[data-filter="A"]'));
-      assert.match(await helix.locator('[data-helix-caption]').textContent(),/из 26/);
+      assert.match(await helix.locator('[data-helix-caption]').textContent(),/из 27/);
       await helix.locator('input').fill('26');
       assert.match(await helix.locator('[data-helix-caption]').textContent(),/Баскетбол Куроко/);
       if (process.env.NEXT_SHOTS) await helix.screenshot({path:path.join(process.env.NEXT_SHOTS,'spiral-'+viewport.width+'.png')});
@@ -343,7 +351,7 @@ const fixtures = [{
       assert.equal(await page.locator('#fName').inputValue(),fixtures[0].title.english);
       assert.equal(await page.locator('#fWatchedList .wdate').inputValue(),'');
       await click(page.locator('#mSave'));
-      await page.waitForFunction(()=>state.tiers.find(t=>t.id==='A').items.length===27);
+      await page.waitForFunction(()=>state.tiers.find(t=>t.id==='A').items.length===28);
       assert.deepEqual(await page.evaluate(()=>state.tiers.find(t=>t.id==='A').items.at(-1).watched),[]);
       await click(page.locator('#asOpen'));
       await click(page.locator('[data-anext-import]'));
@@ -352,7 +360,7 @@ const fixtures = [{
       await page.waitForFunction(()=>document.querySelector('#overlay.show #fName')?.value==='Catalog Film');
       assert.equal(await page.locator('#fWatchedList .wdate').inputValue(),'30.11.2026');
       await click(page.locator('#mSave'));
-      await page.waitForFunction(()=>state.tiers.find(t=>t.id==='A').items.length===28);
+      await page.waitForFunction(()=>state.tiers.find(t=>t.id==='A').items.length===29);
       assert.equal(await page.evaluate(()=>state.tiers.find(t=>t.id==='A').items.at(-1).watched[0].duration.minutes),95);
       await click(page.locator('#asOpen'));
       await click(page.locator('[data-anext-import]'));
@@ -362,7 +370,7 @@ const fixtures = [{
       await click(catalog.getByRole('button',{name:'Открыть черновик: Фрирен',exact:true}));
       await page.waitForFunction(()=>document.querySelector('#overlay.show #fName')?.value==='Фрирен');
       await click(page.locator('#mSave'));
-      await page.waitForFunction(()=>state.tiers.find(t=>t.id==='A').items.length===29);
+      await page.waitForFunction(()=>state.tiers.find(t=>t.id==='A').items.length===30);
       assert.equal(await page.evaluate(()=>state.tiers.find(t=>t.id==='A').items.at(-1).watched[0].duration.episodes),28);
       assert.equal(await page.evaluate(()=>state.tiers.find(t=>t.id==='A').items.at(-1).watched[0].duration.sourceTitle),'Shikimori');
       assert.deepEqual(errors,[]);
@@ -373,15 +381,15 @@ const fixtures = [{
     const ctx = await browser.newContext({reducedMotion:'reduce'}), page = await ctx.newPage();
     await page.goto(base+'?pwa=online',{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>navigator.serviceWorker.controller);
-    await page.waitForFunction(()=>document.querySelectorAll('#board .card').length===77);
+    await page.waitForFunction(()=>document.querySelectorAll('#board .card').length===79);
     await page.evaluate(()=>caches.open('unrelated-site-test'));
     await ctx.setOffline(true);
     await page.goto(base+'?pwa=offline',{waitUntil:'domcontentloaded'});
-    await page.waitForFunction(()=>window.AstravaNext && document.querySelectorAll('#board .card').length===77);
+    await page.waitForFunction(()=>window.AstravaNext && document.querySelectorAll('#board .card').length===79);
     const ok = await page.evaluate(async()=>{
       const r = await fetch('data.json?t='+Date.now());
       const cached = await r.json();
-      return (await caches.keys()).includes('unrelated-site-test') && cached.state.tiers.flatMap(t=>t.items).length===77;
+      return (await caches.keys()).includes('unrelated-site-test') && cached.state.tiers.flatMap(t=>t.items).length===79;
     });
     assert.ok(ok,'Offline collection works with cache-busting query params');
     console.log('PASS service worker · fresh query-string navigation and published collection offline');

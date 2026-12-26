@@ -259,31 +259,16 @@ body[data-as-skin="pearl"] .toolbar {
   transform: translateY(-1px);
 }
 
-/* 6. Editorial Bento Masterpiece Album (.s-album) */
+/* 6. Masterpiece Album (.s-album) */
 .as-enabled .s-album {
   position: relative;
   overflow: hidden;
   border-radius: 26px;
-  padding: clamp(20px, 3vw, 34px);
+  padding: clamp(8px, 1.4vw, 22px);
   background:
     radial-gradient(ellipse 70% 50% at 50% 0%, rgba(233, 198, 125, 0.08), transparent 70%),
     var(--as-surface);
   box-shadow: 0 30px 80px -34px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-@media (min-width: 1120px) {
-  .as-enabled .s-album-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-  }
-  /* Curated panoramic flagship spreads in the 4-column Bento grid (total cells = 24 = 6 clean rows of 4!) */
-  .as-enabled .s-album-grid .album-frame:nth-child(1),
-  .as-enabled .s-album-grid .album-frame:nth-child(4),
-  .as-enabled .s-album-grid .album-frame:nth-child(10),
-  .as-enabled .s-album-grid .album-frame:nth-child(16),
-  .as-enabled .s-album-grid .album-frame:nth-child(17),
-  .as-enabled .s-album-grid .album-frame:nth-child(18) {
-    grid-column: span 2;
-  }
 }
 .as-enabled .s-album .album-frame {
   border-radius: 16px;
@@ -2603,6 +2588,11 @@ body.exporting .anext-cf-stage { display: none !important; }
 /* Portrait preview cover: luminous editorial stage + subtle pointer parallax; wide-cover untouched for tests */
 #preview:not(.wide-cover) .preview-imgwrap {
   height: clamp(208px, calc(var(--preview-vh, 100dvh) * 0.32), 304px);
+}
+#preview.full-poster .preview-imgwrap img {
+  object-fit: contain;
+  object-position: center;
+  transform: none !important;
 }
 #preview:not(.wide-cover) .preview-imgwrap img {
   transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);

@@ -77,11 +77,11 @@ test('frontend and server share the same duration math; old dates and imported t
 test('both published JSON snapshots match, validate and sum once to the documented total',()=>{
  assert.equal(read('data.json'),read('anime-tierlist-2026-10-11.json'));
  const state=JSON.parse(read('data.json')).state;assert.equal(validateState(state),null);
- const total=collectionWatchTime(state);assert.equal(total.minutes,47348);assert.equal(total.completeItems,77);assert.equal(total.unknownItems,0);
+ const total=collectionWatchTime(state);assert.equal(total.minutes,50333);assert.equal(total.completeItems,79);assert.equal(total.unknownItems,0);
  const all=state.tiers.flatMap(t=>t.items);
- assert.deepEqual(Object.fromEntries(state.tiers.map(t=>[t.id,t.items.length])),{S:18,A:26,B:18,C:15});
- assert.equal(all.reduce((n,i)=>n+i.watched.length,0),100);
- assert.equal(state.nextUid,80);
+ assert.deepEqual(Object.fromEntries(state.tiers.map(t=>[t.id,t.items.length])),{S:19,A:27,B:18,C:15});
+ assert.equal(all.reduce((n,i)=>n+i.watched.length,0),114);
+ assert.equal(state.nextUid,82);
  for(const [uid,tier,dates] of [[72,'S',['05.11.2026','06.11.2026']],[73,'A',['07.11.2026','08.11.2026']],[74,'B',['10.11.2026']],[75,'B',['12.11.2026']],[76,'A',['17.11.2026','19.11.2026']],[77,'S',['12.11.2026','13.11.2026','17.11.2026']],[78,'S',['23.11.2026','24.11.2026','25.11.2026']],[79,'A',['26.11.2026','27.11.2026','29.11.2026']]]){
   const item=all.find(i=>i.uid===uid);assert.ok(item,'new title '+uid);
   assert.ok(state.tiers.find(t=>t.id===tier).items.includes(item),'tier for '+uid);
@@ -115,7 +115,7 @@ test('both published JSON snapshots match, validate and sum once to the document
  assert.equal(itemWatchTime(all.find(i=>i.uid===21)).minutes,36*23);
  const added=all.find(i=>i.uid===70);assert.equal(watchMinutes(added.watched[0]),264);assert.equal(added.watched[0].date,'24.10.2026');assert.equal(added.watched[0].duration.episodes,11);assert.equal(added.watched[0].duration.episodeMinutes,24);
  assert.ok(state.tiers.find(t=>t.id==='A').items.includes(added));
- const catalogData=JSON.parse(read('assets/catalog/watchtime.json'));assert.equal(catalogData.items.length,77);
+ const catalogData=JSON.parse(read('assets/catalog/watchtime.json'));assert.equal(catalogData.items.length,79);
  assert.deepEqual(JSON.parse(source.match(/const WATCHTIME_CATALOG = (\[.*?\]);\n/s)[1]),catalogData.items,'runtime catalog and documented catalog stay synchronized');
  for(const entry of catalogData.items){
   for(const option of entry.options)assert.equal(watchDurationIssue(option.duration),null,entry.name);
@@ -123,4 +123,24 @@ test('both published JSON snapshots match, validate and sum once to the document
  }
  assert.equal(catalogData.items.find(i=>i.uid===2).parts.reduce((n,p)=>n+p.episodes,0),89);
  assert.equal(catalogData.items.find(i=>i.uid===61).parts.length,6,'Mugen Train TV version must not double-count the film');
+});
+
+test('6.3 counts only the new episodes between progress marks and all four Overlord seasons',()=>{
+ const state=JSON.parse(read('data.json')).state;
+ const monster=state.tiers.find(t=>t.id==='S').items.find(i=>i.name==='Монстр');
+ const overlord=state.tiers.find(t=>t.id==='A').items.find(i=>i.name==='Повелитель');
+ const days=[10,12,14,15,16,17,18,19,20,21,22,23,24];
+ const totals=[7,13,19,24,25,31,37,39,42,52,62,70,74];
+ assert.deepEqual(monster.watched.map(w=>[w.date,w.label,w.duration.episodes,watchMinutes(w)]),
+   days.map((d,i)=>{
+     const n=totals[i]-(totals[i-1]||0);
+     return [d+'.12.2026',totals[i]+'/74',n,24*n];
+   }));
+ assert.equal(itemWatchTime(monster).minutes,1776);
+ assert.equal(overlord.watched.length,1);
+ assert.equal(overlord.watched[0].date,'15.06.2026');
+ assert.match(overlord.watched[0].label,/52 серии.*приблизительная/);
+ const parts=JSON.parse(read('assets/catalog/watchtime.json')).items.find(i=>i.uid===overlord.uid).parts;
+ assert.deepEqual(parts.map(p=>[p.episodes,p.episodeMinutes]),[[13,24],[13,23],[13,23],[13,23]]);
+ assert.equal(itemWatchTime(overlord).minutes,1209);
 });

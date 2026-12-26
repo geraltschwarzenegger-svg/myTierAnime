@@ -4330,6 +4330,139 @@
       "notes": [
         "Первый сезон просмотрен за два дня: серии 1–13 и 14–25."
       ]
+    },
+    {
+      "uid": 80,
+      "name": "Монстр",
+      "options": [
+        {
+          "label": "1 сезон · 74 × 24 мин",
+          "duration": {
+            "mode": "episodes",
+            "basis": "catalog",
+            "episodes": 74,
+            "episodeMinutes": 24,
+            "sourceUrl": "https://myanimelist.net/anime/19",
+            "sourceTitle": "MyAnimeList",
+            "scopeLabel": "1 сезон"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "1 сезон",
+          "title": "1 сезон / 74 серий",
+          "url": "https://myanimelist.net/anime/19",
+          "episodes": 74,
+          "episodeMinutes": 24,
+          "totalMinutes": 1776,
+          "film": false
+        }
+      ]
+    },
+    {
+      "uid": 81,
+      "name": "Повелитель",
+      "options": [
+        {
+          "label": "1–4 сезоны · 52 серии",
+          "duration": {
+            "mode": "total",
+            "basis": "catalog",
+            "minutes": 1209,
+            "sourceUrl": "https://github.com/geraltschwarzenegger-svg/myTierAnime/blob/main/docs/watchtime-sources.md",
+            "sourceTitle": "MyAnimeList · 4 сезона",
+            "scopeLabel": "1–4 сезоны · 52 серии",
+            "note": "13 × 24 мин + 39 × 23 мин. Дата приблизительная."
+          }
+        },
+        {
+          "label": "1 сезон · 13 × 24 мин",
+          "duration": {
+            "mode": "episodes",
+            "basis": "catalog",
+            "episodes": 13,
+            "episodeMinutes": 24,
+            "sourceUrl": "https://myanimelist.net/anime/29803",
+            "sourceTitle": "MyAnimeList",
+            "scopeLabel": "1 сезон"
+          }
+        },
+        {
+          "label": "2 сезон · 13 × 23 мин",
+          "duration": {
+            "mode": "episodes",
+            "basis": "catalog",
+            "episodes": 13,
+            "episodeMinutes": 23,
+            "sourceUrl": "https://myanimelist.net/anime/35073",
+            "sourceTitle": "MyAnimeList",
+            "scopeLabel": "2 сезон"
+          }
+        },
+        {
+          "label": "3 сезон · 13 × 23 мин",
+          "duration": {
+            "mode": "episodes",
+            "basis": "catalog",
+            "episodes": 13,
+            "episodeMinutes": 23,
+            "sourceUrl": "https://myanimelist.net/anime/37675",
+            "sourceTitle": "MyAnimeList",
+            "scopeLabel": "3 сезон"
+          }
+        },
+        {
+          "label": "4 сезон · 13 × 23 мин",
+          "duration": {
+            "mode": "episodes",
+            "basis": "catalog",
+            "episodes": 13,
+            "episodeMinutes": 23,
+            "sourceUrl": "https://myanimelist.net/anime/48895",
+            "sourceTitle": "MyAnimeList",
+            "scopeLabel": "4 сезон"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "1 сезон",
+          "title": "1 сезон / 13 серий",
+          "url": "https://myanimelist.net/anime/29803",
+          "episodes": 13,
+          "episodeMinutes": 24,
+          "totalMinutes": 312,
+          "film": false
+        },
+        {
+          "label": "2 сезон",
+          "title": "2 сезон / 13 серий",
+          "url": "https://myanimelist.net/anime/35073",
+          "episodes": 13,
+          "episodeMinutes": 23,
+          "totalMinutes": 299,
+          "film": false
+        },
+        {
+          "label": "3 сезон",
+          "title": "3 сезон / 13 серий",
+          "url": "https://myanimelist.net/anime/37675",
+          "episodes": 13,
+          "episodeMinutes": 23,
+          "totalMinutes": 299,
+          "film": false
+        },
+        {
+          "label": "4 сезон",
+          "title": "4 сезон / 13 серий",
+          "url": "https://myanimelist.net/anime/48895",
+          "episodes": 13,
+          "episodeMinutes": 23,
+          "totalMinutes": 299,
+          "film": false
+        }
+      ]
     }
   ],
   "updatedAt": "2026-12-02"

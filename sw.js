@@ -1,6 +1,6 @@
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = `astrava-pwa:${SCOPE.pathname}:`;
-const CACHE = PREFIX + '5.3.134.71-collector';
+const CACHE = PREFIX + '6.3-collector';
 const root = new URL('./',SCOPE).href;
 const home = new URL('index.html',SCOPE).href;
 const snapshot = new URL('data.json',SCOPE).href;
@@ -34,7 +34,7 @@ self.addEventListener('activate', event => {
 async function fromNetwork(request,key) {
   const cache = await caches.open(CACHE);
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, {cache:'no-store'});
     if (response.ok && response.type === 'basic' &&
         (key !== snapshot || (response.headers.get('content-type') || '').includes('json'))) {
       try { await cache.put(key,response.clone()); } catch { /* Network response remains available even with a full cache. */ }
@@ -51,7 +51,7 @@ async function staticAsset(request) {
   const cached = await cache.match(request);
   if (cached) return cached;
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, {cache:'no-store'});
     if (response.ok && response.type === 'basic') {
       try { await cache.put(request,response.clone()); } catch {}
     }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-26",
   "items": [
     {
       "index": 13,
@@ -83,6 +83,17 @@
       "sourceUrl": "https://sun9-8.vkuserphoto.ru/s/v1/ig2/sQ91q5cykgNYQNYUslm7hmZUWsljAnmiwNk2XT2kIABv6nbvtn40CNEnabekk8BeYDhcl4Vg8y2gIZ8fz0-hfuQ9ypdwZg.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x270,540x304,640x360,720x405,1080x608,1280x720,1440x810,1672x941&from=bu&cs=1672x0",
       "originalSha256": "b0fba406dad0b53df35462c3a79e4c71b4cf0a910686ac29ccb894261fec0e63",
       "sha256": "8eebdf41367062dd0db55c64892627ca251c3b37d17e019f4bd053389c34934d"
+    },
+    {
+      "index": 18,
+      "title": "Монстр",
+      "file": "assets/album/monster.webp",
+      "width": 1920,
+      "height": 960,
+      "alt": "Доктор Тэнма на одном колене целится в Йохана на фоне закатного неба.",
+      "bytes": 562884,
+      "sourceUrl": "https://image.tmdb.org/t/p/original/w0ghBLsJ9depYQ7VUOJYBXlRAjN.jpg",
+      "sha256": "d4a418fc7d48edde8b7c810be77f0500e4f2c55d4662b82292985da0dcef1479"
     }
   ]
 }

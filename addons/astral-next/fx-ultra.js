@@ -554,7 +554,12 @@ class CollectorArtGL {
       if (token !== this.#loadToken) return;
       const gl = this.#gl;
       // Fit image inside 2:3 or 16:9 canvas with blurred backdrop + optional 3-in-1 album spritesheet crop
-      const cw = 512, ch = Math.round(cw * (this.#canvas.clientHeight || 480) / Math.max(1, this.#canvas.clientWidth || 320));
+      // The canvas is hidden while loading. Measure the visible art layer,
+      // otherwise a landscape photo is prepared for a portrait texture.
+      const layer = this.#canvas.parentElement;
+      const layerWidth = layer.clientWidth || 320;
+      const layerHeight = layer.clientHeight || (typeof source === 'string' ? 480 : 180);
+      const cw = 512, ch = Math.round(cw * layerHeight / layerWidth);
       const off = document.createElement('canvas');
       off.width = cw;
       off.height = Math.max(256, Math.min(768, ch));
@@ -593,8 +598,8 @@ class CollectorArtGL {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, lenti);
 
       const dpr = Math.min(devicePixelRatio || 1, 2);
-      const rw = Math.round((this.#canvas.clientWidth || 320) * dpr);
-      const rh = Math.round((this.#canvas.clientHeight || 480) * dpr);
+      const rw = Math.round(layerWidth * dpr);
+      const rh = Math.round(layerHeight * dpr);
       if (rw > 0 && rh > 0) {
         this.#canvas.width = rw;
         this.#canvas.height = rh;

@@ -2,7 +2,7 @@
   "app": "anime-tierlist",
   "v": 2,
   "schema": 4,
-  "savedAt": "2026-12-02T11:01:43.906Z",
+  "savedAt": "2026-12-26T10:00:00.000Z",
   "state": {
     "schema": 4,
     "tiers": [
@@ -594,6 +594,185 @@
               }
             ],
             "sticker": "dress-up-heart"
+          },
+          {
+            "uid": 80,
+            "name": "Монстр",
+            "cover": "https://geraltschwarzenegger-svg.github.io/myTierAnime/assets/covers/library/80.webp",
+            "fav": false,
+            "reaction": null,
+            "watched": [
+              {
+                "date": "10.12.2026",
+                "label": "7/74",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 7,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/19",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 1–7"
+                }
+              },
+              {
+                "date": "12.12.2026",
+                "label": "13/74",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 6,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/19",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 8–13"
+                }
+              },
+              {
+                "date": "14.12.2026",
+                "label": "19/74",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 6,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/19",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 14–19"
+                }
+              },
+              {
+                "date": "15.12.2026",
+                "label": "24/74",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 5,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/19",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 20–24"
+                }
+              },
+              {
+                "date": "16.12.2026",
+                "label": "25/74",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 1,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/19",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серия 25"
+                }
+              },
+              {
+                "date": "17.12.2026",
+                "label": "31/74",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 6,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/19",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 26–31"
+                }
+              },
+              {
+                "date": "18.12.2026",
+                "label": "37/74",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 6,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/19",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 32–37"
+                }
+              },
+              {
+                "date": "19.12.2026",
+                "label": "39/74",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 2,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/19",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 38–39"
+                }
+              },
+              {
+                "date": "20.12.2026",
+                "label": "42/74",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 3,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/19",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 40–42"
+                }
+              },
+              {
+                "date": "21.12.2026",
+                "label": "52/74",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 10,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/19",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 43–52"
+                }
+              },
+              {
+                "date": "22.12.2026",
+                "label": "62/74",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 10,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/19",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 53–62"
+                }
+              },
+              {
+                "date": "23.12.2026",
+                "label": "70/74",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 8,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/19",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 63–70"
+                }
+              },
+              {
+                "date": "24.12.2026",
+                "label": "74/74",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 4,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/19",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 71–74"
+                }
+              }
+            ],
+            "sticker": "s-titan-cry"
           }
         ]
       },
@@ -1347,6 +1526,29 @@
               }
             ],
             "sticker": "s-classroom-bolt"
+          },
+          {
+            "uid": 81,
+            "name": "Повелитель",
+            "cover": "https://geraltschwarzenegger-svg.github.io/myTierAnime/assets/covers/library/81.webp",
+            "fav": false,
+            "reaction": null,
+            "watched": [
+              {
+                "date": "15.06.2026",
+                "label": "1–4 сезоны · 52 серии · дата приблизительная",
+                "duration": {
+                  "mode": "total",
+                  "basis": "catalog",
+                  "minutes": 1209,
+                  "sourceUrl": "https://github.com/geraltschwarzenegger-svg/myTierAnime/blob/main/docs/watchtime-sources.md",
+                  "sourceTitle": "MyAnimeList · 4 сезона",
+                  "scopeLabel": "1–4 сезоны · 52 серии",
+                  "note": "13 × 24 мин + 39 × 23 мин. Дата приблизительная."
+                }
+              }
+            ],
+            "sticker": "s-shadow-fire"
           }
         ]
       },
@@ -2141,6 +2343,6 @@
         ]
       }
     ],
-    "nextUid": 80
+    "nextUid": 82
   }
 }
