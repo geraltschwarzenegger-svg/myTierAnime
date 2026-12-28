@@ -1,4 +1,4 @@
-/* node tools/test/collection63.browser.cjs [URL] — checks the actual runtime and deployed files. */
+/* node tools/test/collection.browser.cjs [URL] — checks the actual runtime and deployed files. */
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const {chromium} = require('playwright');
@@ -23,14 +23,23 @@ const progress = [[10,7],[12,13],[14,19],[15,24],[16,25],[17,31],[18,37],[19,39]
    const select=selector=>page.locator(selector);
    const click=selector=>mobile?select(selector).tap():select(selector).click();
    await page.goto(url,{waitUntil:'domcontentloaded'});
-   await page.waitForFunction(()=>window.AstravaNext && document.querySelectorAll('#board .card').length===79);
+   await page.waitForFunction(()=>window.AstravaNext && document.querySelectorAll('#board .card').length===81);
    assert.equal(await select('.release-version b').textContent(),'V5.4.0');
-   assert.equal(await select('#watchTimeTotal').textContent(),'≈ 838 часов 53 минуты');
-   assert.equal(await page.evaluate(()=>historyEntries().dated.length),114);
-   assert.match(await select('.recent-card').first().getAttribute('aria-label'), /Монстр.*24\.12\.2026/);
+   assert.equal(await select('#watchTimeTotal').textContent(),'≈ 848 часов 5 минут');
+   assert.equal(await page.evaluate(()=>historyEntries().dated.length),121);
+   assert.match(await select('.recent-card').first().getAttribute('aria-label'), /Свадьба светлячков.*28\.12\.2026/);
    await click('#historyBtn');
    assert.equal(await select('#fxGear').isVisible(),false);
    await click('#calendarLatest');
+   for (const [day, marks] of [['03',[[83,6]]],['04',[[82,2],[83,9]]],['07',[[82,6]]],['08',[[82,11]]],['09',[[82,12]]],['28',[[83,12]]]]) {
+     await click('[data-day="2026-12-'+day+'"]');
+     for(const [uid,end] of marks){
+       const row=select('.history-entry[data-uid="'+uid+'"]');
+       assert.equal(await row.count(),1);
+       assert.ok((await row.textContent()).includes(end+'/12'));
+     }
+   }
+   await shot('firefly');
    let last=0;
    for(const [day,end] of progress){
      await click('[data-day="2026-12-'+day+'"]');
@@ -47,14 +56,14 @@ const progress = [[10,7],[12,13],[14,19],[15,24],[16,25],[17,31],[18,37],[19,39]
    await shot('june');
    await click('#historyClose');
    console.log(width,'calendar and totals passed');
-   for(const uid of [80,81]){
+   for(const uid of [80,81,82,83]){
      const card='.card[data-uid="'+uid+'"]';
      await select(card).scrollIntoViewIfNeeded();
      const check=async selector=>{
        const img=select(selector).first();
        await page.waitForFunction(s=>document.querySelector(s)?.naturalWidth>0,selector);
        await img.evaluate(i=>i.decode());
-       assert.deepEqual(await img.evaluate(i=>[i.naturalWidth,i.naturalHeight]),[1000,1500]);
+       assert.deepEqual(await img.evaluate(i=>[i.naturalWidth,i.naturalHeight]),uid===82?[404,600]:uid===83?[425,600]:[1000,1500]);
        assert.ok((await img.getAttribute('src')).endsWith('/'+uid+'.webp'));
      };
      await check(card+' img');

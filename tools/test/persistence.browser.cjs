@@ -43,7 +43,7 @@ older.state.tiers[0].label = 'Мои любимые';
       return fs.existsSync(target) ? route.fulfill({path:target}) : route.fulfill({status:404});
     });
     await p.goto(base, {waitUntil:'domcontentloaded'});
-    await p.waitForFunction(() => readOnly && published?.count === 79);
+    await p.waitForFunction(() => readOnly && published?.count === 81);
     const open = async (env, personal) => {
       await p.evaluate(async ({env, key, personal}) => {
         await idb.set('state', JSON.stringify(env));
@@ -52,7 +52,7 @@ older.state.tiers[0].label = 'Мои любимые';
         localStorage.setItem(key + ':viewings-2026-12-02', '1');
       }, {env, key, personal});
       await p.reload({waitUntil:'domcontentloaded'});
-      await p.waitForFunction(() => published?.count === 79);
+      await p.waitForFunction(() => published?.count === 81);
       await p.waitForLoadState('load');
     };
 
@@ -63,11 +63,11 @@ older.state.tiers[0].label = 'Мои любимые';
       return {state, local:readLS().state, mirror:readEnvelope(await idb.get('state')).state};
     });
     for (const copy of Object.values(migrated)) {
-      assert.equal(items(copy).length, 79);
-      assert.equal(copy.nextUid, 82);
+      assert.equal(items(copy).length, 81);
+      assert.equal(copy.nextUid, 84);
       assert.deepEqual(title(copy, 44), before);
       assert.equal(copy.tiers[0].label, 'Мои любимые');
-      for (const uid of [80,81]) assert.deepEqual(title(copy, uid).watched, title(published.state, uid).watched);
+      for (const uid of [80,81,82,83]) assert.deepEqual(title(copy, uid).watched, title(published.state, uid).watched);
     }
     await p.locator('#historyBtn').click();
     await p.locator('#historyDatedTab').click();
@@ -76,7 +76,7 @@ older.state.tiers[0].label = 'Мои любимые';
     // User deletions following an upgrade remain deleted.
     await p.evaluate(async () => {findItem(80).item.watched.pop();save();await flushMirrors();});
     await p.reload({waitUntil:'load'});
-    await p.waitForFunction(() => published?.count === 79);
+    await p.waitForFunction(() => published?.count === 81);
     assert.equal(await p.evaluate(() => findItem(80).item.watched.length), 12);
 
     // Switch from public view to a newer edited local copy with both new IDs occupied.
@@ -91,13 +91,26 @@ older.state.tiers[0].label = 'Мои любимые';
     await open(edited, false);
     assert.equal(await p.evaluate(() => readLS().state.nextUid), 82);
     const copy = await p.evaluate(async () => {await openPersonalCollection();await flushMirrors();return readLS().state;});
-    assert.equal(items(copy).length, 80);
+    assert.equal(items(copy).length, 82);
     assert.equal(title(copy,80).name, 'Моё аниме');
     assert.equal(title(copy,81).watched.length, 13);
     assert.deepEqual(title(copy,81).watched[0], manual);
     assert.equal(title(copy,81).cover, 'https://example.org/monster.webp');
-    assert.equal(title(copy,82).name, 'Повелитель');
-    assert.equal(copy.nextUid, 83);
+    assert.equal(title(copy,84).name, 'Повелитель');
+    assert.equal(copy.nextUid, 85);
+
+    // A copy updated on 24 December may have personal edits and an intentional deletion.
+    const lastRelease = structuredClone(published);
+    lastRelease.state.watchRelease = '2026-12-24';
+    for(const tier of lastRelease.state.tiers) tier.items = tier.items.filter(i=>i.uid<82);
+    title(lastRelease.state,80).watched.pop();
+    lastRelease.state.nextUid=82;
+    await open(lastRelease,true);
+    await p.waitForFunction(()=>findItem(83)?.item.watched.length===3);
+    const latest=await p.evaluate(()=>readLS().state);
+    assert.equal(title(latest,80).watched.length,12);
+    assert.equal(latest.watchRelease,'2026-12-28');
+    for(const uid of [82,83]) assert.deepEqual(title(latest,uid).watched,title(published.state,uid).watched);
 
     const unrelated = structuredClone(older);
     unrelated.state.tiers.forEach(t => t.items.splice(1));

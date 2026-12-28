@@ -1,6 +1,6 @@
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = `astrava-pwa:${SCOPE.pathname}:`;
-const CACHE = PREFIX + '5.4.0-collector';
+const CACHE = PREFIX + '5.4.0-20261228';
 const root = new URL('./',SCOPE).href;
 const home = new URL('index.html',SCOPE).href;
 const snapshot = new URL('data.json',SCOPE).href;

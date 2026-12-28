@@ -14,7 +14,7 @@ const url=process.argv[2]||'http://127.0.0.1:8078/';
     page.on('pageerror',err=>errors.push(err.message));
     const tap=selector=>page.locator(selector).tap();
     await page.goto(url,{waitUntil:'domcontentloaded'});
-    await page.waitForFunction(()=>window.AstravaNext&&document.querySelectorAll('.card').length===79);
+    await page.waitForFunction(()=>window.AstravaNext&&document.querySelectorAll('.card').length===81);
     assert.equal(await page.locator('.release-version b').textContent(),'V5.4.0');
     await tap('#watchTimeOpen');
     await tap('#watchTimeOwn');
@@ -39,7 +39,7 @@ const url=process.argv[2]||'http://127.0.0.1:8078/';
     assert.equal(await second.locator('.wauto').isChecked(),false);
     await tap('#mSave');
     await page.waitForFunction(()=>findItem(80).item.watched.length===15);
-    assert.equal(await page.evaluate(()=>collectionWatchTime(state).minutes),50333+168+126);
+    assert.equal(await page.evaluate(()=>collectionWatchTime(state).minutes),50885+168+126);
     assert.deepEqual(errors,[]);
     console.log('PASS mobile progress, repeat viewings, manual override and total');
   } finally {await browser.close()}

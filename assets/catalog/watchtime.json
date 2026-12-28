@@ -4463,6 +4463,64 @@
           "film": false
         }
       ]
+    },
+    {
+      "uid": 82,
+      "name": "Необъятный океан",
+      "options": [
+        {
+          "label": "1 сезон · 12 × 24 мин",
+          "duration": {
+            "mode": "episodes",
+            "basis": "catalog",
+            "episodes": 12,
+            "episodeMinutes": 24,
+            "sourceUrl": "https://myanimelist.net/anime/37105",
+            "sourceTitle": "MyAnimeList",
+            "scopeLabel": "1 сезон"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "1 сезон",
+          "title": "1 сезон / 12 серий",
+          "url": "https://myanimelist.net/anime/37105",
+          "episodes": 12,
+          "episodeMinutes": 24,
+          "totalMinutes": 288,
+          "film": false
+        }
+      ]
+    },
+    {
+      "uid": 83,
+      "name": "Свадьба светлячков",
+      "options": [
+        {
+          "label": "1 сезон · 12 × 22 мин",
+          "duration": {
+            "mode": "episodes",
+            "basis": "catalog",
+            "episodes": 12,
+            "episodeMinutes": 22,
+            "sourceUrl": "https://myanimelist.net/anime/63293",
+            "sourceTitle": "MyAnimeList",
+            "scopeLabel": "1 сезон"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "1 сезон",
+          "title": "1 сезон / 12 серий",
+          "url": "https://myanimelist.net/anime/63293",
+          "episodes": 12,
+          "episodeMinutes": 22,
+          "totalMinutes": 264,
+          "film": false
+        }
+      ]
     }
   ],
   "updatedAt": "2026-12-02"

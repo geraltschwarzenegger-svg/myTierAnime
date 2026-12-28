@@ -878,6 +878,28 @@
       "width": 1000,
       "height": 1500,
       "bytes": 261324
+    },
+    {
+      "uid": 82,
+      "name": "Необъятный океан",
+      "originalUrl": "https://geraltschwarzenegger-svg.github.io/myTierAnime/assets/covers/library/82.webp",
+      "sourceUrl": "https://cdn.myanimelist.net/images/anime/1302/94882l.jpg",
+      "source": "MyAnimeList",
+      "file": "assets/covers/library/82.webp",
+      "width": 404,
+      "height": 600,
+      "bytes": 70494
+    },
+    {
+      "uid": 83,
+      "name": "Свадьба светлячков",
+      "originalUrl": "https://geraltschwarzenegger-svg.github.io/myTierAnime/assets/covers/library/83.webp",
+      "sourceUrl": "https://cdn.myanimelist.net/images/anime/1172/159893l.jpg",
+      "source": "MyAnimeList",
+      "file": "assets/covers/library/83.webp",
+      "width": 425,
+      "height": 600,
+      "bytes": 81152
     }
   ]
 }

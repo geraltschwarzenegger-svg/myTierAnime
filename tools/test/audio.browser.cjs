@@ -48,7 +48,7 @@ async function serve(route) {
       const press = locator => mobile ? locator.tap() : locator.click();
       const navigate = async () => {
         await page.goto(base + '?audio-toggle=' + (process.argv[3] || 'check'), { waitUntil: 'domcontentloaded' });
-        await page.waitForFunction(() => window.AstravaNext && document.querySelectorAll('#board .card').length === 79);
+        await page.waitForFunction(() => window.AstravaNext && document.querySelectorAll('#board .card').length === 81);
       };
       const settings = page.locator('#astravaSettingsDialog');
       const toggle = settings.getByRole('switch', { name: 'Фоновая музыка' });
@@ -88,7 +88,7 @@ async function serve(route) {
       await expectAudio(false);
       assert.equal(await page.locator('#navMusicPill').getAttribute('aria-pressed'), 'false');
       await page.reload({ waitUntil: 'domcontentloaded' });
-      await page.waitForFunction(() => window.AstravaNext && document.querySelectorAll('#board .card').length === 79);
+      await page.waitForFunction(() => window.AstravaNext && document.querySelectorAll('#board .card').length === 81);
       await openSettings();
       await expectAudio(false);
       assert.equal(await page.evaluate(() => AstravaNext.audio.autoPlay), false);

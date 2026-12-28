@@ -17,7 +17,7 @@ const pack=process.argv[3];
     const tracks=page.locator('[data-custom-track^="opening:"]');
     async function open(){
       await page.goto(url,{waitUntil:'domcontentloaded'});
-      await page.waitForFunction(()=>window.AstravaNext&&document.querySelectorAll('.card').length===79);
+      await page.waitForFunction(()=>window.AstravaNext&&document.querySelectorAll('.card').length===81);
       await page.locator('#asOpen').click();
       await page.locator('[data-anext-open-settings]').click();
       await tracks.first().waitFor();

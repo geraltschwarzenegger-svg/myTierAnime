@@ -63,7 +63,7 @@ const fixtures = [{
         return route.fulfill({headers,json:url.search ? [anime] : {...anime,duration:24}});
       });
       await page.goto(base+'?release=5.4.0',{waitUntil:'domcontentloaded'});
-      await page.waitForFunction(()=>window.AstravaNext && document.querySelectorAll('#board .card').length === 79);
+      await page.waitForFunction(()=>window.AstravaNext && document.querySelectorAll('#board .card').length === 81);
       assert.match(await page.locator('.release-version').textContent(),/V5\.4\.0/);
       const click = locator => mobile ? locator.tap() : locator.click();
       await click(page.locator('#asOpen'));
@@ -84,11 +84,11 @@ const fixtures = [{
       await click(page.locator('[data-anext-gacha]'));
       const deck = page.locator('.anext-gacha-dialog[open]');
       await deck.waitFor();
-      assert.match(await deck.locator('[data-gacha-status]').textContent(),/1 из 79/);
+      assert.match(await deck.locator('[data-gacha-status]').textContent(),/1 из 81/);
       assert.equal(await deck.locator('.anext-gacha-credit').textContent(),'made in Exovance');
       assert.equal(await deck.locator('.anext-gacha-back-made').textContent(),'Made in Exovance');
       assert.equal(await deck.locator('.anext-gacha-back-brand').textContent(),'ASTRAVA');
-      assert.equal(await deck.locator('[data-gacha-serial]').textContent(),'001 / 079');
+      assert.equal(await deck.locator('[data-gacha-serial]').textContent(),'001 / 081');
       assert.equal(await deck.locator('[data-gacha-pips]').textContent(),'✦✦✦✦✦✦✦✦');
       assert.equal(await deck.locator('[data-gacha-footer-rarity]').textContent(),'АБСОЛЮТНАЯ');
       const kanji=deck.locator('[data-gacha-kanji]');
@@ -321,9 +321,9 @@ const fixtures = [{
       await click(page.locator('#asOpen'));
       await click(page.locator('[data-anext-helix]'));
       const helix = page.locator('.anext-helix-dialog[open]');
-      assert.match(await helix.locator('[data-helix-caption]').textContent(),/из 79/);
+      assert.match(await helix.locator('[data-helix-caption]').textContent(),/из 81/);
       await click(helix.locator('[data-filter="A"]'));
-      assert.match(await helix.locator('[data-helix-caption]').textContent(),/из 27/);
+      assert.match(await helix.locator('[data-helix-caption]').textContent(),/из 29/);
       await helix.locator('input').fill('26');
       assert.match(await helix.locator('[data-helix-caption]').textContent(),/Баскетбол Куроко/);
       if (process.env.NEXT_SHOTS) await helix.screenshot({path:path.join(process.env.NEXT_SHOTS,'spiral-'+viewport.width+'.png')});
@@ -351,7 +351,7 @@ const fixtures = [{
       assert.equal(await page.locator('#fName').inputValue(),fixtures[0].title.english);
       assert.equal(await page.locator('#fWatchedList .wdate').inputValue(),'');
       await click(page.locator('#mSave'));
-      await page.waitForFunction(()=>state.tiers.find(t=>t.id==='A').items.length===28);
+      await page.waitForFunction(()=>state.tiers.find(t=>t.id==='A').items.length===30);
       assert.deepEqual(await page.evaluate(()=>state.tiers.find(t=>t.id==='A').items.at(-1).watched),[]);
       await click(page.locator('#asOpen'));
       await click(page.locator('[data-anext-import]'));
@@ -360,7 +360,7 @@ const fixtures = [{
       await page.waitForFunction(()=>document.querySelector('#overlay.show #fName')?.value==='Catalog Film');
       assert.equal(await page.locator('#fWatchedList .wdate').inputValue(),'30.11.2026');
       await click(page.locator('#mSave'));
-      await page.waitForFunction(()=>state.tiers.find(t=>t.id==='A').items.length===29);
+      await page.waitForFunction(()=>state.tiers.find(t=>t.id==='A').items.length===31);
       assert.equal(await page.evaluate(()=>state.tiers.find(t=>t.id==='A').items.at(-1).watched[0].duration.minutes),95);
       await click(page.locator('#asOpen'));
       await click(page.locator('[data-anext-import]'));
@@ -370,7 +370,7 @@ const fixtures = [{
       await click(catalog.getByRole('button',{name:'Открыть черновик: Фрирен',exact:true}));
       await page.waitForFunction(()=>document.querySelector('#overlay.show #fName')?.value==='Фрирен');
       await click(page.locator('#mSave'));
-      await page.waitForFunction(()=>state.tiers.find(t=>t.id==='A').items.length===30);
+      await page.waitForFunction(()=>state.tiers.find(t=>t.id==='A').items.length===32);
       assert.equal(await page.evaluate(()=>state.tiers.find(t=>t.id==='A').items.at(-1).watched[0].duration.episodes),28);
       assert.equal(await page.evaluate(()=>state.tiers.find(t=>t.id==='A').items.at(-1).watched[0].duration.sourceTitle),'Shikimori');
       assert.deepEqual(errors,[]);
@@ -381,15 +381,15 @@ const fixtures = [{
     const ctx = await browser.newContext({reducedMotion:'reduce'}), page = await ctx.newPage();
     await page.goto(base+'?pwa=online',{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>navigator.serviceWorker.controller);
-    await page.waitForFunction(()=>document.querySelectorAll('#board .card').length===79);
+    await page.waitForFunction(()=>document.querySelectorAll('#board .card').length===81);
     await page.evaluate(()=>caches.open('unrelated-site-test'));
     await ctx.setOffline(true);
     await page.goto(base+'?pwa=offline',{waitUntil:'domcontentloaded'});
-    await page.waitForFunction(()=>window.AstravaNext && document.querySelectorAll('#board .card').length===79);
+    await page.waitForFunction(()=>window.AstravaNext && document.querySelectorAll('#board .card').length===81);
     const ok = await page.evaluate(async()=>{
       const r = await fetch('data.json?t='+Date.now());
       const cached = await r.json();
-      return (await caches.keys()).includes('unrelated-site-test') && cached.state.tiers.flatMap(t=>t.items).length===79;
+      return (await caches.keys()).includes('unrelated-site-test') && cached.state.tiers.flatMap(t=>t.items).length===81;
     });
     assert.ok(ok,'Offline collection works with cache-busting query params');
     console.log('PASS service worker · fresh query-string navigation and published collection offline');

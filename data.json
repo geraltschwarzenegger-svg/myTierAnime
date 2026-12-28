@@ -2,7 +2,7 @@
   "app": "anime-tierlist",
   "v": 2,
   "schema": 4,
-  "savedAt": "2026-12-26T10:00:00.000Z",
+  "savedAt": "2026-12-28T16:57:28.005Z",
   "state": {
     "schema": 4,
     "tiers": [
@@ -1549,6 +1549,124 @@
               }
             ],
             "sticker": "s-shadow-fire"
+          },
+          {
+            "uid": 82,
+            "name": "Необъятный океан",
+            "cover": "https://geraltschwarzenegger-svg.github.io/myTierAnime/assets/covers/library/82.webp",
+            "fav": false,
+            "reaction": null,
+            "watched": [
+              {
+                "date": "04.12.2026",
+                "label": "1 сезон · 2/12",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 2,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/37105",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 1–2",
+                  "note": "Автоматически по прогрессу"
+                }
+              },
+              {
+                "date": "07.12.2026",
+                "label": "1 сезон · 6/12",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 4,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/37105",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 3–6",
+                  "note": "Автоматически по прогрессу"
+                }
+              },
+              {
+                "date": "08.12.2026",
+                "label": "1 сезон · 11/12",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 5,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/37105",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 7–11",
+                  "note": "Автоматически по прогрессу"
+                }
+              },
+              {
+                "date": "09.12.2026",
+                "label": "1 сезон · 12/12",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 1,
+                  "episodeMinutes": 24,
+                  "sourceUrl": "https://myanimelist.net/anime/37105",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серия 12",
+                  "note": "Автоматически по прогрессу"
+                }
+              }
+            ],
+            "sticker": "s-solo-laugh"
+          },
+          {
+            "uid": 83,
+            "name": "Свадьба светлячков",
+            "cover": "https://geraltschwarzenegger-svg.github.io/myTierAnime/assets/covers/library/83.webp",
+            "fav": false,
+            "reaction": null,
+            "watched": [
+              {
+                "date": "03.12.2026",
+                "label": "1 сезон · 6/12",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 6,
+                  "episodeMinutes": 22,
+                  "sourceUrl": "https://myanimelist.net/anime/63293",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 1–6",
+                  "note": "Автоматически по прогрессу"
+                }
+              },
+              {
+                "date": "04.12.2026",
+                "label": "1 сезон · 9/12",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 3,
+                  "episodeMinutes": 22,
+                  "sourceUrl": "https://myanimelist.net/anime/63293",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 7–9",
+                  "note": "Автоматически по прогрессу"
+                }
+              },
+              {
+                "date": "28.12.2026",
+                "label": "1 сезон · 12/12",
+                "duration": {
+                  "mode": "episodes",
+                  "basis": "catalog",
+                  "episodes": 3,
+                  "episodeMinutes": 22,
+                  "sourceUrl": "https://myanimelist.net/anime/63293",
+                  "sourceTitle": "MyAnimeList",
+                  "scopeLabel": "Серии 10–12",
+                  "note": "Автоматически по прогрессу"
+                }
+              }
+            ],
+            "sticker": "s-classroom-goldheart"
           }
         ]
       },
@@ -2343,6 +2461,6 @@
         ]
       }
     ],
-    "nextUid": 82
+    "nextUid": 84
   }
 }
